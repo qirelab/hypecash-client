@@ -1,35 +1,81 @@
-Я решил использовать следующую структуру папок
+## Important Project Dependencies
 
-hypecash-fe/
+- node.js: ^22.3.0
+- npm: ^10.8.1
+
+## Getting Started
+
+First, all dependencies must be installed:
+```bash
+npm install   # Installs all the necessary dependencies specified in package.json
+```
+Next, we need to start the server:
+```bash
+npm run dev       # Starts the development server with Turbopack for faster and optimized hot reloading
+# or
+npm run build     # Builds the project for production environment, minifies and optimizes the files
+# or
+npm run start     # Starts the application in production mode after running npm run build
+```
+If necessary, check the code:
+```bash
+npm run lint      # Runs the linter (eslint) to check the code for style issues and prevent errors
+```
+Open http://localhost:3000 in your browser to see the result.
+
+## Project Structure
+hypecash-client/
 │
-├── public/                # Статические файлы
-│   ├── images/            # Изображения
-│   └── assets/            # Другие статические ресурсы (шрифты, иконки и т.п.)
+├── public/                # Static files
+│   ├── images/            # Images
+│   └── assets/            # Other static resources (fonts, icons, etc.)
 │
-├── src/                   # Основной исходный код приложения
-│   ├── app/               # Руты и логика страниц (так как у нас App router)
-│   │   └── (modules)      # Модули, или контексты для организации вложенных страниц
-│   │       └── page.tsx   # Главная страница модуля
+├── src/                   # Main source code of the application
+│   ├── app/               # Routes and page logic (since we use the App router)
+│   │   └── (modules)      # Modules or contexts for organizing nested pages
+│   │       └── page.tsx   # Main page of the module
 │   │
-│   ├── components/        # Переиспользуемые компоненты
+│   ├── components/        # Reusable components
 │   │
-│   ├── features/          # Фичи/функциональные блоки, разделенные по бизнес-логике
-│   │   ├── auth/          # Функциональность авторизации
-│   │   └── profile/       # Работа с профилем
+│   ├── features/          # Features/functional blocks organized by business logic
+│   │   ├── auth/          # Authentication functionality
+│   │   └── profile/       # Profile handling
 │   │
-│   ├── hooks/             # Пользовательские хуки
+│   ├── hooks/             # Custom hooks
 │   │
-│   ├── services/              # Работа с внешними сервисами, например, API firebase
-│   │   └── firebaseService.ts # Работа с API пользователей (пример)
+│   ├── tests/             # Tests written using Jest/Cypress
 │   │
-│   ├── store/             # Состояние (например, Redux или Context API)
-│   │   └── authSlice.ts   # Слайс или контекст авторизации (пример)
+│   ├── services/          # Working with external services, e.g., Firebase API
+│   │   └── firebaseService.ts # Working with user API (example)
 │   │
-│   ├── styles/            # Глобальные стили и темы
-│   │   ├── globals.scss   # Глобальные стили приложения
-│   │   └── variables.scss # SCSS-переменные
+│   ├── store/             # State management (e.g., Redux or Context API)
+│   │   └── authSlice.ts   # Slice or context for authentication (example)
 │   │
-│   └── types/             # Глобальные типы и интерфейсы TypeScript
-│       └── user.ts        # Пример интерфейса для пользователя (пример)
+│   ├── styles/            # Global styles and themes
+│   │   ├── Base/          # Core application styles (global styles, reset, and variables)
+│   │   │   ├── globals.scss   # Global styles for the application
+│   │   │   └── variables.scss # SCSS variables
+│   │   │
+│   │   ├── Components/    # Styles for reusable components
+│   │   │   └── button.scss  # Example styles for the button component
+│   │   │
+│   │   └── State/         # Styles for application states (e.g., errors, loading, etc.)
+│   │       └── state.scss   # Example styles for states
+│   │
+│   └── types/             # Global types and TypeScript interfaces
+│       └── user.ts        # Example user interface
 │
-└── .env                   # Переменные окружения
+└── .env                   # Environment variables
+
+
+## Heroku
+
+The following links are available for deployment on Heroku:
+
+- **Staging Frontend**: (https://staging-hypecash-2b697877af0c.herokuapp.com/en) # Development stage for the frontend, where new changes can be tested before publishing to production.
+
+- **Staging Backend**: (https://staging-hypecash-api-943e023905f1.herokuapp.com) # Development stage for the backend, where tests and checks of the API functionality are conducted.
+
+- **Production Frontend**: (https://hypecash-252ed940b804.herokuapp.com/en) # The final version of the frontend available to users.
+
+- **Production Backend**: (https://hypecash-api-252359ea22ce.herokuapp.com) # The final version of the backend serving requests in production mode.
