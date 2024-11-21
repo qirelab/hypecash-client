@@ -43,29 +43,23 @@
 .textField {
   background-color: #3e4479 !important;
   border-radius: 8px !important;
+  height: 48px;
 
-  .MuiOutlinedInput-root {
+  .MuiInputBase-root {
     padding-left: 3.5rem !important;
-    border-radius: 8px !important;
+    border-radius: 8px;
+    height: 48px;
   }
 
   input {
-    color: #a7b1f4 !important;
+    color: #a7b1f4;
   }
 }
 
-.startButton {
+button.startButton {
   height: 48px;
   border-radius: 8px;
-  background-color: var(--mui-secondary-main);
   font-weight: 900;
-  text-transform: none;
-
-  img {
-    width: 20px;
-    height: 20px;
-    margin-right: 8px;
-  }
 }
 
 .divider {
@@ -83,29 +77,37 @@
   .text {
     padding: 0 1rem;
     font-weight: 500;
-    color: var(--mui-text-secondary);
+    color: #A7B1F4;
   }
 }
 
-.socialButton {
-  height: 48px;
-  font-weight: 900;
-  text-transform: none;
-  border-radius: 8px;
+.authbuttons {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 
-  img {
-    width: 20px;
-    height: 20px;
-    margin-right: 8px;
+  button {
+    width: 100%;
+    height: 48px;
+    font-weight: 900;
+    text-transform: none;
+    border-radius: 8px;
+
+    img {
+      width: 20px;
+      height: 20px;
+      margin-right: 8px;
+    }
   }
-}
 
-.googleButton {
-  background-color: #ffffff;
-  color: #000000;
-}
+  .googlebutton {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid rgba(0, 0, 0, 0.23);
+  }
 
-.facebookButton {
-  background-color: #1877f2;
-  color: #ffffff;
+  .facebookbutton {
+    background-color: #1877f2;
+    color: #ffffff;
+  }
 }

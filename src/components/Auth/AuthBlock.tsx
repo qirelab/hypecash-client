@@ -64,7 +64,7 @@ const AuthBlock: React.FC = () => {
         } catch (error: unknown) {
             if (error instanceof FirebaseError && error.code === "auth/email-already-in-use") {
                 console.log("Email already in use. Trying to log in...");
-                await handleSignIn(); 
+                await handleSignIn();
             } else if (error instanceof Error) {
                 setError(error.message);
                 console.log(error.message);
@@ -126,17 +126,7 @@ const AuthBlock: React.FC = () => {
                             </Box>
                         ),
                     }}
-                    sx={{
-                        backgroundColor: "#3E4479",
-                        borderRadius: '8px',
-                        '& .MuiOutlinedInput-root': {
-                            paddingLeft: '3.5rem',
-                            borderRadius: '8px',
-                        },
-                        input: {
-                            color: "#A7B1F4",
-                        },
-                    }}
+                    className={styles.textField}
                     required
                     onChange={(e) => setEmail(e.target.value)}
                 />
@@ -150,7 +140,7 @@ const AuthBlock: React.FC = () => {
                         InputProps={{
                             startAdornment: (
                                 <Box sx={{ position: 'absolute', top: 0, bottom: 0, left: '12px', display: 'flex', alignItems: 'center' }}>
-                                    <img src="/images/email-icon.png" alt="Icon" />
+                                    <img src="/images/password-icon.png" alt="Icon" />
                                     <span style={{ width: '1px', height: '12px', marginLeft: '12px', marginRight: '12px', backgroundColor: theme.palette.primary.main, opacity: '20%' }}></span>
                                 </Box>
                             ),
@@ -159,21 +149,11 @@ const AuthBlock: React.FC = () => {
                                     sx={{ position: "absolute", right: 2 }}
                                     onClick={handleClickShowPassword}
                                 >
-                                    {showPassword ? <VisibilityOff fontSize="small" /> : <Visibility fontSize="small" />}
+                                    {showPassword ? <img src="/images/eye-off.png" alt="Icon" /> : <img src="/images/eye-on.png" alt="Icon" />}
                                 </IconButton>
                             ),
                         }}
-                        sx={{
-                            backgroundColor: "#3E4479",
-                            borderRadius: '8px',
-                            '& .MuiOutlinedInput-root': {
-                                paddingLeft: '3.5rem',
-                                borderRadius: '8px',
-                            },
-                            input: {
-                                color: "#A7B1F4",
-                            },
-                        }}
+                        className={styles.textField}
                         required
                         onChange={(e) => setPassword(e.target.value)}
                     />
@@ -183,61 +163,41 @@ const AuthBlock: React.FC = () => {
                     fullWidth
                     variant="contained"
                     color="success"
-                    sx={{
-                        height: 48,
-                        borderRadius: '8px',
-                        fontWeight: 900,
-                        textTransform: "none",
-                    }}
+                    className={styles.startButton}
+                    startIcon={<img src="/images/rocket-icon.png" alt="Start" style={{ width: 20, height: 20, marginRight: 8 }}/>}
                     onClick={() => {
                         handleSignUp();
-                    }}
-                >
-                    <img src="/images/rocket-icon.png" alt="Start" style={{ width: 20, height: 20, marginRight: 8 }} />
+                    }}>
                     START EARNING NOW
                 </Button>
             </form>
 
-            <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", marginBottom: '20px', marginTop: '20px' }}>
-                <img src="/images/left-line-icon.png" style={{ width: '13rem', height: '0.25rem', objectFit: 'contain' }}></img>
-                <Typography variant="body2" sx={{ paddingX: '1rem', fontWeight: 500, color: theme.palette.text.secondary }}>
+            <Box className={styles.divider}>
+                <img src="/images/left-line-icon.png"></img>
+                <Typography variant="body2" className={styles.text}>
                     OR
                 </Typography>
-                <img src="/images/rigth-line-icon.png" style={{ width: '13rem', height: '0.25rem', objectFit: 'contain' }}></img>
+                <img src="/images/rigth-line-icon.png"></img>
             </Box>
 
-            <Box sx={{ display: "flex", flexDirection: "column", gap: '20px' }}>
+            <Box className={styles.authbuttons}>
                 <Button
                     fullWidth
-                    variant="outlined"
-                    sx={{
-                        height: 48,
-                        backgroundColor: "#ffffff",
-                        color: "#000000",
-                        fontWeight: 900,
-                        textTransform: "none",
-                        borderRadius: '8px'
-                    }}
+                    variant="contained"
+                    className={styles.googlebutton}
                     onClick={() => {
                         void handleSignInWithGoogle();
                     }}
                 >
-                    <img src="/images/google-icon.png" alt="Google" style={{ width: 20, height: 20, marginRight: 8 }} />
+                    <img src="/images/google-icon.png" alt="Google" />
                     Sign Up with Google
                 </Button>
                 <Button
                     fullWidth
                     variant="contained"
-                    sx={{
-                        height: 48,
-                        backgroundColor: "#1877F2",
-                        color: "#ffffff",
-                        fontWeight: 900,
-                        textTransform: "none",
-                        borderRadius: '8px'
-                    }}
+                    className={styles.facebookbutton}
                 >
-                    <img src="/images/facebook-icon.png" alt="Facebook" style={{ width: 20, height: 20, marginRight: 8 }} />
+                    <img src="/images/facebook-icon.png" alt="Facebook" />
                     Sign Up with Facebook
                 </Button>
             </Box>

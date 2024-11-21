@@ -1,5 +1,4 @@
 import AuthBlock from '@/components/Auth/AuthBlock';
-import { Page1 } from '@/components/Auth/layouts/auth-wrapper';
 
 
 export default function HomePage() {
