@@ -1,12 +1,11 @@
-import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/routing';
+import AuthBlock from '@/components/Auth/AuthBlock';
+import { Page1 } from '@/components/Auth/layouts/auth-wrapper';
+
 
 export default function HomePage() {
-  const t = useTranslations('HomePage');
   return (
-    <div>
-      <h1>{t('title')}</h1>
-      <Link href="/about">{t('about')}</Link>
+    <div className='bg-darkblue-700'>
+      <AuthBlock/>
     </div>
   );
 }

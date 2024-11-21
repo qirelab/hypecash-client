@@ -1,0 +1,111 @@
+.container {
+  max-width: 480px;
+  width: 100%;
+  padding: 20px 10px;
+  border-radius: 20px;
+  background-color: rgba(77, 84, 146, 0.3);
+  border: 3px solid #4d5492;
+  overflow: hidden;
+}
+
+.textContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+
+  .title {
+    font-weight: 900;
+  }
+}
+
+
+.subTitle {
+  color: #ffffff;
+  font-weight: 700 !important;
+}
+
+.backgroundImage {
+  height: 137px;
+  background-image: url('/images/blocks.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.form {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.textField {
+  background-color: #3e4479 !important;
+  border-radius: 8px !important;
+
+  .MuiOutlinedInput-root {
+    padding-left: 3.5rem !important;
+    border-radius: 8px !important;
+  }
+
+  input {
+    color: #a7b1f4 !important;
+  }
+}
+
+.startButton {
+  height: 48px;
+  border-radius: 8px;
+  background-color: var(--mui-secondary-main);
+  font-weight: 900;
+  text-transform: none;
+
+  img {
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+  }
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0;
+
+  img {
+    width: 13rem;
+    height: 0.25rem;
+    object-fit: contain;
+  }
+
+  .text {
+    padding: 0 1rem;
+    font-weight: 500;
+    color: var(--mui-text-secondary);
+  }
+}
+
+.socialButton {
+  height: 48px;
+  font-weight: 900;
+  text-transform: none;
+  border-radius: 8px;
+
+  img {
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+  }
+}
+
+.googleButton {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.facebookButton {
+  background-color: #1877f2;
+  color: #ffffff;
+}
