@@ -41,12 +41,12 @@
 }
 
 .textField {
-  background-color: #3e4479 !important;
-  border-radius: 8px !important;
+  background-color: #3e4479;
+  border-radius: 8px;
   height: 48px;
 
-  .MuiInputBase-root {
-    padding-left: 3.5rem !important;
+  :global(.MuiInputBase-root) {
+    padding-left: 3.5rem;
     border-radius: 8px;
     height: 48px;
   }
