@@ -2,8 +2,6 @@
 
 import React, { useState } from "react";
 import { Button, TextField, Box, Typography, IconButton } from "@mui/material";
-import { Visibility, VisibilityOff } from "@mui/icons-material";
-import { useTheme } from "@mui/material/styles";
 import styles from './authblock.module.scss'
 import { useAuthStore } from "@/hooks/use-auth-store";
 import { api } from "@/configs/api";
@@ -15,8 +13,8 @@ const AuthBlock: React.FC = () => {
     const [showPassword, setShowPassword] = useState(false);
     const [emailFocused, setEmailFocused] = useState(false);
     const [error, setError] = useState('');
-    const [errorEmail, setErrorEmail] = useState(false);
-    const [errorPassword, setErrorPassword] = useState(false);
+    const [errorEmail, setErrorEmail] = useState('');
+    const [errorPassword, setErrorPassword] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const authStore = useAuthStore();
@@ -58,16 +56,14 @@ const AuthBlock: React.FC = () => {
     async function handleSignUp(): Promise<void> {
         try {
             setError('');
-            setErrorPassword(false);
-            setErrorEmail(false);
+            setErrorPassword('');
+            setErrorEmail('');
             if (!validateEmail(email)) {
-                setErrorEmail(true);
-                setError("Invalid email address");
+                setErrorEmail("Invalid email address");
                 return;
             }
             if (password.length < 6) {
-                setErrorPassword(true);
-                setError("Password must be at least 6 characters long");
+                setErrorPassword("Password must be at least 6 characters long");
                 return;
             }
             const auth = getAuth();
@@ -139,7 +135,7 @@ const AuthBlock: React.FC = () => {
                     InputProps={{
                         startAdornment: (
                             <Box className={styles.inputAdornment}>
-                                {errorEmail ? (<img src="/images/email-icon-error.png" alt="Icon" />)
+                                {!!errorEmail || !!error ? (<img src="/images/email-icon-error.png" alt="Icon" />)
                                     : (<img src="/images/email-icon.png" alt="Icon" />)}
                                 <span className={styles.inputDivider}></span>
                             </Box>
@@ -148,7 +144,7 @@ const AuthBlock: React.FC = () => {
                     className={styles.textField}
                     required
                     onChange={(e) => setEmail(e.target.value)}
-                    error={!!errorEmail}
+                    error={!!errorEmail || !!error}
                 />
 
                 {emailFocused && (
@@ -160,7 +156,7 @@ const AuthBlock: React.FC = () => {
                         InputProps={{
                             startAdornment: (
                                 <Box className={styles.inputAdornment}>
-                                    {errorPassword ? (<img src="/images/password-icon-error.png" alt="Icon" />)
+                                    {!!errorPassword || !!error ? (<img src="/images/password-icon-error.png" alt="Icon" />)
                                         : (<img src="/images/password-icon.png" alt="Icon" />)}
                                     <span className={styles.inputDivider}></span>
                                 </Box>
@@ -175,12 +171,16 @@ const AuthBlock: React.FC = () => {
                             ),
                         }}
                         className={styles.textField}
-                        error={!!errorPassword}
+                        error={!!errorPassword || !!error}
                         required
                         onChange={(e) => setPassword(e.target.value)}
                     />
                 )}
-                {error && <Typography color="error" align="center">{error}</Typography>}
+                {(error || errorEmail || errorPassword) && (
+                    <Typography color="error" align="center">
+                        {error || errorEmail || errorPassword}
+                    </Typography>
+                )}
                 <Button
                     fullWidth
                     variant="contained"
