@@ -3,7 +3,6 @@ import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { ClientProviders } from "./ClientProvider";
-import "../../styles/globals.scss";
 
 export default async function LocaleLayout({
   children,
@@ -12,8 +11,8 @@ export default async function LocaleLayout({
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
 }) {
+  
   const { locale } = await params;
-
   if (!routing.locales.includes(locale)) {
     notFound();
   }
