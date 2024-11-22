@@ -12,8 +12,13 @@ const darkTheme = createTheme({
             light: '#5bef00',
             dark: '#5bef00',
             contrastText: '#000000'
-
         },
+        error:{
+            main: '#FF8D8D'
+        },
+        primary: {
+            main: '#A7B1F4'
+        }
     },
 });
 

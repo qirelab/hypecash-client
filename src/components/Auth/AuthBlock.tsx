@@ -15,11 +15,17 @@ const AuthBlock: React.FC = () => {
     const [showPassword, setShowPassword] = useState(false);
     const [emailFocused, setEmailFocused] = useState(false);
     const [error, setError] = useState('');
+    const [errorEmail, setErrorEmail] = useState(false);
+    const [errorPassword, setErrorPassword] = useState(false);
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-
-    const theme = useTheme();
     const authStore = useAuthStore();
+
+    const validateEmail = (value: string): boolean => {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(value);
+    };
+
     const loginMutation = api.login.useMutation({
         onSuccess(data) {
             authStore.set({
@@ -52,6 +58,18 @@ const AuthBlock: React.FC = () => {
     async function handleSignUp(): Promise<void> {
         try {
             setError('');
+            setErrorPassword(false);
+            setErrorEmail(false);
+            if (!validateEmail(email)) {
+                setErrorEmail(true);
+                setError("Invalid email address");
+                return;
+            }
+            if (password.length < 6) {
+                setErrorPassword(true);
+                setError("Password must be at least 6 characters long");
+                return;
+            }
             const auth = getAuth();
             const userCredentials = await createUserWithEmailAndPassword(auth, email, password);
             const accessToken = await userCredentials.user.getIdToken();
@@ -120,15 +138,17 @@ const AuthBlock: React.FC = () => {
                     onFocus={() => setEmailFocused(true)}
                     InputProps={{
                         startAdornment: (
-                            <Box sx={{ position: 'absolute', top: 0, bottom: 0, left: '12px', display: 'flex', alignItems: 'center' }}>
-                                <img src="/images/email-icon.png" alt="Icon" />
-                                <span style={{ width: '1px', height: '12px', marginLeft: '12px', marginRight: '12px', backgroundColor: theme.palette.primary.main, opacity: '20%' }}></span>
+                            <Box className={styles.inputAdornment}>
+                                {errorEmail ? (<img src="/images/email-icon-error.png" alt="Icon" />)
+                                    : (<img src="/images/email-icon.png" alt="Icon" />)}
+                                <span className={styles.inputDivider}></span>
                             </Box>
                         ),
                     }}
                     className={styles.textField}
                     required
                     onChange={(e) => setEmail(e.target.value)}
+                    error={!!errorEmail}
                 />
 
                 {emailFocused && (
@@ -139,14 +159,15 @@ const AuthBlock: React.FC = () => {
                         type={showPassword ? "text" : "password"}
                         InputProps={{
                             startAdornment: (
-                                <Box sx={{ position: 'absolute', top: 0, bottom: 0, left: '12px', display: 'flex', alignItems: 'center' }}>
-                                    <img src="/images/password-icon.png" alt="Icon" />
-                                    <span style={{ width: '1px', height: '12px', marginLeft: '12px', marginRight: '12px', backgroundColor: theme.palette.primary.main, opacity: '20%' }}></span>
+                                <Box className={styles.inputAdornment}>
+                                    {errorPassword ? (<img src="/images/password-icon-error.png" alt="Icon" />)
+                                        : (<img src="/images/password-icon.png" alt="Icon" />)}
+                                    <span className={styles.inputDivider}></span>
                                 </Box>
                             ),
                             endAdornment: (
                                 <IconButton
-                                    sx={{ position: "absolute", right: 2 }}
+                                    className={styles.endAdornment}
                                     onClick={handleClickShowPassword}
                                 >
                                     {showPassword ? <img src="/images/eye-off.png" alt="Icon" /> : <img src="/images/eye-on.png" alt="Icon" />}
@@ -154,6 +175,7 @@ const AuthBlock: React.FC = () => {
                             ),
                         }}
                         className={styles.textField}
+                        error={!!errorPassword}
                         required
                         onChange={(e) => setPassword(e.target.value)}
                     />
@@ -164,7 +186,7 @@ const AuthBlock: React.FC = () => {
                     variant="contained"
                     color="success"
                     className={styles.startButton}
-                    startIcon={<img src="/images/rocket-icon.png" alt="Start" style={{ width: 20, height: 20, marginRight: 8 }}/>}
+                    startIcon={<img src="/images/rocket-icon.png" alt="Start" />}
                     onClick={() => {
                         handleSignUp();
                     }}>
