@@ -1,5 +1,5 @@
 'use client';
-import { createTheme, responsiveFontSizes } from '@mui/material/styles';
+import { createTheme} from '@mui/material/styles';
 import '@fontsource/nunito-sans/200.css';
 import '@fontsource/nunito-sans/300.css';
 import '@fontsource/nunito-sans/400.css';
@@ -9,9 +9,9 @@ import '@fontsource/nunito-sans/700.css';
 import '@fontsource/nunito-sans/800.css';
 import '@fontsource/nunito-sans/900.css';
 
-let darkTheme = createTheme({
+const darkTheme = createTheme({
   typography: {
-    fontFamily: "'Nunito Sans', sans-serif",
+    fontFamily: 'Nunito Sans',
   },
   palette: {
     mode: 'dark',
@@ -48,7 +48,5 @@ let darkTheme = createTheme({
     },
   },
 });
-
-darkTheme = responsiveFontSizes(darkTheme);
 
 export default darkTheme;
