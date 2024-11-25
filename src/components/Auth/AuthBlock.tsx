@@ -115,7 +115,7 @@ const AuthBlock: React.FC = () => {
     <Box className={styles.mainContainer}>
       <Box className={styles.container}>
         <Box className={styles.textContainer}>
-          <Typography variant="h5" className={styles.title}>
+          <Typography className={styles.title}>
             <span style={{ color: '#91FF4D' }}>SIGN UP </span>
             <span>FOR FREE</span>
           </Typography>

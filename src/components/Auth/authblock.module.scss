@@ -25,6 +25,7 @@
 
   .title {
     font-weight: 900;
+    font-size: 24px;
   }
 
   .subTitle {
@@ -141,12 +142,14 @@ button.startButton {
 
   .googlebutton {
     background-color: #ffffff;
-    color: #000000;
+    color: #070C16;
+    font-size: 16px;
     border: 1px solid rgba(0, 0, 0, 0.23);
   }
 
   .facebookbutton {
     background-color: #1877f2;
     color: #ffffff;
+    font-size: 16px;
   }
 }
