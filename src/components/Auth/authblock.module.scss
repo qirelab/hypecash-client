@@ -1,0 +1,152 @@
+.mainContainer {
+  height: 100vh;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  max-width: 480px;
+  width: 100%;
+  padding: 20px 10px;
+  border-radius: 20px;
+  background-color: rgba(77, 84, 146, 0.3);
+  border: 3px solid #4d5492;
+  overflow: hidden;
+}
+
+.textContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+
+  .title {
+    font-weight: 900;
+  }
+
+  .subTitle {
+    color: #ffffff;
+    font-weight: 700;
+  }
+}
+
+.backgroundImage {
+  height: 137px;
+  background-image: url('/images/blocks.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.form {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.textField {
+  background-color: #3e4479;
+  border-radius: 8px;
+  height: 48px;
+
+  :global(.MuiInputBase-root) {
+    padding-left: 3.5rem;
+    border-radius: 8px;
+    height: 48px;
+  }
+
+  input {
+    color: #a7b1f4;
+  }
+
+  .endAdornment {
+    position: absolute;
+    right: 2px;
+
+    img {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  .inputAdornment {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 12px;
+    display: flex;
+    align-items: center;
+
+    img {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  .inputDivider {
+    width: 1px;
+    height: 12px;
+    margin: 0 12px;
+    background-color: rgb(167, 177, 244, 0.2);
+  }
+}
+
+button.startButton {
+  height: 48px;
+  border-radius: 8px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0;
+
+  img {
+    width: 13rem;
+    height: 0.25rem;
+    object-fit: contain;
+  }
+
+  .text {
+    padding: 0 1rem;
+    font-weight: 500;
+    color: #A7B1F4;
+  }
+}
+
+.authbuttons {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  button {
+    width: 100%;
+    height: 48px;
+    font-weight: 900;
+    text-transform: none;
+    border-radius: 8px;
+
+    img {
+      width: 20px;
+      height: 20px;
+      margin-right: 8px;
+    }
+  }
+
+  .googlebutton {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid rgba(0, 0, 0, 0.23);
+  }
+
+  .facebookbutton {
+    background-color: #1877f2;
+    color: #ffffff;
+  }
+}
