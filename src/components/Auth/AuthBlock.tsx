@@ -5,7 +5,7 @@ import { FirebaseError } from 'firebase/app';
 import { createUserWithEmailAndPassword, getAuth, signInWithEmailAndPassword } from 'firebase/auth';
 import React, { useState } from 'react';
 import { api } from '@/configs/api';
-import { signInWithGoogle } from '@/configs/firebase-config';
+import { signInWithFacebook, signInWithGoogle } from '@/configs/firebase-config';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import styles from './authblock.module.scss';
 
@@ -37,6 +37,26 @@ const AuthBlock: React.FC = () => {
     try {
       setError('');
       const userCredentials = await signInWithGoogle();
+      const accessToken = await userCredentials.user.getIdToken();
+      await loginMutation.mutateAsync({
+        headers: {
+          authorization: `Bearer ${accessToken}`,
+        },
+        body: null,
+      });
+    } catch (error: unknown) {
+      if (error instanceof Error) {
+        setError(error.message);
+      } else {
+        setError('An unknown error occurred');
+      }
+    }
+  }
+
+  async function handleSignInWithFacebook(): Promise<void> {
+    try {
+      setError('');
+      const userCredentials = await signInWithFacebook();
       const accessToken = await userCredentials.user.getIdToken();
       await loginMutation.mutateAsync({
         headers: {
@@ -205,10 +225,7 @@ const AuthBlock: React.FC = () => {
             fullWidth
             variant="contained"
             className={styles.googlebutton}
-            onClick={() => {
-              void handleSignInWithGoogle();
-            }}
-          >
+            onClick={() => { handleSignInWithGoogle(); }}>
             <img src="/images/google-icon.png" alt="Google" />
             Sign Up with Google
           </Button>
@@ -216,6 +233,7 @@ const AuthBlock: React.FC = () => {
             fullWidth
             variant="contained"
             className={styles.facebookbutton}
+            onClick={() => { handleSignInWithFacebook(); }}
           >
             <img src="/images/facebook-icon.png" alt="Facebook" />
             Sign Up with Facebook
