@@ -3,13 +3,15 @@
 import { Button, TextField, Box, Typography, IconButton } from '@mui/material';
 import { FirebaseError } from 'firebase/app';
 import { createUserWithEmailAndPassword, getAuth, signInWithEmailAndPassword } from 'firebase/auth';
-import React, { useState } from 'react';
+import React, { useState, useTransition } from 'react';
 import { api } from '@/configs/api';
 import { signInWithFacebook, signInWithGoogle } from '@/configs/firebase-config';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import styles from './authblock.module.scss';
+import { useTranslations } from 'next-intl';
 
 const AuthBlock: React.FC = () => {
+  const t = useTranslations('AuthBlock');
   const [showPassword, setShowPassword] = useState(false);
   const [emailFocused, setEmailFocused] = useState(false);
   const [error, setError] = useState('');
@@ -48,7 +50,7 @@ const AuthBlock: React.FC = () => {
       if (error instanceof Error) {
         setError(error.message);
       } else {
-        setError('An unknown error occurred');
+        setError(t('error_ unknown'));
       }
     }
   }
@@ -68,7 +70,7 @@ const AuthBlock: React.FC = () => {
       if (error instanceof Error) {
         setError(error.message);
       } else {
-        setError('An unknown error occurred');
+        setError(t('error_ unknown'));
       }
     }
   }
@@ -97,14 +99,12 @@ const AuthBlock: React.FC = () => {
       });
     } catch (error: unknown) {
       if (error instanceof FirebaseError && error.code === 'auth/email-already-in-use') {
-        console.log('Email already in use. Trying to log in...');
         await handleSignIn();
       } else if (error instanceof Error) {
         setError(error.message);
         console.log(error.message);
       } else {
-        setError('An unknown error occurred');
-        console.log('An unknown error occurred');
+        setError(t('error_ unknown'));
       }
     }
   }
@@ -125,7 +125,7 @@ const AuthBlock: React.FC = () => {
       if (error instanceof Error) {
         setError(error.message);
       } else {
-        setError('An unknown error occurred');
+        setError(t('error_ unknown'));
       }
     }
   }
@@ -136,11 +136,11 @@ const AuthBlock: React.FC = () => {
       <Box className={styles.container}>
         <Box className={styles.textContainer}>
           <Typography variant="h5" className={styles.title}>
-            <span style={{ color: '#91FF4D' }}>SIGN UP </span>
-            <span>FOR FREE</span>
+            <span style={{ color: '#91FF4D' }}>{t('sign_up')} </span>
+            <span>{t('for_free')}</span>
           </Typography>
           <Typography variant="body1" className={styles.subTitle}>
-            AND WIN UP TO $250 IN THE FREE CASE
+            {t('subtitle')}
           </Typography>
         </Box>
 
@@ -150,6 +150,7 @@ const AuthBlock: React.FC = () => {
           <TextField
             variant="outlined"
             fullWidth
+            placeholder={t('email_placeholder')}
             id="email"
             onFocus={() => setEmailFocused(true)}
             InputProps={{
@@ -171,6 +172,7 @@ const AuthBlock: React.FC = () => {
             <TextField
               variant="outlined"
               fullWidth
+              placeholder={t('password_placeholder')}
               id="password"
               type={showPassword ? 'text' : 'password'}
               InputProps={{
@@ -207,15 +209,15 @@ const AuthBlock: React.FC = () => {
             color="success"
             className={styles.startButton}
             startIcon={<img src="/images/rocket-icon.png" alt="Start" />}
-            onClick={() => { handleSignUp(); }}>
-            start earning now
+            onClick={() => handleSignUp()}>
+            {t('start_button')}
           </Button>
         </form>
 
         <Box className={styles.divider}>
           <img src="/images/left-line-icon.png"></img>
           <Typography variant="body2" className={styles.text}>
-            OR
+            {t('or')}
           </Typography>
           <img src="/images/rigth-line-icon.png"></img>
         </Box>
@@ -225,18 +227,18 @@ const AuthBlock: React.FC = () => {
             fullWidth
             variant="contained"
             className={styles.googlebutton}
-            onClick={() => { handleSignInWithGoogle(); }}>
+            onClick={() => handleSignInWithGoogle()}>
             <img src="/images/google-icon.png" alt="Google" />
-            Sign Up with Google
+            {t('google_button')}
           </Button>
           <Button
             fullWidth
             variant="contained"
             className={styles.facebookbutton}
-            onClick={() => { handleSignInWithFacebook(); }}
+            onClick={() => handleSignInWithFacebook()}
           >
             <img src="/images/facebook-icon.png" alt="Facebook" />
-            Sign Up with Facebook
+            {t('facebook_button')}
           </Button>
         </Box>
       </Box>
