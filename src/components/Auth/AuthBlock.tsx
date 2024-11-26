@@ -50,7 +50,7 @@ const AuthBlock: React.FC = () => {
       if (error instanceof Error) {
         setError(error.message);
       } else {
-        setError(t('error_ unknown'));
+        setError(t('error_unknown'));
       }
     }
   }
@@ -70,7 +70,7 @@ const AuthBlock: React.FC = () => {
       if (error instanceof Error) {
         setError(error.message);
       } else {
-        setError(t('error_ unknown'));
+        setError(t('error_unknown'));
       }
     }
   }
@@ -104,7 +104,7 @@ const AuthBlock: React.FC = () => {
         setError(error.message);
         console.log(error.message);
       } else {
-        setError(t('error_ unknown'));
+        setError(t('error_unknown'));
       }
     }
   }
@@ -125,7 +125,7 @@ const AuthBlock: React.FC = () => {
       if (error instanceof Error) {
         setError(error.message);
       } else {
-        setError(t('error_ unknown'));
+        setError(t('error_unknown'));
       }
     }
   }
