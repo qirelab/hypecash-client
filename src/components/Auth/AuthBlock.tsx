@@ -3,12 +3,12 @@
 import { Button, TextField, Box, Typography, IconButton } from '@mui/material';
 import { FirebaseError } from 'firebase/app';
 import { createUserWithEmailAndPassword, getAuth, signInWithEmailAndPassword } from 'firebase/auth';
-import React, { useState, useTransition } from 'react';
+import React, { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { api } from '@/configs/api';
 import { signInWithFacebook, signInWithGoogle } from '@/configs/firebase-config';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import styles from './authblock.module.scss';
-import { useTranslations } from 'next-intl';
 
 const AuthBlock: React.FC = () => {
   const t = useTranslations('AuthBlock');
