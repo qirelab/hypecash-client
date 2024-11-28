@@ -17,7 +17,6 @@
   },
   "ui": {
     "sign_in": "Sign in",
-    "checkbox_label1": "I agree to the",
-    "checkbox_label2": "Terms of Service"
+    "checkbox_label1": "I agree to the"
   }
 }

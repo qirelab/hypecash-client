@@ -1,20 +1,19 @@
 'use client';
 
 import React from 'react';
-import { CheckboxProps, FormControlLabel, Checkbox } from '@mui/material';
-
-interface CustomCheckboxProps extends CheckboxProps {
-  label?: React.ReactNode;
-}
+import { FormControlLabel, Checkbox } from '@mui/material';
+import { CheckOff, CheckOn } from '@/icons';
+import CustomCheckboxProps from './HypeCheckbox.styles';
 
 const HypeCheckbox: React.FC<CustomCheckboxProps> = ({ label, ...props }) => {
   return (
-    <FormControlLabel
-      control={
-        <Checkbox
-          {...props}
-        />
-      }
+    <FormControlLabel control={
+      <Checkbox
+        {...props}
+        icon={<CheckOff />}
+        checkedIcon={<CheckOn />}
+      />
+    }
       label={label}
     />
   );

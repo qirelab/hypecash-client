@@ -68,7 +68,7 @@ const darkTheme = createTheme({
           },
           '& .MuiButton-icon': {
             margin: 0,
-            '& svg' : {
+            '& svg': {
               width: '16px',
               height: '16px',
             }
@@ -76,16 +76,36 @@ const darkTheme = createTheme({
         },
       },
     },
-  },
-  components: {
     MuiCheckbox: {
       styleOverrides: {
         root: {
+          '& svg': {
+            width: '20px',
+            height: '20px',
+          },
+          '&.Mui-checked': {
+            '& rect': {
+                fill: '#91FF4D',
+              },
+          },
           '&.MuiCheckbox-colorError': {
-            color: '#FF8D8D',
+            '&:not(.Mui-checked)': {
+              '& rect': {
+                stroke: '#FF8D8D',
+              },
+            },
+            '&.Mui-checked': {
+              '& rect': {
+                fill: '#FF8D8D',
+              },
+            },
           },
           '&.MuiCheckbox-colorSuccess': {
-            color: '#91FF4D',
+            '&.Mui-checked': {
+              '& rect': {
+                fill: '#91FF4D',
+              },
+            },
           },
         },
       },

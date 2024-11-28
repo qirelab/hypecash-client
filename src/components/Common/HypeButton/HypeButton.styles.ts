@@ -10,11 +10,12 @@ export interface HypeButtonProps extends ButtonProps {
   texttransform?: 'none' | 'uppercase' | 'lowercase';
 }
 
-export const StyledHypeButton = styled(Button)<HypeButtonProps>(({ width, height, borderradius, fontweight, fontsize, texttransform }) => ({
-  width,
-  height,
-  borderRadius: borderradius,
-  fontWeight: fontweight,
-  fontSize: fontsize,
-  textTransform: texttransform,
-}));
+export const StyledHypeButton = styled(Button)<HypeButtonProps>
+  (({ width, height, borderradius, fontweight, fontsize, texttransform }) => ({
+    width,
+    height,
+    borderRadius: borderradius,
+    fontWeight: fontweight,
+    fontSize: fontsize,
+    textTransform: texttransform,
+  }));
