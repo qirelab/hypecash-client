@@ -3,7 +3,19 @@
     "title": "Hello world!",
     "about": "Go to the about page"
   },
+  "AuthBlock": {
+    "sign_up": "sign up",
+    "for_free": "for free",
+    "subtitle": "and win up to $250 in the free case",
+    "start_button": "start earning now",
+    "email_placeholder": "Email address",
+    "password_placeholder": "Password",
+    "or": "OR",
+    "google_button": "Sign Up with Google",
+    "facebook_button": "Sign Up with Facebook",
+    "error_unknown": "An unknown error occurred"
+  },
   "ui": {
-    "input_button": "Max amount"
+    "sign_in": "Sign in"
   }
 }

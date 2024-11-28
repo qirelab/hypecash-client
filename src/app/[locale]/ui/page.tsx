@@ -1,19 +1,15 @@
+'use client';
 import { useTranslations } from 'next-intl';
-import { Email } from '@mui/icons-material';
-import HypeInput from '@/components/Common/TextField/HypeTextField';
+import HypeButton from '@/components/Common/HypeButton/HypeButton';
 
 export default function UiPage() {
   const t = useTranslations('ui');
   return (
     <div className="bg-darkblue-700">
-      <HypeInput
-        placeholder="Enter your email"
-        inputType="text"
-        leftIcon={<Email />}
-        rightIcon={t('input_button')}
-        backgroundcolor="#1C2147"
-        errorState={false}
-      />
+      <HypeButton texttransform="uppercase" variant="contained"
+        color="success" width="200px" height="200px" borderradius="20px">
+        {t('sign_in')}
+      </HypeButton>
     </div>
   );
 }
