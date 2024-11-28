@@ -16,6 +16,7 @@
     "error_unknown": "An unknown error occurred"
   },
   "ui": {
-    "sign_in": "Sign in"
+    "sign_in": "Sign in",
+    "checkbox_label1": "I agree to the"
   }
 }

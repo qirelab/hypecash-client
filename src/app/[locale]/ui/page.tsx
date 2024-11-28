@@ -1,6 +1,8 @@
 'use client';
 import { useTranslations } from 'next-intl';
+import { Typography } from '@mui/material';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
+import HypeCheckbox from '@/components/Common/Checkbox/HypeCheckbox';
 import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
 
 export default function UiPage() {
@@ -11,6 +13,7 @@ export default function UiPage() {
         color="success" width="150px" height="40px" borderradius="8px">
         {t('sign_in')}
       </HypeButton>
+      <HypeCheckbox color="error" label={<Typography>{t('checkbox_label1')}</Typography>} />
       <HypeRadio/>
     </div>
   );

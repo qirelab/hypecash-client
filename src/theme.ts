@@ -1,5 +1,5 @@
 'use client';
-import { createTheme} from '@mui/material/styles';
+import { createTheme } from '@mui/material/styles';
 import '@fontsource/nunito-sans/200.css';
 import '@fontsource/nunito-sans/300.css';
 import '@fontsource/nunito-sans/400.css';
@@ -68,10 +68,44 @@ const darkTheme = createTheme({
           },
           '& .MuiButton-icon': {
             margin: 0,
-            '& svg' : {
+            '& svg': {
               width: '16px',
               height: '16px',
             }
+          },
+        },
+      },
+    },
+    MuiCheckbox: {
+      styleOverrides: {
+        root: {
+          '& svg': {
+            width: '20px',
+            height: '20px',
+          },
+          '&.Mui-checked': {
+            '& rect': {
+              fill: '#91FF4D',
+            },
+          },
+          '&.MuiCheckbox-colorError': {
+            '&:not(.Mui-checked)': {
+              '& rect': {
+                stroke: '#FF8D8D',
+              },
+            },
+            '&.Mui-checked': {
+              '& rect': {
+                fill: '#FF8D8D',
+              },
+            },
+          },
+          '&.MuiCheckbox-colorSuccess': {
+            '&.Mui-checked': {
+              '& rect': {
+                fill: '#91FF4D',
+              },
+            },
           },
         },
       },
@@ -85,7 +119,7 @@ const darkTheme = createTheme({
         },
       },
     },
-  },
+  }
 });
 
 export default darkTheme;
