@@ -46,6 +46,36 @@ const darkTheme = createTheme({
       primary: '#FFFFFF',
       secondary: '#A7B1F4',
     },
+    action: {
+      disabledBackground: 'var(--variant-containedBg)',
+      disabled: 'var(--variant-containedColor)'
+    },
+  },
+  components: {
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          fontWeight: '900',
+          fontSize: '16px',
+          width: 'auto',
+          height: 'auto',
+          borderRadius: '8px',
+          textTransform: 'none',
+          gap: '8px',
+          lineHeight: '22px',
+          '&.Mui-disabled': {
+            opacity: 0.5,
+          },
+          '& .MuiButton-icon': {
+            margin: 0,
+            '& svg' : {
+              width: '16px',
+              height: '16px',
+            }
+          },
+        },
+      },
+    },
   },
   components: {
     MuiCheckbox: {
