@@ -14,5 +14,8 @@
     "google_button": "Sign Up with Google",
     "facebook_button": "Sign Up with Facebook",
     "error_unknown": "An unknown error occurred"
+  },
+  "ui": {
+    "sign_in": "Sign in"
   }
 }
