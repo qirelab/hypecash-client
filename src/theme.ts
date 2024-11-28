@@ -85,8 +85,8 @@ const darkTheme = createTheme({
           },
           '&.Mui-checked': {
             '& rect': {
-                fill: '#91FF4D',
-              },
+              fill: '#91FF4D',
+            },
           },
           '&.MuiCheckbox-colorError': {
             '&:not(.Mui-checked)': {
@@ -107,10 +107,19 @@ const darkTheme = createTheme({
               },
             },
           },
+          MuiRadio: {
+            styleOverrides: {
+              root: {
+                width: '20px',
+                height: '20px',
+                padding: 0,
+              },
+            },
+          },
         },
       },
-    },
-  },
-});
+    }
+  }
+  });
 
 export default darkTheme;

@@ -50,3 +50,5 @@ export { default as Tag } from './Tag';
 export { default as UsersThree } from './UsersThree';
 export { default as Vault } from './Vault';
 export { default as Visa } from './Visa';
+export { default as RadioOff } from './RadioOff';
+export { default as RadioOn } from './RadioOn';
