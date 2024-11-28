@@ -2,15 +2,17 @@
 
 import React, { useState } from 'react';
 import { InputAdornment, IconButton, Box, Typography } from '@mui/material';
+import { EyeOff, EyeOn } from '@/icons';
 import styles from './hypetextfield.module.scss';
 import StyledTextField, { CustomInputProps } from './HypeTextFiled.styles';
+
 
 const HypeInput: React.FC<CustomInputProps> = ({
   leftIcon,
   rightIcon,
   onRightIconClick,
   inputType = 'text',
-  errorState,
+  error,
   ...props
 }) => {
   const [showPassword, setShowPassword] = useState(false);
@@ -24,15 +26,15 @@ const HypeInput: React.FC<CustomInputProps> = ({
         '& .MuiOutlinedInput-root': {
           ...(leftIcon && { paddingLeft: '3.5rem' }),
           ...(rightIcon && {
-            paddingRight: `calc(${rightIcon.toString().length}ch + 1rem)`, // Adjust padding based on rightIcon text size
+            paddingRight: `calc(${rightIcon.toString().length}ch + 1rem)`,
           }),
         },
       }}
       type={inputType === 'password' && !showPassword ? 'password' : 'text'}
-      error={errorState}
+      error={error || false}
       InputProps={{
         startAdornment: leftIcon && (
-          <Box className={styles.startAdornment}>
+          <Box className={styles.startAdornment} sx={{ '& path': { fill: error ? '#FF8D8D' : '#A7B1F4', } }}>
             {leftIcon}
             <span className={styles.separator}></span>
           </Box>
@@ -42,9 +44,9 @@ const HypeInput: React.FC<CustomInputProps> = ({
             {inputType === 'password' ? (
               <IconButton onClick={togglePasswordVisibility} className={styles.passwordIcon}>
                 {showPassword ? (
-                  <img src="/images/eye-on.png" alt="Show Password" />
+                  <EyeOn fill="#A7B1F4" size="24px" />
                 ) : (
-                  <img src="/images/eye-off.png" alt="Hide Password" />
+                  <EyeOff fill="#A7B1F4" size="24px" />
                 )}
               </IconButton>
             ) : (

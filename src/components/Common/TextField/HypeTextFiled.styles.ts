@@ -6,7 +6,7 @@ export interface CustomInputProps {
   rightIcon?: React.ReactNode;
   onRightIconClick?: () => void;
   inputType?: 'password' | 'text';
-  errorState?: boolean;
+  error?: boolean;
   backgroundcolor?: string;
 }
 

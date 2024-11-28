@@ -76,8 +76,6 @@ const darkTheme = createTheme({
         },
       },
     },
-  },
-  components: {
     MuiOutlinedInput: {
       styleOverrides: {
         root: {

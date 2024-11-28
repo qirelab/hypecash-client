@@ -16,6 +16,8 @@
     "error_unknown": "An unknown error occurred"
   },
   "ui": {
-    "sign_in": "Sign in"
+    "sign_in": "Sign in",
+    "input_button": "Max amount",
+    "input_placeholder": "Enter email"
   }
 }
