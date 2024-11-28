@@ -1,5 +1,5 @@
 'use client';
-import { createTheme} from '@mui/material/styles';
+import { createTheme } from '@mui/material/styles';
 import '@fontsource/nunito-sans/200.css';
 import '@fontsource/nunito-sans/300.css';
 import '@fontsource/nunito-sans/400.css';
@@ -47,6 +47,37 @@ const darkTheme = createTheme({
       secondary: '#A7B1F4',
     },
   },
+  components: {
+    MuiOutlinedInput: {
+      styleOverrides: {
+        root: {
+          borderRadius: '8px',
+          backgroundColor: '#3E4479',
+          width: '460px',
+          height: '48px',
+          padding: '10px 12px',
+          '& .MuiOutlinedInput-notchedOutline': {
+            border: 'none',
+          },
+          '&:hover .MuiOutlinedInput-notchedOutline': {
+            border: '1px solid #A7B1F4',
+          },
+          '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+            border: '2px solid #A7B1F4',
+          },
+          '&.Mui-error .MuiOutlinedInput-notchedOutline': {
+            border: '1px solid #FF8D8D',
+          },
+          '&.Mui-focused.Mui-error .MuiOutlinedInput-notchedOutline': {
+            border: '2px solid #FF8D8D',
+          },
+          '& input::placeholder': {
+            color: '#A7B1F4',
+          },
+        }
+      }
+    }
+  }
 });
 
 export default darkTheme;
