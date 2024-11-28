@@ -1,5 +1,5 @@
 'use client';
-import { createTheme} from '@mui/material/styles';
+import { createTheme } from '@mui/material/styles';
 import '@fontsource/nunito-sans/200.css';
 import '@fontsource/nunito-sans/300.css';
 import '@fontsource/nunito-sans/400.css';
@@ -45,6 +45,20 @@ const darkTheme = createTheme({
     text: {
       primary: '#FFFFFF',
       secondary: '#A7B1F4',
+    },
+  },
+  components: {
+    MuiCheckbox: {
+      styleOverrides: {
+        root: {
+          '&.MuiCheckbox-colorError': {
+            color: '#FF8D8D',
+          },
+          '&.MuiCheckbox-colorSuccess': {
+            color: '#91FF4D',
+          },
+        },
+      },
     },
   },
 });

@@ -2,5 +2,9 @@
   "HomePage": {
     "title": "Hello world!",
     "about": "Go to the about page"
+  },
+  "ui": {
+    "checkbox_label1": "I agree to the",
+    "checkbox_label2": "Terms of Service"
   }
 }
