@@ -17,6 +17,8 @@
   },
   "ui": {
     "sign_in": "Sign in",
+    "input_button": "Max amount",
+    "input_placeholder": "Enter email",
     "checkbox_label1": "I agree to the"
   }
 }

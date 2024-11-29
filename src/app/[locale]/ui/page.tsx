@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { Box, Typography } from '@mui/material';
 import HypeModal from '@/components/Common/HypeModal/HypeModal';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
+import HypeInput from '@/components/Common/TextField/HypeTextField';
+import { Message } from '@/icons';
 import HypeCheckbox from '@/components/Common/Checkbox/HypeCheckbox';
 import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
 
@@ -16,6 +18,13 @@ export default function UiPage() {
         color="success" width="150px" height="40px" borderradius="8px">
         {t('sign_in')}
       </HypeButton>
+      <HypeInput
+        placeholder={t('input_placeholder')}
+        inputType="text"
+        leftIcon={<Message size="24px"/>}
+        rightIcon={t('input_button')}
+        backgroundcolor="#1C2147"
+      />
       <>
         <HypeButton onClick={() => setOpen(true)}>Test modal</HypeButton>
         <HypeModal open={open} onClose={() => setOpen(false)}>
