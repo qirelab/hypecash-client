@@ -48,13 +48,23 @@ const darkTheme = createTheme({
     },
     action: {
       disabledBackground: 'var(--variant-containedBg)',
-      disabled: 'var(--variant-containedColor)'
+      disabled: 'var(--variant-containedColor)',
     },
   },
   components: {
+    MuiModal: {
+      styleOverrides: {
+        root: {
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        },
+      },
+    },
     MuiButton: {
       styleOverrides: {
         root: {
+          minWidth: 'auto',
           fontWeight: '900',
           fontSize: '16px',
           width: 'auto',
@@ -71,7 +81,7 @@ const darkTheme = createTheme({
             '& svg': {
               width: '16px',
               height: '16px',
-            }
+            },
           },
         },
       },
