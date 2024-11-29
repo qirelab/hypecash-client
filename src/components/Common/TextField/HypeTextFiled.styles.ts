@@ -11,13 +11,15 @@ export interface CustomInputProps {
   helperText?: string;
 }
 
-const StyledTextField = styled(TextField)<CustomInputProps>(({ backgroundcolor, error }) => ({
+const StyledTextField = styled(TextField)<CustomInputProps>(({ 
+  backgroundcolor, error, 
+}) => ({
   '& .MuiOutlinedInput-root': {
     backgroundColor: backgroundcolor,
   },
   '& path': {
     fill: error ? '#FF8D8D' : '#A7B1F4',
-  }
+  },
 }));
 
 export default StyledTextField;
