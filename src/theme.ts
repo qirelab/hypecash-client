@@ -48,16 +48,25 @@ const darkTheme = createTheme({
     },
     action: {
       disabledBackground: 'var(--variant-containedBg)',
-      disabled: 'var(--variant-containedColor)'
+      disabled: 'var(--variant-containedColor)',
     },
   },
   components: {
+    MuiModal: {
+      styleOverrides: {
+        root: {
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        },
+      },
+    },
     MuiButton: {
       styleOverrides: {
         root: {
+          minWidth: 'auto',
           fontWeight: '900',
           fontSize: '16px',
-          minWidth: 'auto',
           padding: 0,
           width: 'auto',
           height: 'auto',
@@ -122,7 +131,50 @@ const darkTheme = createTheme({
         },
       },
     },
-  },
+    MuiCheckbox: {
+      styleOverrides: {
+        root: {
+          '& svg': {
+            width: '20px',
+            height: '20px',
+          },
+          '&.Mui-checked': {
+            '& rect': {
+              fill: '#91FF4D',
+            },
+          },
+          '&.MuiCheckbox-colorError': {
+            '&:not(.Mui-checked)': {
+              '& rect': {
+                stroke: '#FF8D8D',
+              },
+            },
+            '&.Mui-checked': {
+              '& rect': {
+                fill: '#FF8D8D',
+              },
+            },
+          },
+          '&.MuiCheckbox-colorSuccess': {
+            '&.Mui-checked': {
+              '& rect': {
+                fill: '#91FF4D',
+              },
+            },
+          },
+        },
+      },
+    },
+    MuiRadio: {
+      styleOverrides: {
+        root: {
+          width: '20px',
+          height: '20px',
+          padding: 0,
+        },
+      },
+    },
+  }
 });
 
 export default darkTheme;

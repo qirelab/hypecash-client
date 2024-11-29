@@ -1,18 +1,23 @@
 'use client';
 import { useTranslations } from 'next-intl';
+import { useState } from 'react';
+import { Box, Typography } from '@mui/material';
+import HypeModal from '@/components/Common/HypeModal/HypeModal';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import HypeInput from '@/components/Common/TextField/HypeTextField';
 import { Message } from '@/icons';
+import HypeCheckbox from '@/components/Common/Checkbox/HypeCheckbox';
+import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
 
 export default function UiPage() {
   const t = useTranslations('ui');
+  const [open, setOpen] = useState(false);
   return (
     <div className="bg-darkblue-700">
       <HypeButton texttransform="uppercase" variant="contained"
-        color="success" width="200px" height="200px" borderradius="20px">
+        color="success" width="150px" height="40px" borderradius="8px">
         {t('sign_in')}
       </HypeButton>
-
       <HypeInput
         placeholder={t('input_placeholder')}
         inputType="text"
@@ -20,6 +25,29 @@ export default function UiPage() {
         rightIcon={t('input_button')}
         backgroundcolor="#1C2147"
       />
+      <>
+        <HypeButton onClick={() => setOpen(true)}>Test modal</HypeButton>
+        <HypeModal open={open} onClose={() => setOpen(false)}>
+          <Box width="300px">
+            <Typography fontSize="19px" fontWeight="900">
+                Hello
+              </Typography>
+              <Typography textAlign="center">
+                The evening mist enveloped the city as an old cat, curled up 
+                in a ball on the windowsill, gazed thoughtfully out the 
+                window. The leaves of the trees, softly rustling, fell 
+                to the ground, creating a melodic rhythm, as if someone
+                was invisibly playing the strings of autumn. In the 
+                distance, the lights reflected in the river, like the 
+                eyes of a wise old man. Everything seemed calm, yet there 
+                was a slight sense of unease in the air, as if the world 
+                was preparing for something big and important
+              </Typography>
+          </Box>
+        </HypeModal>
+      </>
+      <HypeCheckbox color="error" label={<Typography>{t('checkbox_label1')}</Typography>} />
+      <HypeRadio/>
     </div>
   );
 }
