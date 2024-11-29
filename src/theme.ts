@@ -57,6 +57,8 @@ const darkTheme = createTheme({
         root: {
           fontWeight: '900',
           fontSize: '16px',
+          minWidth: 'auto',
+          padding: 0,
           width: 'auto',
           height: 'auto',
           borderRadius: '8px',
@@ -68,10 +70,6 @@ const darkTheme = createTheme({
           },
           '& .MuiButton-icon': {
             margin: 0,
-            '& svg' : {
-              width: '16px',
-              height: '16px',
-            }
           },
         },
       },
@@ -84,14 +82,33 @@ const darkTheme = createTheme({
           width: '460px',
           height: '48px',
           padding: '10px 12px',
+          '& .MuiInputAdornment-root': {
+            margin: 0,
+            paddingLeft: '10px',
+            position: 'relative',
+          },
+          '& .MuiInputAdornment-root p:hover': {
+            color: '#5bef00',
+          },
+          '& > .MuiBox-root': {
+            display: 'flex',
+            alignItems: 'center',
+            '& span': {
+              width: '1px',
+              height: '12px',
+              margin: '0 12px',
+              backgroundColor: 'rgb(167, 177, 244, 0.2)',
+            }
+          },
           '& .MuiOutlinedInput-notchedOutline': {
-            border: 'none',
+            border: '1px solid transparent',
+            transition: 'border-color 0.1s ease',
           },
           '&:hover .MuiOutlinedInput-notchedOutline': {
-            border: '1px solid #A7B1F4',
+            borderColor: '#A7B1F4',
           },
           '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-            border: '2px solid #A7B1F4',
+            borderColor: '2px solid #A7B1F4',
           },
           '&.Mui-error .MuiOutlinedInput-notchedOutline': {
             border: '1px solid #FF8D8D',
@@ -102,10 +119,10 @@ const darkTheme = createTheme({
           '& input::placeholder': {
             color: '#A7B1F4',
           },
-        }
-      }
-    }
-  }
+        },
+      },
+    },
+  },
 });
 
 export default darkTheme;

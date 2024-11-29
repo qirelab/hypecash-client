@@ -1,11 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
-import { InputAdornment, IconButton, Box, Typography } from '@mui/material';
+import { InputAdornment, Box, Typography } from '@mui/material';
 import { EyeOff, EyeOn } from '@/icons';
-import styles from './hypetextfield.module.scss';
+import HypeButton from '../HypeButton/HypeButton';
 import StyledTextField, { CustomInputProps } from './HypeTextFiled.styles';
-
 
 const HypeInput: React.FC<CustomInputProps> = ({
   leftIcon,
@@ -21,37 +20,30 @@ const HypeInput: React.FC<CustomInputProps> = ({
   return (
     <StyledTextField
       {...props}
-      className={styles.customInput}
-      sx={{
-        '& .MuiOutlinedInput-root': {
-          ...(leftIcon && { paddingLeft: '3.5rem' }),
-          ...(rightIcon && {
-            paddingRight: `calc(${rightIcon.toString().length}ch + 1rem)`,
-          }),
-        },
-      }}
+      leftIcon={leftIcon}
+      rightIcon={rightIcon}
       type={inputType === 'password' && !showPassword ? 'password' : 'text'}
       error={error || false}
       InputProps={{
         startAdornment: leftIcon && (
-          <Box className={styles.startAdornment} sx={{ '& path': { fill: error ? '#FF8D8D' : '#A7B1F4', } }}>
+          <Box>
             {leftIcon}
-            <span className={styles.separator}></span>
+            <span></span>
           </Box>
         ),
         endAdornment: (
-          <InputAdornment position="end" className={styles.endAdornment}>
+          <InputAdornment position="end">
             {inputType === 'password' ? (
-              <IconButton onClick={togglePasswordVisibility} className={styles.passwordIcon}>
-                {showPassword ? (
+              <HypeButton onClick={togglePasswordVisibility}
+                startIcon={showPassword ? (
                   <EyeOn fill="#A7B1F4" size="24px" />
                 ) : (
                   <EyeOff fill="#A7B1F4" size="24px" />
-                )}
-              </IconButton>
+                )}>
+              </HypeButton>
             ) : (
               rightIcon && (
-                <Typography color="success" className={styles.rightIcon} onClick={onRightIconClick}>
+                <Typography color="success" onClick={onRightIconClick}>
                   {rightIcon}
                 </Typography>
               )

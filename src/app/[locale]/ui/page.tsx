@@ -16,7 +16,7 @@ export default function UiPage() {
       <HypeInput
         placeholder={t('input_placeholder')}
         inputType="text"
-        leftIcon={<Message/>}
+        leftIcon={<Message size="24px"/>}
         rightIcon={t('input_button')}
         backgroundcolor="#1C2147"
       />
