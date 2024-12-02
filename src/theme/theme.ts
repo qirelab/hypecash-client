@@ -1,0 +1,58 @@
+'use client';
+import { createTheme } from '@mui/material/styles';
+import '@fontsource/nunito-sans/200.css';
+import '@fontsource/nunito-sans/300.css';
+import '@fontsource/nunito-sans/400.css';
+import '@fontsource/nunito-sans/500.css';
+import '@fontsource/nunito-sans/600.css';
+import '@fontsource/nunito-sans/700.css';
+import '@fontsource/nunito-sans/800.css';
+import '@fontsource/nunito-sans/900.css';
+import components from './components/index';
+
+const darkTheme = createTheme({
+  typography: {
+    fontFamily: 'Nunito Sans',
+  },
+  palette: {
+    mode: 'dark',
+    background: {
+      default: '#161a3f',
+    },
+    common: {
+      black: '#070C16',
+      white: '#FFFFFF',
+    },
+    success: {
+      main: '#91FF4D',
+      light: '#5bef00',
+      dark: '#5bef00',
+      contrastText: '#070C16',
+    },
+    error: {
+      main: '#FF8D8D',
+      contrastText: '#070C16',
+    },
+    primary: {
+      light: '#A7B1F4',
+      main: '#4D5492',
+      dark: '#3E4479',
+    },
+    secondary: {
+      light: '#4E548A',
+      main: '#252A55',
+      dark: '#1C2147',
+    },
+    text: {
+      primary: '#FFFFFF',
+      secondary: '#A7B1F4',
+    },
+    action: {
+      disabledBackground: 'var(--variant-containedBg)',
+      disabled: 'var(--variant-containedColor)',
+    },
+  },
+  components,
+});
+
+export default darkTheme;

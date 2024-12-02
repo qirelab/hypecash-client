@@ -6,7 +6,7 @@ export interface HypeChipProps extends ChipProps {
 }
 
 export const StyledHypeChip = styled(Chip)<HypeChipProps>(({
-  backgroundcolor, textcolor
+  backgroundcolor, textcolor,
 }) => ({
   backgroundColor: backgroundcolor,
   color: textcolor,

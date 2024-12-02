@@ -4,7 +4,7 @@ import {defineRouting} from 'next-intl/routing';
  
 export const routing = defineRouting({
   locales: ['en'] as string[],
-  defaultLocale: 'en'
+  defaultLocale: 'en',
 });
 
 export const {Link, redirect, usePathname, useRouter} =

@@ -8,7 +8,7 @@ import HypeInput from '@/components/Common/TextField/HypeTextField';
 import { Message } from '@/icons';
 import HypeCheckbox from '@/components/Common/Checkbox/HypeCheckbox';
 import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
-import HypeChip from '@/components/Common/Chip/HypeChipe';
+import HypeChip from '@/components/Common/Chip/HypeChip';
 
 
 export default function UiPage() {
@@ -23,7 +23,7 @@ export default function UiPage() {
       <HypeInput
         placeholder={t('input_placeholder')}
         inputType="text"
-        leftIcon={<Message size="24px"/>}
+        leftIcon={<Message size="24px" />}
         rightIcon={t('input_button')}
         backgroundcolor="#1C2147"
       />
@@ -32,26 +32,26 @@ export default function UiPage() {
         <HypeModal open={open} onClose={() => setOpen(false)}>
           <Box width="300px">
             <Typography fontSize="19px" fontWeight="900">
-                Hello
-              </Typography>
-              <Typography textAlign="center">
-                The evening mist enveloped the city as an old cat, curled up 
-                in a ball on the windowsill, gazed thoughtfully out the 
-                window. The leaves of the trees, softly rustling, fell 
-                to the ground, creating a melodic rhythm, as if someone
-                was invisibly playing the strings of autumn. In the 
-                distance, the lights reflected in the river, like the 
-                eyes of a wise old man. Everything seemed calm, yet there 
-                was a slight sense of unease in the air, as if the world 
-                was preparing for something big and important
-              </Typography>
+              Hello
+            </Typography>
+            <Typography textAlign="center">
+              The evening mist enveloped the city as an old cat, curled up
+              in a ball on the windowsill, gazed thoughtfully out the
+              window. The leaves of the trees, softly rustling, fell
+              to the ground, creating a melodic rhythm, as if someone
+              was invisibly playing the strings of autumn. In the
+              distance, the lights reflected in the river, like the
+              eyes of a wise old man. Everything seemed calm, yet there
+              was a slight sense of unease in the air, as if the world
+              was preparing for something big and important
+            </Typography>
           </Box>
         </HypeModal>
       </>
       <HypeCheckbox color="error" label={<Typography>{t('checkbox_label1')}</Typography>} />
-      <HypeRadio/>
-      <HypeChip label="$1,600" size="medium" backgroundcolor="#3E4479" textcolor="white"/>
-      <HypeChip label="145" size="small" color="success"/>
+      <HypeRadio />
+      <HypeChip label="$1,600" size="medium" backgroundcolor="#3E4479" textcolor="white" />
+      <HypeChip label="145" size="small" color="success" />
     </div>
   );
 }
