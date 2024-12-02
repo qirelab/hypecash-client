@@ -42,9 +42,15 @@ stages:
     - script: |
         ls $(Pipeline.Workspace)
         ls $(System.DefaultWorkingDirectory)
+    - task: DownloadPipelineArtifact@2
+      inputs:
+        buildType: 'current'
+        artifactName: 'drop'
+        targetPath: '$(Pipeline.Workspace)/drop'
+      displayName: 'Download Artifact'
     - task: AzureWebApp@1
       inputs:
         azureSubscription: 'weband-dev'
         appType: 'webAppLinux'
         appName: 'front-hypecash-dev'
-        package: '$(Build.ArtifactStagingDirectory)/$(Build.BuildId).zip'
+        package: '$(Pipeline.Workspace)/drop/$(Build.BuildId).zip'
