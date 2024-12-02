@@ -39,6 +39,8 @@ stages:
   jobs:
   - job: Deploy
     steps:
+    - script: |
+        ls $(Pipeline.Workspace)
     - task: AzureWebApp@1
       inputs:
         azureSubscription: 'weband-dev'
