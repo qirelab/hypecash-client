@@ -1,17 +1,25 @@
 'use client';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { Box, Typography } from '@mui/material';
+import { Box, Collapse, List, ListItemIcon, ListItemText, Typography } from '@mui/material';
 import HypeModal from '@/components/Common/HypeModal/HypeModal';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import HypeInput from '@/components/Common/TextField/HypeTextField';
-import { Message } from '@/icons';
+import { Alien, CaretDown, CaretUp, Message, Money, PiggyBank } from '@/icons';
 import HypeCheckbox from '@/components/Common/Checkbox/HypeCheckbox';
 import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
+import HypeListButton from '@/components/Common/HypeList/HypeList';
 
 export default function UiPage() {
   const t = useTranslations('ui');
   const [open, setOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState(false);
+
+  const handleClick = () => {
+    setOpenMenu(!openMenu);
+  };
+
+
   return (
     <div className="bg-darkblue-700">
       <HypeButton texttransform="uppercase" variant="contained"
@@ -21,7 +29,7 @@ export default function UiPage() {
       <HypeInput
         placeholder={t('input_placeholder')}
         inputType="text"
-        leftIcon={<Message size="24px"/>}
+        leftIcon={<Message size="24px" />}
         rightIcon={t('input_button')}
         backgroundcolor="#1C2147"
       />
@@ -30,24 +38,44 @@ export default function UiPage() {
         <HypeModal open={open} onClose={() => setOpen(false)}>
           <Box width="300px">
             <Typography fontSize="19px" fontWeight="900">
-                Hello
-              </Typography>
-              <Typography textAlign="center">
-                The evening mist enveloped the city as an old cat, curled up 
-                in a ball on the windowsill, gazed thoughtfully out the 
-                window. The leaves of the trees, softly rustling, fell 
-                to the ground, creating a melodic rhythm, as if someone
-                was invisibly playing the strings of autumn. In the 
-                distance, the lights reflected in the river, like the 
-                eyes of a wise old man. Everything seemed calm, yet there 
-                was a slight sense of unease in the air, as if the world 
-                was preparing for something big and important
-              </Typography>
+              Hello
+            </Typography>
+            <Typography textAlign="center">
+              The evening mist enveloped the city as an old cat, curled up
+              in a ball on the windowsill, gazed thoughtfully out the
+              window. The leaves of the trees, softly rustling, fell
+              to the ground, creating a melodic rhythm, as if someone
+              was invisibly playing the strings of autumn. In the
+              distance, the lights reflected in the river, like the
+              eyes of a wise old man. Everything seemed calm, yet there
+              was a slight sense of unease in the air, as if the world
+              was preparing for something big and important
+            </Typography>
           </Box>
         </HypeModal>
       </>
-      <HypeCheckbox color="error" label={<Typography>{t('checkbox_label1')}</Typography>} />
-      <HypeRadio/>
+      <HypeCheckbox label={<Typography>{t('checkbox_label1')}</Typography>} />
+      <HypeRadio />
+      <Box sx={{ width: '296px' }}>
+        <HypeListButton color="success"><ListItemIcon><Money /></ListItemIcon><ListItemText primary="opa" /></HypeListButton>
+        <HypeListButton onClick={handleClick}>
+          <ListItemIcon>
+            <PiggyBank />
+          </ListItemIcon>
+          <ListItemText primary="games" />
+          {openMenu ? <CaretUp /> : <CaretDown />}
+        </HypeListButton>
+        <Collapse in={openMenu} timeout="auto">
+          <List>
+            <HypeListButton>
+              <ListItemIcon>
+                <Alien />
+              </ListItemIcon>
+              <ListItemText primary="Starred" />
+            </HypeListButton>
+          </List>
+        </Collapse>
+      </Box>
     </div>
   );
 }
