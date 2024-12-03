@@ -1,33 +1,48 @@
 'use client';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { Box, FormControl, InputLabel, ListItemIcon, MenuItem, Select, Typography } from '@mui/material';
+import { Box, ListItemIcon, ListItemText, Typography } from '@mui/material';
 import HypeModal from '@/components/Common/HypeModal/HypeModal';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import HypeInput from '@/components/Common/TextField/HypeTextField';
-import { Alien, Message, Star } from '@/icons';
+import { CaretDown, CaretUp, Message, Money, PiggyBank } from '@/icons';
 import HypeCheckbox from '@/components/Common/Checkbox/HypeCheckbox';
 import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
-import HypeFormControl from '@/components/Common/HypeSelect/HypeSelect';
-import { HypeInputLabel, HypeMenu } from '@/components/Common/HypeSelect/HypeSelect.styles';
+import HypeListButton from '@/components/Common/HypeList/HypeList';
+import HypeChip from '@/components/Common/Chip/HypeChip';
 
 export default function UiPage() {
   const t = useTranslations('ui');
   const [open, setOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState(false);
+
+  const handleClick = () => {
+    setOpenMenu(!openMenu);
+  };
+
   return (
-    <div className="bg-darkblue-700">
-      <HypeButton texttransform="uppercase" variant="contained"
-        color="success" width="150px" height="40px" borderradius="8px">
-        {t('sign_in')}
-      </HypeButton>
-      <HypeInput
-        placeholder={t('input_placeholder')}
-        inputType="text"
-        leftIcon={<Message size="24px" />}
-        rightIcon={t('input_button')}
-        backgroundcolor="#1C2147"
-      />
-      <>
+    <Box
+      className="bg-darkblue-700"
+      display='flex'
+      flexDirection='column'
+      alignItems='center'
+      gap='32px'
+      padding='32px'
+    >
+      <Box display='flex' gap='16px' alignItems='center'>
+        <HypeButton texttransform="uppercase" variant="contained" color="success" width="150px" height="40px" borderradius="8px">
+          {t('sign_in')}
+        </HypeButton>
+        <HypeInput
+          placeholder={t('input_placeholder')}
+          inputType="text"
+          leftIcon={<Message size="24px" />}
+          rightIcon={t('input_button')}
+          backgroundcolor="#1C2147"
+        />
+      </Box>
+
+      <Box>
         <HypeButton onClick={() => setOpen(true)}>Test modal</HypeButton>
         <HypeModal open={open} onClose={() => setOpen(false)}>
           <Box width="300px">
@@ -47,15 +62,32 @@ export default function UiPage() {
             </Typography>
           </Box>
         </HypeModal>
-      </>
-      <HypeCheckbox color="error" label={<Typography>{t('checkbox_label1')}</Typography>} />
-      <HypeRadio />
-      sadda
-      <HypeFormControl>
-          <HypeMenu value={10}><Alien></Alien>Ten</HypeMenu>
-          <HypeMenu value={20}>Twenty</HypeMenu>
-          <HypeMenu value={30}>Thirty</HypeMenu>
-      </HypeFormControl>
-    </div>
+      </Box>
+
+      <Box display='flex' gap='16px' alignItems='center'>
+        <HypeCheckbox label={<Typography>{t('checkbox_agreement')}</Typography>} />
+        <HypeRadio />
+      </Box>
+      <Box display='flex' flexDirection='column' width='300px'>
+        <HypeListButton color="success">
+          <ListItemIcon>
+            <Money />
+          </ListItemIcon>
+          <ListItemText primary={t('list_button_games')} />
+        </HypeListButton>
+        <HypeListButton onClick={handleClick}>
+          <ListItemIcon>
+            <PiggyBank />
+          </ListItemIcon>
+          <ListItemText primary={t('list_button_games')} />
+          {openMenu ? <CaretUp /> : <CaretDown />}
+        </HypeListButton>
+      </Box>
+
+      <Box display='flex' gap='16px' alignItems='center'>
+        <HypeChip label="$1,600" size="medium" backgroundcolor="#3E4479" textcolor="white" />
+        <HypeChip label="145" size="small" color="success" />
+      </Box>
+    </Box>
   );
 }
