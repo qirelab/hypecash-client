@@ -4,6 +4,7 @@ import MuiOutlinedInput from './MuiOutlinedInput';
 import MuiChip from './MuiChip';
 import MuiModal from './MuiModal';
 import MuiRadio from './MuiRadio';
+import MuiListItemButton from './MuiListItemButton';
 
 const components = {
   MuiButton,
@@ -12,6 +13,7 @@ const components = {
   MuiModal,
   MuiOutlinedInput,
   MuiRadio,
+  MuiListItemButton,
 };
 
 export default components;
