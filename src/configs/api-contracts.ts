@@ -29,7 +29,7 @@ export const authContract = c.router({
       401: c.type<{ message: string }>(),
       404: c.type<{ message: string }>(),
       500: c.type<{ message: string }>(),
-    }
+    },
   },
   me: {
     method: 'GET',
@@ -56,5 +56,5 @@ export const authContract = c.router({
     },
   },
 }, {
-  pathPrefix: '/auth'
+  pathPrefix: '/auth',
 });
