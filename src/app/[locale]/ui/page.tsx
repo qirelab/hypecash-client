@@ -11,7 +11,6 @@ import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
 import HypeListButton from '@/components/Common/HypeList/HypeList';
 import HypeChip from '@/components/Common/Chip/HypeChip';
 
-
 export default function UiPage() {
   const t = useTranslations('ui');
   const [open, setOpen] = useState(false);
@@ -21,21 +20,29 @@ export default function UiPage() {
     setOpenMenu(!openMenu);
   };
 
-
   return (
-    <div className="bg-darkblue-700">
-      <HypeButton texttransform="uppercase" variant="contained"
-        color="success" width="150px" height="40px" borderradius="8px">
-        {t('sign_in')}
-      </HypeButton>
-      <HypeInput
-        placeholder={t('input_placeholder')}
-        inputType="text"
-        leftIcon={<Message size="24px" />}
-        rightIcon={t('input_button')}
-        backgroundcolor="#1C2147"
-      />
-      <>
+    <Box
+      className="bg-darkblue-700"
+      display='flex'
+      flexDirection='column'
+      alignItems='center'
+      gap='32px'
+      padding='32px'
+    >
+      <Box display='flex' gap='16px' alignItems='center'>
+        <HypeButton texttransform="uppercase" variant="contained" color="success" width="150px" height="40px" borderradius="8px">
+          {t('sign_in')}
+        </HypeButton>
+        <HypeInput
+          placeholder={t('input_placeholder')}
+          inputType="text"
+          leftIcon={<Message size="24px" />}
+          rightIcon={t('input_button')}
+          backgroundcolor="#1C2147"
+        />
+      </Box>
+
+      <Box>
         <HypeButton onClick={() => setOpen(true)}>Test modal</HypeButton>
         <HypeModal open={open} onClose={() => setOpen(false)}>
           <Box width="300px">
@@ -55,23 +62,33 @@ export default function UiPage() {
             </Typography>
           </Box>
         </HypeModal>
-      </>
-      <HypeCheckbox label={<Typography>{t('checkbox_label1')}</Typography>} />
-      <HypeRadio />
-      <Box sx={{ width: '296px' }}>
-        <HypeListButton color="success"><ListItemIcon><Money /></ListItemIcon><ListItemText primary="opa" /></HypeListButton>
+      </Box>
+
+      <Box display='flex' gap='16px' alignItems='center'>
+        <HypeCheckbox label={<Typography>{t('checkbox_agreement')}</Typography>} />
+        <HypeRadio />
+      </Box>
+
+      <Box display='flex' flexDirection='column' width='300px'>
+        <HypeListButton color="success">
+          <ListItemIcon>
+            <Money />
+          </ListItemIcon>
+          <ListItemText primary={t('list_button_games')} />
+        </HypeListButton>
         <HypeListButton onClick={handleClick}>
           <ListItemIcon>
             <PiggyBank />
           </ListItemIcon>
-          <ListItemText primary="games" />
+          <ListItemText primary={t('list_button_games')} />
           {openMenu ? <CaretUp /> : <CaretDown />}
         </HypeListButton>
       </Box>
-      <HypeCheckbox color="error" label={<Typography>{t('checkbox_label1')}</Typography>} />
-      <HypeRadio />
-      <HypeChip label="$1,600" size="medium" backgroundcolor="#3E4479" textcolor="white" />
-      <HypeChip label="145" size="small" color="success" />
-    </div>
+
+      <Box display='flex' gap='16px' alignItems='center'>
+        <HypeChip label="$1,600" size="medium" backgroundcolor="#3E4479" textcolor="white" />
+        <HypeChip label="145" size="small" color="success" />
+      </Box>
+    </Box>
   );
 }
