@@ -1,13 +1,9 @@
-# Node.js
-# Build a general Node.js project with npm.
-# Add steps that analyze code, save build artifacts, deploy, and more:
-# https://docs.microsoft.com/azure/devops/pipelines/languages/javascript
-
 trigger:
 - develop
 
 pool:
   vmImage: ubuntu-latest
+
 stages:
 - stage: Build
   displayName: Build stage
@@ -25,6 +21,7 @@ stages:
         npm run lint
         npm run build
       displayName: 'npm install and build'
+
     - task: ArchiveFiles@2
       displayName: 'Archive files'
       inputs:
@@ -33,8 +30,10 @@ stages:
           archiveType: zip
           archiveFile: $(Build.ArtifactStagingDirectory)/$(Build.BuildId).zip
           replaceExistingArchive: true
+
     - upload: $(Build.ArtifactStagingDirectory)/$(Build.BuildId).zip
       artifact: drop
+
 - stage: Deploy
   jobs:
   - job: Deploy
@@ -45,9 +44,30 @@ stages:
         artifactName: 'drop'
         targetPath: '$(Pipeline.Workspace)/drop'
       displayName: 'Download Artifact'
-    - task: AzureWebApp@1
+
+    # Установка Heroku CLI
+    - task: UsePythonVersion@0
       inputs:
-        azureSubscription: 'weband-dev'
-        appType: 'webAppLinux'
-        appName: 'front-hypecash-dev'
-        package: '$(Pipeline.Workspace)/drop/$(Build.BuildId).zip'
+        versionSpec: '3.x'
+        addToPath: true
+      displayName: 'Set up Python (для Heroku CLI)'
+
+    - script: |
+        curl https://cli-assets.heroku.com/install.sh | sh
+        heroku --version
+      displayName: 'Install Heroku CLI'
+
+    # Логин в Heroku и пуш на Heroku
+    - script: |
+        # Логинимся в Heroku с использованием API ключа
+        echo $(HEROKU_API_KEY) | heroku login --api-key
+        # Добавляем remote для Heroku
+        git remote add heroku https://git.heroku.com/staging-hypecash.git
+        # Инициализируем репозиторий и пушим на Heroku
+        git init
+        git add .
+        git commit -m "Deploy to Heroku"
+        git push heroku master
+      displayName: 'Deploy to Heroku'
+      env:
+        HEROKU_API_KEY: $(HEROKU_API_KEY)
