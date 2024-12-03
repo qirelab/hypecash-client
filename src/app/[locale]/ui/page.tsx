@@ -1,14 +1,16 @@
 'use client';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { Box, Collapse, List, ListItemIcon, ListItemText, Typography } from '@mui/material';
+import { Box, ListItemIcon, ListItemText, Typography } from '@mui/material';
 import HypeModal from '@/components/Common/HypeModal/HypeModal';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import HypeInput from '@/components/Common/TextField/HypeTextField';
-import { Alien, CaretDown, CaretUp, Message, Money, PiggyBank } from '@/icons';
+import { CaretDown, CaretUp, Message, Money, PiggyBank } from '@/icons';
 import HypeCheckbox from '@/components/Common/Checkbox/HypeCheckbox';
 import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
 import HypeListButton from '@/components/Common/HypeList/HypeList';
+import HypeChip from '@/components/Common/Chip/HypeChip';
+
 
 export default function UiPage() {
   const t = useTranslations('ui');
@@ -65,17 +67,11 @@ export default function UiPage() {
           <ListItemText primary="games" />
           {openMenu ? <CaretUp /> : <CaretDown />}
         </HypeListButton>
-        <Collapse in={openMenu} timeout="auto">
-          <List>
-            <HypeListButton>
-              <ListItemIcon>
-                <Alien />
-              </ListItemIcon>
-              <ListItemText primary="Starred" />
-            </HypeListButton>
-          </List>
-        </Collapse>
       </Box>
+      <HypeCheckbox color="error" label={<Typography>{t('checkbox_label1')}</Typography>} />
+      <HypeRadio />
+      <HypeChip label="$1,600" size="medium" backgroundcolor="#3E4479" textcolor="white" />
+      <HypeChip label="145" size="small" color="success" />
     </div>
   );
 }
