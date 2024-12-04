@@ -1,22 +1,26 @@
 'use client';
-import { CaretDown, CaretUp } from '@/icons';
-import { Box, FormControl, FormControlProps, Modal, Select } from '@mui/material';
+
+import { SelectProps } from '@mui/material';
 import React, { useState } from 'react';
-import { CustomMenuProps, HypeSelect } from './HypeSelect.styles';
+import { CaretDown, CaretUp } from '@/icons';
+import { HypeMenuProps, StyledSelect, HypeSelectProps } from './HypeSelect.styles';
 
-const HypeFormControl: React.FC<FormControlProps> = ({ children, ...props }) => {
+const HypeSelect: React.FC<HypeSelectProps & SelectProps> = ({
+  children, ...props
+}) => {
   const [open, setOpen] = useState(false);
-
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
   return (
-    <HypeSelect MenuProps={CustomMenuProps}
+    <StyledSelect
+      {...props}
+      MenuProps={HypeMenuProps}
       onOpen={handleOpen}
       onClose={handleClose}
-      IconComponent={() => (open ? <CaretUp size='20px' fill='#A7B1F4' /> : <CaretDown size='20px' fill='#A7B1F4' />)}>
+      IconComponent={() => (open ? <CaretUp size="20px" fill="#A7B1F4" /> : <CaretDown size="20px" fill="#A7B1F4" />)}>
       {children}
-    </HypeSelect>
+    </StyledSelect >
   );
 };
 
-export default HypeFormControl;
+export default HypeSelect;
