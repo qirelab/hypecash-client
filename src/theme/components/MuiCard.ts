@@ -12,6 +12,12 @@ const MuiCard = {
       gap: '10px',
       '& .MuiCardActions-root': {
         padding: 0,
+        'button': {
+          fontWeight: 700,
+        },
+        'li': {
+          padding: 0,
+        }
       }
     },
   },

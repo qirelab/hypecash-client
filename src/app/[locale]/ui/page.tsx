@@ -1,7 +1,7 @@
 'use client';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { Box, Card, CardActions, CardContent, CardHeader, ListItemIcon, ListItemText, Typography } from '@mui/material';
+import { Avatar, Box, Card, CardActions, CardContent, CardHeader, ListItem, ListItemAvatar, ListItemIcon, ListItemText, Typography } from '@mui/material';
 import HypeModal from '@/components/Common/HypeModal/HypeModal';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import HypeInput from '@/components/Common/TextField/HypeTextField';
@@ -11,11 +11,13 @@ import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
 import HypeListButton from '@/components/Common/HypeList/HypeList';
 import HypeChip from '@/components/Common/Chip/HypeChip';
 import HypeCard from '@/components/Common/HypeCard/HypeCard';
+import { LimitedTypography } from '@/components/Common/HypeCard/HypeCard.styles';
 
 export default function UiPage() {
   const t = useTranslations('ui');
   const [open, setOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   const handleClick = () => {
     setOpenMenu(!openMenu);
@@ -92,24 +94,67 @@ export default function UiPage() {
       </Box>
 
       <Box display='flex' gap='16px' alignItems='center'>
-        <HypeCard width='360px' height='200px'>
+        <HypeCard width='360px' align='center'>
           <CardContent >
             <Box>
-            <Money/>
-            <Typography>Title</Typography>
+              <Money />
+              <Typography>Title</Typography>
+            </Box>
+            <LimitedTypography
+              maxHeight='172px'
+              isExpanded={isExpanded}
+            >
+              "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.              </LimitedTypography>
+          </CardContent>
+          <CardActions>
+            <HypeButton
+              color='success'
+              onClick={() => setIsExpanded((prev) => !prev)}
+            >
+              {isExpanded ? 'Show less' : 'Show more'}
+            </HypeButton>
+          </CardActions>
+        </HypeCard>
+        <HypeCard width='360px'>
+          <CardContent >
+            <Box>
+              <Money />
+              <Typography>Title</Typography>
             </Box>
             <Typography>But I must explain to you how all this mistaken idea of denouncing pleasure
             </Typography>
           </CardContent>
           <CardActions>
-            <HypeButton color='success' endIcon={<ArrowRight size='20px' fill='#91FF4D'/>}>
-              lslslsls
+            <HypeButton color='success' endIcon={<ArrowRight size='20px' fill='#91FF4D' />}>
+              Text Btn
             </HypeButton>
           </CardActions>
         </HypeCard>
-        <Card>
-          <CardHeader><Money fill='red' /></CardHeader>
-        </Card>
+        <HypeCard width='360px' type='feedback'>
+          <CardContent>
+            <Box>
+              <Money />
+              <Typography>This is the best GPT site i've.</Typography>
+            </Box>
+            <Typography>
+              But I must explain to you how all this mistaken idea of denouncing pleasure
+            </Typography>
+          </CardContent>
+          <CardActions>
+            <ListItem alignItems="center">
+              {/* Аватар */}
+              <ListItemAvatar>
+                <Avatar alt="John" src="/path-to-avatar-image.jpg" />
+              </ListItemAvatar>
+
+              {/* Текст */}
+              <ListItemText
+                primary="John"
+                secondary="November 5"
+              />
+            </ListItem>
+          </CardActions>
+        </HypeCard>
       </Box>
     </Box>
 
