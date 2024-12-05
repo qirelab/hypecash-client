@@ -1,15 +1,16 @@
 'use client';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { Box, ListItemIcon, ListItemText, Typography } from '@mui/material';
+import { Box, Card, CardActions, CardContent, CardHeader, ListItemIcon, ListItemText, Typography } from '@mui/material';
 import HypeModal from '@/components/Common/HypeModal/HypeModal';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import HypeInput from '@/components/Common/TextField/HypeTextField';
-import { CaretDown, CaretUp, Message, Money, PiggyBank } from '@/icons';
+import { ArrowRight, CaretDown, CaretUp, Message, Money, PiggyBank } from '@/icons';
 import HypeCheckbox from '@/components/Common/Checkbox/HypeCheckbox';
 import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
 import HypeListButton from '@/components/Common/HypeList/HypeList';
 import HypeChip from '@/components/Common/Chip/HypeChip';
+import HypeCard from '@/components/Common/HypeCard/HypeCard';
 
 export default function UiPage() {
   const t = useTranslations('ui');
@@ -89,6 +90,28 @@ export default function UiPage() {
         <HypeChip label="$1,600" size="medium" backgroundcolor="#3E4479" textcolor="white" />
         <HypeChip label="145" size="small" color="success" />
       </Box>
+
+      <Box display='flex' gap='16px' alignItems='center'>
+        <HypeCard width='360px' height='200px'>
+          <CardContent >
+            <Box>
+            <Money/>
+            <Typography>Title</Typography>
+            </Box>
+            <Typography>But I must explain to you how all this mistaken idea of denouncing pleasure
+            </Typography>
+          </CardContent>
+          <CardActions>
+            <HypeButton color='success' endIcon={<ArrowRight size='20px' fill='#91FF4D'/>}>
+              lslslsls
+            </HypeButton>
+          </CardActions>
+        </HypeCard>
+        <Card>
+          <CardHeader><Money fill='red' /></CardHeader>
+        </Card>
+      </Box>
     </Box>
+
   );
 }
