@@ -10,6 +10,7 @@ import HypeCheckbox from '@/components/Common/Checkbox/HypeCheckbox';
 import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
 import HypeListButton from '@/components/Common/HypeList/HypeList';
 import HypeChip from '@/components/Common/Chip/HypeChip';
+import HypeAlert from '@/components/Common/HypeAlert/HypeAlert';
 import HypeSelect from '@/components/Common/HypeSelect/HypeSelect';
 import HypeLinearProgress from '@/components/Common/HypeLinearProgress/HypeLinearProgress';
 import HypePagination from '@/components/Common/HypePagination/HypePagination';
@@ -100,6 +101,13 @@ export default function UiPage() {
         <HypeChip label="145" size="small" color="success" />
       </Box>
 
+      <Box display="flex" gap="16px" flexDirection="column" >
+        <HypeAlert severity="success" width="470px">Successful password change</HypeAlert>
+        <HypeAlert severity="info" width="470px">
+          Stake.us crypto withdrawals are sent within a few minutes.
+          Minimum cashout to Stake.us is $0.10. We recommend you withdraw to a verified account.
+        </HypeAlert>
+      </Box>
       <Box>
         <HypeSelect width="210px" height="40px" defaultValue={20}>
           <MenuItem value={10}><Alien />Most Popular</MenuItem>
