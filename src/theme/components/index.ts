@@ -8,6 +8,7 @@ import MuiCssBaseline from './MuiCssBaseline';
 import MuiListItemButton from './MuiListItemButton';
 import MuiLinearProgress from './MuiLinearProgress';
 import MuiPagination from './MuiPagination';
+import MuiAvatar from './MuiAvatar';
 
 const components = {
   MuiButton,
@@ -20,6 +21,7 @@ const components = {
   MuiListItemButton,
   MuiLinearProgress,
   MuiPagination,
+  MuiAvatar,
 };
 
 export default components;

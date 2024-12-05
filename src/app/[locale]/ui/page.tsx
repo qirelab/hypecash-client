@@ -12,6 +12,7 @@ import HypeListButton from '@/components/Common/HypeList/HypeList';
 import HypeChip from '@/components/Common/Chip/HypeChip';
 import HypeLinearProgress from '@/components/Common/HypeLinearProgress/HypeLinearProgress';
 import HypePagination from '@/components/Common/HypePagination/HypePagination';
+import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 
 export default function UiPage() {
   const t = useTranslations('ui');
@@ -93,6 +94,7 @@ export default function UiPage() {
       </Box>
       <HypeLinearProgress variant="determinate" value={50} />
       <HypePagination count={10} shape="rounded" />
+      <HypeAvatar size="large" />
     </Box>
   );
 }
