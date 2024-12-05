@@ -10,6 +10,7 @@ import HypeCheckbox from '@/components/Common/Checkbox/HypeCheckbox';
 import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
 import HypeListButton from '@/components/Common/HypeList/HypeList';
 import HypeChip from '@/components/Common/Chip/HypeChip';
+import HypeLinearProgress from '@/components/Common/HypeLinearProgress/HypeLinearProgress';
 import HypePagination from '@/components/Common/HypePagination/HypePagination';
 
 export default function UiPage() {
@@ -90,6 +91,7 @@ export default function UiPage() {
         <HypeChip label="$1,600" size="medium" backgroundcolor="#3E4479" textcolor="white" />
         <HypeChip label="145" size="small" color="success" />
       </Box>
+      <HypeLinearProgress variant="determinate" value={50} />
       <HypePagination count={10} shape="rounded" />
     </Box>
   );
