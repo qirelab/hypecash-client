@@ -1,15 +1,16 @@
 'use client';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { Box, ListItemIcon, ListItemText, Typography } from '@mui/material';
+import { Box, ListItemIcon, ListItemText, MenuItem, Typography } from '@mui/material';
 import HypeModal from '@/components/Common/HypeModal/HypeModal';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import HypeInput from '@/components/Common/TextField/HypeTextField';
-import { CaretDown, CaretUp, Message, Money, PiggyBank } from '@/icons';
+import { Alien, CaretDown, CaretUp, Message, Money, PiggyBank, Star, RocketLaunch } from '@/icons';
 import HypeCheckbox from '@/components/Common/Checkbox/HypeCheckbox';
 import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
 import HypeListButton from '@/components/Common/HypeList/HypeList';
 import HypeChip from '@/components/Common/Chip/HypeChip';
+import HypeSelect from '@/components/Common/HypeSelect/HypeSelect';
 import HypeLinearProgress from '@/components/Common/HypeLinearProgress/HypeLinearProgress';
 import HypePagination from '@/components/Common/HypePagination/HypePagination';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
@@ -33,7 +34,14 @@ export default function UiPage() {
       padding="32px"
     >
       <Box display="flex" gap="16px" alignItems="center">
-        <HypeButton texttransform="uppercase" variant="contained" color="success" width="150px" height="40px" borderradius="8px">
+        <HypeButton
+          texttransform="uppercase"
+          variant="contained"
+          color="success"
+          width="150px"
+          height="40px"
+          borderradius="8px"
+        >
           {t('sign_in')}
         </HypeButton>
         <HypeInput
@@ -68,10 +76,9 @@ export default function UiPage() {
       </Box>
 
       <Box display="flex" gap="16px" alignItems="center">
-        <HypeCheckbox label={<Typography>I agree</Typography>} />
+        <HypeCheckbox label={<Typography>{t('checkbox_agreement')}</Typography>} />
         <HypeRadio />
       </Box>
-
       <Box display="flex" flexDirection="column" width="300px">
         <HypeListButton color="success">
           <ListItemIcon>
@@ -92,6 +99,15 @@ export default function UiPage() {
         <HypeChip label="$1,600" size="medium" backgroundcolor="#3E4479" textcolor="white" />
         <HypeChip label="145" size="small" color="success" />
       </Box>
+
+      <Box>
+        <HypeSelect width="210px" height="40px" defaultValue={20}>
+          <MenuItem value={10}><Alien />Most Popular</MenuItem>
+          <MenuItem value={20}><Star />Most Popular</MenuItem>
+          <MenuItem value={30}><RocketLaunch />Most Popular</MenuItem>
+        </HypeSelect>
+      </Box>
+
       <HypeLinearProgress variant="determinate" value={50} />
       <HypePagination count={10} shape="rounded" />
       <HypeAvatar size="large" />
