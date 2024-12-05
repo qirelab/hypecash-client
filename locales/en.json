@@ -13,13 +13,29 @@
     "or": "OR",
     "google_button": "Sign Up with Google",
     "facebook_button": "Sign Up with Facebook",
-    "error_unknown": "An unknown error occurred"
+    "error_unknown": "An unknown error occurred",
+    "account_already_exist": "Mail already in use",
+    "terms_of_service": "Terms of Service",
+    "privacy_policy": "Privacy Policy.",
+    "error_agreement_privacy_and_terms_checkbox": "You must agree to the privacy policy and terms of service",
+    "personal_data_info": "Further information on the processing of your personal data can be found in the",
+    "checkbox_agreement_policy_and_terms_part": "I agree to the",
+    "and": "and",
+    "email_validation": {
+      "required": "Email is required",
+      "invalid": "Please enter a valid email address"
+    },
+    "password_validation": {
+      "min_length": "Must have at least 8 characters",
+      "number": "Must have at least 1 number",
+      "uppercase": "Must have at least 1 capital letter",
+      "lowercase": "Must have at least 1 small case letter"
+    }
   },
   "ui": {
     "sign_in": "Sign in",
-    "input_button": "Max amount",
-    "input_placeholder": "Enter email",
-    "checkbox_agreement": "I agree to the",
+    "input_amount_button": "Max amount",
+    "input_amount_placeholder": "Enter email",
     "list_button_games": "games"
   }
 }

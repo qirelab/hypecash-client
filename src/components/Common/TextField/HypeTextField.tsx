@@ -1,12 +1,12 @@
 'use client';
 
 import React, { useState } from 'react';
-import { InputAdornment, Box, Typography } from '@mui/material';
+import { InputAdornment, Box, Typography, TextFieldProps } from '@mui/material';
 import { EyeOff, EyeOn } from '@/icons';
-import HypeButton from '../HypeButton/HypeButton';
+import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import StyledTextField, { CustomInputProps } from './HypeTextFiled.styles';
 
-const HypeInput: React.FC<CustomInputProps> = ({
+const HypeInput: React.FC<CustomInputProps & TextFieldProps> = ({
   leftIcon,
   rightIcon,
   onRightIconClick,

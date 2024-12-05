@@ -1,5 +1,5 @@
 import { Box, ModalProps, styled } from '@mui/material';
-import HypeButton from '../HypeButton/HypeButton';
+import HypeButton from '@/components/Common/HypeButton/HypeButton';
 
 export interface HypeModalProps extends ModalProps {
   onClose: () => void;

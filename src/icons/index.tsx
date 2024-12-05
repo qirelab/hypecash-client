@@ -54,3 +54,5 @@ export { default as Close } from './Close';
 export { default as RadioOff } from './RadioOff';
 export { default as RadioOn } from './RadioOn';
 export { default as Info } from './Info';
+export { default as CheckInfo } from './CheckInfo';
+export { default as Lock } from './Lock';
