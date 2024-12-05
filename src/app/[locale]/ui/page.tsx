@@ -11,6 +11,7 @@ import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
 import HypeListButton from '@/components/Common/HypeList/HypeList';
 import HypeChip from '@/components/Common/Chip/HypeChip';
 import HypeSelect from '@/components/Common/HypeSelect/HypeSelect';
+import HypePagination from '@/components/Common/HypePagination/HypePagination';
 
 export default function UiPage() {
   const t = useTranslations('ui');
@@ -42,10 +43,10 @@ export default function UiPage() {
           {t('sign_in')}
         </HypeButton>
         <HypeInput
-          placeholder={t('input_placeholder')}
+          placeholder={t('input_amount_placeholder')}
           inputType="text"
           leftIcon={<Message size="24px" />}
-          rightIcon={t('input_button')}
+          rightIcon={t('input_amount_button')}
           backgroundcolor="#1C2147"
         />
       </Box>
@@ -104,6 +105,8 @@ export default function UiPage() {
           <MenuItem value={30}><RocketLaunch />Most Popular</MenuItem>
         </HypeSelect>
       </Box>
+
+      <HypePagination count={10} shape="rounded" />
     </Box>
   );
 }
