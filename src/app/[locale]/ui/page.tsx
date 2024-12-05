@@ -10,6 +10,7 @@ import HypeCheckbox from '@/components/Common/Checkbox/HypeCheckbox';
 import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
 import HypeListButton from '@/components/Common/HypeList/HypeList';
 import HypeChip from '@/components/Common/Chip/HypeChip';
+import HypePagination from '@/components/Common/HypePagination/HypePagination';
 
 export default function UiPage() {
   const t = useTranslations('ui');
@@ -23,13 +24,13 @@ export default function UiPage() {
   return (
     <Box
       className="bg-darkblue-700"
-      display='flex'
-      flexDirection='column'
-      alignItems='center'
-      gap='32px'
-      padding='32px'
+      display="flex"
+      flexDirection="column"
+      alignItems="center"
+      gap="32px"
+      padding="32px"
     >
-      <Box display='flex' gap='16px' alignItems='center'>
+      <Box display="flex" gap="16px" alignItems="center">
         <HypeButton texttransform="uppercase" variant="contained" color="success" width="150px" height="40px" borderradius="8px">
           {t('sign_in')}
         </HypeButton>
@@ -64,12 +65,12 @@ export default function UiPage() {
         </HypeModal>
       </Box>
 
-      <Box display='flex' gap='16px' alignItems='center'>
+      <Box display="flex" gap="16px" alignItems="center">
         <HypeCheckbox label={<Typography>I agree</Typography>} />
         <HypeRadio />
       </Box>
 
-      <Box display='flex' flexDirection='column' width='300px'>
+      <Box display="flex" flexDirection="column" width="300px">
         <HypeListButton color="success">
           <ListItemIcon>
             <Money />
@@ -85,10 +86,11 @@ export default function UiPage() {
         </HypeListButton>
       </Box>
 
-      <Box display='flex' gap='16px' alignItems='center'>
+      <Box display="flex" gap="16px" alignItems="center">
         <HypeChip label="$1,600" size="medium" backgroundcolor="#3E4479" textcolor="white" />
         <HypeChip label="145" size="small" color="success" />
       </Box>
+      <HypePagination count={10} shape="rounded" />
     </Box>
   );
 }
