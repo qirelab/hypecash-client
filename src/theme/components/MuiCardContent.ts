@@ -23,7 +23,7 @@ const MuiCardContent = {
         height: '48px',
         backgroundColor: '#A7B1F4',
         borderRadius: '8px',
-        padding: '8px'
+        padding: '8px',
       },
     },
   },

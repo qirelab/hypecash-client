@@ -17,8 +17,19 @@ const MuiCard = {
         },
         'li': {
           padding: 0,
-        }
-      }
+          gap: '10px',
+          'span': {
+            fontSize: '14px',
+          },
+          '& .MuiAvatar-root':{
+            width: '32px',
+            height: '32px',
+          },
+        },
+        '& .MuiListItemAvatar-root': {
+          minWidth: 'auto',
+        },
+      },
     },
   },
 };

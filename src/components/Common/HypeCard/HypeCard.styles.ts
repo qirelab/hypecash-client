@@ -1,11 +1,11 @@
 import styled from '@emotion/styled';
-import { Button, ButtonProps, Card, CardContent, CardProps, Typography, TypographyProps } from '@mui/material';
+import { Card, CardProps, Typography, TypographyProps } from '@mui/material';
 
 export interface HypeCardProps extends CardProps {
   width?: string;
   height?: string;
-  align?: string;
-  type?: string;
+  align?: 'left' | 'center';
+  type?: 'default' | 'feedback';
 }
 
 export const StyledCard = styled(Card)<HypeCardProps>(({
@@ -18,10 +18,10 @@ export const StyledCard = styled(Card)<HypeCardProps>(({
     '& .MuiBox-root': {
       flexDirection: align === 'center' || type === 'feedback' ? 'column' : 'row',
       alignItems: type === 'feedback' ? 'flex-start' : 'center',
-      gap: type === 'feedback'? '20px': '10px',
+      gap: type === 'feedback' ? '20px' : '10px',
       'p': {
-        fontSize: type === 'feedback' ? '16px': '20px',
-      }
+        fontSize: type === 'feedback' ? '16px' : '20px',
+      },
     },
   },
   '& .MuiCardActions-root': {
@@ -30,18 +30,17 @@ export const StyledCard = styled(Card)<HypeCardProps>(({
 }));
 
 interface LimitedTypographyProps extends TypographyProps {
-  maxHeight?: string; 
+  maxHeight?: string;
   isExpanded?: boolean;
 }
 
 export const LimitedTypography = styled(Typography)<LimitedTypographyProps>(
   ({ maxHeight, isExpanded }) => ({
-    overflow: isExpanded ? 'visible' : 'hidden',
-    textOverflow: isExpanded ? 'unset' : 'ellipsis',
-    display: isExpanded ? 'block' : '-webkit-box',
+    overflow: 'hidden',
+    display: '-webkit-box',
     WebkitBoxOrient: 'vertical',
-    maxHeight: isExpanded ? 'none' : maxHeight ? `${maxHeight}px` : 'unset',
-    lineClamp: isExpanded ? 'none' : 'unset',
-    WebkitLineClamp: 'unset',
+    WebkitLineClamp: isExpanded ? 'none' : 'unset',
+    maxHeight: isExpanded ? '1500px' : `${maxHeight}px`,
+    transition: 'max-height 1s ease-in-out',
   })
 );
