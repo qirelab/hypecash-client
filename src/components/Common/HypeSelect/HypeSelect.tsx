@@ -17,7 +17,8 @@ const HypeSelect: React.FC<HypeSelectProps & SelectProps> = ({
       MenuProps={HypeMenuProps}
       onOpen={handleOpen}
       onClose={handleClose}
-      IconComponent={() => (open ? <CaretUp size="20px" fill="#A7B1F4" /> : <CaretDown size="20px" fill="#A7B1F4" />)}>
+      IconComponent={() => (open ? <CaretUp size="20px" fill="#A7B1F4" /> : <CaretDown size="20px" fill="#A7B1F4" />)}
+    >
       {children}
     </StyledSelect >
   );

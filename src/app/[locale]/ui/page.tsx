@@ -31,7 +31,14 @@ export default function UiPage() {
       padding="32px"
     >
       <Box display="flex" gap="16px" alignItems="center">
-        <HypeButton texttransform="uppercase" variant="contained" color="success" width="150px" height="40px" borderradius="8px">
+        <HypeButton
+          texttransform="uppercase"
+          variant="contained"
+          color="success"
+          width="150px"
+          height="40px"
+          borderradius="8px"
+        >
           {t('sign_in')}
         </HypeButton>
         <HypeInput
@@ -92,9 +99,9 @@ export default function UiPage() {
 
       <Box>
         <HypeSelect width="210px" height="40px" defaultValue={20}>
-          <MenuItem value={10}><Alien/>Most Popular</MenuItem>
-          <MenuItem value={20}><Star/>Most Popular</MenuItem>
-          <MenuItem value={30}><RocketLaunch/>Most Popular</MenuItem>
+          <MenuItem value={10}><Alien />Most Popular</MenuItem>
+          <MenuItem value={20}><Star />Most Popular</MenuItem>
+          <MenuItem value={30}><RocketLaunch />Most Popular</MenuItem>
         </HypeSelect>
       </Box>
     </Box>
