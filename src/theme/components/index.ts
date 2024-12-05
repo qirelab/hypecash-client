@@ -6,7 +6,9 @@ import MuiModal from './MuiModal';
 import MuiRadio from './MuiRadio';
 import MuiCssBaseline from './MuiCssBaseline';
 import MuiListItemButton from './MuiListItemButton';
+import MuiLinearProgress from './MuiLinearProgress';
 import MuiPagination from './MuiPagination';
+import MuiAvatar from './MuiAvatar';
 
 const components = {
   MuiButton,
@@ -17,7 +19,9 @@ const components = {
   MuiRadio,
   MuiCssBaseline,
   MuiListItemButton,
+  MuiLinearProgress,
   MuiPagination,
+  MuiAvatar,
 };
 
 export default components;
