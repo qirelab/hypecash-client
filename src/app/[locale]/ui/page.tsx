@@ -34,10 +34,10 @@ export default function UiPage() {
           {t('sign_in')}
         </HypeButton>
         <HypeInput
-          placeholder={t('input_placeholder')}
+          placeholder={t('input_amount_placeholder')}
           inputType="text"
           leftIcon={<Message size="24px" />}
-          rightIcon={t('input_button')}
+          rightIcon={t('input_amount_button')}
           backgroundcolor="#1C2147"
         />
       </Box>
@@ -65,7 +65,7 @@ export default function UiPage() {
       </Box>
 
       <Box display='flex' gap='16px' alignItems='center'>
-        <HypeCheckbox label={<Typography>{t('checkbox_agreement')}</Typography>} />
+        <HypeCheckbox label={<Typography>I agree</Typography>} />
         <HypeRadio />
       </Box>
 

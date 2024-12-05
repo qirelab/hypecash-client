@@ -1,4 +1,4 @@
-import { styled, TextField } from '@mui/material';
+import { styled, TextField, TextFieldProps } from '@mui/material';
 
 export interface CustomInputProps {
   placeholder?: string;
@@ -11,7 +11,7 @@ export interface CustomInputProps {
   helperText?: string;
 }
 
-const StyledTextField = styled(TextField)<CustomInputProps>(({ 
+const StyledTextField = styled(TextField)<CustomInputProps & TextFieldProps>(({ 
   backgroundcolor, error, 
 }) => ({
   '& .MuiOutlinedInput-root': {
