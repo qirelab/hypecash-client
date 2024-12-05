@@ -1,0 +1,69 @@
+import styled from '@emotion/styled';
+import { Box, List } from '@mui/material';
+import HypeButton from '@/components/Common/HypeButton/HypeButton';
+import HypeInput from '@/components/Common/TextField/HypeTextField';
+
+export const StyledAuthBoxContainer = styled(Box)({
+  backgroundColor: 'rgba(77, 84, 146, 0.3)',
+});
+
+export const StyledAuthSpan = styled('span')<{ color?: string }>(({ color }) => ({
+  color,
+}));
+
+export const StyledAuthForm = styled('form')({
+  marginTop: '10px',
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '10px',
+});
+
+export const StyledAuthList = styled(List)<{ maxHeight?: string; opacity?: number }>(({ maxHeight, opacity = 1 }) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  transition: 'all 0.7s ease-in-out',
+  gap: '10px',
+  flexWrap: 'nowrap',
+  maxHeight: maxHeight || 'none',
+  opacity,
+  overflow: 'hidden',
+}));
+
+export const StyledAuthButton = styled(HypeButton)({
+  marginTop: '10px',
+});
+
+export const StyledOAuthGoogle = styled(HypeButton)({
+  backgroundColor: 'white',
+  color: '#070C16',
+  border: '1px solid rgba(0, 0, 0, 0.23)',
+});
+
+export const StyledOAuthFacebook = styled(HypeButton)({
+  backgroundColor: '#1877f2',
+  color: 'white',
+  border: '1px solid rgba(0, 0, 0, 0.23)',
+});
+
+export const StyledAuthDivider = styled(Box)({
+  '& img': {
+    width: '13rem',
+    height: '0.25rem',
+    objectFit: 'contain',
+  },
+});
+
+export const StyledAuthAnimatedBox = styled(Box)(() => ({
+  transition: 'all 0.7s ease-in-out',
+  overflow: 'hidden',
+}));
+
+export const StyledAuthAnimatedInput = styled(HypeInput)<{
+  maxHeight?: string;
+  opacity?: number;
+}>(({ maxHeight, opacity = 1 }) => ({
+  transition: 'all 0.7s ease-in-out',
+  overflow: 'hidden',
+  maxHeight: maxHeight || 'none',
+  opacity,
+}));
