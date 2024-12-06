@@ -12,6 +12,8 @@ import MuiAlert from './MuiAlert';
 import MuiLinearProgress from './MuiLinearProgress';
 import MuiPagination from './MuiPagination';
 import MuiAvatar from './MuiAvatar';
+import MuiSwitch from './MuiSwitch';
+import MuiTooltip from './MuiTooltip';
 
 const components = {
   MuiButton,
@@ -28,6 +30,8 @@ const components = {
   MuiLinearProgress,
   MuiPagination,
   MuiAvatar,
+  MuiTooltip,
+  MuiSwitch,
 };
 
 export default components;
