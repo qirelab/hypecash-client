@@ -5,7 +5,7 @@ import { Box, ListItemIcon, ListItemText, MenuItem, Typography } from '@mui/mate
 import HypeModal from '@/components/Common/HypeModal/HypeModal';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import HypeInput from '@/components/Common/TextField/HypeTextField';
-import { Alien, CaretDown, CaretUp, Message, Money, PiggyBank, Star, RocketLaunch } from '@/icons';
+import { Alien, CaretDown, CaretUp, Message, Money, PiggyBank, Star, RocketLaunch, Lock } from '@/icons';
 import HypeCheckbox from '@/components/Common/Checkbox/HypeCheckbox';
 import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
 import HypeListButton from '@/components/Common/HypeList/HypeList';
@@ -15,6 +15,7 @@ import HypeSelect from '@/components/Common/HypeSelect/HypeSelect';
 import HypeLinearProgress from '@/components/Common/HypeLinearProgress/HypeLinearProgress';
 import HypePagination from '@/components/Common/HypePagination/HypePagination';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
+import HypeTooltip from '@/components/Common/HypeTooltip/HypeTooltip';
 
 export default function UiPage() {
   const t = useTranslations('ui');
@@ -77,7 +78,7 @@ export default function UiPage() {
       </Box>
 
       <Box display="flex" gap="16px" alignItems="center">
-        <HypeCheckbox label={<Typography>{t('checkbox_agreement')}</Typography>} />
+        <HypeCheckbox label={<Typography>I agree</Typography>} />
         <HypeRadio />
       </Box>
       <Box display="flex" flexDirection="column" width="300px">
@@ -118,7 +119,13 @@ export default function UiPage() {
 
       <HypeLinearProgress variant="determinate" value={50} />
       <HypePagination count={10} shape="rounded" />
-      <HypeAvatar size="large" />
+      <HypeAvatar size="128px">NK</HypeAvatar>
+      <HypeTooltip variant="dark" placement="left-start" title={t('tooltip.reach_level_100_to_unlock')}>
+        <Lock size="36px" fill="white"/>
+      </HypeTooltip>
+      <HypeTooltip variant="light" placement="top" title={t('tooltip.survey_partners_connect')}>
+        <Lock size="36px" fill="white"/>
+      </HypeTooltip>
     </Box>
   );
 }
