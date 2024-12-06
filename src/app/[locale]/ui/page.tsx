@@ -1,15 +1,20 @@
 'use client';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { Box, ListItemIcon, ListItemText, MenuItem, Typography } from '@mui/material';
+import {
+  Box, CardActions, CardContent, ListItem, ListItemAvatar,
+  ListItemIcon, ListItemText, MenuItem, Typography,
+} from '@mui/material';
 import HypeModal from '@/components/Common/HypeModal/HypeModal';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
-import HypeInput from '@/components/Common/TextField/HypeTextField';
-import { Alien, CaretDown, CaretUp, Message, Money, PiggyBank, Star, RocketLaunch, Lock } from '@/icons';
-import HypeCheckbox from '@/components/Common/Checkbox/HypeCheckbox';
+import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
+import { Alien, ArrowRight, CaretDown, CaretUp, Message, Money, PiggyBank, RocketLaunch, Star, Lock } from '@/icons';
+import HypeCheckbox from '@/components/Common/HypeCheckbox/HypeCheckbox';
 import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
 import HypeListButton from '@/components/Common/HypeList/HypeList';
-import HypeChip from '@/components/Common/Chip/HypeChip';
+import HypeChip from '@/components/Common/HypeChip/HypeChip';
+import HypeCard from '@/components/Common/HypeCard/HypeCard';
+import { LimitedTypography } from '@/components/Common/HypeCard/HypeCard.styles';
 import HypeAlert from '@/components/Common/HypeAlert/HypeAlert';
 import HypeSelect from '@/components/Common/HypeSelect/HypeSelect';
 import HypeLinearProgress from '@/components/Common/HypeLinearProgress/HypeLinearProgress';
@@ -22,6 +27,7 @@ export default function UiPage() {
   const t = useTranslations('ui');
   const [open, setOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   const handleClick = () => {
     setOpenMenu(!openMenu);
@@ -103,6 +109,78 @@ export default function UiPage() {
         <HypeChip label="145" size="small" color="success" />
       </Box>
 
+      <Box display="flex" gap="16px" alignItems="center">
+        <HypeCard width="360px" align="center">
+          <CardContent >
+            <Box>
+              <Money />
+              <Typography>Title</Typography>
+            </Box>
+            <LimitedTypography
+              maxHeight="172px"
+              isExpanded={isExpanded}
+            >
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+              sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+              Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+              Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+              sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+              Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+              Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+            </LimitedTypography>
+          </CardContent>
+          <CardActions>
+            <HypeButton
+              color="success"
+              onClick={() => setIsExpanded((prev) => !prev)}
+            >
+              {isExpanded ? t('vision_button_off') : t('vision_button_on')}
+            </HypeButton>
+          </CardActions>
+        </HypeCard>
+        <HypeCard width="360px">
+          <CardContent >
+            <Box>
+              <Money />
+              <Typography>Title</Typography>
+            </Box>
+            <Typography>But I must explain to you how all this mistaken idea of denouncing pleasure
+            </Typography>
+          </CardContent>
+          <CardActions>
+            <HypeButton
+              color="success"
+              endIcon={<ArrowRight size="20px" fill="#91FF4D" />}
+            >
+              Text Btn
+            </HypeButton>
+          </CardActions>
+        </HypeCard>
+        <HypeCard width="355px" type="feedback">
+          <CardContent>
+            <Box>
+              <img src="/images/feedback.png" alt="feedback" />
+              <Typography>This is the best GPT site i have.</Typography>
+            </Box>
+            <Typography>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+              sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            </Typography>
+          </CardContent>
+          <CardActions>
+            <ListItem alignItems="center">
+              <ListItemAvatar>
+                <HypeAvatar size="32px" showBorder={false} />
+              </ListItemAvatar>
+              <ListItemText
+                primary="John"
+                secondary="November 5"
+              />
+            </ListItem>
+          </CardActions>
+        </HypeCard>
+      </Box>
       <Box display="flex" gap="16px" flexDirection="column" >
         <HypeAlert severity="success" width="470px">Successful password change</HypeAlert>
         <HypeAlert severity="info" width="470px">
@@ -129,5 +207,6 @@ export default function UiPage() {
       </HypeTooltip>
       <HypeSwitch />
     </Box>
+
   );
 }

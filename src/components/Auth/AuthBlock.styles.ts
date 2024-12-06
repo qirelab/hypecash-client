@@ -1,7 +1,7 @@
 import styled from '@emotion/styled';
 import { Box, List } from '@mui/material';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
-import HypeInput from '@/components/Common/TextField/HypeTextField';
+import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
 
 export const StyledAuthBoxContainer = styled(Box)({
   backgroundColor: 'rgba(77, 84, 146, 0.3)',

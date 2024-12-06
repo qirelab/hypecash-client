@@ -6,12 +6,12 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { Facebook, Google, Lock, Message, RocketLaunch } from '@/icons';
 import ValidationItem from '@/components/Common/HypeValidationItem/HypeValidationItem';
-import HypeCheckbox from '@/components/Common/Checkbox/HypeCheckbox';
-import HypeInput from '@/components/Common/TextField/HypeTextField';
-import { 
-  StyledAuthAnimatedBox, StyledAuthAnimatedInput, 
-  StyledAuthButton, StyledAuthBoxContainer, StyledAuthForm, 
-  StyledAuthList, StyledOAuthFacebook, StyledOAuthGoogle, 
+import HypeCheckbox from '@/components/Common/HypeCheckbox/HypeCheckbox';
+import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
+import {
+  StyledAuthAnimatedBox, StyledAuthAnimatedInput,
+  StyledAuthButton, StyledAuthBoxContainer, StyledAuthForm,
+  StyledAuthList, StyledOAuthFacebook, StyledOAuthGoogle,
   StyledAuthSpan,
 } from './AuthBlock.styles';
 import { useAuthLogic } from './useAuthLogic';
@@ -62,7 +62,7 @@ const AuthBlock: React.FC = () => {
           <StyledAuthSpan>{t('for_free')}</StyledAuthSpan>
         </Typography>
       </Box>
-  
+
       <StyledAuthForm>
         <HypeInput
           placeholder={t('email_placeholder')}
@@ -167,7 +167,7 @@ const AuthBlock: React.FC = () => {
         </Typography>
         <img src="/images/right-line-icon.png" alt="divider-right" />
       </Box>
-  
+
       <Box display="flex" flexDirection="column" gap="10px">
         <StyledOAuthGoogle
           height="48px"
