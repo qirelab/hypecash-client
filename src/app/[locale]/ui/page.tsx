@@ -16,6 +16,7 @@ import HypeLinearProgress from '@/components/Common/HypeLinearProgress/HypeLinea
 import HypePagination from '@/components/Common/HypePagination/HypePagination';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import HypeTooltip from '@/components/Common/HypeTooltip/HypeTooltip';
+import HypeSwitch from '@/components/Common/HypeSwitch/HypeSwitch';
 
 export default function UiPage() {
   const t = useTranslations('ui');
@@ -126,6 +127,7 @@ export default function UiPage() {
       <HypeTooltip variant="light" placement="top" title={t('tooltip.survey_partners_connect')}>
         <Lock size="36px" fill="white"/>
       </HypeTooltip>
+      <HypeSwitch />
     </Box>
   );
 }
