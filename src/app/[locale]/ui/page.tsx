@@ -133,7 +133,7 @@ export default function UiPage() {
               color="success"
               onClick={() => setIsExpanded((prev) => !prev)}
             >
-              {isExpanded ? 'Show less' : 'Show more'}
+              {isExpanded ? t('vision_button_off') : t('vision_button_on')}
             </HypeButton>
           </CardActions>
         </HypeCard>
@@ -149,7 +149,8 @@ export default function UiPage() {
           <CardActions>
             <HypeButton
               color="success"
-              endIcon={<ArrowRight size="20px" fill="#91FF4D" />}>
+              endIcon={<ArrowRight size="20px" fill="#91FF4D" />}
+            >
               Text Btn
             </HypeButton>
           </CardActions>

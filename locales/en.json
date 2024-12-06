@@ -37,6 +37,8 @@
     "input_amount_button": "Max amount",
     "input_amount_placeholder": "Enter email",
     "list_button_games": "games",
-    "checkbox_agreement": "I agree"
+    "checkbox_agreement": "I agree",
+    "vision_button_off": "Show less",
+    "vision_button_on": "Show more"
   }
 }
