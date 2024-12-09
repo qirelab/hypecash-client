@@ -14,24 +14,26 @@ import MuiPagination from './MuiPagination';
 import MuiAvatar from './MuiAvatar';
 import MuiSwitch from './MuiSwitch';
 import MuiTooltip from './MuiTooltip';
+import MuiTable from './MuiTable';
 
 const components = {
   MuiButton,
-   MuiCheckbox,
-   MuiChip,
-   MuiModal,
-   MuiOutlinedInput,
-   MuiRadio,
-   MuiCssBaseline,
-   MuiListItemButton,
-   MuiCard,
-   MuiCardContent,
-   MuiAlert,
-   MuiLinearProgress,
-   MuiPagination,
-   MuiAvatar,
-   MuiTooltip,
+  MuiCheckbox,
+  MuiChip,
+  MuiModal,
+  MuiOutlinedInput,
+  MuiRadio,
+  MuiCssBaseline,
+  MuiListItemButton,
+  MuiCard,
+  MuiCardContent,
+  MuiAlert,
+  MuiLinearProgress,
+  MuiPagination,
+  MuiAvatar,
+  MuiTooltip,
   MuiSwitch,
+  MuiTable,
 };
 
 export default components;
