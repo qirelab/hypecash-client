@@ -1,3 +1,5 @@
+import { CSSObject } from '@emotion/react';
+
 const MuiCard = {
   styleOverrides: {
     root: {
@@ -21,7 +23,7 @@ const MuiCard = {
           'span': {
             fontSize: '14px',
           },
-          '& .MuiAvatar-root':{
+          '& .MuiAvatar-root': {
             width: '32px',
             height: '32px',
           },
@@ -30,7 +32,7 @@ const MuiCard = {
           minWidth: 'auto',
         },
       },
-    },
+    } as CSSObject,
   },
 };
 

@@ -1,3 +1,5 @@
+import { CSSObject } from '@emotion/react';
+
 const MuiCardContent = {
   styleOverrides: {
     root: {
@@ -25,7 +27,7 @@ const MuiCardContent = {
         borderRadius: '8px',
         padding: '8px',
       },
-    },
+    } as CSSObject,
   },
 };
 

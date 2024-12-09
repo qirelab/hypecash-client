@@ -2,6 +2,8 @@ const MuiListItemButton = {
   styleOverrides: {
     root: {
       padding: '10px 40px',
+      height: '40px',
+      width: '256px',
       'svg': {
         width: '20px',
         height: '20px',

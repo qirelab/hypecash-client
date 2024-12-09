@@ -1,14 +1,15 @@
 'use client';
 
-import { ListItemButton, ListItemButtonProps } from '@mui/material';
+import { ListItemButtonProps } from '@mui/material';
 import React from 'react';
+import { HypeListButtonProps, StyledListButton } from './HypeList.styles';
 
-const HypeListButton: React.FC<ListItemButtonProps> = ({ children, ...props }) => {
-   return (
-      <ListItemButton {...props}>
-         {children}
-      </ListItemButton>
-   );
+const HypeListButton: React.FC<ListItemButtonProps & HypeListButtonProps> = ({ children, ...props }) => {
+  return (
+    <StyledListButton {...props}>
+      {children}
+    </StyledListButton>
+  );
 };
 
 export default HypeListButton;
