@@ -1,15 +1,19 @@
 'use client';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { Box, CardActions, CardContent, Collapse, Grid2, List, 
-  ListItem, ListItemAvatar, ListItemIcon, ListItemText, 
-  MenuItem, styled, Typography } from '@mui/material';
+import {
+  Box, CardActions, CardContent, Grid2, List,
+  ListItem, ListItemAvatar, ListItemIcon, ListItemText,
+  MenuItem, styled, Typography,
+} from '@mui/material';
 import HypeModal from '@/components/Common/HypeModal/HypeModal';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
-import { Alien, CaretDown, CaretUp, Message, Money, PiggyBank, 
+import {
+  Alien, CaretDown, CaretUp, Message, Money, PiggyBank,
   Star, RocketLaunch, Lock, Google,
-  Info, ArrowRight } from '@/icons';
+  Info, ArrowRight,
+} from '@/icons';
 import HypeCheckbox from '@/components/Common/HypeCheckbox/HypeCheckbox';
 import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
 import HypeListButton from '@/components/Common/HypeList/HypeList';
@@ -23,6 +27,7 @@ import HypePagination from '@/components/Common/HypePagination/HypePagination';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import HypeTooltip from '@/components/Common/HypeTooltip/HypeTooltip';
 import HypeSwitch from '@/components/Common/HypeSwitch/HypeSwitch';
+import { HypeDropdownCollapse } from '@/components/Common/HypeList/HypeList.styles';
 
 const StyledGrid2 = styled(Grid2)(() => ({
   display: 'flex',
@@ -90,7 +95,7 @@ export default function UiPage() {
             width="200px"
             height="60px"
             borderradius="20px"
-            startIcon={<Google size="24px"/>}
+            startIcon={<Google size="24px" />}
           >
             Google
           </HypeButton>
@@ -101,7 +106,7 @@ export default function UiPage() {
             width="60px"
             height="60px"
             borderradius="20px"
-            startIcon={<PiggyBank size="34px" fill="white"/>}
+            startIcon={<PiggyBank size="34px" fill="white" />}
           />
         </StyledGrid2>
         <StyledGrid2 size={6}>
@@ -165,7 +170,6 @@ export default function UiPage() {
         </StyledGrid2>
         <StyledGrid2 size={6}>
           <StyledTypography>List Button</StyledTypography>
-
           <HypeListButton color="success">
             <ListItemIcon>
               <Money />
@@ -179,17 +183,21 @@ export default function UiPage() {
             <ListItemText primary={t('list_button_games')} />
             {openMenu ? <CaretUp /> : <CaretDown />}
           </HypeListButton>
-          <Collapse in={openMenu} timeout="auto" unmountOnExit>
+          <HypeDropdownCollapse in={openMenu} timeout="auto" unmountOnExit>
             <List disablePadding>
               <HypeListButton>
-                <ListItemIcon>
-                  <PiggyBank />
-                </ListItemIcon>
                 <ListItemText primary={t('list_button_games')} />
               </HypeListButton>
+              <HypeListButton>
+                <ListItemText primary={t('list_button_games')} />
+                <HypeChip label="145" size="small" />
+              </HypeListButton>
+              <HypeListButton color="success">
+                <ListItemText primary={t('list_button_games')} />
+                <HypeChip label="145" size="small" color="success" />
+              </HypeListButton>
             </List>
-          </Collapse>
-
+          </HypeDropdownCollapse>
         </StyledGrid2>
         <StyledGrid2 size={6}>
           <StyledTypography>Chip</StyledTypography>
