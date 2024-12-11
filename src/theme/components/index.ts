@@ -14,6 +14,7 @@ import MuiPagination from './MuiPagination';
 import MuiAvatar from './MuiAvatar';
 import MuiSwitch from './MuiSwitch';
 import MuiTooltip from './MuiTooltip';
+import MuiPaper from './MuiPaper';
 
 const components = {
   MuiButton,
@@ -32,6 +33,7 @@ const components = {
    MuiAvatar,
    MuiTooltip,
   MuiSwitch,
+  MuiPaper, 
 };
 
 export default components;

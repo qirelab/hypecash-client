@@ -3,10 +3,7 @@ import { CSSObject } from '@emotion/react';
 const MuiCard = {
   styleOverrides: {
     root: {
-      backgroundColor: '#4D54924D',
-      borderWidth: '2px',
-      borderStyle: 'solid',
-      borderImage: 'linear-gradient(to bottom, #3E447966, #3E447900) 1',
+      backgroundColor: '#242954',
       borderRadius: '16px',
       padding: '20px',
       display: 'flex',

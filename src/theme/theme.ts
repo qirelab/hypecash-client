@@ -52,7 +52,7 @@ const darkTheme = createTheme({
       disabled: 'var(--variant-containedColor)',
     },
   },
-  ...components,
+  components,
 });
 
 export default darkTheme;
