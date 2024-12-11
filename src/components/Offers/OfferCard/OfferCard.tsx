@@ -6,9 +6,11 @@ import {
   StyledIconContainer, StyledPlayButton,
 } from './OfferCard.styles';
 
-const OfferCard: React.FC<OfferCardProps> = ({ name, other, price, image, isDesktop, isAndroid, isIos }) => {
+const OfferCard: React.FC<OfferCardProps> = ({
+  name, other, price, image, isDesktop, isAndroid, isIos,
+}) => {
   const handleCardClick = () => {
-    console.log(`Card clicked`);
+    console.log('Card clicked');
   };
   return (
     <StyledCardContainer
