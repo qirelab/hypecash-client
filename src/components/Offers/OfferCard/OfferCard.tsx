@@ -4,6 +4,7 @@ import { AndroidLogo, AppleLogo, Desktop, Play } from '@/icons';
 import {
   OfferCardProps, StyledCardContainer, StyledCardMedia, StyledHoverContainer,
   StyledIconContainer, StyledPlayButton,
+  StyledTypography,
 } from './OfferCard.styles';
 
 const OfferCard: React.FC<OfferCardProps> = ({
@@ -30,21 +31,21 @@ const OfferCard: React.FC<OfferCardProps> = ({
         </StyledHoverContainer>
       </StyledCardMedia>
       <Box display="flex" flexDirection="column" gap="5px">
-        <Typography variant="subtitle1" fontWeight={700} lineHeight="22px">
+        <StyledTypography variant="subtitle1" fontWeight={700} lineHeight="22px">
           {name}
-        </Typography>
-        <Typography
+        </StyledTypography>
+        <StyledTypography
           variant="body2"
           color="text.secondary"
           fontWeight={500}
           lineHeight="19px"
         >
           {type}
-        </Typography>
+        </StyledTypography>
       </Box>
-      <Typography variant="subtitle1" fontWeight={700} lineHeight="22px">
+      <StyledTypography variant="subtitle1" fontWeight={700} lineHeight="22px">
         ${price.toFixed(2)}
-      </Typography>
+      </StyledTypography>
     </StyledCardContainer>
   );
 };
