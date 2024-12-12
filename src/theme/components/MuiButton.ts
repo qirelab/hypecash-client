@@ -19,6 +19,12 @@ const MuiButton = {
       '& .MuiButton-icon': {
         margin: 0,
       },
+      '&.MuiButton-text': {
+        background: 'none',
+        '&:hover': {
+          color: 'var(--variant-containedBg)',
+        },
+      },
     } as CSSObject,
   },
 };

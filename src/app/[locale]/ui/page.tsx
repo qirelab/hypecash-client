@@ -28,6 +28,8 @@ import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import HypeTooltip from '@/components/Common/HypeTooltip/HypeTooltip';
 import HypeSwitch from '@/components/Common/HypeSwitch/HypeSwitch';
 import { HypeDropdownCollapse } from '@/components/Common/HypeList/HypeList.styles';
+import { ColumnDefinition } from '@/components/Common/HypeTable/HypeTable.styles';
+import HypeTable from '@/components/Common/HypeTable/HypeTable';
 
 const StyledGrid2 = styled(Grid2)(() => ({
   display: 'flex',
@@ -54,6 +56,49 @@ export default function UiPage() {
   const handleClick = () => {
     setOpenMenu(!openMenu);
   };
+
+  interface Row {
+    type: JSX.Element;
+    reward: string;
+    email: string;
+    transaction: string;
+    date: string;
+    status: JSX.Element;
+  }
+
+  const columns: ColumnDefinition<Row>[] = [
+    { key: 'type', label: 'Type', align: 'left' },
+    { key: 'reward', label: 'Reward', align: 'left' },
+    { key: 'email', label: 'Email/Adress', align: 'left' },
+    { key: 'transaction', label: 'Transaction ID', align: 'left' },
+    { key: 'date', label: 'Date', align: 'right' },
+    { key: 'status', label: 'Status', align: 'right' },
+  ];
+
+  const rows = [
+    {
+      type: <Box display="flex" alignItems="center" gap={1}>
+        <HypeAvatar size="28px" />
+        <Typography fontWeight={700}>Name</Typography>
+      </Box>,
+      reward: '$0.16',
+      email: 'example@gmail.com',
+      transaction: '93939393',
+      date: '2 days ago',
+      status: <Typography color="success" fontWeight={700}>Name</Typography>,
+    },
+    {
+      type: <Box display="flex" alignItems="center" gap={1}>
+        <HypeAvatar size="28px" />
+        <Typography fontWeight={700}>Name</Typography>
+      </Box>,
+      reward: '$0.16',
+      email: 'example@gmail.com',
+      transaction: '93939393',
+      date: '2 days ago',
+      status: <Typography color="success" fontWeight={700}>Name</Typography>,
+    },
+  ];
 
   return (
     <Box
@@ -320,8 +365,11 @@ export default function UiPage() {
             </CardActions>
           </HypeCard>
         </StyledGrid2>
+        <StyledGrid2 size={6}></StyledGrid2>
+        <StyledGrid2 size={12}>
+          <HypeTable name="windraws" columns={columns} rows={rows} cellwidth="184px" />
+        </StyledGrid2>
       </Grid2>
     </Box>
-
   );
 }
