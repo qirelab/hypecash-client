@@ -2,7 +2,7 @@
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import {
-  Box, CardActions, CardContent, Collapse, Grid2, List,
+  Box, CardActions, CardContent, Grid2, List,
   ListItem, ListItemAvatar, ListItemIcon, ListItemText,
   MenuItem, styled, Typography,
 } from '@mui/material';
@@ -27,6 +27,7 @@ import HypePagination from '@/components/Common/HypePagination/HypePagination';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import HypeTooltip from '@/components/Common/HypeTooltip/HypeTooltip';
 import HypeSwitch from '@/components/Common/HypeSwitch/HypeSwitch';
+import { HypeDropdownCollapse } from '@/components/Common/HypeList/HypeList.styles';
 import { ColumnDefinition } from '@/components/Common/HypeTable/HypeTable.styles';
 import HypeTable from '@/components/Common/HypeTable/HypeTable';
 
@@ -214,7 +215,6 @@ export default function UiPage() {
         </StyledGrid2>
         <StyledGrid2 size={6}>
           <StyledTypography>List Button</StyledTypography>
-
           <HypeListButton color="success">
             <ListItemIcon>
               <Money />
@@ -228,17 +228,21 @@ export default function UiPage() {
             <ListItemText primary={t('list_button_games')} />
             {openMenu ? <CaretUp /> : <CaretDown />}
           </HypeListButton>
-          <Collapse in={openMenu} timeout="auto" unmountOnExit>
+          <HypeDropdownCollapse in={openMenu} timeout="auto" unmountOnExit>
             <List disablePadding>
               <HypeListButton>
-                <ListItemIcon>
-                  <PiggyBank />
-                </ListItemIcon>
                 <ListItemText primary={t('list_button_games')} />
               </HypeListButton>
+              <HypeListButton>
+                <ListItemText primary={t('list_button_games')} />
+                <HypeChip label="145" size="small" />
+              </HypeListButton>
+              <HypeListButton color="success">
+                <ListItemText primary={t('list_button_games')} />
+                <HypeChip label="145" size="small" color="success" />
+              </HypeListButton>
             </List>
-          </Collapse>
-
+          </HypeDropdownCollapse>
         </StyledGrid2>
         <StyledGrid2 size={6}>
           <StyledTypography>Chip</StyledTypography>
