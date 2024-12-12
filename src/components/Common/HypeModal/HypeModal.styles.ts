@@ -11,6 +11,12 @@ export const StyledModalWrapper = styled(Box)(() => ({
   borderRadius: '16px',
 }));
 
+export const StyledBackgroundContainer = styled(Box)(() => ({
+  padding: '3px',
+  borderRadius: '17px',
+  background: 'linear-gradient(180deg, #2F3463 0%, #252a55 62.5%)',
+}));
+
 export const StyledModalContainer = styled(Box)(() => ({
   position: 'relative',
   display: 'flex',

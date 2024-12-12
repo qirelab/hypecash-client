@@ -15,6 +15,7 @@ import MuiAvatar from './MuiAvatar';
 import MuiSwitch from './MuiSwitch';
 import MuiTooltip from './MuiTooltip';
 import MuiTable from './MuiTable';
+import MuiPaper from './MuiPaper';
 
 const components = {
   MuiButton,
@@ -34,6 +35,7 @@ const components = {
   MuiTooltip,
   MuiSwitch,
   MuiTable,
+  MuiPaper, 
 };
 
 export default components;

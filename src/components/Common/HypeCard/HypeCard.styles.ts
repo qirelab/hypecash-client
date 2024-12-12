@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { Card, CardProps, Typography, TypographyProps } from '@mui/material';
+import { Box, Card, CardProps, Typography, TypographyProps } from '@mui/material';
 
 export interface HypeCardProps extends CardProps {
   width?: string;
@@ -29,6 +29,12 @@ export const StyledCard = styled(Card)<HypeCardProps>(({
   '& .MuiCardActions-root': {
     justifyContent: align === 'right' ? 'flex-end' : align === 'center' ? 'center' : 'flex-start',
   },
+}));
+
+export const StyledBackgroundContainer = styled(Box)(() => ({
+  padding: '2px',
+  borderRadius: '16px',
+  background: 'linear-gradient(180deg, #3E447966, #3E447900)',
 }));
 
 interface LimitedTypographyProps extends TypographyProps {
