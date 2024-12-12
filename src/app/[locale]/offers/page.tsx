@@ -5,7 +5,7 @@ export default function OffersPage() {
   return (
     <OfferCard
       name="Name"
-      other="Other"
+      type="Other"
       price={65.0}
       image="/images/game.png"
       isAndroid

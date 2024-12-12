@@ -2,7 +2,14 @@ import { Box, styled } from '@mui/material';
 
 export const StyledCardContainer = styled(Box)(() => ({
   backgroundColor: '#3E4479',
-  height: '248px',
+  height: '250px',
+  display: 'flex', 
+  flexDirection: 'column', 
+  gap: '10px', 
+  boxShadow: '4px 4px 9px rgba(0, 0, 0, 0.09)',
+  width: '160px',
+  borderRadius: '16px',
+  padding: '12px',
   transition: 'background-сolor 0.3s ease',
   '&:hover': {
     backgroundColor: '#4E548A',
@@ -18,7 +25,7 @@ export const StyledCardMedia = styled(Box)<{ backgroundimage: string }>(({
   backgroundImage: `url(${backgroundimage})`,
   backgroundSize: 'cover',
   backgroundPosition: 'center',
-  height: '136px',
+  height: '135px',
   borderRadius: '14px',
   display: 'flex',
   justifyContent: 'right',
@@ -42,15 +49,31 @@ export const StyledHoverContainer = styled(Box)(() => ({
   backgroundColor: 'transparent',
   opacity: 0,
   transition: 'opacity 0.3s ease',
+  display: 'flex', 
+  flexDirection: 'column', 
+  position: 'absolute', 
+  width: '100%',
+  height: '100%', 
+  zIndex: 1,
+  justifyContent: 'center', 
+  alignItems: 'center',
+  gap: '10px',
 }));
 
 export const StyledPlayButton = styled(Box)(() => ({
   backgroundColor: '#91FF4D33',
+  border: '1px solid #91FF4D', 
+  borderRadius: '50%', 
+  width: '60px',
+  height: '60px', 
+  display: 'flex',
+  justifyContent: 'center', 
+  alignItems: 'center',
 }));
 
 export interface OfferCardProps {
   name: string;
-  other: string;
+  type: 'Game' | 'Other';
   price: number;
   image: string;
   isAndroid?: boolean;
