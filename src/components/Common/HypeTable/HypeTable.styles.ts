@@ -1,0 +1,20 @@
+import { styled, Table, TableProps } from '@mui/material';
+
+export interface ColumnDefinition<T> {
+  key: keyof T;
+  label: string;
+  align: 'center' | 'left' | 'right';
+}
+
+export interface HypeTableProps<T> extends TableProps {
+  name: string;
+  columns: ColumnDefinition<T>[];
+  rows: T[];
+  cellwidth?: string;
+}
+
+export const StyledHypeTable = styled(Table)<{ cellwidth?: string }>(({ cellwidth }) => ({
+  '& .MuiTableCell-root': {
+    width: cellwidth,
+  },
+}));
