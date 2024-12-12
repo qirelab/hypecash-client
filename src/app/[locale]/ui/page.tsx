@@ -318,6 +318,7 @@ export default function UiPage() {
               <HypeButton
                 color="success"
                 onClick={() => setIsExpanded((prev) => !prev)}
+                disableRipple
               >
                 {isExpanded ? t('vision_button_off') : t('vision_button_on')}
               </HypeButton>
@@ -336,6 +337,7 @@ export default function UiPage() {
               <HypeButton
                 color="success"
                 endIcon={<ArrowRight size="20px" fill="#91FF4D" />}
+                disableRipple
               >
                 Text Btn
               </HypeButton>
