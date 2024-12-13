@@ -1,0 +1,88 @@
+import { Box, styled, Typography } from '@mui/material';
+
+export const StyledCardContainer = styled(Box)(() => ({
+  backgroundColor: '#3E4479',
+  aspectRatio: '20 / 31',
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '10px',
+  boxShadow: '4px 4px 9px rgba(0, 0, 0, 0.09)',
+  width: 'auto',
+  borderRadius: '16px',
+  padding: '12px',
+  transition: 'background-color 0.3s ease',
+  '&:hover': {
+    backgroundColor: '#4E548A',
+    '& > div:first-child > div:last-child': {
+      opacity: 1,
+    },
+  },
+}));
+
+export const StyledCardMedia = styled(Box)<{ backgroundimage: string }>(({
+  backgroundimage,
+}) => ({
+  backgroundImage: `url(${backgroundimage})`,
+  backgroundSize: 'cover',
+  backgroundPosition: 'center',
+  aspectRatio: '1 / 1',
+  borderRadius: '14px',
+  display: 'flex',
+  justifyContent: 'right',
+  position: 'relative',
+  overflow: 'hidden',
+}));
+
+export const StyledIconContainer = styled(Box)(() => ({
+  backdropFilter: 'blur(12px)',
+  backgroundColor: '#4D54924D',
+  borderRadius: '0 14px 0 4px',
+  padding: '4px 10px',
+  width: 'auto',
+  height: '28px',
+  display: 'flex',
+  gap: '10px',
+}));
+
+export const StyledHoverContainer = styled(Box)(() => ({
+  backdropFilter: 'blur(12px)',
+  backgroundColor: 'transparent',
+  opacity: 0,
+  transition: 'opacity 0.3s ease',
+  display: 'flex',
+  flexDirection: 'column',
+  position: 'absolute',
+  width: '100%',
+  height: '100%',
+  zIndex: 1,
+  justifyContent: 'center',
+  alignItems: 'center',
+  gap: '10px',
+}));
+
+export const StyledPlayButton = styled(Box)(() => ({
+  backgroundColor: '#91FF4D33',
+  border: '1px solid #91FF4D',
+  borderRadius: '50%',
+  width: '60px',
+  height: '60px',
+  display: 'flex',
+  justifyContent: 'center',
+  alignItems: 'center',
+}));
+
+export const StyledTypography = styled(Typography)(() => ({
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  whiteSpace: 'nowrap',
+}));
+
+export interface OfferCardProps {
+  name: string;
+  type: 'Game' | 'Other';
+  price: number;
+  image: string;
+  isAndroid?: boolean;
+  isIos?: boolean;
+  isDesktop?: boolean;
+}
