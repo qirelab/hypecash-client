@@ -1,9 +1,9 @@
-import { Box, MenuItem, SelectChangeEvent, TextField, Typography } from '@mui/material';
+import { Box, MenuItem, TextField, Typography } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import HypeSelect from '@/components/Common/HypeSelect/HypeSelect';
-import { ArrowDown, ArrowUp, Search, Star } from '@/icons';
-import FilterCheckbox from './FilterCheckbox.tsx/FilterCheckbox';
+import HypeCheckbox from '@/components/Common/HypeCheckbox/HypeCheckbox';
+import { AndroidLogo, AppleLogo, ArrowDown, ArrowUp, Desktop, Search, Star } from '@/icons';
 import { StyledFilterSearch, StyledFilterSectionContainer } from './FilterSection.styles';
 
 const FilterSection: React.FC = () => {
@@ -33,11 +33,10 @@ const FilterSection: React.FC = () => {
     }));
   };
 
-  const handleSortChange = (event: SelectChangeEvent<unknown>) => {
-    const selectedOption = event.target.value as string;
-    setSortOption(selectedOption);
+  const handleSortChange = (value: string) => {
+    setSortOption(value);
   };
-
+  //для реализации логики в будущем 
   useEffect(() => {
     if (debouncedSearch) {
       console.log(debouncedSearch);
@@ -51,20 +50,44 @@ const FilterSection: React.FC = () => {
       <Box display="flex" gap="10px" alignItems="center">
         <Typography variant="h5" fontWeight={900} textTransform="uppercase"> {t('all_offers')}</Typography>
         <Typography variant="h5" color="text.secondary" fontWeight={700}>{t('on')}</Typography>
-        <FilterCheckbox
-          isAndroid
+        <HypeCheckbox
+          labelPlacement="start"
+          label={
+            <Box display="flex" alignItems="center" gap="10px">
+              <AndroidLogo size="20px" fill="#A7B1F4" />
+              <Typography variant="subtitle1" fontWeight={500}>
+                Android
+              </Typography>
+            </Box>
+          }
           checked={platformSelection.android}
-          onChange={(checked) => handleCheckboxChange('android', checked)}
+          onChange={(event) => handleCheckboxChange('android', event.target.checked)}
         />
-        <FilterCheckbox
-          isIos
+        <HypeCheckbox
+          labelPlacement="start"
+          label={
+            <Box display="flex" alignItems="center" gap="10px">
+              <AppleLogo size="20px" fill="#A7B1F4" />
+              <Typography variant="subtitle1" fontWeight={500}>
+                iOS
+              </Typography>
+            </Box>
+          }
           checked={platformSelection.ios}
-          onChange={(checked) => handleCheckboxChange('ios', checked)}
+          onChange={(event) => handleCheckboxChange('ios', event.target.checked)}
         />
-        <FilterCheckbox
-          isDesktop
+        <HypeCheckbox
+          labelPlacement="start"
+          label={
+            <Box display="flex" alignItems="center" gap="10px">
+              <Desktop size="20px" fill="#A7B1F4" />
+              <Typography variant="subtitle1" fontWeight={500}>
+                Desktop
+              </Typography>
+            </Box>
+          }
           checked={platformSelection.desktop}
-          onChange={(checked) => handleCheckboxChange('desktop', checked)}
+          onChange={(event) => handleCheckboxChange('desktop', event.target.checked)}
         />
         <StyledFilterSearch>
           <Search size="20px" fill="#A7B1F4" />
@@ -82,7 +105,7 @@ const FilterSection: React.FC = () => {
           width="210px"
           height="42px"
           value={sortOption}
-          onChange={handleSortChange}
+          onChange={(e) => handleSortChange(e.target.value as string)}
         >
           <MenuItem value="highest_reward"><ArrowUp />{t('highest_reward')}</MenuItem>
           <MenuItem value="lowest_reward"><ArrowDown />{t('lowest_reward')}</MenuItem>

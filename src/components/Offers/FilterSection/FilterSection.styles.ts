@@ -5,6 +5,13 @@ export const StyledFilterSectionContainer = styled(Box)(() => ({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
+  '& .MuiFormControlLabel-root': {
+    background: '#4D54924D',
+    borderRadius: '8px',
+    padding: '10px',
+    height: '42px',
+    margin: 0,
+  },
 }));
 
 export const StyledFilterSearch = styled(Box)(() => ({

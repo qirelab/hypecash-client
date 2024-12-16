@@ -5,7 +5,9 @@ import { FormControlLabel, Checkbox } from '@mui/material';
 import { CheckOff, CheckOn } from '@/icons';
 import CustomCheckboxProps from './HypeCheckbox.styles';
 
-const HypeCheckbox: React.FC<CustomCheckboxProps> = ({ label, ...props }) => {
+const HypeCheckbox: React.FC<CustomCheckboxProps> = ({
+  label, labelPlacement, ...props
+}) => {
   return label ? (
     <FormControlLabel
       control={
@@ -16,6 +18,7 @@ const HypeCheckbox: React.FC<CustomCheckboxProps> = ({ label, ...props }) => {
         />
       }
       label={label}
+      labelPlacement={labelPlacement}
     />
   ) : (
     <Checkbox
