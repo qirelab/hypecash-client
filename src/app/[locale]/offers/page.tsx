@@ -1,15 +1,12 @@
 'use client';
-import OfferCard from '@/components/Offers/OfferCard/OfferCard';
+import { Box } from '@mui/material';
+import OfferList from '@/components/Offers/OfferList/OfferList';
+import { cardList } from '@/components/Offers/OfferList/testMass';
 
 export default function OffersPage() {
   return (
-      <OfferCard
-        name="Name"
-        type="Other"
-        price={65.0}
-        image="/images/game.png"
-        isAndroid
-        isDesktop
-      />
+    <Box padding="30px" minHeight="100vh" height="100vh">
+      <OfferList ListCard={cardList} />
+    </Box>
   );
 }

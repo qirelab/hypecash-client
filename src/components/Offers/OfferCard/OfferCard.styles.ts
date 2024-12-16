@@ -78,6 +78,7 @@ export const StyledTypography = styled(Typography)(() => ({
 }));
 
 export interface OfferCardProps {
+  id: number;
   name: string;
   type: 'Game' | 'Other';
   price: number;

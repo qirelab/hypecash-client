@@ -44,5 +44,8 @@
       "reach_level_100_to_unlock": "Reach level 100 to unlock this chat room.",
       "survey_partners_connect": "Survey partners connect you to hundreds of surveys that pay you per complete"
     }
+  },
+  "OfferList": {
+    "no_offers_found": "No offers found"
   }
 }

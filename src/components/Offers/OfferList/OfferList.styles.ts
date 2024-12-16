@@ -1,0 +1,15 @@
+import { Grid2, Grid2Props, styled } from '@mui/material';
+import { OfferCardProps } from '../OfferCard/OfferCard.styles';
+
+export interface OfferListProps extends Grid2Props {
+  ListCard: OfferCardProps[];
+}
+
+export const StyledOfferContainer = styled(Grid2)(() => ({
+  background: 'rgba(77, 84, 146, 0.3)',
+  width: '100%',
+  height: '100%',
+  padding: '40px',
+  borderRadius: '20px 20px 0 0',
+  alignContent: 'flex-start',
+}));
