@@ -5,6 +5,7 @@
   },
   "AuthBlock": {
     "sign_up": "sign up",
+    "sign_in": "sign in",
     "for_free": "for free",
     "subtitle": "and win up to $250 in the free case",
     "start_button": "start earning now",
@@ -43,6 +44,12 @@
     "tooltip": {
       "reach_level_100_to_unlock": "Reach level 100 to unlock this chat room.",
       "survey_partners_connect": "Survey partners connect you to hundreds of surveys that pay you per complete"
+    }
+  },
+  "AppBar": {
+    "brand": {
+      "hype": "Hype",
+      "cash": "Cash"
     }
   },
   "OfferList": {

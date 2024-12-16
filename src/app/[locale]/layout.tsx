@@ -4,15 +4,17 @@ import { getMessages } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { ClientProviders } from './ClientProvider';
 
+export interface LocaleLayoutProps {
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+}
+
 export default async function LocaleLayout({
   children,
   params,
-}: {
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-}) {
-  
+}: LocaleLayoutProps) {
   const { locale } = await params;
+  
   if (!routing.locales.includes(locale)) {
     notFound();
   }
@@ -22,7 +24,6 @@ export default async function LocaleLayout({
   return (
     <html lang={locale}>
       <body>
-
         <NextIntlClientProvider messages={messages}>
           <ClientProviders>
             {children}
