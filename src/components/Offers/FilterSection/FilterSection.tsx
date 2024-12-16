@@ -1,0 +1,119 @@
+import { Box, MenuItem, TextField, Typography } from '@mui/material';
+import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
+import HypeSelect from '@/components/Common/HypeSelect/HypeSelect';
+import HypeCheckbox from '@/components/Common/HypeCheckbox/HypeCheckbox';
+import { AndroidLogo, AppleLogo, ArrowDown, ArrowUp, Desktop, Search, Star } from '@/icons';
+import { StyledFilterSearch, StyledFilterSectionContainer } from './FilterSection.styles';
+
+const FilterSection: React.FC = () => {
+  const t = useTranslations('filteroffer');
+  const [platformSelection, setPlatformSelection] = useState({
+    android: false,
+    ios: false,
+    desktop: false,
+  });
+  const [searchInput, setSearchInput] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [sortOption, setSortOption] = useState('most_popular');
+
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedSearch(searchInput);
+    }, 1000);
+    return () => {
+      clearTimeout(handler);
+    };
+  }, [searchInput]);
+
+  const handleCheckboxChange = (platform: string, checked: boolean) => {
+    setPlatformSelection((prevState) => ({
+      ...prevState,
+      [platform]: checked,
+    }));
+  };
+
+  const handleSortChange = (value: string) => {
+    setSortOption(value);
+  };
+  //для реализации логики в будущем 
+  useEffect(() => {
+    if (debouncedSearch) {
+      console.log(debouncedSearch);
+    }
+    console.log(platformSelection);
+    console.log(sortOption);
+  }, [debouncedSearch, platformSelection, sortOption]);
+
+  return (
+    <StyledFilterSectionContainer>
+      <Box display="flex" gap="10px" alignItems="center">
+        <Typography variant="h5" fontWeight={900} textTransform="uppercase"> {t('all_offers')}</Typography>
+        <Typography variant="h5" color="text.secondary" fontWeight={700}>{t('on')}</Typography>
+        <HypeCheckbox
+          labelPlacement="start"
+          label={
+            <Box display="flex" alignItems="center" gap="10px">
+              <AndroidLogo size="20px" fill="#A7B1F4" />
+              <Typography variant="subtitle1" fontWeight={500}>
+                Android
+              </Typography>
+            </Box>
+          }
+          checked={platformSelection.android}
+          onChange={(event) => handleCheckboxChange('android', event.target.checked)}
+        />
+        <HypeCheckbox
+          labelPlacement="start"
+          label={
+            <Box display="flex" alignItems="center" gap="10px">
+              <AppleLogo size="20px" fill="#A7B1F4" />
+              <Typography variant="subtitle1" fontWeight={500}>
+                iOS
+              </Typography>
+            </Box>
+          }
+          checked={platformSelection.ios}
+          onChange={(event) => handleCheckboxChange('ios', event.target.checked)}
+        />
+        <HypeCheckbox
+          labelPlacement="start"
+          label={
+            <Box display="flex" alignItems="center" gap="10px">
+              <Desktop size="20px" fill="#A7B1F4" />
+              <Typography variant="subtitle1" fontWeight={500}>
+                Desktop
+              </Typography>
+            </Box>
+          }
+          checked={platformSelection.desktop}
+          onChange={(event) => handleCheckboxChange('desktop', event.target.checked)}
+        />
+        <StyledFilterSearch>
+          <Search size="20px" fill="#A7B1F4" />
+          <TextField
+            placeholder={t('search')}
+            variant="standard"
+            value={searchInput}
+            onChange={(e) => setSearchInput(e.target.value)}
+          />
+        </StyledFilterSearch>
+      </Box>
+      <Box display="flex" alignItems="center" gap="10px" marginRight="40px">
+        <Typography variant="subtitle1" fontWeight={700} color="text.secondary">{t('sort_by')}</Typography>
+        <HypeSelect
+          width="210px"
+          height="42px"
+          value={sortOption}
+          onChange={(e) => handleSortChange(e.target.value as string)}
+        >
+          <MenuItem value="highest_reward"><ArrowUp />{t('highest_reward')}</MenuItem>
+          <MenuItem value="lowest_reward"><ArrowDown />{t('lowest_reward')}</MenuItem>
+          <MenuItem value="most_popular"><Star />{t('most_popular')}</MenuItem>
+        </HypeSelect>
+      </Box>
+    </StyledFilterSectionContainer>
+  );
+};
+
+export default FilterSection;

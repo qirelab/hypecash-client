@@ -1,6 +1,9 @@
 const MuiCheckbox = {
   styleOverrides: {
     root: {
+      padding: 0,
+      width: '20px',
+      height: '20px',
       '& svg': {
         width: '20px',
         height: '20px',

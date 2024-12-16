@@ -46,6 +46,15 @@
       "survey_partners_connect": "Survey partners connect you to hundreds of surveys that pay you per complete"
     }
   },
+  "filteroffer": {
+    "all_offers": "All offers",
+    "on": "on",
+    "sort_by": "Sort by",
+    "search": "Search",
+    "highest_reward": "Highest Reward",
+    "lowest_reward": "Lowest Reward",
+    "most_popular": "Most Popular"
+  },
   "AppBar": {
     "brand": {
       "hype": "Hype",
