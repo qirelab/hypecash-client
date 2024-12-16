@@ -1,32 +1,36 @@
 'use client';
 import { Modal } from '@mui/material';
 import React from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { Close } from '@/icons';
-import {
-  HypeModalProps,
-  StyledBackgroundContainer,
-  StyledModalCloseButton,
-  StyledModalContainer,
-  StyledModalWrapper,
-} from './HypeModal.styles';
+import { closeModalState } from '@/store/slice/modal';
+import { RootState } from '@/store/store';
+import { HypeModalProps, StyledModalCloseButton, StyledModalContainer, StyledModalWrapper } from './HypeModal.styles';
 
-const HypeModal: React.FC<HypeModalProps> = ({ children, onClose, ...props }) => {
+const HypeModal: React.FC<HypeModalProps> = ({ onClose, ...props }) => {
+  const modalControl = useSelector((state: RootState) => state.modalSliceMode.showModal);
+  const content = useSelector((state: RootState) => state.modalSliceMode.content);
+  const dispatch = useDispatch();
+
+  const closeModal = () => {
+    dispatch(closeModalState());
+    onClose?.();
+  };
+
   return (
-    <Modal {...props} onClose={onClose}>
-      <StyledBackgroundContainer>
-        <StyledModalWrapper>
-          <StyledModalContainer>
-            <StyledModalCloseButton
-              onClick={onClose}
-              variant="contained"
-              width="32px"
-              height="32px"
-              startIcon={<Close size="20px" fill="white" />}
-            />
-            {children}
-          </StyledModalContainer>
-        </StyledModalWrapper>
-      </StyledBackgroundContainer>
+    <Modal {...props} onClose={closeModal} open={modalControl}>
+      <StyledModalWrapper>
+        <StyledModalContainer>
+          <StyledModalCloseButton
+            onClick={closeModal}
+            variant="contained"
+            width="32px"
+            height="32px"
+            startIcon={<Close size="24px" fill="white" />}
+          />
+          {content}
+        </StyledModalContainer>
+      </StyledModalWrapper>
     </Modal>
   );
 };

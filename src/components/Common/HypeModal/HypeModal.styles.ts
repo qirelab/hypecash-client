@@ -1,8 +1,8 @@
 import { Box, ModalProps, styled } from '@mui/material';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 
-export interface HypeModalProps extends ModalProps {
-  onClose: () => void;
+export interface HypeModalProps extends Omit<ModalProps, 'children' | 'open'> {
+  onClose?: () => void;
 }
  
 export const StyledModalWrapper = styled(Box)(() => ({

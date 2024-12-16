@@ -59,4 +59,6 @@ export { default as Lock } from './Lock';
 export { default as ArrowUp } from './ArrowUp';
 export { default as ArrowDown } from './ArrowDown';
 export { default as Search } from './Search';
-
+export { default as MoneyFlat } from './MoneyFlat';
+export { default as BellSimpleUnread } from './BellSimpleUnread';
+export { default as SmileySad } from './SmileySad';

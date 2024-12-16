@@ -5,6 +5,7 @@
   },
   "AuthBlock": {
     "sign_up": "sign up",
+    "sign_in": "sign in",
     "for_free": "for free",
     "subtitle": "and win up to $250 in the free case",
     "start_button": "start earning now",
@@ -53,5 +54,14 @@
     "highest_reward": "Highest Reward",
     "lowest_reward": "Lowest Reward",
     "most_popular": "Most Popular"
+  },
+  "AppBar": {
+    "brand": {
+      "hype": "Hype",
+      "cash": "Cash"
+    }
+  },
+  "OfferList": {
+    "no_offers_found": "No offers found"
   }
 }

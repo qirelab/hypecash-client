@@ -1,6 +1,7 @@
 'use client';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { useDispatch } from 'react-redux';
 import {
   Box, CardActions, CardContent, Grid2, List,
   ListItem, ListItemAvatar, ListItemIcon, ListItemText,
@@ -27,9 +28,12 @@ import HypePagination from '@/components/Common/HypePagination/HypePagination';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import HypeTooltip from '@/components/Common/HypeTooltip/HypeTooltip';
 import HypeSwitch from '@/components/Common/HypeSwitch/HypeSwitch';
+import HypeAppBar from '@/components/Common/HypeAppBar/HypeAppBar';
 import { HypeDropdownCollapse } from '@/components/Common/HypeList/HypeList.styles';
 import { ColumnDefinition } from '@/components/Common/HypeTable/HypeTable.styles';
 import HypeTable from '@/components/Common/HypeTable/HypeTable';
+import LeftNavBar from '@/components/LeftNavBar/LeftNavBar';
+import { setModalState } from '@/store/slice/modal';
 
 const StyledGrid2 = styled(Grid2)(() => ({
   display: 'flex',
@@ -49,9 +53,9 @@ const StyledTypography = styled(Typography)(() => ({
 
 export default function UiPage() {
   const t = useTranslations('ui');
-  const [open, setOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
+  const dispatch = useDispatch();
 
   const handleClick = () => {
     setOpenMenu(!openMenu);
@@ -101,80 +105,30 @@ export default function UiPage() {
   ];
 
   return (
-    <Box
-      className="bg-darkblue-700"
-      display="flex"
-      flexDirection="column"
-      alignItems="center"
-      gap="32px"
-      padding="32px"
-    >
-      <Grid2 container spacing={2} rowSpacing={1} border="1px solid grey" borderRadius="15px" width="1100px" padding="10px">
-        <StyledGrid2 size={6}>
-          <StyledTypography>Button</StyledTypography>
-          <HypeButton
-            texttransform="uppercase"
-            variant="contained"
-            color="success"
-            width="150px"
-            height="40px"
-            borderradius="8px"
-          >
-            {t('sign_in')}
-          </HypeButton>
-          <HypeButton
-            texttransform="uppercase"
-            variant="contained"
-            color="success"
-            width="150px"
-            height="40px"
-            borderradius="8px"
-            disabled
-          >
-            {t('sign_in')}
-          </HypeButton>
-          <HypeButton
-            texttransform="uppercase"
-            variant="contained"
-            color="secondary"
-            width="200px"
-            height="60px"
-            borderradius="20px"
-            startIcon={<Google size="24px" />}
-          >
-            Google
-          </HypeButton>
-          <HypeButton
-            texttransform="uppercase"
-            variant="contained"
-            color="secondary"
-            width="60px"
-            height="60px"
-            borderradius="20px"
-            startIcon={<PiggyBank size="34px" fill="white" />}
-          />
-        </StyledGrid2>
-        <StyledGrid2 size={6}>
-          <StyledTypography>Input</StyledTypography>
-          <HypeInput
-            placeholder={t('input_amount_placeholder')}
-            inputType="text"
-            leftIcon={<Message size="24px" />}
-            rightIcon={t('input_amount_button')}
-            backgroundcolor="#1C2147"
-          />
-          <HypeInput
-            placeholder={t('input_amount_placeholder')}
-            inputType="password"
-            error={true}
-            leftIcon={<Message size="24px" />}
-            backgroundcolor="#1C2147"
-          />
-        </StyledGrid2>
-        <StyledGrid2 size={6}>
-          <StyledTypography>Modal</StyledTypography>
-          <Box>
-            <HypeButton onClick={() => setOpen(true)}
+    <>
+      <HypeAppBar
+        handleChat={() => console.log('Chat')}
+        handleNotification={() => console.log('Notification')}
+        isUserLogged={false}
+        name="Nikita"
+        money={1234.34}
+        icon="/images/logo.png"
+      />
+      <Box
+        className="bg-darkblue-700"
+        display="flex"
+        flexDirection="column"
+        alignItems="center"
+        gap="32px"
+        padding="32px"
+      >
+        <Grid2 container spacing={2} rowSpacing={1} border="1px solid grey" borderRadius="15px" width="1100px" padding="10px">
+          <StyledGrid2 size={6}>
+            <LeftNavBar/>
+          </StyledGrid2>
+          <StyledGrid2 size={6}>
+            <StyledTypography>Button</StyledTypography>
+            <HypeButton
               texttransform="uppercase"
               variant="contained"
               color="success"
@@ -182,196 +136,243 @@ export default function UiPage() {
               height="40px"
               borderradius="8px"
             >
-              Test modal
+              {t('sign_in')}
             </HypeButton>
-            <HypeModal open={open} onClose={() => setOpen(false)}>
-              <Box width="300px">
-                <Typography fontSize="19px" fontWeight="900">
-                  Hello
-                </Typography>
-                <Typography textAlign="center">
-                  The evening mist enveloped the city as an old cat, curled up
-                  in a ball on the windowsill, gazed thoughtfully out the
-                  window. The leaves of the trees, softly rustling, fell
-                  to the ground, creating a melodic rhythm, as if someone
-                  was invisibly playing the strings of autumn. In the
-                  distance, the lights reflected in the river, like the
-                  eyes of a wise old man. Everything seemed calm, yet there
-                  was a slight sense of unease in the air, as if the world
-                  was preparing for something big and important
-                </Typography>
-              </Box>
-            </HypeModal>
-          </Box>
-        </StyledGrid2>
-        <StyledGrid2 size={6}>
-          <StyledTypography>Checkbox</StyledTypography>
-          <HypeCheckbox label={<Typography>I agree</Typography>} />
-          <HypeCheckbox color="error" label={<Typography>I agree</Typography>} />
-        </StyledGrid2>
-        <StyledGrid2 size={6}>
-          <StyledTypography>Radio</StyledTypography>
-          <HypeRadio />
-        </StyledGrid2>
-        <StyledGrid2 size={6}>
-          <StyledTypography>List Button</StyledTypography>
-          <HypeListButton color="success">
-            <ListItemIcon>
-              <Money />
-            </ListItemIcon>
-            <ListItemText primary={t('list_button_games')} />
-          </HypeListButton>
-          <HypeListButton onClick={handleClick} color="success">
-            <ListItemIcon>
-              <PiggyBank />
-            </ListItemIcon>
-            <ListItemText primary={t('list_button_games')} />
-            {openMenu ? <CaretUp /> : <CaretDown />}
-          </HypeListButton>
-          <HypeDropdownCollapse in={openMenu} timeout="auto" unmountOnExit>
-            <List disablePadding>
-              <HypeListButton>
-                <ListItemText primary={t('list_button_games')} />
-              </HypeListButton>
-              <HypeListButton>
-                <ListItemText primary={t('list_button_games')} />
-                <HypeChip label="145" size="small" />
-              </HypeListButton>
-              <HypeListButton color="success">
-                <ListItemText primary={t('list_button_games')} />
-                <HypeChip label="145" size="small" color="success" />
-              </HypeListButton>
-            </List>
-          </HypeDropdownCollapse>
-        </StyledGrid2>
-        <StyledGrid2 size={6}>
-          <StyledTypography>Chip</StyledTypography>
-          <HypeChip label="$1,600" size="medium" backgroundcolor="#3E4479" textcolor="white" />
-          <HypeChip label="145" size="small" color="success" />
-          <HypeChip label="10$" size="small" />
-        </StyledGrid2>
-        <StyledGrid2 size={6}>
-          <StyledTypography>Alert</StyledTypography>
-          <HypeAlert severity="success" width="470px">Successful password change</HypeAlert>
-          <HypeAlert severity="error" width="470px">Unsuccessful password change</HypeAlert>
-          <HypeAlert severity="info" width="470px">
-            Stake.us crypto withdrawals are sent within a few minutes.
-          </HypeAlert>
-        </StyledGrid2>
-        <StyledGrid2 size={6}>
-          <StyledTypography>Select</StyledTypography>
-          <HypeSelect width="210px" height="40px" defaultValue={20}>
-            <MenuItem value={10}><Alien />Most Popular</MenuItem>
-            <MenuItem value={20}><Star />Most Popular</MenuItem>
-            <MenuItem value={30}><RocketLaunch />Most Popular</MenuItem>
-          </HypeSelect>
-        </StyledGrid2>
-        <StyledGrid2 size={6}>
-          <StyledTypography>Linear Progress</StyledTypography>
-          <HypeLinearProgress variant="determinate" value={50} />
-        </StyledGrid2>
-        <StyledGrid2 size={6}>
-          <StyledTypography>Pagination</StyledTypography>
-          <HypePagination count={10} shape="rounded" />
-        </StyledGrid2>
-        <StyledGrid2 size={6}>
-          <StyledTypography>Avatar</StyledTypography>
-          <HypeAvatar size="128px">NK</HypeAvatar>
-          <HypeAvatar size="40px" showBorder={false} />
-        </StyledGrid2>
-        <StyledGrid2 size={6}>
-          <StyledTypography>Tooltip</StyledTypography>
-          <HypeTooltip variant="dark" placement="left-start" title={t('tooltip.reach_level_100_to_unlock')}>
-            <Lock size="36px" fill="white" />
-          </HypeTooltip>
-          <HypeTooltip variant="light" placement="top" title={t('tooltip.survey_partners_connect')}>
-            <Info size="32px" fill="white" />
-          </HypeTooltip>
-        </StyledGrid2>
-        <StyledGrid2 size={6}>
-          <StyledTypography>Switch</StyledTypography>
-          <HypeSwitch />
-        </StyledGrid2>
-        <StyledGrid2 size={6}>
-          <StyledTypography>Category block</StyledTypography>
-          <HypeCard width="360px" align="center">
-            <CardContent >
-              <Box>
-                <Money />
-                <Typography>Title</Typography>
-              </Box>
-              <LimitedTypography
-                maxHeight="172px"
-                isExpanded={isExpanded}
-              >
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-                sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-                sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
-              </LimitedTypography>
-            </CardContent>
-            <CardActions>
+            <HypeButton
+              texttransform="uppercase"
+              variant="contained"
+              color="success"
+              width="150px"
+              height="40px"
+              borderradius="8px"
+              disabled
+            >
+              {t('sign_in')}
+            </HypeButton>
+            <HypeButton
+              texttransform="uppercase"
+              variant="contained"
+              color="secondary"
+              width="200px"
+              height="60px"
+              borderradius="20px"
+              startIcon={<Google size="24px" />}
+            >
+              Google
+            </HypeButton>
+            <HypeButton
+              texttransform="uppercase"
+              variant="contained"
+              color="secondary"
+              width="60px"
+              height="60px"
+              borderradius="20px"
+              startIcon={<PiggyBank size="34px" fill="white" />}
+            />
+          </StyledGrid2>
+          <StyledGrid2 size={6}>
+            <StyledTypography>Input</StyledTypography>
+            <HypeInput
+              placeholder={t('input_amount_placeholder')}
+              inputType="text"
+              leftIcon={<Message size="24px" />}
+              rightIcon={t('input_amount_button')}
+              backgroundcolor="#1C2147"
+            />
+            <HypeInput
+              placeholder={t('input_amount_placeholder')}
+              inputType="password"
+              error={true}
+              leftIcon={<Message size="24px" />}
+              backgroundcolor="#1C2147"
+            />
+          </StyledGrid2>
+          <StyledGrid2 size={6}>
+            <StyledTypography>Modal</StyledTypography>
+            <Box>
               <HypeButton
+                onClick={() => dispatch(setModalState({ content: 'Welcome', showModal: true }))}
+                texttransform="uppercase"
+                variant="contained"
                 color="success"
-                onClick={() => setIsExpanded((prev) => !prev)}
-                disableRipple
+                width="150px"
+                height="40px"
+                borderradius="8px"
               >
-                {isExpanded ? t('vision_button_off') : t('vision_button_on')}
+                Test modal
               </HypeButton>
-            </CardActions>
-          </HypeCard>
-          <HypeCard width="360px">
-            <CardContent >
-              <Box>
+              <HypeModal />
+            </Box>
+          </StyledGrid2>
+          <StyledGrid2 size={6}>
+            <StyledTypography>Checkbox</StyledTypography>
+            <HypeCheckbox label={<Typography>I agree</Typography>} />
+            <HypeCheckbox color="error" label={<Typography>I agree</Typography>} />
+          </StyledGrid2>
+          <StyledGrid2 size={6}>
+            <StyledTypography>Radio</StyledTypography>
+            <HypeRadio />
+          </StyledGrid2>
+          <StyledGrid2 size={6}>
+            <StyledTypography>List Button</StyledTypography>
+            <HypeListButton color="success">
+              <ListItemIcon>
                 <Money />
-                <Typography>Title</Typography>
-              </Box>
-              <Typography>But I must explain to you how all this mistaken idea of denouncing pleasure
-              </Typography>
-            </CardContent>
-            <CardActions>
-              <HypeButton
-                color="success"
-                endIcon={<ArrowRight size="20px" fill="#91FF4D" />}
-                disableRipple
-              >
-                Text Btn
-              </HypeButton>
-            </CardActions>
-          </HypeCard>
-          <HypeCard width="355px" type="feedback">
-            <CardContent>
-              <Box>
-                <img src="/images/feedback.png" alt="feedback" />
-                <Typography>This is the best GPT site i have.</Typography>
-              </Box>
-              <Typography>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-                sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-              </Typography>
-            </CardContent>
-            <CardActions>
-              <ListItem alignItems="center">
-                <ListItemAvatar>
-                  <HypeAvatar size="32px" showBorder={false} />
-                </ListItemAvatar>
-                <ListItemText
-                  primary="John"
-                  secondary="November 5"
-                />
-              </ListItem>
-            </CardActions>
-          </HypeCard>
-        </StyledGrid2>
-        <StyledGrid2 size={6}></StyledGrid2>
-        <StyledGrid2 size={12}>
-          <HypeTable name="windraws" columns={columns} rows={rows} cellwidth="184px" />
-        </StyledGrid2>
-      </Grid2>
-    </Box>
+              </ListItemIcon>
+              <ListItemText primary={t('list_button_games')} />
+            </HypeListButton>
+            <HypeListButton onClick={handleClick} color="success">
+              <ListItemIcon>
+                <PiggyBank />
+              </ListItemIcon>
+              <ListItemText primary={t('list_button_games')} />
+              {openMenu ? <CaretUp /> : <CaretDown />}
+            </HypeListButton>
+            <HypeDropdownCollapse in={openMenu} timeout="auto" unmountOnExit>
+              <List disablePadding>
+                <HypeListButton>
+                  <ListItemText primary={t('list_button_games')} />
+                </HypeListButton>
+                <HypeListButton>
+                  <ListItemText primary={t('list_button_games')} />
+                  <HypeChip label="145" size="small" />
+                </HypeListButton>
+                <HypeListButton color="success">
+                  <ListItemText primary={t('list_button_games')} />
+                  <HypeChip label="145" size="small" color="success" />
+                </HypeListButton>
+              </List>
+            </HypeDropdownCollapse>
+          </StyledGrid2>
+          <StyledGrid2 size={6}>
+            <StyledTypography>Chip</StyledTypography>
+            <HypeChip label="$1,600" size="medium" backgroundcolor="#3E4479" textcolor="white" />
+            <HypeChip label="145" size="small" color="success" />
+            <HypeChip label="10$" size="small" />
+          </StyledGrid2>
+          <StyledGrid2 size={6}>
+            <StyledTypography>Alert</StyledTypography>
+            <HypeAlert severity="success" width="470px">Successful password change</HypeAlert>
+            <HypeAlert severity="error" width="470px">Unsuccessful password change</HypeAlert>
+            <HypeAlert severity="info" width="470px">
+              Stake.us crypto withdrawals are sent within a few minutes.
+            </HypeAlert>
+          </StyledGrid2>
+          <StyledGrid2 size={6}>
+            <StyledTypography>Select</StyledTypography>
+            <HypeSelect width="210px" height="40px" defaultValue={20}>
+              <MenuItem value={10}><Alien />Most Popular</MenuItem>
+              <MenuItem value={20}><Star />Most Popular</MenuItem>
+              <MenuItem value={30}><RocketLaunch />Most Popular</MenuItem>
+            </HypeSelect>
+          </StyledGrid2>
+          <StyledGrid2 size={6}>
+            <StyledTypography>Linear Progress</StyledTypography>
+            <HypeLinearProgress variant="determinate" value={50} />
+          </StyledGrid2>
+          <StyledGrid2 size={6}>
+            <StyledTypography>Pagination</StyledTypography>
+            <HypePagination count={10} shape="rounded" />
+          </StyledGrid2>
+          <StyledGrid2 size={6}>
+            <StyledTypography>Avatar</StyledTypography>
+            <HypeAvatar size="128px">NK</HypeAvatar>
+            <HypeAvatar size="40px" showBorder={false} />
+          </StyledGrid2>
+          <StyledGrid2 size={6}>
+            <StyledTypography>Tooltip</StyledTypography>
+            <HypeTooltip variant="dark" placement="left-start" title={t('tooltip.reach_level_100_to_unlock')}>
+              <Lock size="36px" fill="white" />
+            </HypeTooltip>
+            <HypeTooltip variant="light" placement="top" title={t('tooltip.survey_partners_connect')}>
+              <Info size="32px" fill="white" />
+            </HypeTooltip>
+          </StyledGrid2>
+          <StyledGrid2 size={6}>
+            <StyledTypography>Switch</StyledTypography>
+            <HypeSwitch />
+          </StyledGrid2>
+          <StyledGrid2 size={6}>
+            <StyledTypography>Category block</StyledTypography>
+            <HypeCard width="360px" align="center">
+              <CardContent >
+                <Box>
+                  <Money />
+                  <Typography>Title</Typography>
+                </Box>
+                <LimitedTypography
+                  maxHeight="172px"
+                  isExpanded={isExpanded}
+                >
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                  sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                  Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                  Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                  sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                  Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                  Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                </LimitedTypography>
+              </CardContent>
+              <CardActions>
+                <HypeButton
+                  color="success"
+                  onClick={() => setIsExpanded((prev) => !prev)}
+                  disableRipple
+                >
+                  {isExpanded ? t('vision_button_off') : t('vision_button_on')}
+                </HypeButton>
+              </CardActions>
+            </HypeCard>
+            <HypeCard width="360px">
+              <CardContent >
+                <Box>
+                  <Money />
+                  <Typography>Title</Typography>
+                </Box>
+                <Typography>But I must explain to you how all this mistaken idea of denouncing pleasure
+                </Typography>
+              </CardContent>
+              <CardActions>
+                <HypeButton
+                  color="success"
+                  endIcon={<ArrowRight size="20px" fill="#91FF4D" />}
+                  disableRipple
+                >
+                  Text Btn
+                </HypeButton>
+              </CardActions>
+            </HypeCard>
+            <HypeCard width="355px" type="feedback">
+              <CardContent>
+                <Box>
+                  <img src="/images/feedback.png" alt="feedback" />
+                  <Typography>This is the best GPT site i have.</Typography>
+                </Box>
+                <Typography>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                  sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                </Typography>
+              </CardContent>
+              <CardActions>
+                <ListItem alignItems="center">
+                  <ListItemAvatar>
+                    <HypeAvatar size="32px" showBorder={false} />
+                  </ListItemAvatar>
+                  <ListItemText
+                    primary="John"
+                    secondary="November 5"
+                  />
+                </ListItem>
+              </CardActions>
+            </HypeCard>
+          </StyledGrid2>
+          <StyledGrid2 size={6}></StyledGrid2>
+          <StyledGrid2 size={12}>
+            <HypeTable name="windraws" columns={columns} rows={rows} cellwidth="184px" />
+          </StyledGrid2>
+        </Grid2>
+      </Box>
+    </>
   );
 }
