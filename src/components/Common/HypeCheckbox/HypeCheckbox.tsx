@@ -6,15 +6,22 @@ import { CheckOff, CheckOn } from '@/icons';
 import CustomCheckboxProps from './HypeCheckbox.styles';
 
 const HypeCheckbox: React.FC<CustomCheckboxProps> = ({ label, ...props }) => {
-  return (
-    <FormControlLabel control={
-      <Checkbox
-        {...props}
-        icon={<CheckOff />}
-        checkedIcon={<CheckOn />}
-      />
-    }
+  return label ? (
+    <FormControlLabel
+      control={
+        <Checkbox
+          {...props}
+          icon={<CheckOff />}
+          checkedIcon={<CheckOn />}
+        />
+      }
       label={label}
+    />
+  ) : (
+    <Checkbox
+      {...props}
+      icon={<CheckOff />}
+      checkedIcon={<CheckOn />}
     />
   );
 };
