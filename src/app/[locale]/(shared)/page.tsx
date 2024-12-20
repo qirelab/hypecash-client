@@ -3,7 +3,7 @@ import AuthBlock from '@/components/Auth/AuthBlock';
 
 export default function HomePage() {
   return (
-    <Box height="100vh" width="100%" display="flex" alignItems="center" justifyContent="center" className="bg-darkblue-700">
+    <Box width="100%" height="100%" display="flex" alignItems="center" justifyContent="center" className="bg-darkblue-700">
       <AuthBlock/>
     </Box>
   );
