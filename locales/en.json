@@ -63,5 +63,19 @@
   },
   "OfferList": {
     "no_offers_found": "No offers found"
+  },
+  "footer": {
+    "language": "Language",
+    "about": {
+      "title": "About",
+      "blog": "Blog",
+      "cookie_policy": "Cookie Policy"
+    },
+    "support": {
+      "title": "Support",
+      "how_does_hypecash_work": "How does HypeCash work?",
+      "faq": "FAQ",
+      "business_inquiries": "Business Inquiries"
+    }
   }
 }

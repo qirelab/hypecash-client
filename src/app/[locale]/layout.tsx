@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
+import Skeleton from '@/components/Skeleton/Skeleton';
 import { ClientProviders } from './ClientProvider';
 
 export interface LocaleLayoutProps {
@@ -23,10 +24,12 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale}>
-      <body>
-        <NextIntlClientProvider messages={messages}>
+      <body style={{ height: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <NextIntlClientProvider messages={messages}>
           <ClientProviders>
-            {children}
+            <Skeleton>
+              {children}
+            </Skeleton>
           </ClientProviders>
         </NextIntlClientProvider>
       </body>

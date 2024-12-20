@@ -4,11 +4,11 @@ import HypeListButton from '../Common/HypeList/HypeList';
 
 export const StyledDrawer = styled(Drawer)(() => ({
   '& .MuiDrawer-paper': {
-    paddingTop: '70px',
     background: 'none',
     color: '#fff',
-    width: '260px',
+    width: '256px',
     border: 'none',
+    top: 'auto',
   },
 }));
 

@@ -28,11 +28,9 @@ import HypePagination from '@/components/Common/HypePagination/HypePagination';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import HypeTooltip from '@/components/Common/HypeTooltip/HypeTooltip';
 import HypeSwitch from '@/components/Common/HypeSwitch/HypeSwitch';
-import HypeAppBar from '@/components/Common/HypeAppBar/HypeAppBar';
 import { HypeDropdownCollapse } from '@/components/Common/HypeList/HypeList.styles';
 import { ColumnDefinition } from '@/components/Common/HypeTable/HypeTable.styles';
 import HypeTable from '@/components/Common/HypeTable/HypeTable';
-import LeftNavBar from '@/components/LeftNavBar/LeftNavBar';
 import { setModalState } from '@/store/slice/modal';
 
 const StyledGrid2 = styled(Grid2)(() => ({
@@ -106,14 +104,6 @@ export default function UiPage() {
 
   return (
     <>
-      <HypeAppBar
-        handleChat={() => console.log('Chat')}
-        handleNotification={() => console.log('Notification')}
-        isUserLogged={false}
-        name="Nikita"
-        money={1234.34}
-        icon="/images/logo.png"
-      />
       <Box
         className="bg-darkblue-700"
         display="flex"
@@ -123,9 +113,6 @@ export default function UiPage() {
         padding="32px"
       >
         <Grid2 container spacing={2} rowSpacing={1} border="1px solid grey" borderRadius="15px" width="1100px" padding="10px">
-          <StyledGrid2 size={6}>
-            <LeftNavBar/>
-          </StyledGrid2>
           <StyledGrid2 size={6}>
             <StyledTypography>Button</StyledTypography>
             <HypeButton

@@ -1,0 +1,14 @@
+{
+  "support": [
+    { "href": "/how-it-works", "tFooterKey": "support.how_does_hypecash_work" },
+    { "href": "/faq", "tFooterKey": "support.faq" },
+    { "href": "/business-inquiries", "tFooterKey": "support.business_inquiries" },
+    { "href": "/support", "tFooterKey": "support.title" }
+  ],
+  "about": [
+    { "href": "/blog", "tFooterKey": "about.blog", "useTAuth": false },
+    { "href": "/terms-of-service", "tFooterKey": "terms_of_service", "useTAuth": true },
+    { "href": "/privacy-policy", "tFooterKey": "privacy_policy", "useTAuth": true },
+    { "href": "/cookie-policy", "tFooterKey": "about.cookie_policy", "useTAuth": false }
+  ]
+}
