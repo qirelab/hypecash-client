@@ -23,7 +23,7 @@ interface Notification {
   read: boolean;
 }
 
-const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification, isUserLogged, money, name, icon, ...props }) => {
+const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification, money, name, icon, ...props }) => {
   const appBarT = useTranslations('AppBar');
   const authT = useTranslations('AuthBlock');
   
@@ -45,6 +45,9 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
     handleSignUp,
     setNotificationIcon,
     notificationIcon,
+    status,
+    hasUserLogged,
+    setHasUserLogged,
   } = useAppBarLogic();
   
   useEffect(() => {
@@ -54,6 +57,10 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
   useEffect(() => {
     setNotificationIcon(() => (unreadNotification ? BellSimpleUnread : BellSimple));
   }, [unreadNotification]);
+
+  useEffect(() => {
+    setHasUserLogged(status === 'authenticated');
+  }, [status]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -86,7 +93,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
           <img src="/images/logo.png" alt="logo" />
           <Typography fontWeight={900} fontSize={64}>{appBarT('brand.hype')}<span>{appBarT('brand.cash')}</span></Typography>
         </StyledBoxLogo>
-        {!isUserLogged ? (
+        {!hasUserLogged ? (
           <Box display="flex" alignItems="center" gap="10px" fontSize="16px" fontWeight={900}>
             <StyledHypeButtonBackground 
               texttransform="uppercase" 

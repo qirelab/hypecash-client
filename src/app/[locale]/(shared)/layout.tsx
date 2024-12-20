@@ -3,7 +3,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import Skeleton from '@/components/Skeleton/Skeleton';
-import { ClientProviders } from './ClientProvider';
+import { ClientProviders } from '@/app/[locale]/ClientProvider';
 
 export interface LocaleLayoutProps {
   children: React.ReactNode;
@@ -15,7 +15,7 @@ export default async function LocaleLayout({
   params,
 }: LocaleLayoutProps) {
   const { locale } = await params;
-  
+
   if (!routing.locales.includes(locale)) {
     notFound();
   }
@@ -25,7 +25,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale}>
       <body style={{ height: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider messages={messages}>
           <ClientProviders>
             <Skeleton>
               {children}

@@ -8,7 +8,7 @@ export default function OffersPage() {
   return (
     <Box height="100%">
       <FilterSection />
-      <Box >
+      <Box>
         <OfferList ListCard={cardList} />
       </Box>
     </Box>

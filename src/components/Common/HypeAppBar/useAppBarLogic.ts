@@ -4,6 +4,7 @@ import { useRouter } from '@/i18n/routing';
 import { setModalState } from '@/store/slice/modal';
 import { RootState } from '@/store/store';
 import { BellSimple } from '@/icons';
+import { useSession } from '@/hooks/use-session';
 
 export interface Notification {
   message: string;
@@ -12,6 +13,8 @@ export interface Notification {
 
 export function useAppBarLogic() {
   const [activeButton, setActiveButton] = useState<'notification' | 'chat' | null>(null);
+  const { status } = useSession();
+  const [hasUserLogged, setHasUserLogged] = useState(false);
   const [unreadNotification, setUnreadNotification] = useState(false);
   const [notificationIcon, setNotificationIcon] = useState(() => BellSimple);
   const [isBlurred, setIsBlurred] = useState(false);
@@ -63,5 +66,8 @@ export function useAppBarLogic() {
     handleSignUp,
     setNotificationIcon,
     notificationIcon,
+    status,
+    hasUserLogged,
+    setHasUserLogged,
   };
 }

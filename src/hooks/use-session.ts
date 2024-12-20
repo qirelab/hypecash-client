@@ -1,6 +1,6 @@
 'use client';
-import { useRouter } from 'next/navigation';
 import { api } from '@/configs/api';
+import { useRouter } from '@/i18n/routing';
 import { AuthStore, useAuthStore } from './use-auth-store';
 
 
@@ -29,6 +29,9 @@ export function useSession(): UseSessionReturn {
       return error.status !== 403 && failureCount < 3;
     },
     onError(error) {
+      authStore.set({
+        status: 'unauthenticated',
+      });
       if (error.status === 403) {
         authStore.clear();
         router.push('/');

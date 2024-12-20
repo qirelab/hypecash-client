@@ -1,4 +1,3 @@
-'use client';
 import { Box, BoxProps } from '@mui/material';
 import React from 'react';
 import LeftNavBar from '../LeftNavBar/leftNavBar';
@@ -9,9 +8,6 @@ const Skeleton: React.FC<BoxProps> = ({ children, ...props }) => {
   return (
     <>
       <HypeAppBar
-        handleChat={() => console.log('Chat')}
-        handleNotification={() => console.log('Notification')}
-        isUserLogged={true}
         name="Nikita"
         money={1234.34}
         icon="/images/logo.png"
