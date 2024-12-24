@@ -77,5 +77,16 @@
       "faq": "FAQ",
       "business_inquiries": "Business Inquiries"
     }
+  },
+  "HeaderBlock": {
+    "title":{
+      "get_paid":"Get paid",
+      "for_testing":"for testing apps, games & surveys",
+      "earn_up_to":"Earn up to",
+      "per_offer":"per offer",
+      "available_offers_now":"available offers now"
+    },
+    "see_our": "See our",
+    "reviews_on": "reviews on"
   }
 }

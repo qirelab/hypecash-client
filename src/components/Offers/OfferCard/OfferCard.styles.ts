@@ -82,6 +82,7 @@ export interface OfferCardProps {
   name: string;
   type: 'Game' | 'Other';
   price: number;
+  rating?: number;
   image: string;
   isAndroid?: boolean;
   isIos?: boolean;

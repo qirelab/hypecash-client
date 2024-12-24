@@ -13,6 +13,11 @@ import components from './components/index';
 const darkTheme = createTheme({
   typography: {
     fontFamily: 'Nunito Sans',
+    h1: {
+      fontSize: '40px',
+      fontWeight: 900, 
+      lineHeight: '55px',
+    },
   },
   palette: {
     mode: 'dark',
