@@ -11,7 +11,7 @@ export interface HypeCardProps extends CardProps {
 export const StyledCard = styled(Card)<HypeCardProps>(({
   width, height, align, type,
 }) => ({
-  width,
+  width: width ? `calc(${width} - 2px)` : 'auto',
   height,
   '& .MuiCardContent-root': {
     gap: align === 'center' ? '5px' : '10px',
@@ -34,7 +34,7 @@ export const StyledCard = styled(Card)<HypeCardProps>(({
 export const StyledBackgroundContainer = styled(Box)(() => ({
   padding: '2px',
   borderRadius: '16px',
-  background: 'linear-gradient(180deg, #3E447966, #3E447900)',
+  background: 'linear-gradient(180deg, #2e3462, #242954)',
 }));
 
 interface LimitedTypographyProps extends TypographyProps {
