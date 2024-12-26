@@ -17,6 +17,43 @@ export const StyledCardContainer = styled(Box)(() => ({
       opacity: 1,
     },
   },
+  containerType: 'inline-size',
+  '@container (min-width: 150px)': {
+    'h6': {
+      fontSize: '18px',
+    },
+    'p':{
+      fontSize: '16px',
+    },
+    'svg': {
+      width: '20px',
+      height: '20px',
+    },
+  },
+  '@container (min-width: 160px)': {
+    'h6': {
+      fontSize: '20px',
+    },
+    'p':{
+      fontSize: '18px',
+    },
+    'svg': {
+      width: '24px',
+      height: '24px',
+    },
+  },
+  '@container (min-width: 170px)': {
+    'h6': {
+      fontSize: '22px',
+    },
+    'p':{
+      fontSize: '20px',
+    },
+    svg: {
+      width: '28px',
+      height: '28px',
+    },
+  },
 }));
 
 export const StyledCardMedia = styled(Box)<{ backgroundimage: string }>(({
