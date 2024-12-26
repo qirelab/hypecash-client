@@ -11,7 +11,7 @@ export interface HypeCardProps extends CardProps {
 export const StyledCard = styled(Card)<HypeCardProps>(({
   width, height, align, type,
 }) => ({
-  width: `calc(${width} - 2px)`,
+  width: width ? `calc(${width} - 2px)` : 'auto',
   height,
   '& .MuiCardContent-root': {
     gap: align === 'center' ? '5px' : '10px',
