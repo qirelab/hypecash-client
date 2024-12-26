@@ -360,6 +360,7 @@ export default function UiPage() {
             <HypeTable name="windraws" columns={columns} rows={rows} cellwidth="184px" />
           </StyledGrid2>
         </Grid2>
+        <HypeLanguageDropdown size="medium"></HypeLanguageDropdown>
         <HypeLanguageDropdown size="small"></HypeLanguageDropdown>
       </Box>
     </>
