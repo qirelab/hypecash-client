@@ -34,6 +34,7 @@ import HypeTable from '@/components/Common/HypeTable/HypeTable';
 import { setModalState } from '@/store/slice/modal';
 import HypeLanguageDropdown from '@/components/Common/HypeLanguageDropdown/HypeLanguageDropdown';
 import { languages } from '@/components/Common/HypeLanguageDropdown/language';
+import LeftNavBar from '@/components/LeftNavBar/leftNavBar';
 
 const StyledGrid2 = styled(Grid2)(() => ({
   display: 'flex',
@@ -115,6 +116,9 @@ export default function UiPage() {
         padding="32px"
       >
         <Grid2 container spacing={2} rowSpacing={1} border="1px solid grey" borderRadius="15px" width="1100px" padding="10px">
+          <StyledGrid2 size={6}>
+            <LeftNavBar />
+          </StyledGrid2>
           <StyledGrid2 size={6}>
             <StyledTypography>Button</StyledTypography>
             <HypeButton
