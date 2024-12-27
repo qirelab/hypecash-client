@@ -1,12 +1,13 @@
-'use client';
-
-import { MenuItem, SelectProps, Typography } from '@mui/material';
+import { MenuItem, Typography, SelectProps } from '@mui/material';
 import React, { useState } from 'react';
-import { CaretDown, CaretUp, English } from '@/icons';
-import { HypeMenuProps, HypeSelectProps, StyledBackgroundContainer, StyledSelect } from './HypeLanguageDropdown.styles';
+import { CaretDown, CaretUp } from '@/icons';
+import {
+  HypeSelectProps, HypeMenuProps, StyledSelect,
+  StyledBackgroundContainer, DropdownProps,
+} from './HypeLanguageDropdown.styles';
 
-const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps> = ({
-  size, ...props
+const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps & DropdownProps> = ({
+  size, langs, ...props
 }) => {
   const [open, setOpen] = useState(false);
   const [selectedLanguage, setSelectedLanguage] = useState<string>('En');
@@ -16,39 +17,54 @@ const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps> = ({
     setOpen((prev) => !prev);
   };
 
-  return (
-    <StyledBackgroundContainer>
-      <StyledSelect
-        size={size}
-        {...props}
-        MenuProps={HypeMenuProps}
-        open={open}
-        onOpen={() => setOpen(true)}
-        onClose={() => setOpen(false)}
-        renderValue={(value) => (
+  const selectComponent = (
+    <StyledSelect
+      size={size}
+      {...props}
+      MenuProps={HypeMenuProps}
+      open={open}
+      onOpen={() => setOpen(true)}
+      onClose={() => setOpen(false)}
+      renderValue={(value) => {
+        const selectedLang = langs.find(language => language.code === value);
+        return (
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            {value === 'En' && <English />}
-            {size === 'medium' && <Typography>{value as string}</Typography>}
+            {selectedLang?.icon}
+            {size === 'medium' && <Typography>{selectedLang?.code}</Typography>}
           </div>
-        )}
-        value={selectedLanguage}
-        onChange={(event) => setSelectedLanguage(event.target.value as string)}
-        IconComponent={() => (
-          open ? (
-            <CaretUp size="20px" fill="white" onClick={handleToggle} />
-          ) : (
-            <CaretDown size="20px" fill="white" onClick={handleToggle} />
-          )
-        )}
-      >
-        <MenuItem value="En">
-          <English />
+        );
+      }}
+      value={selectedLanguage}
+      onChange={(event) => setSelectedLanguage(event.target.value as string)}
+      IconComponent={() => (
+        open ? (
+          <CaretUp size="20px" fill="white" onClick={handleToggle} />
+        ) : (
+          <CaretDown size="20px" fill="white" onClick={handleToggle} />
+        )
+      )}
+    >
+      {langs.map((language) => (
+        <MenuItem key={language.code} value={language.code}>
+          {language.icon}
           <Typography>
-            {size == 'medium' ? 'English' : 'EN'}
+            {size === 'medium' ? language.label : language.code.toUpperCase()}
           </Typography>
         </MenuItem>
-      </StyledSelect>
-    </StyledBackgroundContainer>
+      ))}
+    </StyledSelect>
+  );
+
+  return (
+    <>
+      {size === 'small' ? (
+        <StyledBackgroundContainer>
+          {selectComponent}
+        </StyledBackgroundContainer>
+      ) : (
+        selectComponent
+      )}
+    </>
   );
 };
 

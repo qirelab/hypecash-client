@@ -1,17 +1,27 @@
-import { Box, colors, MenuProps, Select, styled } from '@mui/material';
+import { Box, MenuProps, Select, styled} from '@mui/material';
+
+export interface LanguageOption {
+  code: string;
+  label: string;
+  icon: React.ReactNode;
+}
 
 export interface HypeSelectProps {
   size: 'small' | 'medium';
 }
 
+export interface DropdownProps {
+  langs: LanguageOption[];
+}
+
 export const StyledSelect = styled(Select)<HypeSelectProps>(({
-  size
+  size,
 }) => ({
   '&': {
     backgroundColor: size === 'small' ? '#2f3468' : '#1F2350CC',
     width: size == 'small' ? '75px' : '95px',
     height: size == 'small' ? '60px' : '40px',
-    padding: '18px 10px',
+    padding: size == 'small' ? '18px 10px' : '10px 8px',
     'svg': {
       flexShrink: 0,
       cursor: 'pointer',
@@ -62,11 +72,14 @@ export const HypeMenuProps: Partial<MenuProps> = {
         gap: '10px',
         padding: '10px',
         borderRadius: '8px',
-        fontWeight: 500,
+        '& p': {
+          fontWeight: 500,
+        },
         height: '42px',
         color: '#A7B1F4',
         ':hover': {
-          backgroundColor: '#4E548A'
+          backgroundColor: '#4E548A',
+          color: 'white',
         },
         'svg': {
           borderRadius: '50%',
@@ -79,14 +92,6 @@ export const HypeMenuProps: Partial<MenuProps> = {
           color: 'white',
         },
       },
-    },
-    anchorOrigin: {
-      vertical: 'bottom',
-      horizontal: 'left',
-    },
-    transformOrigin: {
-      vertical: 'top',
-      horizontal: 'left',
     },
   },
 };
