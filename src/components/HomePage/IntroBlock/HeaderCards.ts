@@ -1,4 +1,4 @@
-import { OfferCardPropsWithDimensions } from './HeaderBlock.styles';
+import { OfferCardPropsWithDimensions } from './IntroBlock.styles';
 
 export const offerCards: OfferCardPropsWithDimensions[] = [
   {

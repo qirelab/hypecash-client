@@ -1,8 +1,4 @@
 {
-  "HomePage": {
-    "title": "Hello world!",
-    "about": "Go to the about page"
-  },
   "AuthBlock": {
     "sign_up": "sign up",
     "sign_in": "sign in",
@@ -78,15 +74,17 @@
       "business_inquiries": "Business Inquiries"
     }
   },
-  "HeaderBlock": {
-    "title":{
-      "get_paid":"Get paid",
-      "for_testing":"for testing apps, games & surveys",
-      "earn_up_to":"Earn up to",
-      "per_offer":"per offer",
-      "available_offers_now":"available offers now"
+  "HomePage": {
+    "title": {
+      "get_paid": "Get paid",
+      "for_testing": "for testing apps, games & surveys",
+      "earn_up_to": "Earn up to",
+      "per_offer": "per offer",
+      "available_offers_now": "available offers now"
     },
-    "see_our": "See our",
-    "reviews_on": "reviews on"
+    "IntroBlock": {
+      "see_our": "See our",
+      "reviews_on": "reviews on"
+    }
   }
 }

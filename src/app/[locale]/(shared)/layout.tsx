@@ -1,38 +1,21 @@
-import { notFound } from 'next/navigation';
-import { NextIntlClientProvider } from 'next-intl';
-import { getMessages } from 'next-intl/server';
-import { routing } from '@/i18n/routing';
-import Skeleton from '@/components/Skeleton/Skeleton';
-import { ClientProviders } from '@/app/[locale]/ClientProvider';
+import { Box } from '@mui/material';
+import HypeAppBar from '@/components/Common/HypeAppBar/HypeAppBar';
+import LeftNavBar from '@/components/LeftNavBar/leftNavBar';
+import Footer from '@/components/Footer/Footer';
 
-export interface LocaleLayoutProps {
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-}
-
-export default async function LocaleLayout({
-  children,
-  params,
-}: LocaleLayoutProps) {
-  const { locale } = await params;
-
-  if (!routing.locales.includes(locale)) {
-    notFound();
-  }
-
-  const messages = await getMessages();
-
+export default async function LocaleLayout({ children }: { children: React.ReactNode; }) {
   return (
-    <html lang={locale}>
-      <body style={{ height: '100vh', display: 'flex', flexDirection: 'column' }}>
-        <NextIntlClientProvider messages={messages}>
-          <ClientProviders>
-            <Skeleton>
-              {children}
-            </Skeleton>
-          </ClientProviders>
-        </NextIntlClientProvider>
-      </body>
-    </html>
+    <>
+      <HypeAppBar
+        name="Nikita"
+        money={1234.34}
+        icon="/images/logo.png"
+      />
+      <Box position="relative" marginLeft="256px" flexGrow={1}>
+        <LeftNavBar />
+        {children}
+      </Box>
+      <Footer />
+    </>
   );
 }

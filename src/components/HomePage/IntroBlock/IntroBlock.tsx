@@ -2,11 +2,11 @@ import React from 'react';
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import OfferCard from '@/components/Offers/OfferCard/OfferCard';
-import { StyledRaitingContainer } from './HeaderBlock.styles';
+import { StyledRaitingContainer } from './IntroBlock.styles';
 import { offerCards } from './HeaderCards';
 
-const HeaderBlock: React.FC = () => {
-  const t = useTranslations('HeaderBlock');
+const IntroBlock: React.FC = () => {
+  const t = useTranslations('HomePage.IntroBlock');
   const reviewsCount = 82235;
   return (
     <Box display="flex" gap="40px" flexDirection="column">
@@ -27,4 +27,4 @@ const HeaderBlock: React.FC = () => {
   );
 };
 
-export default HeaderBlock;
+export default IntroBlock;
