@@ -4,7 +4,7 @@ import LeftNavBar from '../LeftNavBar/leftNavBar';
 import HypeAppBar from '../Common/HypeAppBar/HypeAppBar';
 import Footer from '../Footer/Footer';
 
-const Skeleton: React.FC<BoxProps> = ({ children, ...props }) => {
+const MainLayout: React.FC<BoxProps> = ({ children, ...props }) => {
   return (
     <>
       <HypeAppBar
@@ -21,4 +21,4 @@ const Skeleton: React.FC<BoxProps> = ({ children, ...props }) => {
   );
 };
 
-export default Skeleton;
+export default MainLayout;
