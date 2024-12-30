@@ -32,6 +32,8 @@ import { HypeDropdownCollapse } from '@/components/Common/HypeList/HypeList.styl
 import { ColumnDefinition } from '@/components/Common/HypeTable/HypeTable.styles';
 import HypeTable from '@/components/Common/HypeTable/HypeTable';
 import { setModalState } from '@/store/slice/modal';
+import HypeLanguageDropdown from '@/components/Common/HypeLanguageDropdown/HypeLanguageDropdown';
+import { languages } from '@/components/Common/HypeLanguageDropdown/language';
 import LeftNavBar from '@/components/LeftNavBar/leftNavBar';
 
 const StyledGrid2 = styled(Grid2)(() => ({
@@ -363,6 +365,8 @@ export default function UiPage() {
             <HypeTable name="windraws" columns={columns} rows={rows} cellwidth="184px" />
           </StyledGrid2>
         </Grid2>
+        <HypeLanguageDropdown size="medium" langs={languages}></HypeLanguageDropdown>
+        <HypeLanguageDropdown size="small" langs={languages}></HypeLanguageDropdown>
       </Box>
     </>
   );
