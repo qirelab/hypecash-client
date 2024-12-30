@@ -5,6 +5,8 @@ import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
 import AuthBlock from '@/components/Auth/AuthBlock';
 import IntroBlock from '@/components/HomePage/IntroBlock/IntroBlock';
 import { StyledSubTitle } from '@/components/HeaderTitle/HeaderTitle.styles';
+import { faqData } from '@/components/FAQSection/FAQMess';
+import FAQSection from '@/components/FAQSection/FAQSection';
 
 export default function HomePage() {
   const t = useTranslations('HomePage');
@@ -42,6 +44,7 @@ export default function HomePage() {
         <AuthBlock />
         <IntroBlock />
       </Box>
+      <FAQSection data={faqData} />
     </Box>
   );
 }
