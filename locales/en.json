@@ -85,6 +85,9 @@
     "IntroBlock": {
       "see_our": "See our",
       "reviews_on": "reviews on"
+    },
+    "RecommendedBlock": {
+      "recommended_by": "Recommended by"
     }
   }
 }
