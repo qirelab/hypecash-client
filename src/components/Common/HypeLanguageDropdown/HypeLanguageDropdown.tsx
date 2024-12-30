@@ -10,10 +10,9 @@ const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps & DropdownPro
   size, langs, ...props
 }) => {
   const [open, setOpen] = useState(false);
-  const [selectedLanguage, setSelectedLanguage] = useState<string>('En');
+  const [selectedLanguage, setSelectedLanguage] = useState<string>('EN');
 
-  const handleToggle = (event: React.MouseEvent) => {
-    event.stopPropagation();
+  const handleToggle = () => {
     setOpen((prev) => !prev);
   };
 
@@ -30,7 +29,11 @@ const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps & DropdownPro
         return (
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             {selectedLang?.icon}
-            {size === 'medium' && <Typography>{selectedLang?.code}</Typography>}
+            {size === 'medium' &&
+              <Typography fontWeight={500}>
+                {selectedLang ? selectedLang?.code.charAt(0) + selectedLang?.code.charAt(1).toLocaleLowerCase() : ''}
+              </Typography>
+            }
           </div>
         );
       }}
@@ -44,11 +47,11 @@ const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps & DropdownPro
         )
       )}
     >
-      {langs.map((language) => (
-        <MenuItem key={language.code} value={language.code}>
-          {language.icon}
+      {langs.map(({ code, label, icon }) => (
+        <MenuItem key={code} value={code}>
+          {icon}
           <Typography>
-            {size === 'medium' ? language.label : language.code.toUpperCase()}
+            {size === 'medium' ? label : code}
           </Typography>
         </MenuItem>
       ))}
