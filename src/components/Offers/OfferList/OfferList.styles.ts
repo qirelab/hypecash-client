@@ -1,4 +1,4 @@
-import { Grid2, Grid2Props, styled } from '@mui/material';
+import { Box, Grid2, Grid2Props, styled } from '@mui/material';
 import { OfferCardProps } from '../OfferCard/OfferCard.styles';
 
 export interface OfferListProps extends Grid2Props {
@@ -12,4 +12,13 @@ export const StyledOfferContainer = styled(Grid2)(() => ({
   padding: '40px',
   borderRadius: '20px 20px 0 0',
   alignContent: 'flex-start',
+}));
+
+export const StyledLoadingBox = styled(Box)(({ displayLoading = false }: { displayLoading?: boolean }) => ({
+  background: 'rgba(77, 84, 146, 0.3)',
+  alignItems: 'center',
+  justifyContent: 'center',
+  width: '100%',
+  padding: '40px 0',
+  display: displayLoading ? 'flex' : 'none',
 }));

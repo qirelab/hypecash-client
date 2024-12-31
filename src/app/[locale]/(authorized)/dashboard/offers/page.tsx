@@ -1,15 +1,146 @@
 'use client';
-import { Box } from '@mui/material';
+import { Box, CircularProgress } from '@mui/material';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AxiosResponse } from 'axios';
 import FilterSection from '@/components/Offers/FilterSection/FilterSection';
 import OfferList from '@/components/Offers/OfferList/OfferList';
-import { cardList } from '@/components/Offers/OfferList/testMass';
+import { handleOffersFetch } from '@/api/offer';
+import { OfferCardProps } from '@/components/Offers/OfferCard/OfferCard.styles';
+import { StyledLoadingBox } from '@/components/Offers/OfferList/OfferList.styles';
+
+interface OffersResponse {
+  meta: {
+    total: number;
+    offset: number;
+    limit: number;
+  };
+  offers: OfferCardProps[];
+}
+
+interface Platforms {
+  android: boolean;
+  ios: boolean;
+  desktop: boolean;
+}
+
+export interface FiltersOffers {
+  search: string;
+  platforms: Platforms;
+  sort: string;
+  limit: number;
+}
 
 export default function OffersPage() {
+  const [displayLoading, setDisplayLoading] = useState(false);
+  const [listOffers, setListOffers] = useState<OfferCardProps[]>([]);
+  const [offset, setOffset] = useState(0);
+  const [fetching, setFetching] = useState(false);
+  const [totalCount, setTotalCount] = useState(0);
+  const [filterAttributes, setFilterAttributes] = useState({
+    search: '',
+    platforms: { android: false, ios: false, desktop: false },
+    sort: '',
+    limit: 50,
+  });
+
+  const listOffersRef = useRef<OfferCardProps[]>(listOffers);
+  const totalCountRef = useRef(totalCount);
+  const offsetRef = useRef(offset);
+  const fetchingRef = useRef(fetching);
+
+  useEffect(() => {
+    listOffersRef.current = listOffers;
+    totalCountRef.current = totalCount;
+    offsetRef.current = offset;
+    fetchingRef.current = fetching;
+  }, [listOffers, totalCount, offset, fetching]);
+
+  useEffect(() => {
+    document.addEventListener('scroll', scrollHandler);
+
+    return function () {
+      document.removeEventListener('scroll', scrollHandler);
+    };
+  }, []);
+
+  const fetchData = useCallback(async () => {
+    try {
+      const params = generateQueryString(filterAttributes);
+      const res: AxiosResponse<OffersResponse> = await handleOffersFetch(params);
+      const { meta, offers } = res.data;
+      if (meta && offers) {
+        let currentOffers: OfferCardProps[] = []; 
+        if (offset) {
+          currentOffers = listOffers;
+          currentOffers.push(...offers);
+          setDisplayLoading(false);
+        } else {
+          currentOffers = offers;
+        }
+        setListOffers(currentOffers);
+        setFetching(false);
+        setTotalCount(meta.total);
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  }, [filterAttributes, listOffers, offset]);
+
+  useEffect(() => {
+    if(fetching)
+      fetchData();
+  }, [fetching]);
+
+  const updateFilters = useCallback(
+    (filters: Omit<FiltersOffers, 'limit'>) => {
+      setFilterAttributes((prev) => ({
+        ...prev,
+        ...filters,
+      }));
+      setOffset(0);
+      setFetching(true);
+    },
+    [setFilterAttributes]
+  );
+
+  const generateQueryString = (filters: FiltersOffers): string => {
+    const { search, platforms, sort, limit } = filters;
+
+    const params = new URLSearchParams();
+    const selectedPlatforms = Object.keys(platforms)
+      .filter((key) => platforms[key as keyof Platforms])
+      .join(',');
+
+    if (search) params.append('search', search);
+    if (selectedPlatforms) params.append('platform', selectedPlatforms);
+    if (sort) params.append('sort', sort);
+    if (limit) params.append('limit', limit.toString());
+
+    params.append('offset', offset.toString());
+
+    return params.toString();
+  };
+
+  const scrollHandler = () => {
+    const { scrollHeight, scrollTop } = document.documentElement;
+    const { innerHeight } = window;
+    if (scrollHeight - (scrollTop + innerHeight) < 100
+      && totalCountRef.current > listOffersRef.current.length
+      && listOffersRef.current.length && !fetchingRef.current) {
+      setOffset(offsetRef.current + filterAttributes.limit);
+      setDisplayLoading(true);
+      setFetching(true);
+    }
+  };
+
   return (
     <Box height="100%">
-      <FilterSection />
+      <FilterSection updateFilters={updateFilters} />
       <Box>
-        <OfferList ListCard={cardList} />
+        <OfferList ListCard={listOffers} />
+        <StyledLoadingBox displayLoading={displayLoading}>
+          <CircularProgress/>
+        </StyledLoadingBox>
       </Box>
     </Box>
   );
