@@ -19,17 +19,17 @@ const OfferList: React.FC<OfferListProps> = ({ ListCard, columns = 14, ...props 
       columns={columns}
     >
       {ListCard.length ? (
-        ListCard.map(({ 
-          id, 
-          name, 
-          price, 
-          image, 
-          isAndroid, 
-          isIos, 
+        ListCard.map(({
+          id,
+          name,
+          price,
+          image,
+          isAndroid,
+          isIos,
           isDesktop,
           type,
-        }) => (
-          <Grid2 size={2} key={id}>
+        }, index) => (
+          <Grid2 key={index} size={2}>
             <OfferCard
               id={id}
               name={name}
@@ -50,6 +50,7 @@ const OfferList: React.FC<OfferListProps> = ({ ListCard, columns = 14, ...props 
           alignItems="center"
           flexDirection="column"
           gap="10px"
+          minHeight="450px"
           height="100%"
         >
           <SmileySad size="51px" fill="rgba(167, 177, 244, 1)" />

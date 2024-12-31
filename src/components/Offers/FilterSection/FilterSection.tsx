@@ -4,9 +4,14 @@ import { useTranslations } from 'next-intl';
 import HypeSelect from '@/components/Common/HypeSelect/HypeSelect';
 import HypeCheckbox from '@/components/Common/HypeCheckbox/HypeCheckbox';
 import { AndroidLogo, AppleLogo, ArrowDown, ArrowUp, Desktop, Search, Star } from '@/icons';
+import { FiltersOffers } from '@/app/[locale]/(authorized)/dashboard/offers/page';
 import { StyledFilterSearch, StyledFilterSectionContainer } from './FilterSection.styles';
 
-const FilterSection: React.FC = () => {
+interface FilterSectionProps {
+  updateFilters: (filters: Omit<FiltersOffers, 'limit'>) => void;
+}
+
+const FilterSection: React.FC<FilterSectionProps> = ({ updateFilters }) => {
   const t = useTranslations('filter_offer');
   const [platformSelection, setPlatformSelection] = useState({
     android: false,
@@ -15,12 +20,12 @@ const FilterSection: React.FC = () => {
   });
   const [searchInput, setSearchInput] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
-  const [sortOption, setSortOption] = useState('most_popular');
+  const [sortOption, setSortOption] = useState('popular');
 
   useEffect(() => {
     const handler = setTimeout(() => {
       setDebouncedSearch(searchInput);
-    }, 1000);
+    }, 500);
     return () => {
       clearTimeout(handler);
     };
@@ -36,13 +41,13 @@ const FilterSection: React.FC = () => {
   const handleSortChange = (value: string) => {
     setSortOption(value);
   };
-  //для реализации логики в будущем 
+
   useEffect(() => {
-    if (debouncedSearch) {
-      console.log(debouncedSearch);
-    }
-    console.log(platformSelection);
-    console.log(sortOption);
+    updateFilters({
+      search: debouncedSearch,
+      platforms: platformSelection,
+      sort: sortOption,
+    });
   }, [debouncedSearch, platformSelection, sortOption]);
 
   return (
@@ -107,9 +112,9 @@ const FilterSection: React.FC = () => {
           value={sortOption}
           onChange={(e) => handleSortChange(e.target.value as string)}
         >
-          <MenuItem value="highest_reward"><ArrowUp />{t('highest_reward')}</MenuItem>
-          <MenuItem value="lowest_reward"><ArrowDown />{t('lowest_reward')}</MenuItem>
-          <MenuItem value="most_popular"><Star />{t('most_popular')}</MenuItem>
+          <MenuItem value="highest"><ArrowUp />{t('highest_reward')}</MenuItem>
+          <MenuItem value="lowest"><ArrowDown />{t('lowest_reward')}</MenuItem>
+          <MenuItem value="popular"><Star />{t('most_popular')}</MenuItem>
         </HypeSelect>
       </Box>
     </StyledFilterSectionContainer>

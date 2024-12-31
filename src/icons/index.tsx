@@ -62,3 +62,16 @@ export { default as Search } from './Search';
 export { default as MoneyFlat } from './MoneyFlat';
 export { default as BellSimpleUnread } from './BellSimpleUnread';
 export { default as SmileySad } from './SmileySad';
+export { default as German } from './lang/German';
+export { default as French } from './lang/French';
+export { default as Spanish } from './lang/Spanish';
+export { default as Portuguese } from './lang/Portuguese';
+export { default as Danish } from './lang/Danish';
+export { default as Italian } from './lang/Italian';
+export { default as Dutch } from './lang/Dutch';
+export { default as Polish } from './lang/Polish';
+export { default as Swedish } from './lang/Swedish';
+export { default as Turkish } from './lang/Turkish';
+export { default as Korean } from './lang/Korean';
+export { default as Japan } from './lang/Japan';
+

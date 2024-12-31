@@ -23,7 +23,7 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale}>
-      <body style={{ height: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <body style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
         <NextIntlClientProvider messages={messages}>
           <ClientProviders>
             {children}

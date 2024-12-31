@@ -38,9 +38,9 @@ export function useAppBarLogic() {
   const handleChatClick = () => 
     setActiveButton(activeButton === 'chat' ? null : 'chat');
     
-  const handleProfileClick = () => router.replace('/profile');
+  const handleProfileClick = () => router.push('/profile');
     
-  const handleCashoutClick = () => router.replace('/cashout');
+  const handleCashoutClick = () => router.push('/cashout');
     
   const handleSignIn = () => dispatch(setModalState({ content:'Sign In', showModal:true }));
     
