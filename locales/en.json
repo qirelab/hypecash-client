@@ -1,5 +1,5 @@
 {
-  "AuthBlock": {
+  "auth_block": {
     "sign_up": "sign up",
     "sign_in": "sign in",
     "for_free": "for free",
@@ -42,7 +42,7 @@
       "survey_partners_connect": "Survey partners connect you to hundreds of surveys that pay you per complete"
     }
   },
-  "filteroffer": {
+  "filter_offer": {
     "all_offers": "All offers",
     "on": "on",
     "sort_by": "Sort by",
@@ -51,13 +51,13 @@
     "lowest_reward": "Lowest Reward",
     "most_popular": "Most Popular"
   },
-  "AppBar": {
+  "app_bar": {
     "brand": {
       "hype": "Hype",
       "cash": "Cash"
     }
   },
-  "OfferList": {
+  "offer_list": {
     "no_offers_found": "No offers found"
   },
   "footer": {
@@ -74,7 +74,7 @@
       "business_inquiries": "Business Inquiries"
     }
   },
-  "HomePage": {
+  "home_page": {
     "title": {
       "get_paid": "Get paid",
       "for_testing": "for testing apps, games & surveys",
@@ -82,11 +82,11 @@
       "per_offer": "per offer",
       "available_offers_now": "available offers now"
     },
-    "IntroBlock": {
+    "intro_block": {
       "see_our": "See our",
       "reviews_on": "reviews on"
     },
-    "RecommendedBlock": {
+    "recommended_block": {
       "recommended_by": "Recommended by"
     }
   }

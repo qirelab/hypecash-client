@@ -7,7 +7,7 @@ import { AndroidLogo, AppleLogo, ArrowDown, ArrowUp, Desktop, Search, Star } fro
 import { StyledFilterSearch, StyledFilterSectionContainer } from './FilterSection.styles';
 
 const FilterSection: React.FC = () => {
-  const t = useTranslations('filteroffer');
+  const t = useTranslations('filter_offer');
   const [platformSelection, setPlatformSelection] = useState({
     android: false,
     ios: false,
