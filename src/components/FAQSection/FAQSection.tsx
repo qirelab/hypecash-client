@@ -10,7 +10,7 @@ export default function FAQSection({ data }: FAQsectionProps) {
   return (
     <StyledBackgroundContainer>
       {data.map(({ id, title, content }) => (
-        <StyledAccordion key={id} disableGutters elevation={0} square>
+        <StyledAccordion key={id} disableGutters>
           <StyledAccordionSummary expandIcon={<Plus size="24px" fill="#91FF4D" />}>
             <StylesAccordionSummaryTypography>{title}</StylesAccordionSummaryTypography>
           </StyledAccordionSummary>
