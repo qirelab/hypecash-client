@@ -8,7 +8,7 @@ export interface HypeLiveAccountsProps extends BoxProps{
 }
 
 export interface LiveAccount {
-  src: string;
+  src?: string;
   name: string;
   money: string;
   method?: string;

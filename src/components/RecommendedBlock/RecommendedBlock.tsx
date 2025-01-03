@@ -5,7 +5,7 @@ import { StyledBackgroundBox, StyledContainer } from './RecommendedBlock.styles'
 import { recommendedItems } from './recommendedData';
   
 const RecommendedBlock: React.FC = () => {
-  const t = useTranslations('home_page.recommended_block');
+  const t = useTranslations('recommended_block');
   return (
     <StyledContainer>
       <Typography variant="h6" fontWeight={700}>{t('recommended_by')}</Typography>

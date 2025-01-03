@@ -61,6 +61,27 @@ const data: LiveAccount[] = [
     method: 'PayPal',
     time: '55 seconds ago',
   },
+  {
+    // src: 'https://images.unsplash.com/photo-1502657877623-f66bf489d236',
+    name: 'Nikita',
+    money: '1,600$',
+    method: 'Visa',
+    time: '55 seconds ago',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1527549993586-dff825b37782',
+    name: 'Maks',
+    money: '1,600$',
+    method: 'PayPal',
+    time: '55 seconds ago',
+  },
+  {
+    //src: 'https://images.unsplash.com/photo-1532614338840-ab30cf10ed36',
+    name: 'Polina',
+    money: '1,600$',
+    method: 'PayPal',
+    time: '55 seconds ago',
+  },
 ];
 
 const StyledGrid2 = styled(Grid2)(() => ({
@@ -143,11 +164,11 @@ export default function UiPage() {
         padding="32px"
       >
         <Grid2 container spacing={2} rowSpacing={1} border="1px solid grey" borderRadius="15px" width="1100px" padding="10px">
-          <StyledGrid2 size={6}>
+          <StyledGrid2 size={6} height='250px'>
             <HypeLiveAccounts cards={data} />
           </StyledGrid2>
           <StyledGrid2 size={6}>
-            <LeftNavBar />
+            <HypeLiveAccounts cards={data} variant='row' />
           </StyledGrid2>
           <StyledGrid2 size={6}>
             <StyledTypography>Button</StyledTypography>
