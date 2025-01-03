@@ -9,10 +9,10 @@ const RecommendedBlock: React.FC = () => {
   return (
     <StyledContainer>
       <Typography variant="h6" fontWeight={700}>{t('recommended_by')}</Typography>
-      {recommendedItems.map(({ id, backgroundImage }) => (
+      {recommendedItems.map(({ id, logoSrc }) => (
         <StyledBackgroundBox
           key={id}
-          backgroundImage={backgroundImage}
+          logoSrc={logoSrc}
         />
       ))}
     </StyledContainer>
