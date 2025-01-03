@@ -107,6 +107,7 @@ export default function HomePage() {
         </HeaderTitle>
         <StatisticsBlock typographyWidth="300px" cards={ReasonsToMakeMoney} />
       </Box>
+      <RecommendedBlock />
     </Box>
   );
 }

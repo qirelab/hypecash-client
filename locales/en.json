@@ -95,6 +95,12 @@
     "most_offers": "Most offers are very simple and have already earned money for thousands of people. Most offers take around 5-10 minutes to complete.",
     "for_each_task": "For each task you complete, you’ll be rewarded with coins: 1000 coins = $1,00. Cashout the coins and get your hands on your free cash!"
   },
+  "faq": {
+    "how_to_make": "How to make money on HypeCash?",
+    "how_much_money": "How much money can you really earn on HepeCash?",
+    "how_long": "How long does it take to cash out your money?",
+    "hypecashcom_works": "HupeCash.com works together with companies that want to advertise their apps, surveys and products. A task could be: Download an app and reach level 5 within 2 days to earn 4000 coins. To get started choose an offer or survey. We can recommend the featured offers at the top of the Earn page. These tasks are very simple and many people have already successfully completed them in the past. After you have completed a task you will get coins. 1000 coins equal $1.00. You can cashout the coins for PayPal, VISA cards, Bitcoin, CS:GO Skins, Amazon gift cards and multiple other types of gift cards."
+  },
   "intro_block": {
     "see_our": "See our",
     "reviews_on": "reviews on"
@@ -156,10 +162,10 @@
         "addition": "Earn per 5-10 min survey",
         "range": "$1.00"
       }
-    },
-    "recommended_block": {
-      "recommended_by": "Recommended by"
     }
+  },
+  "recommended_block": {
+    "recommended_by": "Recommended by"
   },
   "hype_cash": "Hypecash"
 }

@@ -17,6 +17,9 @@ import MuiTooltip from './MuiTooltip';
 import MuiTable from './MuiTable';
 import MuiPaper from './MuiPaper';
 import MuiFormControlLabel from './MuiFormControlLabel';
+import MuiAccordion from './MuiAccordion';
+import MuiAccordionSummary from './MuiAccordionSummary';
+import MuiAccordionDetails from './MuiAccordionDetails';
 
 const components = {
   MuiButton,
@@ -36,8 +39,11 @@ const components = {
   MuiTooltip,
   MuiSwitch,
   MuiTable,
-  MuiPaper, 
+  MuiPaper,
   MuiFormControlLabel,
+  MuiAccordion,
+  MuiAccordionSummary,
+  MuiAccordionDetails,
 };
 
 export default components;

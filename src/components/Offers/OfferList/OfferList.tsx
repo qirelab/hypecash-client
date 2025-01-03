@@ -33,7 +33,7 @@ const OfferList: React.FC<OfferListProps> = ({ ListCard, columns = 14, ...props 
             <OfferCard
               id={id}
               name={name}
-              price={price}
+              price={price/1000}
               image={image}
               isAndroid={isAndroid}
               isIos={isIos}
