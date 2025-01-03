@@ -1,3 +1,4 @@
+import { Typography } from '@mui/material';
 import { Box, styled } from '@mui/system';
 
 export const StyledFilterSectionContainer = styled(Box)(() => ({
@@ -44,4 +45,11 @@ export const StyledFilterSearch = styled(Box)(() => ({
   '& .MuiInput-underline:hover:not(.Mui-disabled):before': {
     borderBottom: 'none',
   },
+}));
+
+export const StyledTypography = styled(Typography)(() => ({
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  whiteSpace: 'nowrap',
+  fontWeight: 700, 
 }));
