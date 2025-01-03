@@ -1,0 +1,17 @@
+[
+  {
+    "icon": "Alarm",
+    "title": "statistic.avarage.first.title",
+    "description": "statistic.avarage.first.description"
+  },
+  {
+    "icon": "Coin",
+    "title": "statistic.avarage.second.title",
+    "description": "statistic.avarage.second.description"
+  },
+  {
+    "icon": "Vault",
+    "title": "statistic.avarage.third.title",
+    "description": "statistic.avarage.third.description"
+  }
+]

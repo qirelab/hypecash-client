@@ -12,8 +12,8 @@ import {
 import linksData from './linksData.json';
 
 const Footer: React.FC<BoxProps> = ({ ...props }) => {
-  const tAppBar = useTranslations('AppBar');
-  const tAuth = useTranslations('AuthBlock');
+  const tAppBar = useTranslations('app_bar');
+  const tAuth = useTranslations('auth_block');
   const tFooter = useTranslations('footer');
 
   return (

@@ -24,8 +24,8 @@ interface Notification {
 }
 
 const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification, money, name, icon, ...props }) => {
-  const appBarT = useTranslations('AppBar');
-  const authT = useTranslations('AuthBlock');
+  const appBarT = useTranslations('app_bar');
+  const authT = useTranslations('auth_block');
   
   const {
     dispatch,
