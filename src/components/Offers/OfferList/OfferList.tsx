@@ -8,8 +8,8 @@ import OfferCard from '../OfferCard/OfferCard';
 import { OfferListProps, StyledOfferContainer } from './OfferList.styles';
 
 const OfferList: React.FC<OfferListProps> = ({ ListCard, columns = 14, ...props }) => {
-  const t = useTranslations('OfferList');
-
+  const t = useTranslations('offer_list');
+  
   return (
     <StyledOfferContainer
       {...props}

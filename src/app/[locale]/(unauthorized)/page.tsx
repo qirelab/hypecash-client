@@ -5,9 +5,10 @@ import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
 import AuthBlock from '@/components/Auth/AuthBlock';
 import IntroBlock from '@/components/HomePage/IntroBlock/IntroBlock';
 import { StyledSubTitle } from '@/components/HeaderTitle/HeaderTitle.styles';
+import RecommendedBlock from '@/components/RecommendedBlock/RecommendedBlock';
 
 export default function HomePage() {
-  const t = useTranslations('HomePage');
+  const t = useTranslations('home_page');
   const offersCount = 190;
   const offerEarning = 15;
   return (
@@ -42,6 +43,7 @@ export default function HomePage() {
         <AuthBlock />
         <IntroBlock />
       </Box>
+      <RecommendedBlock />
     </Box>
   );
 }

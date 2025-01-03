@@ -12,7 +12,7 @@ interface FilterSectionProps {
 }
 
 const FilterSection: React.FC<FilterSectionProps> = ({ updateFilters }) => {
-  const t = useTranslations('filteroffer');
+  const t = useTranslations('filter_offer');
   const [platformSelection, setPlatformSelection] = useState({
     android: false,
     ios: false,
