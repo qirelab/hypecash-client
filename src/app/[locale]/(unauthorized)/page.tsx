@@ -5,8 +5,11 @@ import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
 import AuthBlock from '@/components/Auth/AuthBlock';
 import IntroBlock from '@/components/HomePage/IntroBlock/IntroBlock';
 import { StyledSubTitle } from '@/components/HeaderTitle/HeaderTitle.styles';
-import { faqData } from '@/components/FAQSection/FAQMass';
-import FAQSection from '@/components/FAQSection/FAQSection';
+import StartEarningBlock from '@/components/StartEarningBlock/StartEarningBlock';
+import { startEarningData } from '@/components/StartEarningBlock/StartEarningMass';
+import HypeButton from '@/components/Common/HypeButton/HypeButton';
+import { RocketLaunch } from '@/icons';
+import { StyledRaitingContainer } from '@/components/HomePage/IntroBlock/IntroBlock.styles';
 import StatisticsBlock from '@/components/StatisticsBlock/StatisticsBlock';
 import AvaregeStatisticCards from '@/store/static/AvaregeStatisticCards.json';
 import WaysToEarn from '@/store/static/WaysToEarn.json';
@@ -14,12 +17,15 @@ import ReasonsToMakeMoney from '@/store/static/ReasonsToMakeMoney.json';
 import RecommendedBlock from '@/components/RecommendedBlock/RecommendedBlock';
 
 export default function HomePage() {
+  const t = useTranslations();
   const tPaid = useTranslations('get_paid_for_testing_apps_block');
   const tWaysToEarn = useTranslations('ways_to_earn');
   const tSiteToMakeMoney = useTranslations('site_to_make_money');
+  const tWantToEarn = useTranslations('want_to_earn_free_cash');
+  const tInroBlock = useTranslations('intro_block');
   const offersCount = 190;
   const offerEarning = 15;
-
+  const reviewsCount = 82235;
   return (
     <Box display="flex" gap="80px" flexDirection="column" marginRight="40px" marginBottom="80px">
       <Box>
@@ -54,6 +60,33 @@ export default function HomePage() {
       </Box>
       <Box display="flex" flexDirection="row" justifyContent="center" gap="88px">
         <StatisticsBlock cards={AvaregeStatisticCards} />
+      </Box>
+      <Box display="flex" flexDirection="column" gap="40px" alignItems="center">
+        <HeaderTitle variant="h2">
+          {tWantToEarn('want_to_earn')}<br />
+          <span>
+            {tWantToEarn('here_how')}
+          </span>
+        </HeaderTitle>
+        <StartEarningBlock cards={startEarningData} />
+        <HypeButton
+          variant="contained"
+          color="success"
+          height="70px"
+          width="600px"
+          texttransform="uppercase"
+          startIcon={<RocketLaunch size="20px" />}>
+          {t('start_earning')}
+        </HypeButton>
+        <Box>
+          <Typography variant="subtitle1" color="primary.light" fontWeight={700} textAlign="center">
+            {tInroBlock('see_our')} {reviewsCount.toLocaleString('en-US')} {tInroBlock('reviews_on')}
+          </Typography>
+          <StyledRaitingContainer />
+        </Box>
+      </Box>
+      <Box display="flex" flexDirection="row" justifyContent="center" gap="88px">
+        <RecommendedBlock />
       </Box>
       <Box display="flex" flexDirection="column" justifyContent="center" gap="38px">
         <HeaderTitle variant="h1">
