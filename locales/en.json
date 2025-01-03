@@ -83,7 +83,13 @@
       "available_offers_now": "available offers now"
     }
   },
-  "IntroBlock": {
+  "faq": {
+    "how_to_make": "How to make money on HypeCash?",
+    "how_much_money": "How much money can you really earn on HepeCash?",
+    "how_long": "How long does it take to cash out your money?",
+    "hypecashcom_works": "HupeCash.com works together with companies that want to advertise their apps, surveys and products. A task could be: Download an app and reach level 5 within 2 days to earn 4000 coins. To get started choose an offer or survey. We can recommend the featured offers at the top of the Earn page. These tasks are very simple and many people have already successfully completed them in the past. After you have completed a task you will get coins. 1000 coins equal $1.00. You can cashout the coins for PayPal, VISA cards, Bitcoin, CS:GO Skins, Amazon gift cards and multiple other types of gift cards."
+  },
+  "intro_block": {
     "see_our": "See our",
     "reviews_on": "reviews on"
   },

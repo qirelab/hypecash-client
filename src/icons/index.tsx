@@ -62,6 +62,7 @@ export { default as Search } from './Search';
 export { default as MoneyFlat } from './MoneyFlat';
 export { default as BellSimpleUnread } from './BellSimpleUnread';
 export { default as SmileySad } from './SmileySad';
+export { default as Plus } from './Plus';
 export { default as German } from './lang/German';
 export { default as French } from './lang/French';
 export { default as Spanish } from './lang/Spanish';

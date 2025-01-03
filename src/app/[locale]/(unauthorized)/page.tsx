@@ -5,6 +5,8 @@ import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
 import AuthBlock from '@/components/Auth/AuthBlock';
 import IntroBlock from '@/components/HomePage/IntroBlock/IntroBlock';
 import { StyledSubTitle } from '@/components/HeaderTitle/HeaderTitle.styles';
+import { faqData } from '@/components/FAQSection/FAQMass';
+import FAQSection from '@/components/FAQSection/FAQSection';
 import StatisticsBlock from '@/components/StatisticsBlock/StatisticsBlock';
 import AvaregeStatisticCards from '@/store/static/AvaregeStatisticCards.json';
 import WaysToEarn from '@/store/static/WaysToEarn.json';
