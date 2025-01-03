@@ -149,10 +149,10 @@
         "addition": "Earn per 5-10 min survey",
         "range": "$1.00"
       }
-    },
-    "recommended_block": {
-      "recommended_by": "Recommended by"
     }
+  },
+  "recommended_block": {
+    "recommended_by": "Recommended by"
   },
   "hype_cash": "Hypecash"
 }

@@ -74,10 +74,7 @@ export default function HomePage() {
         </HeaderTitle>
         <StatisticsBlock typographyWidth="300px" cards={ReasonsToMakeMoney} />
       </Box>
-      <Box display="flex" flexDirection="row" justifyContent="center" gap="88px">
-        <RecommendedBlock />
-      </Box>
-      <FAQSection data={faqData} />
+      <RecommendedBlock />
     </Box>
   );
 }
