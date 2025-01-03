@@ -15,6 +15,8 @@ import AvaregeStatisticCards from '@/store/static/AvaregeStatisticCards.json';
 import WaysToEarn from '@/store/static/WaysToEarn.json';
 import ReasonsToMakeMoney from '@/store/static/ReasonsToMakeMoney.json';
 import RecommendedBlock from '@/components/RecommendedBlock/RecommendedBlock';
+import FAQSection from '@/components/FAQSection/FAQSection';
+import { faqData } from '@/components/FAQSection/FAQMass';
 
 export default function HomePage() {
   const t = useTranslations();
@@ -85,9 +87,6 @@ export default function HomePage() {
           <StyledRaitingContainer />
         </Box>
       </Box>
-      <Box display="flex" flexDirection="row" justifyContent="center" gap="88px">
-        <RecommendedBlock />
-      </Box>
       <Box display="flex" flexDirection="column" justifyContent="center" gap="38px">
         <HeaderTitle variant="h1">
           {tWaysToEarn('best')}
@@ -108,6 +107,9 @@ export default function HomePage() {
         <StatisticsBlock typographyWidth="300px" cards={ReasonsToMakeMoney} />
       </Box>
       <RecommendedBlock />
+      <Box display="flex" flexDirection="column" justifyContent="center" gap="38px">
+        <FAQSection data={faqData}/>
+      </Box>
     </Box>
   );
 }
