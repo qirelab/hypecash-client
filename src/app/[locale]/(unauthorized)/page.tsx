@@ -5,28 +5,35 @@ import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
 import AuthBlock from '@/components/Auth/AuthBlock';
 import IntroBlock from '@/components/HomePage/IntroBlock/IntroBlock';
 import { StyledSubTitle } from '@/components/HeaderTitle/HeaderTitle.styles';
+import StatisticsBlock from '@/components/StatisticsBlock/StatisticsBlock';
+import AvaregeStatisticCards from '@/store/static/AvaregeStatisticCards.json';
+import WaysToEarn from '@/store/static/WaysToEarn.json';
+import ReasonsToMakeMoney from '@/store/static/ReasonsToMakeMoney.json';
 import RecommendedBlock from '@/components/RecommendedBlock/RecommendedBlock';
 
 export default function HomePage() {
-  const t = useTranslations('home_page');
+  const tPaid = useTranslations('get_paid_for_testing_apps_block');
+  const tWaysToEarn = useTranslations('ways_to_earn');
+  const tSiteToMakeMoney = useTranslations('site_to_make_money');
   const offersCount = 190;
   const offerEarning = 15;
+
   return (
     <Box display="flex" gap="80px" flexDirection="column" marginRight="40px" marginBottom="80px">
       <Box>
         <HeaderTitle variant="h1">
           <span>
-            {t('title.get_paid')}
+            {tPaid('title.get_paid')}
           </span>{' '}
-          {t('title.for_testing')}
+          {tPaid('title.for_testing')}
         </HeaderTitle>
         <Box display="flex" gap="20px" justifyContent="center" alignItems="center" marginTop="20px">
           <StyledSubTitle>
-            {t('title.earn_up_to')}{' '}
+            {tPaid('title.earn_up_to')}{' '}
             <Typography component="span" variant="inherit" color="white">
               ${offerEarning.toFixed(2)}
             </Typography>{' '}
-            {t('title.per_offer')}
+            {tPaid('title.per_offer')}
           </StyledSubTitle>
           <Box display="flex" flexDirection="row" alignItems="center" gap="8px" >
             <Box borderRadius="50%" width="6px" height="6px" sx={{ backgroundColor: 'success.main' }} />
@@ -34,7 +41,7 @@ export default function HomePage() {
               <Typography component="span" variant="inherit" color="white">
                 {offersCount}
               </Typography>{' '}
-              {t('title.available_offers_now')}
+              {tPaid('title.available_offers_now')}
             </StyledSubTitle>
           </Box>
         </Box>
@@ -43,7 +50,31 @@ export default function HomePage() {
         <AuthBlock />
         <IntroBlock />
       </Box>
-      <RecommendedBlock />
+      <Box display="flex" flexDirection="row" justifyContent="center" gap="88px">
+        <StatisticsBlock cards={AvaregeStatisticCards} />
+      </Box>
+      <Box display="flex" flexDirection="column" justifyContent="center" gap="38px">
+        <HeaderTitle variant="h1">
+          {tWaysToEarn('best')}
+          <span>{' '}
+            {tWaysToEarn('ways_to_earn')}
+          </span>
+        </HeaderTitle>
+        <StatisticsBlock typographyWidth="300px" cards={WaysToEarn} />
+      </Box>
+      <Box display="flex" flexDirection="column" justifyContent="center" gap="38px">
+        <HeaderTitle variant="h1">
+          {tSiteToMakeMoney('we_are_the_1_site_to_make_money')}
+          <span>
+            <br />
+            {tSiteToMakeMoney('here_is_why')}
+          </span>
+        </HeaderTitle>
+        <StatisticsBlock typographyWidth="300px" cards={ReasonsToMakeMoney} />
+      </Box>
+      <Box display="flex" flexDirection="row" justifyContent="center" gap="88px">
+        <RecommendedBlock />
+      </Box>
     </Box>
   );
 }

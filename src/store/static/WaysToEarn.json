@@ -1,0 +1,20 @@
+[
+  {
+    "title": "statistic.ways_to_earn.first.title",
+    "description": "statistic.ways_to_earn.first.description",
+    "addition": "statistic.ways_to_earn.first.addition",
+    "range": "statistic.ways_to_earn.first.range"
+  },
+  {
+    "title": "statistic.ways_to_earn.second.title",
+    "description": "statistic.ways_to_earn.second.description",
+    "addition": "statistic.ways_to_earn.second.addition",
+    "range": "statistic.ways_to_earn.second.range"
+  },
+  {
+    "title": "statistic.ways_to_earn.third.title",
+    "description": "statistic.ways_to_earn.third.description",
+    "addition": "statistic.ways_to_earn.third.addition",
+    "range": "statistic.ways_to_earn.third.range"
+  }
+]

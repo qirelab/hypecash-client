@@ -6,7 +6,7 @@ import { StyledRaitingContainer } from './IntroBlock.styles';
 import { offerCards } from './HeaderCards';
 
 const IntroBlock: React.FC = () => {
-  const t = useTranslations('home_page.intro_block');
+  const t = useTranslations('IntroBlock');
   const reviewsCount = 82235;
   return (
     <Box display="flex" gap="40px" flexDirection="column">
