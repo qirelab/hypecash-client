@@ -11,9 +11,19 @@ import { startEarningData } from '@/components/StartEarningBlock/StartEarningMas
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { RocketLaunch } from '@/icons';
 import { StyledRaitingContainer } from '@/components/HomePage/IntroBlock/IntroBlock.styles';
+import StatisticsBlock from '@/components/StatisticsBlock/StatisticsBlock';
+import AvaregeStatisticCards from '@/store/static/AvaregeStatisticCards.json';
+import WaysToEarn from '@/store/static/WaysToEarn.json';
+import ReasonsToMakeMoney from '@/store/static/ReasonsToMakeMoney.json';
+import RecommendedBlock from '@/components/RecommendedBlock/RecommendedBlock';
 
 export default function HomePage() {
-  const t = useTranslations('HomePage');
+  const t = useTranslations();
+  const tPaid = useTranslations('get_paid_for_testing_apps_block');
+  const tWaysToEarn = useTranslations('ways_to_earn');
+  const tSiteToMakeMoney = useTranslations('site_to_make_money');
+  const tWantToEarn = useTranslations('want_to_earn_free_cash');
+  const tInroBlock = useTranslations('intro_block');
   const offersCount = 190;
   const offerEarning = 15;
   const reviewsCount = 82235;
@@ -22,17 +32,17 @@ export default function HomePage() {
       <Box>
         <HeaderTitle variant="h1">
           <span>
-            {t('title.get_paid')}
+            {tPaid('title.get_paid')}
           </span>{' '}
-          {t('title.for_testing')}
+          {tPaid('title.for_testing')}
         </HeaderTitle>
         <Box display="flex" gap="20px" justifyContent="center" alignItems="center" marginTop="20px">
           <StyledSubTitle>
-            {t('title.earn_up_to')}{' '}
+            {tPaid('title.earn_up_to')}{' '}
             <Typography component="span" variant="inherit" color="white">
               ${offerEarning.toFixed(2)}
             </Typography>{' '}
-            {t('title.per_offer')}
+            {tPaid('title.per_offer')}
           </StyledSubTitle>
           <Box display="flex" flexDirection="row" alignItems="center" gap="8px" >
             <Box borderRadius="50%" width="6px" height="6px" sx={{ backgroundColor: 'success.main' }} />
@@ -40,7 +50,7 @@ export default function HomePage() {
               <Typography component="span" variant="inherit" color="white">
                 {offersCount}
               </Typography>{' '}
-              {t('title.available_offers_now')}
+              {tPaid('title.available_offers_now')}
             </StyledSubTitle>
           </Box>
         </Box>
@@ -49,11 +59,14 @@ export default function HomePage() {
         <AuthBlock />
         <IntroBlock />
       </Box>
+      <Box display="flex" flexDirection="row" justifyContent="center" gap="88px">
+        <StatisticsBlock cards={AvaregeStatisticCards} />
+      </Box>
       <Box display='flex' flexDirection='column' gap='40px' alignItems='center'>
         <HeaderTitle variant="h2">
-          {t('want_to_earn')}<br />
+          {tWantToEarn('want_to_earn')}<br />
           <span>
-            {t('here_how')}
+            {tWantToEarn('here_how')}
           </span>
         </HeaderTitle>
         <StartEarningBlock cards={startEarningData} />
@@ -68,10 +81,32 @@ export default function HomePage() {
         </HypeButton>
         <Box>
           <Typography variant="subtitle1" color="primary.light" fontWeight={700} textAlign='center'>
-            {t('see_our')} {reviewsCount.toLocaleString('en-US')} {t('reviews_on')}
+            {tInroBlock('see_our')} {reviewsCount.toLocaleString('en-US')} {tInroBlock('reviews_on')}
           </Typography>
           <StyledRaitingContainer />
         </Box>
+      </Box>
+      <Box display="flex" flexDirection="row" justifyContent="center" gap="88px">
+        <RecommendedBlock />
+      </Box>
+      <Box display="flex" flexDirection="column" justifyContent="center" gap="38px">
+        <HeaderTitle variant="h1">
+          {tWaysToEarn('best')}
+          <span>{' '}
+            {tWaysToEarn('ways_to_earn')}
+          </span>
+        </HeaderTitle>
+        <StatisticsBlock typographyWidth="300px" cards={WaysToEarn} />
+      </Box>
+      <Box display="flex" flexDirection="column" justifyContent="center" gap="38px">
+        <HeaderTitle variant="h1">
+          {tSiteToMakeMoney('we_are_the_1_site_to_make_money')}
+          <span>
+            <br />
+            {tSiteToMakeMoney('here_is_why')}
+          </span>
+        </HeaderTitle>
+        <StatisticsBlock typographyWidth="300px" cards={ReasonsToMakeMoney} />
       </Box>
     </Box>
   );

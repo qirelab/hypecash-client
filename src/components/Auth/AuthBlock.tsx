@@ -17,7 +17,7 @@ import {
 import { useAuthLogic } from './useAuthLogic';
 
 const AuthBlock: React.FC = () => {
-  const t = useTranslations('AuthBlock');
+  const t = useTranslations('auth_block');
   const {
     errorEmail,
     errorPassword,

@@ -1,5 +1,5 @@
 {
-  "AuthBlock": {
+  "auth_block": {
     "sign_up": "sign up",
     "sign_in": "sign in",
     "for_free": "for free",
@@ -42,7 +42,7 @@
       "survey_partners_connect": "Survey partners connect you to hundreds of surveys that pay you per complete"
     }
   },
-  "filteroffer": {
+  "filter_offer": {
     "all_offers": "All offers",
     "on": "on",
     "sort_by": "Sort by",
@@ -51,13 +51,13 @@
     "lowest_reward": "Lowest Reward",
     "most_popular": "Most Popular"
   },
-  "AppBar": {
+  "app_bar": {
     "brand": {
       "hype": "Hype",
       "cash": "Cash"
     }
   },
-  "OfferList": {
+  "offer_list": {
     "no_offers_found": "No offers found"
   },
   "footer": {
@@ -74,26 +74,92 @@
       "business_inquiries": "Business Inquiries"
     }
   },
-  "HomePage": {
+  "get_paid_for_testing_apps_block": {
     "title": {
       "get_paid": "Get paid",
       "for_testing": "for testing apps, games & surveys",
       "earn_up_to": "Earn up to",
       "per_offer": "per offer",
       "available_offers_now": "available offers now"
-    },
-    "see_our": "See our",
-    "reviews_on": "reviews on",
-    "want_to_earn": "Want to earn free cash within minutes?",
-    "here_how": "Here’s how",
-    "start_earning": "start earning now",
-    "start_earning_block": {
-      "choose_an_offer": "Choose an offer",
-      "complete_the_offer": "Complete the offer",
-      "get_paid": "Get paid",
-      "take_your_pick": "Take your pick from the tasks on the earn page. We list the best offers from companies who want to advertise their apps, surveys, and products.",
-      "most_offers": "Most offers are very simple and have already earned money for thousands of people. Most offers take around 5-10 minutes to complete.",
-      "for_each_task": "For each task you complete, you’ll be rewarded with coins: 1000 coins = $1,00. Cashout the coins and get your hands on your free cash!"
     }
-  }
+  },
+  "want_to_earn_free_cash": {
+    "want_to_earn": "Want to earn free cash within minutes?",
+    "here_how": "Here’s how"
+  },
+  "start_earning_block": {
+    "choose_an_offer": "Choose an offer",
+    "complete_the_offer": "Complete the offer",
+    "get_paid": "Get paid",
+    "take_your_pick": "Take your pick from the tasks on the earn page. We list the best offers from companies who want to advertise their apps, surveys, and products.",
+    "most_offers": "Most offers are very simple and have already earned money for thousands of people. Most offers take around 5-10 minutes to complete.",
+    "for_each_task": "For each task you complete, you’ll be rewarded with coins: 1000 coins = $1,00. Cashout the coins and get your hands on your free cash!"
+  },
+  "intro_block": {
+    "see_our": "See our",
+    "reviews_on": "reviews on"
+  },
+  "ways_to_earn": {
+    "best": "best",
+    "ways_to_earn": "ways to earn"
+  },
+  "site_to_make_money": {
+    "we_are_the_1_site_to_make_money": "We’re the #1 site to make money",
+    "here_is_why": "Here’s why"
+  },
+  "start_earning": "start earning now",
+  "statistic": {
+    "avarage": {
+      "first": {
+        "title": "0h 17m 16s",
+        "description": "Average time until user makesfirst cashout"
+      },
+      "second": {
+        "title": "$25.00",
+        "description": "Average money earned by users yesterday"
+      },
+      "third": {
+        "title": "$20,768,351.92",
+        "description": "Total USD earned on HypeCash"
+      }
+    },
+    "reasons_to_make_money": {
+      "first": {
+        "title": "Highest payouts",
+        "description": "Earn way more than on other sites. It’s our goal to help you make as much money as possible."
+      },
+      "second": {
+        "title": "Instant cashout",
+        "description": "Need your earnings now? No problem. You can withdraw them almost instantly starting at $2.00."
+      },
+      "third": {
+        "title": "Daily bonuses",
+        "description": "Climb the daily bonus ladder, reach the leaderboard, or start a streak to earn extra rewards, for free."
+      }
+    },
+    "ways_to_earn": {
+      "first": {
+        "title": "Play games",
+        "description": "In order to attract more players, gaming companies want to pay you to play their games. Let’s play!",
+        "addition": "Earn per app",
+        "range": "$0.50 - $120"
+      },
+      "second": {
+        "title": "Complete offers",
+        "description": "Get to know new companies by trying their apps while you earn money. It’s time to get paid for using apps!",
+        "addition": "Earn per app",
+        "range": "$1.00 - $75"
+      },
+      "third": {
+        "title": "Join surveys",
+        "description": "Companies need your opinion to create better products and services. That’s why they pay for your feedback.",
+        "addition": "Earn per 5-10 min survey",
+        "range": "$1.00"
+      }
+    },
+    "recommended_block": {
+      "recommended_by": "Recommended by"
+    }
+  },
+  "hype_cash": "Hypecash"
 }

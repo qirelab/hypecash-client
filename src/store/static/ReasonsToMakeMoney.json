@@ -1,0 +1,17 @@
+[
+  {
+    "icon": "HandCoins",
+    "title": "statistic.reasons_to_make_money.first.title",
+    "description": "statistic.reasons_to_make_money.first.description"
+  },
+  {
+    "icon": "Money",
+    "title": "statistic.reasons_to_make_money.second.title",
+    "description": "statistic.reasons_to_make_money.second.description"
+  },
+  {
+    "icon": "Gift",
+    "title": "statistic.reasons_to_make_money.third.title",
+    "description": "statistic.reasons_to_make_money.third.description"
+  }
+]

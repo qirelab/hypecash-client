@@ -16,7 +16,7 @@ interface PasswordValidation {
 }
 
 export function useAuthLogic() {
-  const t = useTranslations('AuthBlock');
+  const t = useTranslations('auth_block');
   const authStore = useAuthStore();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

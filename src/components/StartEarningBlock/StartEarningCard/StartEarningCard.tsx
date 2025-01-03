@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 const StartEarningCard: React.FC<StartEarningCardProps> = ({
   id, title, description, imageSrc,
 }) => {
-  const t = useTranslations('HomePage.start_earning_block');
+  const t = useTranslations();
   return (
     <StyledCardContainer>
       <StyledCardMedia imageSrc={imageSrc} />

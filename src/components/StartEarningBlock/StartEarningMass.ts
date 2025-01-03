@@ -3,20 +3,20 @@ import { StartEarningCardProps } from "./StartEarningCard/StartEarningCard.style
 export const startEarningData: StartEarningCardProps[] = [
   {
     id: '1',
-    title: 'choose_an_offer',
-    description: 'take_your_pick',
+    title: 'start_earning_block.choose_an_offer',
+    description: 'start_earning_block.take_your_pick',
     imageSrc: '/images/start_earning1.png',
   },
   {
     id: '2',
-    title: 'complete_the_offer',
-    description: 'most_offers',
+    title: 'start_earning_block.complete_the_offer',
+    description: 'start_earning_block.most_offers',
     imageSrc: '/images/start_earning2.png',
   },
   {
     id: '3',
-    title: 'get_paid',
-    description: 'for_each_task',
+    title: 'start_earning_block.get_paid',
+    description: 'start_earning_block.for_each_task',
     imageSrc: '/images/start_earning3.png',
   },
 ];
