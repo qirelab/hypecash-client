@@ -1,4 +1,4 @@
-import { StartEarningCardProps } from "./StartEarningCard/StartEarningCard.styles";
+import { StartEarningCardProps } from './StartEarningCard/StartEarningCard.styles';
 
 export const startEarningData: StartEarningCardProps[] = [
   {

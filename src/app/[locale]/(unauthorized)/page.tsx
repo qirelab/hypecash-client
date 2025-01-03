@@ -5,7 +5,6 @@ import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
 import AuthBlock from '@/components/Auth/AuthBlock';
 import IntroBlock from '@/components/HomePage/IntroBlock/IntroBlock';
 import { StyledSubTitle } from '@/components/HeaderTitle/HeaderTitle.styles';
-import StartEarningCard, { } from '@/components/StartEarningBlock/StartEarningCard/StartEarningCard'
 import StartEarningBlock from '@/components/StartEarningBlock/StartEarningBlock';
 import { startEarningData } from '@/components/StartEarningBlock/StartEarningMass';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
@@ -62,7 +61,7 @@ export default function HomePage() {
       <Box display="flex" flexDirection="row" justifyContent="center" gap="88px">
         <StatisticsBlock cards={AvaregeStatisticCards} />
       </Box>
-      <Box display='flex' flexDirection='column' gap='40px' alignItems='center'>
+      <Box display="flex" flexDirection="column" gap="40px" alignItems="center">
         <HeaderTitle variant="h2">
           {tWantToEarn('want_to_earn')}<br />
           <span>
@@ -71,16 +70,16 @@ export default function HomePage() {
         </HeaderTitle>
         <StartEarningBlock cards={startEarningData} />
         <HypeButton
-          variant='contained'
-          color='success'
-          height='70px'
-          width='600px'
-          texttransform='uppercase'
-          startIcon={<RocketLaunch size='20px' />}>
+          variant="contained"
+          color="success"
+          height="70px"
+          width="600px"
+          texttransform="uppercase"
+          startIcon={<RocketLaunch size="20px" />}>
           {t('start_earning')}
         </HypeButton>
         <Box>
-          <Typography variant="subtitle1" color="primary.light" fontWeight={700} textAlign='center'>
+          <Typography variant="subtitle1" color="primary.light" fontWeight={700} textAlign="center">
             {tInroBlock('see_our')} {reviewsCount.toLocaleString('en-US')} {tInroBlock('reviews_on')}
           </Typography>
           <StyledRaitingContainer />
