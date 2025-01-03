@@ -1,4 +1,5 @@
 import { accordionSummaryClasses } from '@mui/material';
+import { CSSObject } from '@emotion/react';
 
 const MuiAccordionSummary = {
   styleOverrides: {
@@ -23,7 +24,7 @@ const MuiAccordionSummary = {
           fonstSize: '20px',
         },
       },
-    },
+    } as CSSObject,
   },
 };
 
