@@ -132,18 +132,14 @@ const icons = {
   BellSimpleUnread,
   SmileySad,
 };
-
 interface IconProps extends CustomSVGProps {
   name: string;
 }
-
 const Icon: React.FC<IconProps> = ({ name, ...props }) => {
   if (!(name in icons)) {
     return null;
   }
-
   const Component = icons[name as keyof typeof icons];
   return <Component {...props} />;
 };
-
 export default Icon;
