@@ -3,7 +3,7 @@ import { OfferCardProps } from '@/components/Offers/OfferCard/OfferCard.styles';
 
 export const StyledRaitingContainer = styled(Box)(() => ({
   backgroundImage: 'url(/images/raiting.png)',
-  width: '365px',
+  width: '290px',
   height: '50px',
 }));
 

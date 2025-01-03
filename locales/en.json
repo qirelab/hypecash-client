@@ -82,9 +82,18 @@
       "per_offer": "per offer",
       "available_offers_now": "available offers now"
     },
-    "IntroBlock": {
-      "see_our": "See our",
-      "reviews_on": "reviews on"
+    "see_our": "See our",
+    "reviews_on": "reviews on",
+    "want_to_earn": "Want to earn free cash within minutes?",
+    "here_how": "Here’s how",
+    "start_earning": "start earning now",
+    "start_earning_block": {
+      "choose_an_offer": "Choose an offer",
+      "complete_the_offer": "Complete the offer",
+      "get_paid": "Get paid",
+      "take_your_pick": "Take your pick from the tasks on the earn page. We list the best offers from companies who want to advertise their apps, surveys, and products.",
+      "most_offers": "Most offers are very simple and have already earned money for thousands of people. Most offers take around 5-10 minutes to complete.",
+      "for_each_task": "For each task you complete, you’ll be rewarded with coins: 1000 coins = $1,00. Cashout the coins and get your hands on your free cash!"
     }
   }
 }
