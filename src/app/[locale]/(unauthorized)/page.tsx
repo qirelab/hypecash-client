@@ -5,12 +5,11 @@ import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
 import AuthBlock from '@/components/Auth/AuthBlock';
 import IntroBlock from '@/components/HomePage/IntroBlock/IntroBlock';
 import { StyledSubTitle } from '@/components/HeaderTitle/HeaderTitle.styles';
+import { faqData } from '@/components/FAQSection/FAQMass';
 import FAQSection from '@/components/FAQSection/FAQSection';
-import { FAQItem } from '@/components/FAQSection/FAQSection.styles';
 
 export default function HomePage() {
   const t = useTranslations('HomePage');
-  const faqData: FAQItem[] = t.raw('faq');
   const offersCount = 190;
   const offerEarning = 15;
   return (
