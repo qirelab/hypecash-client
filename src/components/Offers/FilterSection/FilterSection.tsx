@@ -5,7 +5,7 @@ import HypeSelect from '@/components/Common/HypeSelect/HypeSelect';
 import HypeCheckbox from '@/components/Common/HypeCheckbox/HypeCheckbox';
 import { AndroidLogo, AppleLogo, ArrowDown, ArrowUp, Desktop, Search, Star } from '@/icons';
 import { FiltersOffers } from '@/app/[locale]/(authorized)/dashboard/offers/page';
-import { StyledFilterSearch, StyledFilterSectionContainer } from './FilterSection.styles';
+import { StyledFilterSearch, StyledFilterSectionContainer, StyledTypography } from './FilterSection.styles';
 
 interface FilterSectionProps {
   updateFilters: (filters: Omit<FiltersOffers, 'limit'>) => void;
@@ -112,9 +112,9 @@ const FilterSection: React.FC<FilterSectionProps> = ({ updateFilters }) => {
           value={sortOption}
           onChange={(e) => handleSortChange(e.target.value as string)}
         >
-          <MenuItem value="highest"><ArrowUp />{t('highest_reward')}</MenuItem>
-          <MenuItem value="lowest"><ArrowDown />{t('lowest_reward')}</MenuItem>
-          <MenuItem value="popular"><Star />{t('most_popular')}</MenuItem>
+          <MenuItem value="highest"><ArrowUp /><StyledTypography>{t('highest_reward')}</StyledTypography></MenuItem>
+          <MenuItem value="lowest"><ArrowDown /><StyledTypography>{t('lowest_reward')}</StyledTypography></MenuItem>
+          <MenuItem value="popular"><Star /><StyledTypography>{t('most_popular')}</StyledTypography></MenuItem>
         </HypeSelect>
       </Box>
     </StyledFilterSectionContainer>
