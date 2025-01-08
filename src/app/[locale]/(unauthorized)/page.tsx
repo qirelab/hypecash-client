@@ -6,17 +6,17 @@ import AuthBlock from '@/components/Auth/AuthBlock';
 import IntroBlock from '@/components/HomePage/IntroBlock/IntroBlock';
 import { StyledSubTitle } from '@/components/HeaderTitle/HeaderTitle.styles';
 import StartEarningBlock from '@/components/StartEarningBlock/StartEarningBlock';
-import { startEarningData } from '@/components/StartEarningBlock/StartEarningMass';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { RocketLaunch } from '@/icons';
 import { StyledRaitingContainer } from '@/components/HomePage/IntroBlock/IntroBlock.styles';
 import StatisticsBlock from '@/components/StatisticsBlock/StatisticsBlock';
 import AvaregeStatisticCards from '@/store/static/AvaregeStatisticCards.json';
 import WaysToEarn from '@/store/static/WaysToEarn.json';
+import StartEarning from '@/store/static/StartEarning.json';
 import ReasonsToMakeMoney from '@/store/static/ReasonsToMakeMoney.json';
+import FAQ from '@/store/static/FAQ.json';
 import RecommendedBlock from '@/components/RecommendedBlock/RecommendedBlock';
 import FAQSection from '@/components/FAQSection/FAQSection';
-import { faqData } from '@/components/FAQSection/FAQMass';
 
 export default function HomePage() {
   const t = useTranslations();
@@ -70,14 +70,15 @@ export default function HomePage() {
             {tWantToEarn('here_how')}
           </span>
         </HeaderTitle>
-        <StartEarningBlock cards={startEarningData} />
+        <StartEarningBlock cards={StartEarning} />
         <HypeButton
           variant="contained"
           color="success"
           height="70px"
           width="600px"
           texttransform="uppercase"
-          startIcon={<RocketLaunch size="20px" />}>
+          startIcon={<RocketLaunch size="20px" />}
+        >
           {t('start_earning')}
         </HypeButton>
         <Box>
@@ -108,7 +109,7 @@ export default function HomePage() {
       </Box>
       <RecommendedBlock />
       <Box display="flex" flexDirection="column" justifyContent="center" gap="38px">
-        <FAQSection data={faqData}/>
+        <FAQSection data={FAQ} />
       </Box>
     </Box>
   );

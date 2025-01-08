@@ -114,10 +114,10 @@ const FilterSection: React.FC<FilterSectionProps> = ({ updateFilters }) => {
         >
           <MenuItem value="highest"><ArrowUp /><StyledTypography>{t('highest_reward')}</StyledTypography></MenuItem>
           <MenuItem value="lowest"><ArrowDown /><StyledTypography>{t('lowest_reward')}</StyledTypography></MenuItem>
-        <MenuItem value="popular"><Star /><StyledTypography>{t('most_popular')}</StyledTypography></MenuItem>
-    </HypeSelect>
-      </Box >
-    </StyledFilterSectionContainer >
+          <MenuItem value="popular"><Star /><StyledTypography>{t('most_popular')}</StyledTypography></MenuItem>
+        </HypeSelect>
+      </Box>
+    </StyledFilterSectionContainer>
   );
 };
 
