@@ -27,7 +27,7 @@ const SvgPayPal = ({ fill = '#070C16', size = 32, width, height, ...props }: Cus
       </mask>
       <g mask="url(#PayPal_svg__c)">
         <path fill={fill}
-        d="M-7 0h54v40H-7z" />
+          d="M-7 0h54v40H-7z" />
       </g>
     </g>
     <defs>

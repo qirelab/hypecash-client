@@ -10,11 +10,11 @@ export const StyledListItem = styled(ListItem)(() => ({
   alignItems: 'center',
   padding: 0,
   '& .MuiListItemIcon-root': {
-      minWidth: 'auto',
-      marginRight: '9px',
+    minWidth: 'auto',
+    marginRight: '9px',
   },
   '& .MuiTypography-root': {
-      fontSize: '14px',
-      fontWeight: 500,
+    fontSize: '14px',
+    fontWeight: 500,
   },
 }));

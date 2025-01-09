@@ -7,17 +7,17 @@ const initialState = {
 };
 
 const NotificationSlice = createSlice(
-    {
-        name: 'Notification',
-        initialState,
-        reducers:{
-            setNotificationState(state,action){
-              if (action.payload)
-                state.notifications = action.payload;
-            },
-        },
-    }
+  {
+    name: 'Notification',
+    initialState,
+    reducers: {
+      setNotificationState(state, action) {
+        if (action.payload)
+          state.notifications = action.payload;
+      },
+    },
+  }
 );
 
-export const {setNotificationState} = NotificationSlice.actions;
+export const { setNotificationState } = NotificationSlice.actions;
 export default NotificationSlice.reducer;
