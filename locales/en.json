@@ -167,5 +167,6 @@
   "recommended_block": {
     "recommended_by": "Recommended by"
   },
-  "hype_cash": "Hypecash"
+  "hype_cash": "Hypecash",
+  "cashout_via": "Cashout via"
 }
