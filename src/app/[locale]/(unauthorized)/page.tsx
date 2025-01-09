@@ -17,6 +17,8 @@ import ReasonsToMakeMoney from '@/store/static/ReasonsToMakeMoney.json';
 import FAQ from '@/store/static/FAQ.json';
 import RecommendedBlock from '@/components/RecommendedBlock/RecommendedBlock';
 import FAQSection from '@/components/FAQSection/FAQSection';
+import HypeLanguageDropdown from '@/components/Common/HypeLanguageDropdown/HypeLanguageDropdown';
+import { languages } from '@/components/Common/HypeLanguageDropdown/language';
 
 export default function HomePage() {
   const t = useTranslations();
@@ -31,6 +33,9 @@ export default function HomePage() {
   return (
     <Box display="flex" gap="80px" flexDirection="column" marginRight="40px" marginBottom="80px">
       <Box>
+        <Box display="flex" margin="40px 0px 80px 50px" alignItems="center" justifyContent="space-between" gap="10px">
+          <HypeLanguageDropdown size="small" langs={languages}></HypeLanguageDropdown>
+        </Box>
         <HeaderTitle variant="h1">
           <span>
             {tPaid('title.get_paid')}

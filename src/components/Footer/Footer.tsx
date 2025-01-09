@@ -3,6 +3,8 @@ import { Box, BoxProps, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React from 'react';
 import { Link } from '@/i18n/routing';
+import HypeLanguageDropdown from '@/components/Common/HypeLanguageDropdown/HypeLanguageDropdown';
+import { languages } from '@/components/Common/HypeLanguageDropdown/language';
 import {
   StyledBoxContainerFooter,
   StyledBoxLogoContainerFooter,
@@ -43,6 +45,7 @@ const Footer: React.FC<BoxProps> = ({ ...props }) => {
         >
           <StyledLinkContainerFooter alignItems="center">
             <Typography component="h4">{tFooter('language')}</Typography>
+            <HypeLanguageDropdown size="medium" langs={languages}></HypeLanguageDropdown>
           </StyledLinkContainerFooter>
           <StyledLinkContainerFooter alignItems="start">
             <Typography
