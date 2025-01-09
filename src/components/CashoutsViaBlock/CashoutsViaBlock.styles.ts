@@ -1,5 +1,9 @@
 import { Box, styled } from '@mui/material';
 
+export interface CashoutsViaBlockProps {
+  icons: string[];
+}
+
 export const StyledIconContainer = styled(Box)(() => ({
   display: 'flex',
   gap: '35px',

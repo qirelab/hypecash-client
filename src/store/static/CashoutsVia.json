@@ -1,38 +1,14 @@
 [
-  {
-    "name": "Litecoin"
-  },
-  {
-    "name": "Playstation"
-  },
-  {
-    "name": "Bitcoin"
-  },
-  {
-    "name": "Strake"
-  },
-  {
-    "name": "Ethereum"
-  },
-  {
-    "name": "Apple"
-  },
-  {
-    "name": "Xbox"
-  },
-  {
-    "name": "Visa"
-  },
-  {
-    "name": "Spotify"
-  },
-  {
-    "name": "Paypal"
-  },
-  {
-    "name": "Netflix"
-  },
-  {
-    "name": "Playmarket"
-  }
+  "Litecoin",
+  "Playstation",
+  "Bitcoin",
+  "Strake",
+  "Ethereum",
+  "Apple",
+  "Xbox",
+  "Visa",
+  "Spotify",
+  "Paypal",
+  "Netflix",
+  "Playmarket"
 ]

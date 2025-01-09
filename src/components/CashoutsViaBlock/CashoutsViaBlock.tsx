@@ -2,11 +2,10 @@ import React, { useRef } from 'react';
 import { Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import CashoutsVia from '@/store/static/CashoutsVia.json';
 import Icon from '../Common/Icon/Icon';
-import { StyledContainer, StyledIconContainer } from './CashoutsViaBlock.styles';
+import { CashoutsViaBlockProps, StyledContainer, StyledIconContainer } from './CashoutsViaBlock.styles';
 
-const CashoutsViaBlock: React.FC = () => {
+const CashoutsViaBlock: React.FC<CashoutsViaBlockProps> = ({ icons }) => {
   const t = useTranslations();
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -21,7 +20,7 @@ const CashoutsViaBlock: React.FC = () => {
       <Typography variant="h6" align="center" fontWeight={900}>{t('cashout_via')}</Typography>
       <motion.div style={{ x }}>
         <StyledIconContainer>
-          {CashoutsVia.map(({ name }) => (
+          {icons.map((name) => (
             <Icon key={name} name={name} />
           ))}
         </StyledIconContainer>
