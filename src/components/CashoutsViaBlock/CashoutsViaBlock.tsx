@@ -2,10 +2,8 @@ import React, { useRef } from 'react';
 import { Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import {
-  Apple, Bitcoin, Ethereum, Litecoin,
-  Netflix, Paypal, Playmarket, Playstation, Spotify, Strake, Visa, Xbox,
-} from '@/icons';
+import CashoutsVia from '@/store/static/CashoutsVia.json';
+import Icon from '../Common/Icon/Icon';
 import { StyledContainer, StyledIconContainer } from './CashoutsViaBlock.styles';
 
 const CashoutsViaBlock: React.FC = () => {
@@ -23,18 +21,9 @@ const CashoutsViaBlock: React.FC = () => {
       <Typography variant="h6" align="center" fontWeight={900}>{t('cashout_via')}</Typography>
       <motion.div style={{ x }}>
         <StyledIconContainer>
-          <Litecoin />
-          <Playstation />
-          <Bitcoin />
-          <Strake />
-          <Ethereum />
-          <Apple />
-          <Xbox />
-          <Visa />
-          <Spotify />
-          <Paypal />
-          <Netflix />
-          <Playmarket />
+          {CashoutsVia.map(({ name }) => (
+            <Icon key={name} name={name} />
+          ))}
         </StyledIconContainer>
       </motion.div>
     </StyledContainer>

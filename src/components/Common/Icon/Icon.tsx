@@ -63,6 +63,17 @@ import {
   UsersThree,
   Vault,
   Visa,
+  Bitcoin,
+  Litecoin,
+  Playstation,
+  Strake,
+  Ethereum,
+  Apple,
+  Xbox,
+  Spotify,
+  Paypal,
+  Netflix,
+  Playmarket,
 } from '@/icons';
 import CustomSVGProps from '@/types/CustomSVGProps';
 
@@ -131,6 +142,17 @@ const icons = {
   MoneyFlat,
   BellSimpleUnread,
   SmileySad,
+  Bitcoin,
+  Litecoin,
+  Playstation,
+  Strake,
+  Ethereum,
+  Apple,
+  Xbox,
+  Spotify,
+  Paypal,
+  Netflix,
+  Playmarket,
 };
 interface IconProps extends CustomSVGProps {
   name: string;
