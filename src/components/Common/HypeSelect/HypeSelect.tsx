@@ -29,7 +29,7 @@ const HypeSelect: React.FC<HypeSelectProps & SelectProps> = ({
       )}
     >
       {children}
-    </StyledSelect >
+    </StyledSelect>
   );
 };
 

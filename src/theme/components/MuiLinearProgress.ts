@@ -6,8 +6,8 @@ const MuiLinearProgress = {
       width: '342px',
       borderRadius: '1px',
       '& .MuiLinearProgress-bar': {
-          backgroundColor: '#91FF4D',
-          borderRadius: '1px',
+        backgroundColor: '#91FF4D',
+        borderRadius: '1px',
       },
     },
   },

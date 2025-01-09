@@ -69,7 +69,7 @@ export default function OffersPage() {
       const res: AxiosResponse<OffersResponse> = await handleOffersFetch(params);
       const { meta, offers } = res.data;
       if (meta && offers) {
-        let currentOffers: OfferCardProps[] = []; 
+        let currentOffers: OfferCardProps[] = [];
         if (offset) {
           currentOffers = listOffers;
           currentOffers.push(...offers);
@@ -87,7 +87,7 @@ export default function OffersPage() {
   }, [filterAttributes, listOffers, offset]);
 
   useEffect(() => {
-    if(fetching)
+    if (fetching)
       fetchData();
   }, [fetching]);
 
@@ -139,7 +139,7 @@ export default function OffersPage() {
       <Box>
         <OfferList ListCard={listOffers} />
         <StyledLoadingBox displayLoading={displayLoading}>
-          <CircularProgress/>
+          <CircularProgress />
         </StyledLoadingBox>
       </Box>
     </Box>

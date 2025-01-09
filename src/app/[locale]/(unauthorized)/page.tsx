@@ -46,7 +46,7 @@ export default function HomePage() {
             </Typography>{' '}
             {tPaid('title.per_offer')}
           </StyledSubTitle>
-          <Box display="flex" flexDirection="row" alignItems="center" gap="8px" >
+          <Box display="flex" flexDirection="row" alignItems="center" gap="8px">
             <Box borderRadius="50%" width="6px" height="6px" sx={{ backgroundColor: 'success.main' }} />
             <StyledSubTitle>
               <Typography component="span" variant="inherit" color="white">

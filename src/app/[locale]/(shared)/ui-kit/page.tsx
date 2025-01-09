@@ -338,7 +338,7 @@ export default function UiPage() {
           <StyledGrid2 size={6}>
             <StyledTypography>Category block</StyledTypography>
             <HypeCard width="360px" align="center">
-              <CardContent >
+              <CardContent>
                 <Box>
                   <Money />
                   <Typography>Title</Typography>
@@ -368,7 +368,7 @@ export default function UiPage() {
               </CardActions>
             </HypeCard>
             <HypeCard width="360px">
-              <CardContent >
+              <CardContent>
                 <Box>
                   <Money />
                   <Typography>Title</Typography>
