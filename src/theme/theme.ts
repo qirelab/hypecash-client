@@ -15,12 +15,12 @@ const darkTheme = createTheme({
     fontFamily: 'Nunito Sans',
     h1: {
       fontSize: '40px',
-      fontWeight: 900, 
+      fontWeight: 900,
       lineHeight: '55px',
     },
     h2: {
       fontSize: '40px',
-      fontWeight: 900, 
+      fontWeight: 900,
       lineHeight: '55px',
     },
   },
