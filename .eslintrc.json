@@ -38,7 +38,7 @@
       "error",
       "always-multiline"
     ],
-    "react/jsx-tag-spacing": [ // Правило для пробелов в JSX
+    "react/jsx-tag-spacing": [
       "error",
       {
         "afterOpening": "never",
