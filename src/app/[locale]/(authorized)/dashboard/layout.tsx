@@ -6,7 +6,7 @@ export default async function LocaleLayout({ children }: { children: React.React
     <WithAuth>
       <MainLayout>
         {children}
-      </MainLayout >
-    </WithAuth >
+      </MainLayout>
+    </WithAuth>
   );
 }
