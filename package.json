@@ -22,6 +22,7 @@
     "@ts-rest/react-query": "^3.30.5",
     "axios": "^1.7.9",
     "firebase": "^11.0.2",
+    "framer-motion": "^11.16.3",
     "next": "15.0.3",
     "next-intl": "^3.25.1",
     "react": "^18.2.0",

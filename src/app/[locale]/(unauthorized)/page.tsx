@@ -15,8 +15,10 @@ import WaysToEarn from '@/store/static/WaysToEarn.json';
 import StartEarning from '@/store/static/StartEarning.json';
 import ReasonsToMakeMoney from '@/store/static/ReasonsToMakeMoney.json';
 import FAQ from '@/store/static/FAQ.json';
+import CashoutsVia from '@/store/static/CashoutsVia.json';
 import RecommendedBlock from '@/components/RecommendedBlock/RecommendedBlock';
 import FAQSection from '@/components/FAQSection/FAQSection';
+import CashoutsViaBlock from '@/components/CashoutsViaBlock/CashoutsViaBlock';
 
 export default function HomePage() {
   const t = useTranslations();
@@ -97,6 +99,7 @@ export default function HomePage() {
         </HeaderTitle>
         <StatisticsBlock typographyWidth="300px" cards={WaysToEarn} />
       </Box>
+      <CashoutsViaBlock icons={CashoutsVia} />
       <Box display="flex" flexDirection="column" justifyContent="center" gap="38px">
         <HeaderTitle variant="h1">
           {tSiteToMakeMoney('we_are_the_1_site_to_make_money')}
