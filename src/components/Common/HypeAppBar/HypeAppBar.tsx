@@ -1,5 +1,6 @@
 'use client';
 import { Box, Typography } from '@mui/material';
+import Link from 'next/link';
 import React, { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { BellSimple, BellSimpleUnread, Chat, MoneyFlat } from '@/icons';
@@ -89,10 +90,12 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
   return (
     <StyledAppBar position="sticky" {...props} isBlurred={isBlurred}>
       <StyledToolbar>
-        <StyledBoxLogo display="flex" alignItems="center" gap="24px">
-          <img src="/images/logo.png" alt="logo" />
-          <Typography fontWeight={900} fontSize={64}>{appBarT('brand.hype')}<span>{appBarT('brand.cash')}</span></Typography>
-        </StyledBoxLogo>
+        <Link href="/" passHref>
+          <StyledBoxLogo display="flex" alignItems="center" gap="24px">
+            <img src="/images/logo.png" alt="logo" />
+            <Typography fontWeight={900} fontSize={64}>{appBarT('brand.hype')}<span>{appBarT('brand.cash')}</span></Typography>
+          </StyledBoxLogo>
+        </Link>
         {!hasUserLogged ? (
           <Box display="flex" alignItems="center" gap="10px" fontSize="16px" fontWeight={900}>
             <StyledHypeButtonBackground
