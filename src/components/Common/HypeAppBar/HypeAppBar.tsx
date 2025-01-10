@@ -4,6 +4,7 @@ import React, { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { BellSimple, BellSimpleUnread, Chat, MoneyFlat } from '@/icons';
 import { setNotificationState } from '@/store/slice/notification';
+import { Link } from '@/i18n/routing';
 import HypeAvatar from '../HypeAvatar/HypeAvatar';
 import HypeButton from '../HypeButton/HypeButton';
 import {
@@ -137,17 +138,19 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
                 </Box>
               </StyledHypeButtonWithPadding>
               <StyledBoxSeparator width="1px" height="32px" borderRadius="10px" />
-              <StyledHypeButtonWithPadding
-                startIcon={<HypeAvatar showBorder={true} src={icon} size="36px" />}
-                color="secondary"
-                variant="contained"
-                height="68px"
-                fontweight="700"
-                fontsize="16px"
-                onClick={handleProfileClick}
-              >
-                <p>{name}</p>
-              </StyledHypeButtonWithPadding>
+              <Link href="/profile" passHref>
+                <StyledHypeButtonWithPadding
+                  startIcon={<HypeAvatar showBorder={true} src={icon} size="36px" />}
+                  color="secondary"
+                  variant="contained"
+                  height="68px"
+                  fontweight="700"
+                  fontsize="16px"
+                  onClick={handleProfileClick}
+                >
+                  <p>{name}</p>
+                </StyledHypeButtonWithPadding>
+              </Link>
             </Box>
             <StyledHypeButtonWithToogle
               active={activeButton === 'notification'}

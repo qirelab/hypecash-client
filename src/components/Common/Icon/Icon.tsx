@@ -63,6 +63,8 @@ import {
   UsersThree,
   Vault,
   Visa,
+  Check,
+  Dollar,
 } from '@/icons';
 import CustomSVGProps from '@/types/CustomSVGProps';
 
@@ -131,6 +133,8 @@ const icons = {
   MoneyFlat,
   BellSimpleUnread,
   SmileySad,
+  Check,
+  Dollar,
 };
 interface IconProps extends CustomSVGProps {
   name: string;

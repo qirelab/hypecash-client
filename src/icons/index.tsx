@@ -75,4 +75,6 @@ export { default as Swedish } from './lang/Swedish';
 export { default as Turkish } from './lang/Turkish';
 export { default as Korean } from './lang/Korean';
 export { default as Japan } from './lang/Japan';
-
+export { default as Gear } from './Gear';
+export { default as Check } from './Check';
+export { default as Dollar } from './Dollar';
