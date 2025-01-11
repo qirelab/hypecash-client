@@ -1,6 +1,5 @@
 'use client';
 import { Box, Typography } from '@mui/material';
-import Link from 'next/link';
 import React, { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { BellSimple, BellSimpleUnread, Chat, MoneyFlat } from '@/icons';

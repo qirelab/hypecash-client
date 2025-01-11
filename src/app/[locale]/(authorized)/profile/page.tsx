@@ -5,17 +5,29 @@ import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { Gear } from '@/icons';
 import LeftSection from '@/components/Profile/LeftSection/LeftSection';
 import RightSection from '@/components/Profile/RightSection/RightSection';
+import rightSectionData from '@/store/static/ProfileRightSection.json';
+import { mockData } from '@/components/Profile/mockData';
 import { StyledProfileContainer } from './page.styles';
-
-const data = [
-  { title: '$0.25', subtitle: 'Total Earnings', icon: 'Dollar' },
-  { title: '1', subtitle: 'Completed offers', icon: 'Check' },
-  { title: '$3.00', subtitle: 'Earnings last 30 days', icon: 'Clock' },
-  { title: '1', subtitle: 'Users Referred', icon: 'UsersThree' },
-];
 
 export default function ProfilePage() {
   const t = useTranslations();
+  const {
+    private: { name, avatarUrl, createdAt },
+    statistic: { earnings, countUserReffer, countCompletedOffers },
+  } = mockData;
+
+  const rightSectionDataWithTitle = rightSectionData.map(({ key, subtitle, icon }) => {
+    const value =
+      key === 'earning' || key === 'last30days'
+        ? `$${earnings[key as keyof typeof earnings]}`
+        : key === 'countUserReffer' ? countUserReffer : countCompletedOffers;
+    return {
+      title: value.toString(),
+      subtitle: subtitle,
+      icon: icon,
+    };
+  });
+
   return (
     <StyledProfileContainer>
       <Box display="flex" justifyContent="space-between">
@@ -34,15 +46,16 @@ export default function ProfilePage() {
       </Box>
       <Box marginTop="20px" display="grid" gap="20px" gridTemplateColumns="repeat(2, 1fr)">
         <LeftSection
-          firstName="John"
-          lastName="Doe"
-          avatarUrl="https://pic.rutubelist.ru/video/77/d1/77d1b07066e0fe19a8bdad89e9f87837.jpg"
-          joinedDate={new Date('2021-01-01')}
+          name={name}
+          avatarUrl={avatarUrl}
+          createAt={createdAt}
           level={0}
           coinsToLevelUp={840}
           progress={50}
         />
-        <RightSection data={data} />
+        <RightSection
+          data={rightSectionDataWithTitle}
+        />
       </Box>
     </StyledProfileContainer>
   );

@@ -1,0 +1,22 @@
+[
+  {
+    "subtitle": "right_section.total_earnings",
+    "icon": "Dollar",
+    "key": "earning"
+  },
+  {
+    "subtitle": "right_section.completed_offers",
+    "icon": "Check",
+    "key": "countCompletedOffers"
+  },
+  {
+    "subtitle": "right_section.earnings_last_30_days",
+    "icon": "Clock",
+    "key": "last30days"
+  },
+  {
+    "subtitle": "right_section.users_referred",
+    "icon": "UsersThree",
+    "key": "countUserReffer"
+  }
+]

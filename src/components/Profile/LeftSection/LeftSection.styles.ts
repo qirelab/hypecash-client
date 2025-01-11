@@ -2,10 +2,9 @@ import { Box } from '@mui/material';
 import { styled } from '@mui/system';
 
 export interface LeftSectionProps {
-  firstName: string; 
-  lastName: string; 
+  name: string; 
   avatarUrl: string; 
-  joinedDate: Date;
+  createAt: Date;
   level: number; 
   coinsToLevelUp: number; 
   progress: number; 

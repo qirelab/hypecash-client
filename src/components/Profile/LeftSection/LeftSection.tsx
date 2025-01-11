@@ -5,10 +5,9 @@ import HypeLinearProgress from '@/components/Common/HypeLinearProgress/HypeLinea
 import { LeftSectionProps, StyledContainer } from './LeftSection.styles';
 
 const LeftSection: React.FC<LeftSectionProps> = ({
-  firstName,
-  lastName,
+  name,
   avatarUrl,
-  joinedDate,
+  createAt,
   level,
   coinsToLevelUp,
   progress,
@@ -26,13 +25,13 @@ const LeftSection: React.FC<LeftSectionProps> = ({
     }
   };
 
-  const joinedTime = calculateJoinedTime(joinedDate);
+  const joinedTime = calculateJoinedTime(createAt);
   return (
     <StyledContainer>
       <HypeAvatar src={avatarUrl} size="140px" />
       <Box display="flex" flexDirection="column" justifyContent="flex-end" gap="40px">
         <Box>
-          <Typography variant="h6" fontWeight={600} lineHeight="27px">{`${firstName} ${lastName}`}</Typography>
+          <Typography variant="h6" fontWeight={600} lineHeight="27px">{`${name}`}</Typography>
           <Typography color="primary.light" fontWeight={500} marginTop="10px">{`Joined ${joinedTime}`}</Typography>
         </Box>
         <Box>
