@@ -6,7 +6,7 @@ import { Gear } from '@/icons';
 import LeftSection from '@/components/Profile/LeftSection/LeftSection';
 import RightSection from '@/components/Profile/RightSection/RightSection';
 import ProfileStatisticData from '@/store/static/ProfileStatisticSection.json';
-import { mockData } from '@/components/Profile/mockData'; //Data should be removed after API integration
+import { mockData } from '@/components/Profile/mockData'; // TODO: Data should be removed after API integration
 import { Earnings, StyledProfileContainer } from './page.styles';
 
 export default function ProfilePage() {
