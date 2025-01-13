@@ -1,5 +1,5 @@
 import { Box, Typography } from '@mui/material';
-import React from 'react';
+import React, { useCallback, useMemo } from 'react';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import HypeLinearProgress from '@/components/Common/HypeLinearProgress/HypeLinearProgress';
 import { LeftSectionProps, StyledContainer } from './LeftSection.styles';
@@ -12,7 +12,7 @@ const LeftSection: React.FC<LeftSectionProps> = ({
   coinsToLevelUp,
   progress,
 }) => {
-  const calculateJoinedTime = (date: Date): string => {
+  const calculateJoinedTime = useCallback((date: Date): string => {
     const now = new Date();
     const diffInMs = now.getTime() - date.getTime();
     const diffInDays = Math.floor(diffInMs / (1000 * 60 * 60 * 24));
@@ -23,9 +23,9 @@ const LeftSection: React.FC<LeftSectionProps> = ({
     } else {
       return `${days} day${days > 1 ? 's' : ''} ago`;
     }
-  };
+  }, []);
 
-  const joinedTime = calculateJoinedTime(createAt);
+  const joinedTime = useMemo(() => calculateJoinedTime(createAt), [calculateJoinedTime, createAt]);
   return (
     <StyledContainer>
       <HypeAvatar src={avatarUrl} size="140px" />

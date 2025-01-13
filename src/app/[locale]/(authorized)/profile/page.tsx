@@ -5,9 +5,9 @@ import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { Gear } from '@/icons';
 import LeftSection from '@/components/Profile/LeftSection/LeftSection';
 import RightSection from '@/components/Profile/RightSection/RightSection';
-import rightSectionData from '@/store/static/ProfileRightSection.json';
-import { mockData } from '@/components/Profile/mockData';
-import { StyledProfileContainer } from './page.styles';
+import ProfileStatisticData from '@/store/static/ProfileStatisticSection.json';
+import { mockData } from '@/components/Profile/mockData'; //Data should be removed after API integration
+import { Earnings, StyledProfileContainer } from './page.styles';
 
 export default function ProfilePage() {
   const t = useTranslations();
@@ -16,10 +16,10 @@ export default function ProfilePage() {
     statistic: { earnings, countUserReffer, countCompletedOffers },
   } = mockData;
 
-  const rightSectionDataWithTitle = rightSectionData.map(({ key, subtitle, icon }) => {
+  const profileStatisticDataWithTitle = ProfileStatisticData.map(({ key, subtitle, icon }) => {
     const value =
       key === 'earning' || key === 'last30days'
-        ? `$${earnings[key as keyof typeof earnings]}`
+        ? `$${earnings[key as keyof Earnings]}`
         : key === 'countUserReffer' ? countUserReffer : countCompletedOffers;
     return {
       title: value.toString(),
@@ -35,7 +35,8 @@ export default function ProfilePage() {
         <HypeButton
           color="success"
           variant="contained"
-          width="116px" height="44px"
+          width="116px"
+          height="44px"
           startIcon={<Gear />}
           textcolor="#91FF4D"
           backgroundcolor="#91FF4D33"
@@ -54,7 +55,7 @@ export default function ProfilePage() {
           progress={50}
         />
         <RightSection
-          data={rightSectionDataWithTitle}
+          data={profileStatisticDataWithTitle}
         />
       </Box>
     </StyledProfileContainer>

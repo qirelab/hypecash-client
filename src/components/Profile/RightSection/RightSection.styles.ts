@@ -3,7 +3,7 @@ import { styled } from '@mui/system';
 import { StatisticBlockProps } from '../StatisticBlock/StatisticBlock.styles';
 
 export interface RightSectionProps {
-  data: StatisticBlockProps[]
+  data: StatisticBlockProps[];
 }
 
 export const StyledContainer = styled(Box)(() => ({
