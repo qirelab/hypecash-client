@@ -12,7 +12,7 @@ import { Earnings, StyledProfileContainer } from './page.styles';
 export default function ProfilePage() {
   const t = useTranslations();
   const {
-    private: { name, avatarUrl, createdAt },
+    name, avatarUrl, createdAt,
     statistic: { earnings, countUserReffer, countCompletedOffers },
   } = mockData;
 
