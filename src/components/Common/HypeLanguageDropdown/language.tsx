@@ -3,8 +3,9 @@ import {
   German, Italian, Japan, Korean, Polish,
   Portuguese, Spanish, Swedish, Turkish,
 } from '@/icons';
-import { LanguageOption } from './HypeLanguageDropdown.styles';
 import languagesData from '@/store/static/Languages.json';
+import { LanguageOption } from './HypeLanguageDropdown.styles';
+
 
 const iconMap: Record<string, React.ReactNode> = {
   English: <English />,
@@ -24,6 +25,6 @@ const iconMap: Record<string, React.ReactNode> = {
 
 export const languages: LanguageOption[] = languagesData.map((lang) => ({
   ...lang,
-  icon: iconMap[lang.label] || null, // Добавляем иконку на основе названия
+  icon: iconMap[lang.label] || null, 
 }));
 
