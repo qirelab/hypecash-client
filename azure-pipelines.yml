@@ -60,7 +60,7 @@ stages:
     # Логин в Heroku и пуш на Heroku
     - script: |
         # Логинимся в Heroku с использованием API ключа
-        echo $(HEROKU_API_KEY) | heroku login --api-key
+        echo $(HEROKU_API_KEY) | heroku auth:token
         # Добавляем remote для Heroku
         git remote add heroku https://git.heroku.com/staging-hypecash.git
         # Инициализируем репозиторий и пушим на Heroku
