@@ -59,6 +59,7 @@ stages:
 
     # Логин в Heroku и пуш на Heroku
     - script: |
+        echo $HEROKU_API_KEY
         # Логинимся в Heroku с использованием API ключа
         echo $HEROKU_API_KEY | heroku auth:token
         # Устанавливаем имя и email для Git
