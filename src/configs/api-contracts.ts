@@ -1,15 +1,27 @@
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
 
+interface UserStatistic {
+  earnings: {
+    earning: number;
+    referral: number;
+    last30days: number;
+  };
+  countUserReffer: number;
+  countCompletedOffers: number;
+}
+
 export interface User {
-  id: string;
+  uid: string;
   name: string;
+  avatarUrl?: string;
   email: string;
-  registrationDate: Date;
-  balance: number;
-  lastLogin: Date;
-  referralCode: string;
-  isActive: boolean;
+  createdAt: Date;
+  prevLoginAt: Date;
+  private: boolean;
+  signUpCountryCode: string;
+  referralLink: string;
+  statistic: UserStatistic;
 }
 
 const c = initContract();

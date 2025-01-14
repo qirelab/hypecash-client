@@ -1,4 +1,5 @@
 'use client';
+import { useMemo } from 'react';
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
@@ -6,15 +7,16 @@ import { Gear } from '@/icons';
 import LeftSection from '@/components/Profile/LeftSection/LeftSection';
 import RightSection from '@/components/Profile/RightSection/RightSection';
 import ProfileStatisticData from '@/store/static/ProfileStatisticSection.json';
-import { mockData } from '@/components/Profile/mockData'; // TODO: Data should be removed after API integration
+import { useAuthStore } from '@/hooks/use-auth-store';
 import { Earnings, StyledProfileContainer } from './page.styles';
 
 export default function ProfilePage() {
   const t = useTranslations();
+  const { user } = useAuthStore();
   const {
     name, avatarUrl, createdAt,
     statistic: { earnings, countUserReffer, countCompletedOffers },
-  } = mockData;
+  } = user!;
 
   const profileStatisticDataWithTitle = ProfileStatisticData.map(({ key, subtitle, icon }) => {
     const value =
@@ -28,6 +30,20 @@ export default function ProfilePage() {
     };
   });
 
+  const { level, progress, coinsToLevelUp } = useMemo(() => {
+    const nextLevelThreshold = Number(process.env.NEXT_PUBLIC_LEVEL_THRESHOLD);
+    const { earning } = earnings;
+    const level = Math.floor(earning / nextLevelThreshold);
+    const progress = earning % nextLevelThreshold;
+    const progressPercentage = (progress / nextLevelThreshold) * 100;
+    const coinsToLevelUp = nextLevelThreshold - progress;
+
+    return {
+      level,
+      progress: Math.floor(progressPercentage),
+      coinsToLevelUp,
+    };
+  }, [earnings]);
   return (
     <StyledProfileContainer>
       <Box display="flex" justifyContent="space-between">
@@ -50,9 +66,9 @@ export default function ProfilePage() {
           name={name}
           avatarUrl={avatarUrl}
           createAt={createdAt}
-          level={0}
-          coinsToLevelUp={840}
-          progress={50}
+          level={level}
+          coinsToLevelUp={coinsToLevelUp}
+          progress={progress}
         />
         <RightSection
           data={profileStatisticDataWithTitle}
