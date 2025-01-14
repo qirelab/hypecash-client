@@ -71,7 +71,7 @@ stages:
         git init
         git add .
         git commit -m "Deploy to Heroku" || echo "Nothing to commit"
-        git push heroku master --force
+        git push heroku main --force
       displayName: 'Deploy to Heroku'
       env:
         HEROKU_API_KEY: $(HEROKU_API_KEY)
