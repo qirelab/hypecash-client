@@ -3,7 +3,7 @@ import { styled } from '@mui/system';
 
 export interface LeftSectionProps {
   name: string; 
-  avatarUrl: string; 
+  avatarUrl?: string; 
   createAt: Date;
   level: number; 
   coinsToLevelUp: number; 

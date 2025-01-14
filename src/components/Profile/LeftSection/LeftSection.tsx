@@ -14,7 +14,8 @@ const LeftSection: React.FC<LeftSectionProps> = ({
 }) => {
   const calculateJoinedTime = useCallback((date: Date): string => {
     const now = new Date();
-    const diffInMs = now.getTime() - date.getTime();
+    const createDate = new Date(date);
+    const diffInMs = now.getTime() - createDate.getTime();
     const diffInDays = Math.floor(diffInMs / (1000 * 60 * 60 * 24));
     const years = Math.floor(diffInDays / 365);
     const days = diffInDays % 365;

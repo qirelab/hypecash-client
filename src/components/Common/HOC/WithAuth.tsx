@@ -11,7 +11,7 @@ const WithAuth: React.FC<BoxProps> = ({ children }) => {
   const { status } = useSession();
 
   useEffect(() => {
-    if (pathname.includes('/offers') && status !== 'authenticated') {
+    if ((pathname.includes('/offers') || pathname.includes('/profile')) && status !== 'authenticated') {
       if (status === 'unauthenticated') {
         router.push('/');
       } else {
