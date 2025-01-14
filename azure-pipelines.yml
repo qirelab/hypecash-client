@@ -60,14 +60,17 @@ stages:
     # Логин в Heroku и пуш на Heroku
     - script: |
         # Логинимся в Heroku с использованием API ключа
-        echo $(HEROKU_API_KEY) | heroku login --api-key
+        echo $HEROKU_API_KEY | heroku auth:token
+        # Устанавливаем имя и email для Git
+        git config user.email "ci@azuredevops.com"
+        git config user.name "Azure DevOps CI"
         # Добавляем remote для Heroku
         git remote add heroku https://git.heroku.com/hypecash.git
         # Инициализируем репозиторий и пушим на Heroku
         git init
         git add .
         git commit -m "Deploy to Heroku"
-        git push heroku master --force
+        git push heroku master:main --force
       displayName: 'Deploy to Heroku'
       env:
         HEROKU_API_KEY: $(HEROKU_API_KEY)
