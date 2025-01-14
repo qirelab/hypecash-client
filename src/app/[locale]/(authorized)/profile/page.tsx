@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useMemo } from 'react';
+import { useMemo } from 'react';
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
@@ -30,10 +30,11 @@ export default function ProfilePage() {
     };
   });
 
-  const calculateLevelData = useCallback((earnings: number) => {
+  const { level, progress, coinsToLevelUp } = useMemo(() => {
     const nextLevelThreshold = Number(process.env.NEXT_PUBLIC_LEVEL_THRESHOLD);
-    const level = Math.floor(earnings / nextLevelThreshold);
-    const progress = earnings % nextLevelThreshold;
+    const { earning } = earnings;
+    const level = Math.floor(earning / nextLevelThreshold);
+    const progress = earning % nextLevelThreshold;
     const progressPercentage = (progress / nextLevelThreshold) * 100;
     const coinsToLevelUp = nextLevelThreshold - progress;
 
@@ -42,12 +43,7 @@ export default function ProfilePage() {
       progress: Math.floor(progressPercentage),
       coinsToLevelUp,
     };
-  }, []);
-
-  const { level, progress, coinsToLevelUp } = useMemo(
-    () => calculateLevelData(earnings.earning),
-    [calculateLevelData, earnings]
-  );
+  }, [earnings]);
   return (
     <StyledProfileContainer>
       <Box display="flex" justifyContent="space-between">
