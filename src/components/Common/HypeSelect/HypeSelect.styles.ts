@@ -24,7 +24,7 @@ export const StyledSelect = styled(Select)<HypeSelectProps>(({
   },
   '& .MuiSelect-select': {
     maxWidth: '100%',
-    padding: '0 20px 0 0 !important',
+    padding: '0 10px 0 0 !important',
     display: 'flex',
     alignItems: 'center',
     gap: '10px',

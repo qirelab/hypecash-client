@@ -4,17 +4,18 @@ import React, { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { BellSimple, BellSimpleUnread, Chat, MoneyFlat } from '@/icons';
 import { setNotificationState } from '@/store/slice/notification';
+import { Link } from '@/i18n/routing';
 import HypeAvatar from '../HypeAvatar/HypeAvatar';
 import HypeButton from '../HypeButton/HypeButton';
-import { 
-  HypeAppBarProps, 
-  StyledAppBar, 
-  StyledBoxLogo, 
-  StyledBoxSeparator, 
-  StyledHypeButtonBackground, 
-  StyledHypeButtonWithPadding, 
-  StyledHypeButtonWithToogle, 
-  StyledToolbar, 
+import {
+  HypeAppBarProps,
+  StyledAppBar,
+  StyledBoxLogo,
+  StyledBoxSeparator,
+  StyledHypeButtonBackground,
+  StyledHypeButtonWithPadding,
+  StyledHypeButtonWithToogle,
+  StyledToolbar,
 } from './HypeAppBar.styles';
 import { useAppBarLogic } from './useAppBarLogic';
 
@@ -26,7 +27,7 @@ interface Notification {
 const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification, money, name, icon, ...props }) => {
   const appBarT = useTranslations('app_bar');
   const authT = useTranslations('auth_block');
-  
+
   const {
     dispatch,
     notifications,
@@ -49,10 +50,10 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
     hasUserLogged,
     setHasUserLogged,
   } = useAppBarLogic();
-  
+
   useEffect(() => {
     setUnreadNotification(hasUnreadNotifications(notifications as Notification[]));
-  },[notifications]);
+  }, [notifications]);
 
   useEffect(() => {
     setNotificationIcon(() => (unreadNotification ? BellSimpleUnread : BellSimple));
@@ -84,34 +85,36 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
         break;
     }
   }, [activeButton]);
-  
+
 
   return (
     <StyledAppBar position="sticky" {...props} isBlurred={isBlurred}>
       <StyledToolbar>
-        <StyledBoxLogo display="flex" alignItems="center" gap="24px">
-          <img src="/images/logo.png" alt="logo" />
-          <Typography fontWeight={900} fontSize={64}>{appBarT('brand.hype')}<span>{appBarT('brand.cash')}</span></Typography>
-        </StyledBoxLogo>
+        <Link href="/" passHref>
+          <StyledBoxLogo display="flex" alignItems="center" gap="24px">
+            <img src="/images/logo.png" alt="logo" />
+            <Typography fontWeight={900} fontSize={64}>{appBarT('brand.hype')}<span>{appBarT('brand.cash')}</span></Typography>
+          </StyledBoxLogo>
+        </Link>
         {!hasUserLogged ? (
           <Box display="flex" alignItems="center" gap="10px" fontSize="16px" fontWeight={900}>
-            <StyledHypeButtonBackground 
-              texttransform="uppercase" 
-              width="120px" 
-              height="68px" 
-              color="secondary" 
-              variant="contained" 
+            <StyledHypeButtonBackground
+              texttransform="uppercase"
+              width="120px"
+              height="68px"
+              color="secondary"
+              variant="contained"
               borderradius="10px"
               onClick={handleSignIn}
             >
               {authT('sign_in')}
             </StyledHypeButtonBackground>
-            <HypeButton 
-              texttransform="uppercase" 
-              width="120px" 
-              height="68px" 
-              color="success" 
-              variant="contained" 
+            <HypeButton
+              texttransform="uppercase"
+              width="120px"
+              height="68px"
+              color="success"
+              variant="contained"
               borderradius="10px"
               onClick={handleSignUp}
             >
@@ -131,23 +134,25 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
                 onClick={handleCashoutClick}
               >
                 <Box display="flex" alignItems="center" gap="10px" justifyContent="center">
-                  <MoneyFlat fill="#91FF4D" size="32px"/>
+                  <MoneyFlat fill="#91FF4D" size="32px" />
                   <StyledBoxSeparator background="#A7B1F4" width="1px" height="16px" borderRadius="10px" />
                   <p>${money}</p>
                 </Box>
               </StyledHypeButtonWithPadding>
               <StyledBoxSeparator width="1px" height="32px" borderRadius="10px" />
-              <StyledHypeButtonWithPadding 
-                startIcon={<HypeAvatar showBorder={true} src={icon} size="36px" />}
-                color="secondary"
-                variant="contained"
-                height="68px"
-                fontweight="700"
-                fontsize="16px"
-                onClick={handleProfileClick}
-              >
-                <p>{name}</p>
-              </StyledHypeButtonWithPadding>
+              <Link href="/profile" passHref>
+                <StyledHypeButtonWithPadding
+                  startIcon={<HypeAvatar showBorder={true} src={icon} size="36px" />}
+                  color="secondary"
+                  variant="contained"
+                  height="68px"
+                  fontweight="700"
+                  fontsize="16px"
+                  onClick={handleProfileClick}
+                >
+                  <p>{name}</p>
+                </StyledHypeButtonWithPadding>
+              </Link>
             </Box>
             <StyledHypeButtonWithToogle
               active={activeButton === 'notification'}

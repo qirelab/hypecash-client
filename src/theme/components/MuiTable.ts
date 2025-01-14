@@ -1,6 +1,6 @@
 const MuiTable = {
   styleOverrides: {
-    root: { 
+    root: {
       '& .MuiTableCell-root': {
         fontWeight: 700,
         padding: 0,
@@ -8,11 +8,11 @@ const MuiTable = {
       '& .MuiTableCell-body': {
         fontSize: '16px',
         borderColor: '#3E447980',
-        height: '40px', 
+        height: '40px',
       },
       '& .MuiTableCell-head': {
         color: '#A7B1F4',
-        borderBottom: 'none', 
+        borderBottom: 'none',
         height: '28px',
       },
     },

@@ -17,7 +17,7 @@ const HeaderTitle: React.FC<HeaderTitleProps> = ({ children, subtitle, ...props 
           </StyledSubTitle>
         )
       }
-    </Box >
+    </Box>
   );
 };
 

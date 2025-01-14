@@ -9,9 +9,9 @@ const WithAuth: React.FC<BoxProps> = ({ children }) => {
   const router = useRouter();
   const pathname = usePathname();
   const { status } = useSession();
-  
+
   useEffect(() => {
-    if (pathname.includes('/offers') && status !== 'authenticated') {
+    if ((pathname.includes('/offers') || pathname.includes('/profile')) && status !== 'authenticated') {
       if (status === 'unauthenticated') {
         router.push('/');
       } else {
@@ -21,11 +21,11 @@ const WithAuth: React.FC<BoxProps> = ({ children }) => {
       setLoading(false);
     }
   }, [router, pathname, status]);
-  
+
   return (
     loading ? (
       <Box display="flex" alignItems="center" justifyContent="center" width="100vw" height="100vh">
-          <CircularProgress/>
+        <CircularProgress />
       </Box>
     ) : (
       <>{children}</>

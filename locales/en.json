@@ -167,5 +167,14 @@
   "recommended_block": {
     "recommended_by": "Recommended by"
   },
-  "hype_cash": "Hypecash"
+  "profile_statistic": {
+    "total_earnings": "Total Earnings",
+    "completed_offers": "Completed offers",
+    "earnings_last_30_days": "Earnings last 30 days",
+    "users_referred": "Users Referred"
+  },
+  "my_profile": "My Profile",
+  "settings": "Settings",
+  "hype_cash": "Hypecash",
+  "cashout_via": "Cashout via"
 }

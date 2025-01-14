@@ -25,12 +25,12 @@ export function useAppBarLogic() {
   const hasUnreadNotifications = (notifications: Notification[]): boolean => {
     return notifications.some((notification) => !notification.read);
   };
-  
-  const markAllAsRead = (notifications: Notification[]): Notification[] => 
+
+  const markAllAsRead = (notifications: Notification[]): Notification[] =>
     notifications.map(notification => ({
       ...notification,
       read: true,
-    }));  
+    })); 
   
   const handleNotificationClick = () => 
     setActiveButton(activeButton === 'notification' ? null : 'notification');
