@@ -1,5 +1,5 @@
 trigger:
-- master
+- develop
 
 pool:
   vmImage: ubuntu-latest
@@ -60,17 +60,14 @@ stages:
     # Логин в Heroku и пуш на Heroku
     - script: |
         # Логинимся в Heroku с использованием API ключа
-        echo $HEROKU_API_KEY | heroku auth:token
-        # Устанавливаем имя и email для Git
-        git config user.email "ci@azuredevops.com"
-        git config user.name "Azure DevOps CI"
+        echo $(HEROKU_API_KEY) | heroku login --api-key
         # Добавляем remote для Heroku
-        git remote add heroku https://git.heroku.com/hypecash.git
+        git remote add heroku https://git.heroku.com/staging-hypecash.git
         # Инициализируем репозиторий и пушим на Heroku
         git init
         git add .
         git commit -m "Deploy to Heroku"
-        git push heroku master:main --force
+        git push heroku master
       displayName: 'Deploy to Heroku'
       env:
         HEROKU_API_KEY: $(HEROKU_API_KEY)
