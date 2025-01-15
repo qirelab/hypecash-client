@@ -176,5 +176,17 @@
   "my_profile": "My Profile",
   "settings": "Settings",
   "hype_cash": "Hypecash",
-  "cashout_via": "Cashout via"
+  "cashout_via": "Cashout via",
+  "earnings_progress": {
+    "only_featured_offers": "Only featured offers are shown here. Your other offers can be found directly in the offer wall popups.",
+    "earnings_in_progress": "Earnings in progress",
+    "earnings": "Earnings",
+    "withdrawals": "Withdrawals",
+    "surveys_in_progress": "Surveys in Progress",
+    "offer_name": "Offer Name",
+    "reward": "Reward",
+    "device": "Device",
+    "offer_partner": "Offer Partner",
+    "support": "Support"
+  }
 }
