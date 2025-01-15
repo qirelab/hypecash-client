@@ -1,39 +1,18 @@
 import { MenuItem, Typography, SelectProps } from '@mui/material';
 import React, { useState } from 'react';
 import languagesData from '@/store/static/Languages.json';
-import {
-  Danish, Dutch, English, French,
-  German, Italian, Japan, Korean, Polish,
-  Portuguese, Spanish, Swedish, Turkish, CaretDown, CaretUp,
-} from '@/icons';
+import Icon from '@/components/Common/Icon/Icon';
 import {
   HypeSelectProps, HypeMenuProps, StyledSelect,
-  StyledBackgroundContainer, DropdownProps,
+  StyledBackgroundContainer,
 } from './HypeLanguageDropdown.styles';
-
-
-const iconMap: Record<string, React.ReactNode> = {
-  English: <English />,
-  German: <German />,
-  French: <French />,
-  Spanish: <Spanish />,
-  Portuguese: <Portuguese />,
-  Danish: <Danish />,
-  Italian: <Italian />,
-  Dutch: <Dutch />,
-  Polish: <Polish />,
-  Swedish: <Swedish />,
-  Turkish: <Turkish />,
-  Korean: <Korean />,
-  Japan: <Japan />,
-};
 
 const languages = languagesData.map((lang) => ({
   ...lang,
-  icon: iconMap[lang.label] || null, 
+  iconName: lang.label, 
 }));
 
-const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps & DropdownProps> = ({
+const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps> = ({
   size, ...props
 }) => {
   const [open, setOpen] = useState(false);
@@ -55,10 +34,10 @@ const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps & DropdownPro
         const selectedLang = languages.find(language => language.code === value);
         return (
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            {selectedLang?.icon}
+            {selectedLang?.iconName && <Icon name={selectedLang.iconName} />}
             {size === 'medium' &&
               <Typography fontWeight={500}>
-                {selectedLang ? selectedLang?.code.charAt(0) + selectedLang?.code.charAt(1).toLocaleLowerCase() : ''}
+                {selectedLang ? selectedLang.code.charAt(0) + selectedLang.code.charAt(1).toLocaleLowerCase() : ''}
               </Typography>
             }
           </div>
@@ -68,15 +47,15 @@ const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps & DropdownPro
       onChange={(event) => setSelectedLanguage(event.target.value as string)}
       IconComponent={() => (
         open ? (
-          <CaretUp size="20px" fill="white" onClick={handleToggle} />
+          <Icon name="CaretUp" size="20px" fill="white" onClick={handleToggle} />
         ) : (
-          <CaretDown size="20px" fill="white" onClick={handleToggle} />
+          <Icon name="CaretDown" size="20px" fill="white" onClick={handleToggle} />
         )
       )}
     >
-      {languages.map(({ code, label, icon }) => (
+      {languages.map(({ code, label, iconName }) => (
         <MenuItem key={code} value={code}>
-          {icon}
+          {iconName && <Icon name={iconName} />}
           <Typography>
             {size === 'medium' ? label : code}
           </Typography>

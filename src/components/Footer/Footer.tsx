@@ -4,7 +4,6 @@ import { useTranslations } from 'next-intl';
 import React from 'react';
 import { Link } from '@/i18n/routing';
 import HypeLanguageDropdown from '@/components/Common/HypeLanguageDropdown/HypeLanguageDropdown';
-import languagesData from '@/store/static/Languages.json'; 
 import linksData from './linksData.json';
 import {
   StyledBoxContainerFooter,
@@ -44,7 +43,7 @@ const Footer: React.FC<BoxProps> = ({ ...props }) => {
         >
           <StyledLinkContainerFooter alignItems="center">
             <Typography component="h4">{tFooter('language')}</Typography>
-            <HypeLanguageDropdown size="medium" langs={languagesData} />
+            <HypeLanguageDropdown size="medium" />
           </StyledLinkContainerFooter>
           <StyledLinkContainerFooter alignItems="start">
             <Typography
