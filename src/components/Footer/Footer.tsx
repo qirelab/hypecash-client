@@ -4,14 +4,14 @@ import { useTranslations } from 'next-intl';
 import React from 'react';
 import { Link } from '@/i18n/routing';
 import HypeLanguageDropdown from '@/components/Common/HypeLanguageDropdown/HypeLanguageDropdown';
-import { languages } from '@/components/Common/HypeLanguageDropdown/language';
+import languagesData from '@/store/static/Languages.json'; 
+import linksData from './linksData.json';
 import {
   StyledBoxContainerFooter,
   StyledBoxLogoContainerFooter,
   StyledLinkContainerFooter,
   StyledLinkItemFooter,
 } from './Footer.styles';
-import linksData from './linksData.json';
 
 const Footer: React.FC<BoxProps> = ({ ...props }) => {
   const tAppBar = useTranslations('app_bar');
@@ -24,8 +24,7 @@ const Footer: React.FC<BoxProps> = ({ ...props }) => {
         {...props}
       >
         <Box>
-          <StyledBoxLogoContainerFooter
-          >
+          <StyledBoxLogoContainerFooter>
             <img
               src="/images/logo.png"
               alt="logo"
@@ -45,7 +44,7 @@ const Footer: React.FC<BoxProps> = ({ ...props }) => {
         >
           <StyledLinkContainerFooter alignItems="center">
             <Typography component="h4">{tFooter('language')}</Typography>
-            <HypeLanguageDropdown size="medium" langs={languages}></HypeLanguageDropdown>
+            <HypeLanguageDropdown size="medium" langs={languagesData} />
           </StyledLinkContainerFooter>
           <StyledLinkContainerFooter alignItems="start">
             <Typography

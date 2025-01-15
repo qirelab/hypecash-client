@@ -1,13 +1,40 @@
 import { MenuItem, Typography, SelectProps } from '@mui/material';
 import React, { useState } from 'react';
-import { CaretDown, CaretUp } from '@/icons';
+import languagesData from '@/store/static/Languages.json';
+import {
+  Danish, Dutch, English, French,
+  German, Italian, Japan, Korean, Polish,
+  Portuguese, Spanish, Swedish, Turkish, CaretDown, CaretUp,
+} from '@/icons';
 import {
   HypeSelectProps, HypeMenuProps, StyledSelect,
   StyledBackgroundContainer, DropdownProps,
 } from './HypeLanguageDropdown.styles';
 
+
+const iconMap: Record<string, React.ReactNode> = {
+  English: <English />,
+  German: <German />,
+  French: <French />,
+  Spanish: <Spanish />,
+  Portuguese: <Portuguese />,
+  Danish: <Danish />,
+  Italian: <Italian />,
+  Dutch: <Dutch />,
+  Polish: <Polish />,
+  Swedish: <Swedish />,
+  Turkish: <Turkish />,
+  Korean: <Korean />,
+  Japan: <Japan />,
+};
+
+const languages = languagesData.map((lang) => ({
+  ...lang,
+  icon: iconMap[lang.label] || null, 
+}));
+
 const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps & DropdownProps> = ({
-  size, langs, ...props
+  size, ...props
 }) => {
   const [open, setOpen] = useState(false);
   const [selectedLanguage, setSelectedLanguage] = useState<string>('EN');
@@ -25,7 +52,7 @@ const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps & DropdownPro
       onOpen={() => setOpen(true)}
       onClose={() => setOpen(false)}
       renderValue={(value) => {
-        const selectedLang = langs.find(language => language.code === value);
+        const selectedLang = languages.find(language => language.code === value);
         return (
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             {selectedLang?.icon}
@@ -47,7 +74,7 @@ const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps & DropdownPro
         )
       )}
     >
-      {langs.map(({ code, label, icon }) => (
+      {languages.map(({ code, label, icon }) => (
         <MenuItem key={code} value={code}>
           {icon}
           <Typography>
