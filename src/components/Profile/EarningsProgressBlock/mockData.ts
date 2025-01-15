@@ -17,7 +17,7 @@ export const mockData = {
       'isDesktop': false,
       'type': 'offer',
       'partner': 'ExamplePartner',
-      'status': 'active',
+      'status': 'inProgress',
       'updatedAt': '2025-01-15T12:00:00Z',
     },
     {
@@ -32,7 +32,7 @@ export const mockData = {
       'isDesktop': false,
       'type': 'survey ',
       'partner': 'AnotherPartner',
-      'status': 'inactive',
+      'status': 'inProgress',
       'updatedAt': '2025-01-14T15:30:00Z',
     },
   ],

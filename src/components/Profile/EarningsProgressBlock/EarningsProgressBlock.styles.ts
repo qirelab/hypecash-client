@@ -8,6 +8,7 @@ export interface DataItem {
   isDesktop: boolean;
   partner: string;
   type: string;
+  status: string;
 }
 
 export interface Row {

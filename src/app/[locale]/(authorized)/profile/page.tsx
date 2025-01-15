@@ -9,7 +9,7 @@ import RightSection from '@/components/Profile/RightSection/RightSection';
 import ProfileStatisticData from '@/store/static/ProfileStatisticSection.json';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import EarningsProgressBlock from '@/components/Profile/EarningsProgressBlock/EarningsProgressBlock';
-import { mockData } from '@/components/Profile/EarningsProgressBlock/mockData';
+import { mockData } from '@/components/Profile/EarningsProgressBlock/mockData'; // TODO: The data must be deleted after integration
 import { Earnings, StyledProfileContainer } from './page.styles';
 
 export default function ProfilePage() {

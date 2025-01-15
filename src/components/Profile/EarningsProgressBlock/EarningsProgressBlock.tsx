@@ -12,56 +12,57 @@ import { Link } from '@/i18n/routing';
 import { DataItem, EarningsProgressBlockProps, Row } from './EarningsProgressBlock.styles';
 
 const transformDataToRows = (data: DataItem[]): Row[] =>
-  data.map(({ name, price, isAndroid, isIos, isDesktop, partner, type }) => ({
-    name: (
-      <Box display="flex" alignItems="center" gap={1}>
-        <Offer />
-        <Typography fontWeight={700}>{name}</Typography>
-      </Box>
-    ),
-    reward: `$${(price / 1000).toFixed(2)}`,
-    device: (
-      <Box display="flex" alignItems="center" gap={1}>
-        {isAndroid &&
-          <>
-            <AndroidLogo size="20px" fill="white" />
-            <Typography fontWeight={700}>Android</Typography>
-          </>
-        }
-        {isIos &&
-          <>
-            <AppleLogo size="20px" fill="white" />
-            <Typography fontWeight={700}>iOS</Typography>
-          </>
-        }
-        {isDesktop &&
-          <>
-            <Desktop size="20px" fill="white" />
-            <Typography fontWeight={700}>Desktop</Typography>
-          </>
-        }
-      </Box>
-    ),
-    partner: (
-      <Box display="flex" alignItems="center" gap={1}>
-        <Offer />
-        <Typography fontWeight={700}>{partner}</Typography>
-      </Box>
-    ),
-    support: (
-      <Box display="flex" alignItems="center" gap={1} justifyContent="flex-end">
-        {type === 'offer' ? (
-          <Link href="">
-            <ArrowSquareOut fill="#91FF4D" />
-          </Link>
-        ) : (
-          <Link href="">
-            <Ticket fill="#91FF4D" />
-          </Link>
-        )}
-      </Box>
-    ),
-  }));
+  data.filter(({ status }) => status == 'inProgress')
+    .map(({ name, price, isAndroid, isIos, isDesktop, partner, type }) => ({
+      name: (
+        <Box display="flex" alignItems="center" gap={1}>
+          <Offer />
+          <Typography fontWeight={700}>{name}</Typography>
+        </Box>
+      ),
+      reward: `$${(price / 1000).toFixed(2)}`,
+      device: (
+        <Box display="flex" alignItems="center" gap={1}>
+          {isAndroid &&
+            <>
+              <AndroidLogo size="20px" fill="white" />
+              <Typography fontWeight={700}>Android</Typography>
+            </>
+          }
+          {isIos &&
+            <>
+              <AppleLogo size="20px" fill="white" />
+              <Typography fontWeight={700}>iOS</Typography>
+            </>
+          }
+          {isDesktop &&
+            <>
+              <Desktop size="20px" fill="white" />
+              <Typography fontWeight={700}>Desktop</Typography>
+            </>
+          }
+        </Box>
+      ),
+      partner: (
+        <Box display="flex" alignItems="center" gap={1}>
+          <Offer />
+          <Typography fontWeight={700}>{partner}</Typography>
+        </Box>
+      ),
+      support: (
+        <Box display="flex" alignItems="center" gap={1} justifyContent="flex-end">
+          {type === 'offer' ? (
+            <Link href="">
+              <ArrowSquareOut fill="#91FF4D" />
+            </Link>
+          ) : (
+            <Link href="">
+              <Ticket fill="#91FF4D" />
+            </Link>
+          )}
+        </Box>
+      ),
+    }));
 
 const EarningsProgressBlock: React.FC<EarningsProgressBlockProps> = ({ data }) => {
   const t = useTranslations('earnings_progress');
