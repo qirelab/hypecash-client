@@ -8,13 +8,12 @@ import Footer from '../Footer/Footer';
 
 const MainLayout: React.FC<BoxProps> = ({ children, ...props }) => {
   const { user } = useAuthStore();
-  const { name, avatarUrl, statistic: { earnings: { earning } } } = user!;
   return (
     <>
       <HypeAppBar
-        name={name}
-        money={earning}
-        icon={avatarUrl}
+        name={user ? user.name : ''}
+        money={user ? user.statistic.earnings.earning : 0}
+        icon={user ? user.avatarUrl : ''}
       />
       <Box {...props} position="relative" marginLeft="256px" flexGrow={1}>
         <LeftNavBar />
