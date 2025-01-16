@@ -1,6 +1,7 @@
 'use client';
 import { useTranslations } from 'next-intl';
 import { Box, Typography } from '@mui/material';
+import languagesData from '@/store/static/Languages.json';
 import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
 import AuthBlock from '@/components/Auth/AuthBlock';
 import IntroBlock from '@/components/HomePage/IntroBlock/IntroBlock';
@@ -37,7 +38,7 @@ export default function HomePage() {
     <Box display="flex" gap="80px" flexDirection="column" marginRight="40px" marginBottom="80px">
       <Box>
         <Box display="flex" margin="40px 0px 80px 50px" alignItems="center" justifyContent="space-between" gap="10px">
-          <HypeLanguageDropdown size="small" />
+          <HypeLanguageDropdown size="small" langs={languagesData} />
         </Box>
         <HeaderTitle variant="h1">
           <span>

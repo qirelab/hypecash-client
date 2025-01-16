@@ -10,6 +10,10 @@ export interface HypeSelectProps {
   size: 'small' | 'medium';
 }
 
+export interface DropdownProps {
+  langs: LanguageOption[];
+}
+
 export const StyledSelect = styled(Select)<HypeSelectProps>(({
   size,
 }) => ({

@@ -7,6 +7,7 @@ import {
   ListItem, ListItemAvatar, ListItemIcon, ListItemText,
   MenuItem, styled, Typography,
 } from '@mui/material';
+import languagesData from '@/store/static/Languages.json';
 import HypeModal from '@/components/Common/HypeModal/HypeModal';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
@@ -414,8 +415,8 @@ export default function UiPage() {
             <HypeTable name="windraws" columns={columns} rows={rows} cellwidth="184px" />
           </StyledGrid2>
         </Grid2>
-        <HypeLanguageDropdown size="small" />
-        <HypeLanguageDropdown size="medium" />
+        <HypeLanguageDropdown size="small" langs={languagesData} />
+        <HypeLanguageDropdown size="medium" langs={languagesData} />
       </Box>
     </>
   );

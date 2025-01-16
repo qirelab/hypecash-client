@@ -4,7 +4,7 @@ import languagesData from '@/store/static/Languages.json';
 import Icon from '@/components/Common/Icon/Icon';
 import {
   HypeSelectProps, HypeMenuProps, StyledSelect,
-  StyledBackgroundContainer,
+  StyledBackgroundContainer, DropdownProps,
 } from './HypeLanguageDropdown.styles';
 
 const languages = languagesData.map((lang) => ({
@@ -12,7 +12,7 @@ const languages = languagesData.map((lang) => ({
   iconName: lang.label, 
 }));
 
-const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps> = ({
+const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps & DropdownProps> = ({
   size, ...props
 }) => {
   const [open, setOpen] = useState(false);
