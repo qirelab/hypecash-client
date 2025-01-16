@@ -33,3 +33,9 @@ export const StyledMoneyContainer = styled(Box)(() => ({
   backgroundColor: '#4D54924D',
   borderRadius: '16px',
 }));
+
+export const StyledBackgroundContainer = styled(Box)(() => ({
+  padding: '3px',
+  borderRadius: '20px',
+  background: 'linear-gradient(180deg, #2e3462, #242954)',
+}));
