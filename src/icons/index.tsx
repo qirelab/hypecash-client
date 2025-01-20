@@ -90,5 +90,4 @@ export { default as Spotify } from './cashouts/Spotify';
 export { default as Strake } from './cashouts/Strake';
 export { default as Visa } from './cashouts/Visa';
 export { default as Xbox } from './cashouts/Xbox';
-
-
+export { default as Circle } from './Circle';

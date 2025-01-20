@@ -21,6 +21,7 @@ import RecommendedBlock from '@/components/RecommendedBlock/RecommendedBlock';
 import FAQSection from '@/components/FAQSection/FAQSection';
 import HypeLanguageDropdown from '@/components/Common/HypeLanguageDropdown/HypeLanguageDropdown';
 import CashoutsViaBlock from '@/components/CashoutsViaBlock/CashoutsViaBlock';
+import LiveСashoutsBlock from '@/components/LiveСashoutsBlock/LiveСashoutsBlock';
 
 export default function HomePage() {
   const t = useTranslations();
@@ -118,6 +119,7 @@ export default function HomePage() {
         <StatisticsBlock typographyWidth="300px" cards={ReasonsToMakeMoney} />
       </Box>
       <RecommendedBlock />
+      <LiveСashoutsBlock />
       <Box display="flex" flexDirection="column" justifyContent="center" gap="38px">
         <FAQSection data={FAQ} />
       </Box>
