@@ -1,13 +1,19 @@
 import { MenuItem, Typography, SelectProps } from '@mui/material';
 import React, { useState } from 'react';
-import { CaretDown, CaretUp } from '@/icons';
+import languagesData from '@/store/static/Languages.json';
+import Icon from '@/components/Common/Icon/Icon';
 import {
   HypeSelectProps, HypeMenuProps, StyledSelect,
   StyledBackgroundContainer, DropdownProps,
 } from './HypeLanguageDropdown.styles';
 
+const languages = languagesData.map((lang) => ({
+  ...lang,
+  iconName: lang.label, 
+}));
+
 const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps & DropdownProps> = ({
-  size, langs, ...props
+  size, ...props
 }) => {
   const [open, setOpen] = useState(false);
   const [selectedLanguage, setSelectedLanguage] = useState<string>('EN');
@@ -25,13 +31,13 @@ const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps & DropdownPro
       onOpen={() => setOpen(true)}
       onClose={() => setOpen(false)}
       renderValue={(value) => {
-        const selectedLang = langs.find(language => language.code === value);
+        const selectedLang = languages.find(language => language.code === value);
         return (
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            {selectedLang?.icon}
+            {selectedLang?.iconName && <Icon name={selectedLang.iconName} />}
             {size === 'medium' &&
               <Typography fontWeight={500}>
-                {selectedLang ? selectedLang?.code.charAt(0) + selectedLang?.code.charAt(1).toLocaleLowerCase() : ''}
+                {selectedLang ? selectedLang.code.charAt(0) + selectedLang.code.charAt(1).toLocaleLowerCase() : ''}
               </Typography>
             }
           </div>
@@ -41,15 +47,15 @@ const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps & DropdownPro
       onChange={(event) => setSelectedLanguage(event.target.value as string)}
       IconComponent={() => (
         open ? (
-          <CaretUp size="20px" fill="white" onClick={handleToggle} />
+          <Icon name="CaretUp" size="20px" fill="white" onClick={handleToggle} />
         ) : (
-          <CaretDown size="20px" fill="white" onClick={handleToggle} />
+          <Icon name="CaretDown" size="20px" fill="white" onClick={handleToggle} />
         )
       )}
     >
-      {langs.map(({ code, label, icon }) => (
+      {languages.map(({ code, label, iconName }) => (
         <MenuItem key={code} value={code}>
-          {icon}
+          {iconName && <Icon name={iconName} />}
           <Typography>
             {size === 'medium' ? label : code}
           </Typography>
