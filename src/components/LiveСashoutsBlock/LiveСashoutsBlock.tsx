@@ -2,12 +2,12 @@ import React from 'react';
 import { useTranslations } from 'next-intl';
 import { Box, Typography } from '@mui/material';
 import { Circle } from '@/icons';
+import dataAccounts from '@/store/mocks/LiveAccounts.json'; // TODO: The data must be deleted after integration
 import HypeLiveAccounts from '../Common/HypeLiveAccounts/HypeLiveAccounts';
 import {
   StyledBackgroundContainer, StyledContainer,
   StyledImageContainer, StyledMoneyContainer,
 } from './LiveСashoutsBlock.styles';
-import dataAccounts from '@/store/mocks/LiveAccounts.json'; // TODO: The data must be deleted after integration
 
 const LiveCashoutsBlock: React.FC = () => {
   const t = useTranslations();
