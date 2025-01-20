@@ -188,5 +188,7 @@
     "device": "Device",
     "offer_partner": "Offer Partner",
     "support": "Support"
-  }
+  },
+  "amount_of_the_money": "Amount of the money cashouted yesterday",
+  "live_cashouts": "Live cashouts"
 }
