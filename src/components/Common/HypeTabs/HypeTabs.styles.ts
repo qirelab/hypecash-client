@@ -24,6 +24,3 @@ export const StyledTabList = styled(TabList)(() => ({
 export const StyledTabPanel = styled(TabPanel)(() => ({
   padding: '40px 0 0 0',
 }));
-
-
-
