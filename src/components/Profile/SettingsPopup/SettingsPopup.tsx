@@ -9,7 +9,7 @@ import HypeSwitch from '@/components/Common/HypeSwitch/HypeSwitch';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import countries from '@/store/static/countries.json';
-import SettingsData from '@/store/mocks/Settings.json';
+import SettingsData from '@/store/mocks/Settings.json'; // TODO: The data must be deleted after integration
 import {
   StyledBackgroundContainer, StyledContainer,
   StyledIconContainer, StyledInfoContainer,
