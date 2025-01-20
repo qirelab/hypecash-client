@@ -7,7 +7,7 @@ import {
   StyledBackgroundContainer, StyledContainer,
   StyledImageContainer, StyledMoneyContainer,
 } from './LiveСashoutsBlock.styles';
-import { dataAccounts } from './mockData'; // TODO: The data must be deleted after integration
+import dataAccounts from '@/store/mocks/LiveAccounts.json'; // TODO: The data must be deleted after integration
 
 const LiveCashoutsBlock: React.FC = () => {
   const t = useTranslations();
