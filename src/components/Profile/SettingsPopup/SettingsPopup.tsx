@@ -1,6 +1,6 @@
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import React from 'react';
+import React, { useMemo } from 'react';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import Icon from '@/components/Common/Icon/Icon';
 import { ArrowRight, Copy, PencilSimpleLine, SealCheck, Warning } from '@/icons';
@@ -30,7 +30,7 @@ const SettingsPopup: React.FC = () => {
     },
   } = user!;
   const { referrer, showUSD, liveStats, promoOffers } = SettingsData;
-  const settingsItems = [
+  const settingsItems = useMemo(() => [
     {
       label: t('profile'),
       content: (
@@ -54,24 +54,19 @@ const SettingsPopup: React.FC = () => {
         <>
           <Typography fontWeight={700}>{email}</Typography>
           {emailVerified ? (
-            <>
-              <SealCheck size="20px" fill="#91FF4D" />
-            </>
+            <SealCheck size="20px" fill="#91FF4D" />
           ) : (
             <>
               <Warning fill="#EFC045" />
-              <HypeButton
-                startIcon={<PencilSimpleLine size="20px" fill="#91FF4D" />}
-              />
+              <HypeButton startIcon={<PencilSimpleLine size="20px" fill="#91FF4D" />} />
             </>
           )}
         </>
       ),
     },
     { label: t('profile_settings.receive_promotional_offers'), content: <HypeSwitch checked={promoOffers} /> },
-  ];
-
-  const informationItems = [
+  ], [isPrivate, showUSD, liveStats, email, emailVerified, promoOffers]);
+  const informationItems = useMemo(() => [
     {
       label: 'Freecash ID',
       content: (
@@ -91,12 +86,13 @@ const SettingsPopup: React.FC = () => {
     },
     {
       label: t('profile_settings.date_joined'),
-      content:
+      content: (
         <Typography fontWeight={700}>
           {new Date(createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
-        </Typography>,
+        </Typography>
+      ),
     },
-  ];
+  ], [referrer, referral, createdAt]);
   return (
     <StyledContainer>
       <Box display="flex" gap="20px" alignItems="center">
