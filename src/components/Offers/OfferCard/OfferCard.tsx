@@ -52,11 +52,7 @@ const OfferCard: React.FC<OfferCardProps> = ({
         )}
       </Box>
       <Box display="flex" flexDirection="row" justifyContent="space-between" alignItems="center">
-        {!withButton ? (
-          <StyledTypography variant="subtitle1" fontWeight={700} lineHeight="22px">
-            ${price.toFixed(2)}
-          </StyledTypography>
-        ) : (
+        {withButton ? (
           <HypeChip
             label={`$${price.toFixed(2)}`}
             size="medium"
@@ -65,7 +61,12 @@ const OfferCard: React.FC<OfferCardProps> = ({
             height="28px"
             width="60px"
             padding="4px"
-          />)}
+          />
+        ) : (
+          <StyledTypography variant="subtitle1" fontWeight={700} lineHeight="22px">
+            ${price.toFixed(2)}
+          </StyledTypography>
+        )}
         {rating && (
           <Box display="flex" flexDirection="row" gap="5px" alignItems="center">
             <Star size="16px" fill="#A7B1F4" />

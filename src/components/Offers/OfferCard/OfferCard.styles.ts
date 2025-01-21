@@ -4,9 +4,8 @@ export const StyledCardContainer = styled(Box)<{ withButton?: boolean }>(({
   withButton,
 }) => ({
   backgroundColor: '#3E4479',
-  ...(!withButton
-    ? { aspectRatio: '20 / 31' }
-    : { height: 'auto' }),
+  aspectRatio: withButton ? undefined : '20 / 31',
+  height: 'auto',
   display: 'flex',
   flexDirection: 'column',
   gap: '10px',
