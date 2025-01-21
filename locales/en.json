@@ -177,6 +177,22 @@
   "settings": "Settings",
   "hype_cash": "Hypecash",
   "cashout_via": "Cashout via",
+  "profile_settings": {
+    "profile": "Profile",
+    "public": "Public",
+    "private": "Private",
+    "show_USD": "Show USD",
+    "live_stats": "Live Stats",
+    "receive_promotional_offers": "Receive promotional offers",
+    "referrer": "Referrer",
+    "referral_earnings": "Referral earnings",
+    "date_joined": "Date joined",
+    "refer_friends": "Refer friends",
+    "refer_your_friends": "Refer your friends and get rewarded with up to 30% of their earnings"
+  },
+  "logout": "Logout",
+  "delete_account": "Delete account",
+  "information": "Information",
   "earnings_progress": {
     "only_featured_offers": "Only featured offers are shown here. Your other offers can be found directly in the offer wall popups.",
     "earnings_in_progress": "Earnings in progress",

@@ -1,6 +1,8 @@
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
 
+type CountryCode = 'US' | 'RU' | 'FR' | 'BY';
+
 interface UserStatistic {
   earnings: {
     earning: number;
@@ -19,9 +21,10 @@ export interface User {
   createdAt: Date;
   prevLoginAt: Date;
   private: boolean;
-  signUpCountryCode: string;
+  signUpCountryCode: CountryCode;
   referralLink: string;
   statistic: UserStatistic;
+  emailVerified: boolean;
 }
 
 const c = initContract();

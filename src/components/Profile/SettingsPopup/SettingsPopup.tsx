@@ -1,0 +1,142 @@
+import { Box, Typography } from '@mui/material';
+import { useTranslations } from 'next-intl';
+import React, { useMemo } from 'react';
+import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
+import Icon from '@/components/Common/Icon/Icon';
+import { ArrowRight, Copy, PencilSimpleLine, SealCheck, Warning } from '@/icons';
+import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
+import HypeSwitch from '@/components/Common/HypeSwitch/HypeSwitch';
+import HypeButton from '@/components/Common/HypeButton/HypeButton';
+import { useAuthStore } from '@/hooks/use-auth-store';
+import countries from '@/store/static/countries.json';
+import SettingsData from '@/store/mocks/settings.json'; // TODO: The data must be deleted after integration
+import {
+  StyledBackgroundContainer, StyledContainer,
+  StyledIconContainer, StyledInfoContainer,
+} from './SettingsPopup.styles';
+import SettingsSection from './SettingsSection/SettingsSection';
+
+
+const SettingsPopup: React.FC = () => {
+  const t = useTranslations();
+  const { user } = useAuthStore();
+  const {
+    name, email, uid, private: isPrivate,
+    signUpCountryCode, avatarUrl, createdAt, emailVerified,
+    statistic: {
+      earnings: {
+        referral,
+      },
+    },
+  } = user!;
+  const { referrer, showUSD, liveStats, promoOffers } = SettingsData;
+  const settingsItems = useMemo(() => [
+    {
+      label: t('profile'),
+      content: (
+        <Box display="flex" gap="30px">
+          <Box display="flex" alignItems="center" gap="10px">
+            <Typography fontWeight={700}>{t('profile_settings.public')}</Typography>
+            <HypeRadio checked={!isPrivate} />
+          </Box>
+          <Box display="flex" alignItems="center" gap="10px">
+            <Typography fontWeight={700}>{t('profile_settings.private')}</Typography>
+            <HypeRadio checked={isPrivate} />
+          </Box>
+        </Box>
+      ),
+    },
+    { label: t('profile_settings.show_USD'), content: <HypeSwitch checked={showUSD} /> },
+    { label: t('profile_settings.live_stats'), content: <HypeSwitch checked={liveStats} /> },
+    {
+      label: 'Email',
+      content: (
+        <>
+          <Typography fontWeight={700}>{email}</Typography>
+          {emailVerified ? (
+            <SealCheck size="20px" fill="#91FF4D" />
+          ) : (
+            <>
+              <Warning fill="#EFC045" />
+              <HypeButton startIcon={<PencilSimpleLine size="20px" fill="#91FF4D" />} />
+            </>
+          )}
+        </>
+      ),
+    },
+    { label: t('profile_settings.receive_promotional_offers'), content: <HypeSwitch checked={promoOffers} /> },
+  ], [isPrivate, showUSD, liveStats, email, emailVerified, promoOffers]);
+  const informationItems = useMemo(() => [
+    {
+      label: 'Freecash ID',
+      content: (
+        <StyledIconContainer>
+          <Typography fontWeight={700}>{uid}</Typography>
+          <HypeButton startIcon={<Copy size="20px" fill="#91FF4D" />} />
+        </StyledIconContainer>
+      ),
+    },
+    {
+      label: t('profile_settings.referrer'),
+      content: <Typography fontWeight={700}>{referrer}</Typography>,
+    },
+    {
+      label: t('profile_settings.referral_earnings'),
+      content: <Typography fontWeight={700}>{referral} coins</Typography>,
+    },
+    {
+      label: t('profile_settings.date_joined'),
+      content: (
+        <Typography fontWeight={700}>
+          {new Date(createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+        </Typography>
+      ),
+    },
+  ], [referrer, referral, createdAt]);
+  return (
+    <StyledContainer>
+      <Box display="flex" gap="20px" alignItems="center">
+        <HypeAvatar size="80px" src={avatarUrl} />
+        <Box display="flex" flexDirection="column" gap="10px">
+          <StyledIconContainer>
+            <Typography variant="h5" fontWeight={700}>{name}</Typography>
+            <HypeButton
+              startIcon={<PencilSimpleLine size="24px" fill="#91FF4D" />}
+            />
+          </StyledIconContainer>
+          <StyledIconContainer>
+            <Icon name="English" size="20px" />
+            <Typography fontWeight={700}>{countries[signUpCountryCode]}</Typography>
+          </StyledIconContainer>
+        </Box>
+      </Box>
+      <Box display="flex" gap="20px">
+        <SettingsSection title={t('information')} items={informationItems} />
+        <SettingsSection title={t('settings')} items={settingsItems} />
+      </Box>
+      <StyledBackgroundContainer>
+        <StyledInfoContainer>
+          <Box display="flex" flexDirection="column" gap="10px">
+            <Typography variant="h6" fontWeight={700}>
+              {t('profile_settings.refer_friends')}
+            </Typography>
+            <Typography color="primary.light" fontWeight={500}>
+              {t('profile_settings.refer_your_friends')}
+            </Typography>
+          </Box>
+          <HypeButton
+            color="success"
+            width="48px"
+            height="48px"
+            variant="contained"
+            startIcon={<ArrowRight size="24px" />}
+          />
+        </StyledInfoContainer>
+      </StyledBackgroundContainer>
+      <HypeButton textcolor="#EFC045" fontweight="700" fontsize="20px">{t('logout')}</HypeButton>
+      <HypeButton textcolor="#FF8D8D" fontweight="700" fontsize="20px">{t('delete_account')}</HypeButton>
+    </StyledContainer>
+  );
+};
+
+export default SettingsPopup;
