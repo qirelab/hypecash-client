@@ -131,6 +131,7 @@ const SettingsPopup: React.FC = () => {
       ),
     },
   ], [settingsData, referral, createdAt]);
+  
   return (
     <StyledContainer>
       <Box display="flex" gap="20px" alignItems="center">
@@ -143,13 +144,11 @@ const SettingsPopup: React.FC = () => {
             />
           </StyledIconContainer>
           <StyledIconContainer>
-            {country ? (
+            {country && (
               <>
                 <Icon name={country.icon} size="20px" />
                 <Typography fontWeight={700}>{country.label}</Typography>
               </>
-            ) : (
-              <></>
             )}
           </StyledIconContainer>
         </Box>

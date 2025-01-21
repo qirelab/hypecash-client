@@ -1,7 +1,7 @@
 import { Box } from '@mui/material';
 import { styled } from '@mui/system';
 
-type SettingsItem = {
+export interface SettingsItem {
   label: string;
   content: React.ReactNode;
 };
