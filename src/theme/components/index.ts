@@ -20,6 +20,7 @@ import MuiFormControlLabel from './MuiFormControlLabel';
 import MuiAccordion from './MuiAccordion';
 import MuiAccordionSummary from './MuiAccordionSummary';
 import MuiAccordionDetails from './MuiAccordionDetails';
+import MuiTab from './MuiTab';
 
 const components = {
   MuiButton,
@@ -44,6 +45,7 @@ const components = {
   MuiAccordion,
   MuiAccordionSummary,
   MuiAccordionDetails,
+  MuiTab,
 };
 
 export default components;
