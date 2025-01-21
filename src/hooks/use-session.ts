@@ -1,6 +1,7 @@
 'use client';
 import { api } from '@/configs/api';
 import { AuthStore, useAuthStore } from './use-auth-store';
+import { UserSettings } from '@/configs/api-contracts';
 
 
 interface UseSessionReturn {
@@ -12,6 +13,12 @@ interface UseSessionReturn {
 
 export function useSession(): UseSessionReturn {
   const authStore = useAuthStore();
+  const userSettings: UserSettings = {
+    referrer: '',
+    showUSD: false,
+    liveStats: false,
+    promoOffers: false,
+  };
 
   const signOutMutation = api.logout.useMutation({
     onSuccess() {
@@ -38,6 +45,10 @@ export function useSession(): UseSessionReturn {
         status: 'authenticated',
         user: res.body,
       });
+      const savedSettings = localStorage.getItem('userSettings');
+      if (!savedSettings) {
+        localStorage.setItem('userSettings', JSON.stringify(userSettings));
+      }
     },
   });
 

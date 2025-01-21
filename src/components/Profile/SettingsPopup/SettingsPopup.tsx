@@ -1,6 +1,6 @@
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import Icon from '@/components/Common/Icon/Icon';
 import { ArrowRight, Copy, PencilSimpleLine, SealCheck, Warning } from '@/icons';
@@ -15,6 +15,7 @@ import {
   StyledIconContainer, StyledInfoContainer,
 } from './SettingsPopup.styles';
 import SettingsSection from './SettingsSection/SettingsSection';
+import { UserSettings } from '@/configs/api-contracts';
 
 
 const SettingsPopup: React.FC = () => {
@@ -29,7 +30,34 @@ const SettingsPopup: React.FC = () => {
       },
     },
   } = user!;
-  const { referrer, showUSD, liveStats, promoOffers } = SettingsData;
+  const [settingsData, setSettingsData] = useState<UserSettings>({
+    referrer: '',
+    showUSD: false,
+    liveStats: false,
+    promoOffers: false,
+  });
+  useEffect(() => {
+    const savedSettings = localStorage.getItem('userSettings');
+    if (savedSettings) {
+      setSettingsData(JSON.parse(savedSettings));
+    }
+  }, []);
+  const saveSettings = (newSettings: UserSettings) => {
+    localStorage.setItem('userSettings', JSON.stringify(newSettings));
+    setSettingsData(newSettings);
+  };
+  const handleShowUSDChange = ({ target: { checked } }: React.ChangeEvent<HTMLInputElement>) => {
+    const updatedSettings = { ...settingsData, showUSD: checked };
+    saveSettings(updatedSettings);
+  };
+  const handleliveStatsChange = ({ target: { checked } }: React.ChangeEvent<HTMLInputElement>) => {
+    const updatedSettings = { ...settingsData, liveStats: checked };
+    saveSettings(updatedSettings);
+  };
+  const handlepromoOffersChange = ({ target: { checked } }: React.ChangeEvent<HTMLInputElement>) => {
+    const updatedSettings = { ...settingsData, promoOffers: checked };
+    saveSettings(updatedSettings);
+  };
   const settingsItems = useMemo(() => [
     {
       label: t('profile'),
@@ -46,8 +74,8 @@ const SettingsPopup: React.FC = () => {
         </Box>
       ),
     },
-    { label: t('profile_settings.show_USD'), content: <HypeSwitch checked={showUSD} /> },
-    { label: t('profile_settings.live_stats'), content: <HypeSwitch checked={liveStats} /> },
+    { label: t('profile_settings.show_USD'), content: <HypeSwitch checked={settingsData.showUSD} onChange={handleShowUSDChange} /> },
+    { label: t('profile_settings.live_stats'), content: <HypeSwitch checked={settingsData.liveStats}  onChange={handleliveStatsChange}/> },
     {
       label: 'Email',
       content: (
@@ -64,8 +92,8 @@ const SettingsPopup: React.FC = () => {
         </>
       ),
     },
-    { label: t('profile_settings.receive_promotional_offers'), content: <HypeSwitch checked={promoOffers} /> },
-  ], [isPrivate, showUSD, liveStats, email, emailVerified, promoOffers]);
+    { label: t('profile_settings.receive_promotional_offers'), content: <HypeSwitch checked={settingsData.promoOffers} onChange={handlepromoOffersChange}/> },
+  ], [isPrivate, email, emailVerified, settingsData]);
   const informationItems = useMemo(() => [
     {
       label: 'Freecash ID',
@@ -78,7 +106,7 @@ const SettingsPopup: React.FC = () => {
     },
     {
       label: t('profile_settings.referrer'),
-      content: <Typography fontWeight={700}>{referrer}</Typography>,
+      content: <Typography fontWeight={700}>{settingsData.referrer}</Typography>,
     },
     {
       label: t('profile_settings.referral_earnings'),
@@ -92,7 +120,7 @@ const SettingsPopup: React.FC = () => {
         </Typography>
       ),
     },
-  ], [referrer, referral, createdAt]);
+  ], [settingsData, referral, createdAt]);
   return (
     <StyledContainer>
       <Box display="flex" gap="20px" alignItems="center">

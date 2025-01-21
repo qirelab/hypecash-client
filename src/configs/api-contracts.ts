@@ -13,6 +13,13 @@ interface UserStatistic {
   countCompletedOffers: number;
 }
 
+export interface UserSettings {
+  referrer: string;
+  showUSD: boolean;
+  liveStats: boolean;
+  promoOffers: boolean;
+}
+
 export interface User {
   uid: string;
   name: string;
