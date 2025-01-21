@@ -192,5 +192,7 @@
   },
   "logout": "Logout",
   "delete_account": "Delete account",
-  "information": "Information"
+  "information": "Information",
+  "amount_of_the_money": "Amount of the money cashouted yesterday",
+  "live_cashouts": "Live cashouts"
 }
