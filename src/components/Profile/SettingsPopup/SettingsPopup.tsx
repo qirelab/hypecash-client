@@ -1,6 +1,6 @@
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import Icon from '@/components/Common/Icon/Icon';
 import { ArrowRight, Copy, PencilSimpleLine, SealCheck, Warning } from '@/icons';
@@ -10,6 +10,7 @@ import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import countries from '@/store/static/countries.json';
 import { UserSettings } from '@/configs/api-contracts';
+import LocalStorageSDK from '@/store/SDK/SDK';
 import {
   StyledBackgroundContainer, StyledContainer,
   StyledIconContainer, StyledInfoContainer,
@@ -35,30 +36,30 @@ const SettingsPopup: React.FC = () => {
     promoOffers: false,
   });
   useEffect(() => {
-    const savedSettings = localStorage.getItem('userSettings');
+    const savedSettings = LocalStorageSDK.get('userSettings');
     if (savedSettings) {
-      setSettingsData(JSON.parse(savedSettings));
+      setSettingsData(savedSettings as UserSettings);
     }
   }, []);
   const saveSettings = (newSettings: UserSettings) => {
-    localStorage.setItem('userSettings', JSON.stringify(newSettings));
+    LocalStorageSDK.set('userSettings', newSettings);
     setSettingsData(newSettings);
   };
-  const handleShowUSDChange = ({ target: { checked } }: React.ChangeEvent<HTMLInputElement>) => {
+  const handleShowUSDChange = useCallback(({ target: { checked } }: React.ChangeEvent<HTMLInputElement>) => {
     const updatedSettings = { ...settingsData, showUSD: checked };
     saveSettings(updatedSettings);
-  };
-  const handleliveStatsChange = ({ target: { checked } }: React.ChangeEvent<HTMLInputElement>) => {
+  }, [settingsData, saveSettings]);
+  const handleliveStatsChange = useCallback(({ target: { checked } }: React.ChangeEvent<HTMLInputElement>) => {
     const updatedSettings = { ...settingsData, liveStats: checked };
     saveSettings(updatedSettings);
-  };
-  const handlepromoOffersChange = ({ target: { checked } }: React.ChangeEvent<HTMLInputElement>) => {
+  }, [settingsData, saveSettings]);
+  const handlepromoOffersChange = useCallback(({ target: { checked } }: React.ChangeEvent<HTMLInputElement>) => {
     const updatedSettings = { ...settingsData, promoOffers: checked };
     saveSettings(updatedSettings);
-  };
-  const handleCopy = () => {
+  }, [settingsData, saveSettings]);
+  const handleCopy = useCallback(() => {
     navigator.clipboard.writeText(uid);
-  };
+  }, [uid]);
   const settingsItems = useMemo(() => [
     {
       label: t('profile'),
@@ -131,7 +132,7 @@ const SettingsPopup: React.FC = () => {
       ),
     },
   ], [settingsData, referral, createdAt]);
-  
+
   return (
     <StyledContainer>
       <Box display="flex" gap="20px" alignItems="center">

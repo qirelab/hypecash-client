@@ -1,6 +1,7 @@
 'use client';
 import { api } from '@/configs/api';
 import { UserSettings } from '@/configs/api-contracts';
+import LocalStorageSDK from '@/store/SDK/SDK';
 import { AuthStore, useAuthStore } from './use-auth-store';
 
 interface UseSessionReturn {
@@ -43,9 +44,8 @@ export function useSession(): UseSessionReturn {
         status: 'authenticated',
         user: res.body,
       });
-      const savedSettings = localStorage.getItem('userSettings');
-      if (!savedSettings) {
-        localStorage.setItem('userSettings', JSON.stringify(userSettings));
+      if (!LocalStorageSDK.get('userSettings')) {
+        LocalStorageSDK.set('userSettings', userSettings);
       }
     },
   });

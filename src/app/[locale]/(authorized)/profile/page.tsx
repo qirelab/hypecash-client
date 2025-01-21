@@ -9,7 +9,6 @@ import LeftSection from '@/components/Profile/LeftSection/LeftSection';
 import RightSection from '@/components/Profile/RightSection/RightSection';
 import ProfileStatisticData from '@/store/static/ProfileStatisticSection.json';
 import { useAuthStore } from '@/hooks/use-auth-store';
-import HypeModal from '@/components/Common/HypeModal/HypeModal';
 import { setModalState } from '@/store/slice/modal';
 import SettingsPopup from '@/components/Profile/SettingsPopup/SettingsPopup';
 import { Earnings, StyledProfileContainer } from './page.styles';
@@ -51,7 +50,6 @@ export default function ProfilePage() {
   }, [earnings]);
   return (
     <StyledProfileContainer>
-      <HypeModal />
       <Box display="flex" justifyContent="space-between">
         <Typography variant="h1" fontWeight={700} lineHeight="40px">{t('my_profile')}</Typography>
         <HypeButton

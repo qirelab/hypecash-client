@@ -8,6 +8,7 @@ import { api } from '@/configs/api';
 import { signInWithGoogle, signInWithFacebook } from '@/configs/firebase-config';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import { UserSettings } from '@/configs/api-contracts';
+import LocalStorageSDK from '@/store/SDK/SDK';
 
 interface PasswordValidation {
   hasMinimumLength: { valid: boolean; rule: string };
@@ -55,14 +56,13 @@ export function useAuthLogic() {
         status: 'authenticated',
         user: data.body,
       });
-      const savedSettings = localStorage.getItem('userSettings');
-      if (!savedSettings) {
+      if (!LocalStorageSDK.get('userSettings')) {
         const userSettings: UserSettings = {
           showUSD: false,
           liveStats: false,
           promoOffers: false,
         };
-        localStorage.setItem('userSettings', JSON.stringify(userSettings));
+        LocalStorageSDK.set('userSettings', userSettings);
       }
     },
   });

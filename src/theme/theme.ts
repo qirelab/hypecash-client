@@ -50,7 +50,7 @@ const darkTheme = createTheme({
     },
     secondary: {
       light: '#4E548A',
-      main: '#252A55',
+      main: '#313668',
       dark: '#1C2147',
     },
     text: {
