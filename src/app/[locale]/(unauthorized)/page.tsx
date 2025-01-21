@@ -1,6 +1,7 @@
 'use client';
 import { useTranslations } from 'next-intl';
 import { Box, Typography } from '@mui/material';
+import languagesData from '@/store/static/Languages.json';
 import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
 import AuthBlock from '@/components/Auth/AuthBlock';
 import IntroBlock from '@/components/HomePage/IntroBlock/IntroBlock';
@@ -18,7 +19,9 @@ import FAQ from '@/store/static/FAQ.json';
 import CashoutsVia from '@/store/static/CashoutsVia.json';
 import RecommendedBlock from '@/components/RecommendedBlock/RecommendedBlock';
 import FAQSection from '@/components/FAQSection/FAQSection';
+import HypeLanguageDropdown from '@/components/Common/HypeLanguageDropdown/HypeLanguageDropdown';
 import CashoutsViaBlock from '@/components/CashoutsViaBlock/CashoutsViaBlock';
+import LiveСashoutsBlock from '@/components/LiveСashoutsBlock/LiveСashoutsBlock';
 
 export default function HomePage() {
   const t = useTranslations();
@@ -30,9 +33,14 @@ export default function HomePage() {
   const offersCount = 190;
   const offerEarning = 15;
   const reviewsCount = 82235;
+  
+  
   return (
     <Box display="flex" gap="80px" flexDirection="column" marginRight="40px" marginBottom="80px">
       <Box>
+        <Box display="flex" margin="40px 0px 80px 50px" alignItems="center" justifyContent="space-between" gap="10px">
+          <HypeLanguageDropdown size="small" langs={languagesData} />
+        </Box>
         <HeaderTitle variant="h1">
           <span>
             {tPaid('title.get_paid')}
@@ -111,6 +119,7 @@ export default function HomePage() {
         <StatisticsBlock typographyWidth="300px" cards={ReasonsToMakeMoney} />
       </Box>
       <RecommendedBlock />
+      <LiveСashoutsBlock />
       <Box display="flex" flexDirection="column" justifyContent="center" gap="38px">
         <FAQSection data={FAQ} />
       </Box>

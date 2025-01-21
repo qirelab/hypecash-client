@@ -1,8 +1,11 @@
 import { Box, styled, Typography } from '@mui/material';
 
-export const StyledCardContainer = styled(Box)(() => ({
+export const StyledCardContainer = styled(Box)<{ withButton?: boolean }>(({
+  withButton,
+}) => ({
   backgroundColor: '#3E4479',
-  aspectRatio: '20 / 31',
+  aspectRatio: withButton ? undefined : '20 / 31',
+  height: 'auto',
   display: 'flex',
   flexDirection: 'column',
   gap: '10px',
@@ -22,7 +25,7 @@ export const StyledCardContainer = styled(Box)(() => ({
     'h6': {
       fontSize: '18px',
     },
-    'p':{
+    'p': {
       fontSize: '16px',
     },
     'svg': {
@@ -34,7 +37,7 @@ export const StyledCardContainer = styled(Box)(() => ({
     'h6': {
       fontSize: '20px',
     },
-    'p':{
+    'p': {
       fontSize: '18px',
     },
     'svg': {
@@ -46,7 +49,7 @@ export const StyledCardContainer = styled(Box)(() => ({
     'h6': {
       fontSize: '22px',
     },
-    'p':{
+    'p': {
       fontSize: '20px',
     },
     svg: {
@@ -115,13 +118,14 @@ export const StyledTypography = styled(Typography)(() => ({
 }));
 
 export interface OfferCardProps {
-  id: number;
+  id: string;
   name: string;
-  type: 'game' | 'other';
+  type?: 'game' | 'other';
   price: number;
   rating?: number;
   image: string;
   isAndroid?: boolean;
   isIos?: boolean;
   isDesktop?: boolean;
+  withButton?: boolean;
 }
