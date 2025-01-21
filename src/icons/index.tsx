@@ -94,9 +94,3 @@ export { default as PencilSimpleLine } from './PencilSimpleLine';
 export { default as Copy } from './Copy';
 export { default as SealCheck } from './SealCheck';
 export { default as Warning } from './Warning';
-
-
-
-
-
-
