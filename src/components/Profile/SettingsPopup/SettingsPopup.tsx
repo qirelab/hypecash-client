@@ -9,14 +9,12 @@ import HypeSwitch from '@/components/Common/HypeSwitch/HypeSwitch';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import countries from '@/store/static/countries.json';
-import SettingsData from '@/store/mocks/Settings.json'; // TODO: The data must be deleted after integration
+import { UserSettings } from '@/configs/api-contracts';
 import {
   StyledBackgroundContainer, StyledContainer,
   StyledIconContainer, StyledInfoContainer,
 } from './SettingsPopup.styles';
 import SettingsSection from './SettingsSection/SettingsSection';
-import { UserSettings } from '@/configs/api-contracts';
-
 
 const SettingsPopup: React.FC = () => {
   const t = useTranslations();
@@ -30,8 +28,8 @@ const SettingsPopup: React.FC = () => {
       },
     },
   } = user!;
+  const country = countries.find((country) => country.code === signUpCountryCode);
   const [settingsData, setSettingsData] = useState<UserSettings>({
-    referrer: '',
     showUSD: false,
     liveStats: false,
     promoOffers: false,
@@ -58,6 +56,9 @@ const SettingsPopup: React.FC = () => {
     const updatedSettings = { ...settingsData, promoOffers: checked };
     saveSettings(updatedSettings);
   };
+  const handleCopy = () => {
+    navigator.clipboard.writeText(uid);
+  };
   const settingsItems = useMemo(() => [
     {
       label: t('profile'),
@@ -74,8 +75,14 @@ const SettingsPopup: React.FC = () => {
         </Box>
       ),
     },
-    { label: t('profile_settings.show_USD'), content: <HypeSwitch checked={settingsData.showUSD} onChange={handleShowUSDChange} /> },
-    { label: t('profile_settings.live_stats'), content: <HypeSwitch checked={settingsData.liveStats}  onChange={handleliveStatsChange}/> },
+    {
+      label: t('profile_settings.show_USD'),
+      content: <HypeSwitch checked={settingsData.showUSD} onChange={handleShowUSDChange} />,
+    },
+    {
+      label: t('profile_settings.live_stats'),
+      content: <HypeSwitch checked={settingsData.liveStats} onChange={handleliveStatsChange} />,
+    },
     {
       label: 'Email',
       content: (
@@ -92,7 +99,10 @@ const SettingsPopup: React.FC = () => {
         </>
       ),
     },
-    { label: t('profile_settings.receive_promotional_offers'), content: <HypeSwitch checked={settingsData.promoOffers} onChange={handlepromoOffersChange}/> },
+    {
+      label: t('profile_settings.receive_promotional_offers'),
+      content: <HypeSwitch checked={settingsData.promoOffers} onChange={handlepromoOffersChange} />,
+    },
   ], [isPrivate, email, emailVerified, settingsData]);
   const informationItems = useMemo(() => [
     {
@@ -100,13 +110,13 @@ const SettingsPopup: React.FC = () => {
       content: (
         <StyledIconContainer>
           <Typography fontWeight={700}>{uid}</Typography>
-          <HypeButton startIcon={<Copy size="20px" fill="#91FF4D" />} />
+          <HypeButton startIcon={<Copy size="20px" fill="#91FF4D" />} onClick={handleCopy} />
         </StyledIconContainer>
       ),
     },
     {
       label: t('profile_settings.referrer'),
-      content: <Typography fontWeight={700}>{settingsData.referrer}</Typography>,
+      content: <Typography fontWeight={700}>-</Typography>, //TODO: Data should be replaced after the referral system is developed
     },
     {
       label: t('profile_settings.referral_earnings'),
@@ -133,8 +143,14 @@ const SettingsPopup: React.FC = () => {
             />
           </StyledIconContainer>
           <StyledIconContainer>
-            <Icon name="English" size="20px" />
-            <Typography fontWeight={700}>{countries[signUpCountryCode]}</Typography>
+            {country ? (
+              <>
+                <Icon name={country.icon} size="20px" />
+                <Typography fontWeight={700}>{country.label}</Typography>
+              </>
+            ) : (
+              <></>
+            )}
           </StyledIconContainer>
         </Box>
       </Box>

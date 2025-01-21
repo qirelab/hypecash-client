@@ -58,7 +58,6 @@ export function useAuthLogic() {
       const savedSettings = localStorage.getItem('userSettings');
       if (!savedSettings) {
         const userSettings: UserSettings = {
-          referrer: '',
           showUSD: false,
           liveStats: false,
           promoOffers: false,

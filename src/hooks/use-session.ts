@@ -1,8 +1,7 @@
 'use client';
 import { api } from '@/configs/api';
-import { AuthStore, useAuthStore } from './use-auth-store';
 import { UserSettings } from '@/configs/api-contracts';
-
+import { AuthStore, useAuthStore } from './use-auth-store';
 
 interface UseSessionReturn {
   user: AuthStore['user'];
@@ -14,7 +13,6 @@ interface UseSessionReturn {
 export function useSession(): UseSessionReturn {
   const authStore = useAuthStore();
   const userSettings: UserSettings = {
-    referrer: '',
     showUSD: false,
     liveStats: false,
     promoOffers: false,
