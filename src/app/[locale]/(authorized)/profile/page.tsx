@@ -8,6 +8,8 @@ import LeftSection from '@/components/Profile/LeftSection/LeftSection';
 import RightSection from '@/components/Profile/RightSection/RightSection';
 import ProfileStatisticData from '@/store/static/ProfileStatisticSection.json';
 import { useAuthStore } from '@/hooks/use-auth-store';
+import EarningsProgressBlock from '@/components/Profile/EarningsProgressBlock/EarningsProgressBlock';
+import EarningsProgress from '@/store/mocks/EarningsProgress.json'; // TODO: The data must be deleted after integration
 import { Earnings, StyledProfileContainer } from './page.styles';
 
 export default function ProfilePage() {
@@ -73,6 +75,9 @@ export default function ProfilePage() {
         <RightSection
           data={profileStatisticDataWithTitle}
         />
+      </Box>
+      <Box marginTop="40px">
+        <EarningsProgressBlock data={EarningsProgress.data} />
       </Box>
     </StyledProfileContainer>
   );
