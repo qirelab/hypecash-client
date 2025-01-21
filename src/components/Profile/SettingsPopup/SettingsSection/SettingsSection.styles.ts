@@ -4,7 +4,7 @@ import { styled } from '@mui/system';
 export interface SettingsItem {
   label: string;
   content: React.ReactNode;
-};
+}
 
 export interface SettingsProps {
   title: string;
