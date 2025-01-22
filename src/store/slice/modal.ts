@@ -1,30 +1,34 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { ReactNode } from 'react';
 
-export interface ModalState {
+export interface Modal {
+  id: string;
   content: ReactNode;
-  showModal: boolean;
+}
+
+export interface ModalState {
+  modals: Modal[];
 }
 
 const initialState: ModalState = {
-  content: null,
-  showModal: false,
+  modals: [],
 };
 
 const ModalSlice = createSlice({
   name: 'Modal',
   initialState,
   reducers: {
-    setModalState(state, action: PayloadAction<ModalState>) {
-      const { content, showModal } = action.payload;
-      state.content = content;
-      state.showModal = showModal;
+    openModal(state, action: PayloadAction<Modal>) {
+      state.modals.push(action.payload);
     },
-    closeModalState(state) {
-      state.showModal = false;
+    closeModal(state, action: PayloadAction<string>) {
+      state.modals = state.modals.filter((modal) => modal.id !== action.payload);
+    },
+    closeAllModals(state) {
+      state.modals = [];
     },
   },
 });
 
-export const { setModalState, closeModalState } = ModalSlice.actions;
+export const { openModal, closeModal, closeAllModals } = ModalSlice.actions;
 export default ModalSlice.reducer;

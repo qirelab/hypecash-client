@@ -1,6 +1,7 @@
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React, { useMemo } from 'react';
+import { useDispatch } from 'react-redux';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import Icon from '@/components/Common/Icon/Icon';
 import { ArrowRight, Copy, PencilSimpleLine, SealCheck, Warning } from '@/icons';
@@ -9,7 +10,9 @@ import HypeSwitch from '@/components/Common/HypeSwitch/HypeSwitch';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import countries from '@/store/static/countries.json';
+import { openModal } from '@/store/slice/modal';
 import SettingsData from '@/store/mocks/settings.json'; // TODO: The data must be deleted after integration
+import ActionsAccountPopup from '../ActionsAccountPopup/ActionsAccountPopup';
 import {
   StyledBackgroundContainer, StyledContainer,
   StyledIconContainer, StyledInfoContainer,
@@ -19,6 +22,7 @@ import SettingsSection from './SettingsSection/SettingsSection';
 
 const SettingsPopup: React.FC = () => {
   const t = useTranslations();
+  const dispatch = useDispatch();
   const { user } = useAuthStore();
   const {
     name, email, uid, private: isPrivate,
@@ -133,8 +137,22 @@ const SettingsPopup: React.FC = () => {
           />
         </StyledInfoContainer>
       </StyledBackgroundContainer>
-      <HypeButton textcolor="#EFC045" fontweight="700" fontsize="20px">{t('logout')}</HypeButton>
-      <HypeButton textcolor="#FF8D8D" fontweight="700" fontsize="20px">{t('delete_account')}</HypeButton>
+      <HypeButton
+        textcolor="#EFC045"
+        fontweight="700"
+        fontsize="20px"
+        onClick={() => dispatch(openModal({ content: <ActionsAccountPopup type="logout" />, id: 'logout_popup' }))}
+      >
+        {t('logout')}
+      </HypeButton>
+      <HypeButton
+        textcolor="#FF8D8D"
+        fontweight="700"
+        fontsize="20px"
+        onClick={() => dispatch(openModal({ content: <ActionsAccountPopup type="delete" />, id: 'delete_popup' }))}
+      >
+        {t('delete_account')}
+      </HypeButton>
     </StyledContainer>
   );
 };

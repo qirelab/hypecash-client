@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from '@/i18n/routing';
-import { setModalState } from '@/store/slice/modal';
 import { RootState } from '@/store/store';
 import { BellSimple } from '@/icons';
 import { useSession } from '@/hooks/use-session';
+import { openModal } from '@/store/slice/modal';
 
 export interface Notification {
   message: string;
@@ -30,21 +30,21 @@ export function useAppBarLogic() {
     notifications.map(notification => ({
       ...notification,
       read: true,
-    })); 
-  
-  const handleNotificationClick = () => 
+    }));
+
+  const handleNotificationClick = () =>
     setActiveButton(activeButton === 'notification' ? null : 'notification');
-    
-  const handleChatClick = () => 
+
+  const handleChatClick = () =>
     setActiveButton(activeButton === 'chat' ? null : 'chat');
-    
+
   const handleProfileClick = () => router.push('/profile');
-    
+
   const handleCashoutClick = () => router.push('/cashout');
-    
-  const handleSignIn = () => dispatch(setModalState({ content:'Sign In', showModal:true }));
-    
-  const handleSignUp = () => dispatch(setModalState({ content:'Sign Up', showModal:true }));    
+
+  const handleSignIn = () => dispatch(openModal({ content: 'Sign In', id: 'signin_popup' }));
+
+  const handleSignUp = () => dispatch(openModal({ content: 'Sign Up', id: 'signup_popup' }));
 
   return {
     dispatch,

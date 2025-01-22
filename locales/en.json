@@ -206,5 +206,13 @@
     "support": "Support"
   },
   "amount_of_the_money": "Amount of the money cashouted yesterday",
-  "live_cashouts": "Live cashouts"
+  "live_cashouts": "Live cashouts",
+  "acount_actions": {
+    "to_delete_account": "To delete your account, please confirm by typing",
+    "below_please_note": "below. Please note that this action is irreversible, and all your data will be permanently removed.",
+    "you_are_about": "You are about log out of your account, are sure you sure about this?",
+    "delete_account": "Delete account",
+    "delete_your_account": "Delete your account"
+  },
+  "cancel": "Cancel"
 }

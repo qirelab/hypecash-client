@@ -1,7 +1,7 @@
 'use client';
 import { api } from '@/configs/api';
+import { useRouter } from '@/i18n/routing';
 import { AuthStore, useAuthStore } from './use-auth-store';
-
 
 interface UseSessionReturn {
   user: AuthStore['user'];
@@ -12,10 +12,12 @@ interface UseSessionReturn {
 
 export function useSession(): UseSessionReturn {
   const authStore = useAuthStore();
+  const router = useRouter();
 
   const signOutMutation = api.logout.useMutation({
     onSuccess() {
       authStore.clear();
+      router.push('/');
     },
   });
 

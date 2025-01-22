@@ -1,7 +1,7 @@
 'use client';
 import { useMemo } from 'react';
 import { useDispatch } from 'react-redux';
-import { Box, Typography } from '@mui/material';
+import { Box, CircularProgress, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { Gear } from '@/icons';
@@ -10,16 +10,21 @@ import RightSection from '@/components/Profile/RightSection/RightSection';
 import ProfileStatisticData from '@/store/static/ProfileStatisticSection.json';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import HypeModal from '@/components/Common/HypeModal/HypeModal';
-import { setModalState } from '@/store/slice/modal';
 import SettingsPopup from '@/components/Profile/SettingsPopup/SettingsPopup';
 import EarningsProgressBlock from '@/components/Profile/EarningsProgressBlock/EarningsProgressBlock';
 import EarningsProgress from '@/store/mocks/EarningsProgress.json'; // TODO: The data must be deleted after integration
+import { openModal } from '@/store/slice/modal';
 import { Earnings, StyledProfileContainer } from './page.styles';
 
 export default function ProfilePage() {
   const dispatch = useDispatch();
   const t = useTranslations();
   const { user } = useAuthStore();
+  if (!user) {
+    return <Box display="flex" alignItems="center" justifyContent="center" width="100vw" height="100vh">
+      <CircularProgress />
+    </Box>;
+  }
   const {
     name, avatarUrl, createdAt,
     statistic: { earnings, countUserReffer, countCompletedOffers },
@@ -57,7 +62,7 @@ export default function ProfilePage() {
       <Box display="flex" justifyContent="space-between">
         <Typography variant="h1" fontWeight={700} lineHeight="40px">{t('my_profile')}</Typography>
         <HypeButton
-          onClick={() => dispatch(setModalState({ content: <SettingsPopup />, showModal: true }))}
+          onClick={() => dispatch(openModal({ content: <SettingsPopup />, id: 'settings_popup' }))}
           color="success"
           variant="contained"
           width="116px"
