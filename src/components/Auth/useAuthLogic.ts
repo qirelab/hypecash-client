@@ -7,8 +7,7 @@ import { createUserWithEmailAndPassword, getAuth } from 'firebase/auth';
 import { api } from '@/configs/api';
 import { signInWithGoogle, signInWithFacebook } from '@/configs/firebase-config';
 import { useAuthStore } from '@/hooks/use-auth-store';
-import { UserSettings } from '@/configs/api-contracts';
-import LocalStorageSDK from '@/store/SDK/SDK';
+import LocalStorage from '@/store/storage/storage';
 
 interface PasswordValidation {
   hasMinimumLength: { valid: boolean; rule: string };
@@ -56,14 +55,7 @@ export function useAuthLogic() {
         status: 'authenticated',
         user: data.body,
       });
-      if (!LocalStorageSDK.get('userSettings')) {
-        const userSettings: UserSettings = {
-          showUSD: false,
-          liveStats: false,
-          promoOffers: false,
-        };
-        LocalStorageSDK.set('userSettings', userSettings);
-      }
+      LocalStorage.init();
     },
   });
 

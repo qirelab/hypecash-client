@@ -1,7 +1,6 @@
 'use client';
 import { api } from '@/configs/api';
-import { UserSettings } from '@/configs/api-contracts';
-import LocalStorageSDK from '@/store/SDK/SDK';
+import LocalStorage from '@/store/storage/storage';
 import { AuthStore, useAuthStore } from './use-auth-store';
 
 interface UseSessionReturn {
@@ -13,11 +12,6 @@ interface UseSessionReturn {
 
 export function useSession(): UseSessionReturn {
   const authStore = useAuthStore();
-  const userSettings: UserSettings = {
-    showUSD: false,
-    liveStats: false,
-    promoOffers: false,
-  };
 
   const signOutMutation = api.logout.useMutation({
     onSuccess() {
@@ -44,9 +38,7 @@ export function useSession(): UseSessionReturn {
         status: 'authenticated',
         user: res.body,
       });
-      if (!LocalStorageSDK.get('userSettings')) {
-        LocalStorageSDK.set('userSettings', userSettings);
-      }
+      LocalStorage.init();
     },
   });
 

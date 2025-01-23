@@ -10,7 +10,7 @@ import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import countries from '@/store/static/countries.json';
 import { UserSettings } from '@/configs/api-contracts';
-import LocalStorageSDK from '@/store/SDK/SDK';
+import LocalStorageSDK from '@/store/storage/storage';
 import {
   StyledBackgroundContainer, StyledContainer,
   StyledIconContainer, StyledInfoContainer,
