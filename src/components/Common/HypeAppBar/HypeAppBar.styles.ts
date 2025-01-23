@@ -57,9 +57,6 @@ export const StyledBoxSeparator = styled(Box)<BoxProps & { background?: string }
 );
 
 export interface HypeAppBarProps extends AppBarProps {
-  money?: number;
-  name?: string;
-  icon?: string;
   handleChat?: () => void;
   handleNotification?: () => void;
 }

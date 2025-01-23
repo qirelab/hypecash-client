@@ -3,8 +3,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from '@/i18n/routing';
 import { RootState } from '@/store/store';
 import { BellSimple } from '@/icons';
-import { useSession } from '@/hooks/use-session';
 import { openModal } from '@/store/slice/modal';
+import { useAuthStore } from '@/hooks/use-auth-store';
 
 export interface Notification {
   message: string;
@@ -13,8 +13,7 @@ export interface Notification {
 
 export function useAppBarLogic() {
   const [activeButton, setActiveButton] = useState<'notification' | 'chat' | null>(null);
-  const { status } = useSession();
-  const [hasUserLogged, setHasUserLogged] = useState(false);
+  const { user } = useAuthStore();
   const [unreadNotification, setUnreadNotification] = useState(false);
   const [notificationIcon, setNotificationIcon] = useState(() => BellSimple);
   const [isBlurred, setIsBlurred] = useState(false);
@@ -66,8 +65,6 @@ export function useAppBarLogic() {
     handleSignUp,
     setNotificationIcon,
     notificationIcon,
-    status,
-    hasUserLogged,
-    setHasUserLogged,
+    user,
   };
 }

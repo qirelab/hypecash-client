@@ -5,7 +5,6 @@ import { Box, Typography } from '@mui/material';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { useSession } from '@/hooks/use-session';
-import { useRouter } from '@/i18n/routing';
 import { handleUserDelete } from '@/api/user';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import { closeModal } from '@/store/slice/modal';
@@ -14,7 +13,6 @@ import { ActionsAccountProps, StyledContainer } from './ActionsAccountPopup.styl
 const ActionsAccountPopup: React.FC<ActionsAccountProps> = ({ type }) => {
   const t = useTranslations();
   const dispatch = useDispatch();
-  const router = useRouter();
   const { user, clear } = useAuthStore();
   const { uid } = user!;
   const { signOut } = useSession();
@@ -28,13 +26,12 @@ const ActionsAccountPopup: React.FC<ActionsAccountProps> = ({ type }) => {
   }, [inputValue]);
   const handleLogout = async () => {
     await signOut();
-    router.push('/');
   };
   const handleDelete = async () => {
     await handleUserDelete(uid);
     clear();
-    router.push('/');
   };
+
   return (
     <StyledContainer>
       <Box display="flex" flexDirection="column" gap="10px">

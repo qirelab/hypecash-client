@@ -24,7 +24,7 @@ interface Notification {
   read: boolean;
 }
 
-const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification, money, name, icon, ...props }) => {
+const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification, ...props }) => {
   const appBarT = useTranslations('app_bar');
   const authT = useTranslations('auth_block');
 
@@ -46,9 +46,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
     handleSignUp,
     setNotificationIcon,
     notificationIcon,
-    status,
-    hasUserLogged,
-    setHasUserLogged,
+    user,
   } = useAppBarLogic();
 
   useEffect(() => {
@@ -58,10 +56,6 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
   useEffect(() => {
     setNotificationIcon(() => (unreadNotification ? BellSimpleUnread : BellSimple));
   }, [unreadNotification]);
-
-  useEffect(() => {
-    setHasUserLogged(status === 'authenticated');
-  }, [status]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -96,7 +90,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
             <Typography fontWeight={900} fontSize={64}>{appBarT('brand.hype')}<span>{appBarT('brand.cash')}</span></Typography>
           </StyledBoxLogo>
         </Link>
-        {!hasUserLogged ? (
+        {!user ? (
           <Box display="flex" alignItems="center" gap="10px" fontSize="16px" fontWeight={900}>
             <StyledHypeButtonBackground
               texttransform="uppercase"
@@ -136,13 +130,13 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
                 <Box display="flex" alignItems="center" gap="10px" justifyContent="center">
                   <MoneyFlat fill="#91FF4D" size="32px" />
                   <StyledBoxSeparator background="#A7B1F4" width="1px" height="16px" borderRadius="10px" />
-                  <p>${money}</p>
+                  <p>${user.statistic.earnings.earning}</p>
                 </Box>
               </StyledHypeButtonWithPadding>
               <StyledBoxSeparator width="1px" height="32px" borderRadius="10px" />
               <Link href="/profile" passHref>
                 <StyledHypeButtonWithPadding
-                  startIcon={<HypeAvatar showBorder={true} src={icon} size="36px" />}
+                  startIcon={<HypeAvatar showBorder={true} src={user.avatarUrl} size="36px" />}
                   color="secondary"
                   variant="contained"
                   height="68px"
@@ -150,7 +144,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
                   fontsize="16px"
                   onClick={handleProfileClick}
                 >
-                  <p>{name}</p>
+                  <p>{user.name}</p>
                 </StyledHypeButtonWithPadding>
               </Link>
             </Box>

@@ -13,36 +13,39 @@ import HypeModal from '@/components/Common/HypeModal/HypeModal';
 import SettingsPopup from '@/components/Profile/SettingsPopup/SettingsPopup';
 import EarningsProgressBlock from '@/components/Profile/EarningsProgressBlock/EarningsProgressBlock';
 import EarningsProgress from '@/store/mocks/EarningsProgress.json'; // TODO: The data must be deleted after integration
-import { openModal } from '@/store/slice/modal';
+import { closeAllModals, openModal } from '@/store/slice/modal';
 import { Earnings, StyledProfileContainer } from './page.styles';
 
 export default function ProfilePage() {
   const dispatch = useDispatch();
   const t = useTranslations();
   const { user } = useAuthStore();
-  if (!user) {
-    return <Box display="flex" alignItems="center" justifyContent="center" width="100vw" height="100vh">
-      <CircularProgress />
-    </Box>;
-  }
-  const {
-    name, avatarUrl, createdAt,
-    statistic: { earnings, countUserReffer, countCompletedOffers },
-  } = user!;
 
-  const profileStatisticDataWithTitle = ProfileStatisticData.map(({ key, subtitle, icon }) => {
-    const value =
-      key === 'earning' || key === 'last30days'
-        ? `$${earnings[key as keyof Earnings]}`
-        : key === 'countUserReffer' ? countUserReffer : countCompletedOffers;
-    return {
-      title: value.toString(),
-      subtitle: subtitle,
-      icon: icon,
-    };
-  });
+  const profileData = useMemo(() => {
+    if (!user) return null;
 
-  const { level, progress, coinsToLevelUp } = useMemo(() => {
+    const {
+      name,
+      avatarUrl,
+      createdAt,
+      statistic: { earnings, countUserReffer, countCompletedOffers },
+    } = user;
+
+    const profileStatisticDataWithTitle = ProfileStatisticData.map(({ key, subtitle, icon }) => {
+      const value =
+        key === 'earning' || key === 'last30days'
+          ? `$${earnings[key as keyof Earnings]}`
+          : key === 'countUserReffer'
+            ? countUserReffer
+            : countCompletedOffers;
+
+      return {
+        title: value.toString(),
+        subtitle: subtitle,
+        icon: icon,
+      };
+    });
+
     const nextLevelThreshold = Number(process.env.NEXT_PUBLIC_LEVEL_THRESHOLD);
     const { earning } = earnings;
     const level = Math.floor(earning / nextLevelThreshold);
@@ -51,16 +54,36 @@ export default function ProfilePage() {
     const coinsToLevelUp = nextLevelThreshold - progress;
 
     return {
+      name,
+      avatarUrl,
+      createdAt,
+      profileStatisticDataWithTitle,
       level,
       progress: Math.floor(progressPercentage),
       coinsToLevelUp,
     };
-  }, [earnings]);
+  }, [user]);
+
+  if (!user) {
+    dispatch(closeAllModals());
+
+    return (
+      <Box display="flex" alignItems="center" justifyContent="center" height="50vh">
+        <CircularProgress />
+      </Box>
+    );
+  }
+
+  const { name, avatarUrl, createdAt, profileStatisticDataWithTitle, level, progress, coinsToLevelUp } =
+    profileData!;
+
   return (
     <StyledProfileContainer>
       <HypeModal />
       <Box display="flex" justifyContent="space-between">
-        <Typography variant="h1" fontWeight={700} lineHeight="40px">{t('my_profile')}</Typography>
+        <Typography variant="h1" fontWeight={700} lineHeight="40px">
+          {t('my_profile')}
+        </Typography>
         <HypeButton
           onClick={() => dispatch(openModal({ content: <SettingsPopup />, id: 'settings_popup' }))}
           color="success"
@@ -84,9 +107,7 @@ export default function ProfilePage() {
           coinsToLevelUp={coinsToLevelUp}
           progress={progress}
         />
-        <RightSection
-          data={profileStatisticDataWithTitle}
-        />
+        <RightSection data={profileStatisticDataWithTitle} />
       </Box>
       <Box marginTop="40px">
         <EarningsProgressBlock data={EarningsProgress.data} />
