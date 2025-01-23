@@ -1,6 +1,6 @@
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import React, { useMemo } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import Icon from '@/components/Common/Icon/Icon';
 import { ArrowRight, Copy, PencilSimpleLine, SealCheck, Warning } from '@/icons';
@@ -9,13 +9,13 @@ import HypeSwitch from '@/components/Common/HypeSwitch/HypeSwitch';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import countries from '@/store/static/countries.json';
-import SettingsData from '@/store/mocks/settings.json'; // TODO: The data must be deleted after integration
+import { UserSettings } from '@/configs/api-contracts';
+import LocalStorageSDK from '@/store/storage/storage';
 import {
   StyledBackgroundContainer, StyledContainer,
   StyledIconContainer, StyledInfoContainer,
 } from './SettingsPopup.styles';
 import SettingsSection from './SettingsSection/SettingsSection';
-
 
 const SettingsPopup: React.FC = () => {
   const t = useTranslations();
@@ -29,7 +29,37 @@ const SettingsPopup: React.FC = () => {
       },
     },
   } = user!;
-  const { referrer, showUSD, liveStats, promoOffers } = SettingsData;
+  const country = countries.find((country) => country.code === signUpCountryCode);
+  const [settingsData, setSettingsData] = useState<UserSettings>({
+    showUSD: false,
+    liveStats: false,
+    promoOffers: false,
+  });
+  useEffect(() => {
+    const savedSettings = LocalStorageSDK.get('userSettings');
+    if (savedSettings) {
+      setSettingsData(savedSettings as UserSettings);
+    }
+  }, []);
+  const saveSettings = (newSettings: UserSettings) => {
+    LocalStorageSDK.set('userSettings', newSettings);
+    setSettingsData(newSettings);
+  };
+  const handleShowUSDChange = useCallback(({ target: { checked } }: React.ChangeEvent<HTMLInputElement>) => {
+    const updatedSettings = { ...settingsData, showUSD: checked };
+    saveSettings(updatedSettings);
+  }, [settingsData, saveSettings]);
+  const handleliveStatsChange = useCallback(({ target: { checked } }: React.ChangeEvent<HTMLInputElement>) => {
+    const updatedSettings = { ...settingsData, liveStats: checked };
+    saveSettings(updatedSettings);
+  }, [settingsData, saveSettings]);
+  const handlepromoOffersChange = useCallback(({ target: { checked } }: React.ChangeEvent<HTMLInputElement>) => {
+    const updatedSettings = { ...settingsData, promoOffers: checked };
+    saveSettings(updatedSettings);
+  }, [settingsData, saveSettings]);
+  const handleCopy = useCallback(() => {
+    navigator.clipboard.writeText(uid);
+  }, [uid]);
   const settingsItems = useMemo(() => [
     {
       label: t('profile'),
@@ -46,8 +76,14 @@ const SettingsPopup: React.FC = () => {
         </Box>
       ),
     },
-    { label: t('profile_settings.show_USD'), content: <HypeSwitch checked={showUSD} /> },
-    { label: t('profile_settings.live_stats'), content: <HypeSwitch checked={liveStats} /> },
+    {
+      label: t('profile_settings.show_USD'),
+      content: <HypeSwitch checked={settingsData.showUSD} onChange={handleShowUSDChange} />,
+    },
+    {
+      label: t('profile_settings.live_stats'),
+      content: <HypeSwitch checked={settingsData.liveStats} onChange={handleliveStatsChange} />,
+    },
     {
       label: 'Email',
       content: (
@@ -64,21 +100,24 @@ const SettingsPopup: React.FC = () => {
         </>
       ),
     },
-    { label: t('profile_settings.receive_promotional_offers'), content: <HypeSwitch checked={promoOffers} /> },
-  ], [isPrivate, showUSD, liveStats, email, emailVerified, promoOffers]);
+    {
+      label: t('profile_settings.receive_promotional_offers'),
+      content: <HypeSwitch checked={settingsData.promoOffers} onChange={handlepromoOffersChange} />,
+    },
+  ], [isPrivate, email, emailVerified, settingsData]);
   const informationItems = useMemo(() => [
     {
       label: 'Freecash ID',
       content: (
         <StyledIconContainer>
           <Typography fontWeight={700}>{uid}</Typography>
-          <HypeButton startIcon={<Copy size="20px" fill="#91FF4D" />} />
+          <HypeButton startIcon={<Copy size="20px" fill="#91FF4D" />} onClick={handleCopy} />
         </StyledIconContainer>
       ),
     },
     {
       label: t('profile_settings.referrer'),
-      content: <Typography fontWeight={700}>{referrer}</Typography>,
+      content: <Typography fontWeight={700}>-</Typography>, //TODO: Data should be replaced after the referral system is developed
     },
     {
       label: t('profile_settings.referral_earnings'),
@@ -92,7 +131,8 @@ const SettingsPopup: React.FC = () => {
         </Typography>
       ),
     },
-  ], [referrer, referral, createdAt]);
+  ], [settingsData, referral, createdAt]);
+
   return (
     <StyledContainer>
       <Box display="flex" gap="20px" alignItems="center">
@@ -105,8 +145,12 @@ const SettingsPopup: React.FC = () => {
             />
           </StyledIconContainer>
           <StyledIconContainer>
-            <Icon name="English" size="20px" />
-            <Typography fontWeight={700}>{countries[signUpCountryCode]}</Typography>
+            {country && (
+              <>
+                <Icon name={country.icon} size="20px" />
+                <Typography fontWeight={700}>{country.label}</Typography>
+              </>
+            )}
           </StyledIconContainer>
         </Box>
       </Box>
