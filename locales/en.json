@@ -206,5 +206,6 @@
     "support": "Support"
   },
   "amount_of_the_money": "Amount of the money cashouted yesterday",
-  "live_cashouts": "Live cashouts"
+  "live_cashouts": "Live cashouts",
+  "profile": "Profile"
 }
