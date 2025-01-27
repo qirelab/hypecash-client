@@ -16,7 +16,7 @@ export function useAppBarLogic() {
   const { user } = useAuthStore();
   const [unreadNotification, setUnreadNotification] = useState(false);
   const [notificationIcon, setNotificationIcon] = useState(() => BellSimple);
-  const [isBlurred, setIsBlurred] = useState(false);
+  const [isBlurred, setIsBlurred] = useState<boolean>(false);
   const router = useRouter();
   const notifications = useSelector((state: RootState) => state.notificationSliceMode.notifications);
   const dispatch = useDispatch();

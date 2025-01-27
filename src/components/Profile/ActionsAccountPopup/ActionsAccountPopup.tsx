@@ -10,6 +10,8 @@ import { useAuthStore } from '@/hooks/use-auth-store';
 import { closeModal } from '@/store/slice/modal';
 import { ActionsAccountProps, StyledContainer } from './ActionsAccountPopup.styles';
 
+const codeWorld = 'DELETE';
+
 const ActionsAccountPopup: React.FC<ActionsAccountProps> = ({ type }) => {
   const t = useTranslations();
   const dispatch = useDispatch();
@@ -17,13 +19,11 @@ const ActionsAccountPopup: React.FC<ActionsAccountProps> = ({ type }) => {
   const { uid } = user!;
   const { signOut } = useSession();
   const [inputValue, setInputValue] = useState('');
-  const codeWorld = 'DELETE';
+
   const handleInputChange = useCallback(({ target: { value } }: React.ChangeEvent<HTMLInputElement>) => {
     setInputValue(value);
   }, [inputValue]);
-  const isButtonEnabled = useMemo(() => {
-    return inputValue.trim().toUpperCase() === codeWorld;
-  }, [inputValue]);
+  const isButtonEnabled = inputValue.trim().toUpperCase() === codeWorld;
   const handleLogout = async () => {
     await signOut();
   };

@@ -140,7 +140,7 @@ const SettingsPopup: React.FC = () => {
       <HypeButton
         textcolor="#EFC045"
         fontweight="700"
-        fontsize="20px"
+        fontSize="20px"
         onClick={() => dispatch(openModal({ content: <ActionsAccountPopup type="logout" />, id: 'logout_popup' }))}
       >
         {t('logout')}
@@ -148,7 +148,7 @@ const SettingsPopup: React.FC = () => {
       <HypeButton
         textcolor="#FF8D8D"
         fontweight="700"
-        fontsize="20px"
+        fontSize="20px"
         onClick={() => dispatch(openModal({ content: <ActionsAccountPopup type="delete" />, id: 'delete_popup' }))}
       >
         {t('delete_account')}

@@ -2,7 +2,7 @@ import { initQueryClient } from '@ts-rest/react-query';
 import { authContract } from './api-contracts';
 
 export const api = initQueryClient(authContract, {
-  baseUrl: process.env.NEXT_PUBLIC_SERVER || 'http://localhost:4000/api/v1',
+  baseUrl: 'https://staging-hypecash-api-943e023905f1.herokuapp.com/api/v1',
   credentials: 'include',
   baseHeader: {},
 });

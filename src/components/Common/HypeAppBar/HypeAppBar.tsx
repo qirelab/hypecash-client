@@ -82,7 +82,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
 
 
   return (
-    <StyledAppBar position="sticky" {...props} isBlurred={isBlurred}>
+    <StyledAppBar position="sticky" {...props} isblurred={isBlurred.toString()}>
       <StyledToolbar>
         <Link href="/" passHref>
           <StyledBoxLogo display="flex" alignItems="center" gap="24px">
@@ -123,8 +123,8 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
                 variant="contained"
                 height="68px"
                 fontweight="700"
-                fontsize="16px"
-                textMaxWidth="100px"
+                fontSize="16px"
+                textmaxwidth="100px"
                 onClick={handleCashoutClick}
               >
                 <Box display="flex" alignItems="center" gap="10px" justifyContent="center">
@@ -136,12 +136,12 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
               <StyledBoxSeparator width="1px" height="32px" borderRadius="10px" />
               <Link href="/profile" passHref>
                 <StyledHypeButtonWithPadding
-                  startIcon={<HypeAvatar showBorder={true} src={user.avatarUrl} size="36px" />}
+                  startIcon={<HypeAvatar showborder={true} src={user.avatarUrl} size="36px" />}
                   color="secondary"
                   variant="contained"
                   height="68px"
                   fontweight="700"
-                  fontsize="16px"
+                  fontSize="16px"
                   onClick={handleProfileClick}
                 >
                   <p>{user.name}</p>
@@ -149,7 +149,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
               </Link>
             </Box>
             <StyledHypeButtonWithToogle
-              active={activeButton === 'notification'}
+              active={activeButton === 'notification' ? true : undefined}
               startIcon={
                 React.createElement(notificationIcon, {
                   size: '32px',
@@ -164,7 +164,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
               onClick={handleNotificationClick}
             />
             <StyledHypeButtonWithToogle
-              active={activeButton === 'chat'}
+              active={activeButton === 'chat' ? true : undefined}
               startIcon={<Chat size="32px" fill={activeButton === 'chat' ? '#91FF4D' : '#A7B1F4'} />}
               width="68px"
               height="68px"
