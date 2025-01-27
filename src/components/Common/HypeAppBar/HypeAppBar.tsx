@@ -5,6 +5,8 @@ import { useTranslations } from 'next-intl';
 import { BellSimple, BellSimpleUnread, Chat, MoneyFlat } from '@/icons';
 import { setNotificationState } from '@/store/slice/notification';
 import { Link } from '@/i18n/routing';
+import { setModalState } from '@/store/slice/modal';
+import SignInPopup from '@/components/HomePage/SignInPopup/SignInPopup';
 import HypeAvatar from '../HypeAvatar/HypeAvatar';
 import HypeButton from '../HypeButton/HypeButton';
 import {
@@ -42,7 +44,6 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
     handleChatClick,
     handleProfileClick,
     handleCashoutClick,
-    handleSignIn,
     handleSignUp,
     setNotificationIcon,
     notificationIcon,
@@ -105,7 +106,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
               color="secondary"
               variant="contained"
               borderradius="10px"
-              onClick={handleSignIn}
+              onClick={() => dispatch(setModalState({ content: <SignInPopup />, showModal: true }))}
             >
               {authT('sign_in')}
             </StyledHypeButtonBackground>

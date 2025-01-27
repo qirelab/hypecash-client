@@ -45,6 +45,12 @@ export const StyledOAuthFacebook = styled(HypeButton)({
   border: '1px solid rgba(0, 0, 0, 0.23)',
 });
 
+export const StyledOAuthSteam = styled(HypeButton)({
+  backgroundColor: '#3E5B8D',
+  color: 'white',
+  border: '1px solid rgba(0, 0, 0, 0.23)',
+});
+
 export const StyledAuthDivider = styled(Box)({
   '& img': {
     width: '13rem',

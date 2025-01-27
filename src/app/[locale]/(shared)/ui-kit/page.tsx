@@ -36,6 +36,7 @@ import { setModalState } from '@/store/slice/modal';
 import HypeLanguageDropdown from '@/components/Common/HypeLanguageDropdown/HypeLanguageDropdown';
 import { LiveAccount } from '@/components/Common/HypeLiveAccounts/HypeLiveAccounts.styles';
 import HypeLiveAccounts from '@/components/Common/HypeLiveAccounts/HypeLiveAccounts';
+import SignInPopup from '@/components/HomePage/SignInPopup/SignInPopup';
 
 //TODO for liveAccounts block
 const data: LiveAccount[] = [
@@ -234,7 +235,7 @@ export default function UiPage() {
             <StyledTypography>Modal</StyledTypography>
             <Box>
               <HypeButton
-                onClick={() => dispatch(setModalState({ content: 'Welcome', showModal: true }))}
+                onClick={() => dispatch(setModalState({ content: <SignInPopup />, showModal: true }))}
                 texttransform="uppercase"
                 variant="contained"
                 color="success"
