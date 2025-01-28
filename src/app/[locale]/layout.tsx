@@ -3,6 +3,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { ClientProviders } from '@/app/[locale]/ClientProvider';
+import HypeModal from '@/components/Common/HypeModal/HypeModal';
 
 export interface LocaleLayoutProps {
   children: React.ReactNode;
@@ -26,6 +27,7 @@ export default async function LocaleLayout({
       <body style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
         <NextIntlClientProvider messages={messages}>
           <ClientProviders>
+            <HypeModal />
             {children}
           </ClientProviders>
         </NextIntlClientProvider>

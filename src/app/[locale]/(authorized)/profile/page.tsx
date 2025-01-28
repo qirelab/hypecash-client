@@ -9,7 +9,6 @@ import LeftSection from '@/components/Profile/LeftSection/LeftSection';
 import RightSection from '@/components/Profile/RightSection/RightSection';
 import ProfileStatisticData from '@/store/static/ProfileStatisticSection.json';
 import { useAuthStore } from '@/hooks/use-auth-store';
-import HypeModal from '@/components/Common/HypeModal/HypeModal';
 import SettingsPopup from '@/components/Profile/SettingsPopup/SettingsPopup';
 import EarningsProgressBlock from '@/components/Profile/EarningsProgressBlock/EarningsProgressBlock';
 import EarningsProgress from '@/store/mocks/EarningsProgress.json'; // TODO: The data must be deleted after integration
@@ -79,7 +78,6 @@ export default function ProfilePage() {
 
   return (
     <StyledProfileContainer>
-      <HypeModal />
       <Box display="flex" justifyContent="space-between">
         <Typography variant="h1" fontWeight={700} lineHeight="40px">
           {t('my_profile')}

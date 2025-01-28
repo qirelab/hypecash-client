@@ -1,6 +1,7 @@
 'use client';
 import { api } from '@/configs/api';
 import { useRouter } from '@/i18n/routing';
+import LocalStorage from '@/store/storage/storage';
 import { AuthStore, useAuthStore } from './use-auth-store';
 
 interface UseSessionReturn {
@@ -40,6 +41,7 @@ export function useSession(): UseSessionReturn {
         status: 'authenticated',
         user: res.body,
       });
+      LocalStorage.init();
     },
   });
 

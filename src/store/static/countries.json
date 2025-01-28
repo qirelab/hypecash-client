@@ -1,6 +1,15 @@
-{
-  "US": "United States",
-  "RU": "Russia",
-  "FR": "France",
-  "BY": "Belarus"
-}
+[
+  { "code": "EN", "label": "United Kingdom", "icon": "English" },
+  { "code": "DE", "label": "Germany", "icon": "German" },
+  { "code": "FR", "label": "France", "icon": "French" },
+  { "code": "ES", "label": "Spain", "icon": "Spanish" },
+  { "code": "PT", "label": "Portugal", "icon": "Portuguese" },
+  { "code": "DK", "label": "Denmark", "icon": "Danish" },
+  { "code": "IT", "label": "Italy", "icon": "Italian" },
+  { "code": "NL", "label": "Netherlands", "icon": "Dutch" },
+  { "code": "PL", "label": "Poland", "icon": "Polish" },
+  { "code": "SE", "label": "Sweden", "icon": "Swedish" },
+  { "code": "TR", "label": "Turkey", "icon": "Turkish" },
+  { "code": "KR", "label": "South Korea", "icon": "Korean" },
+  { "code": "JP", "label": "Japan", "icon": "Japan" }
+]
