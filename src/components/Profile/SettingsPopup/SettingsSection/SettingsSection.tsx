@@ -1,18 +1,20 @@
 import React, { useState } from 'react';
 import { Box, Snackbar, Typography } from '@mui/material';
+import { useTranslations } from 'next-intl';
+import HypeButton from '@/components/Common/HypeButton/HypeButton';
+import { useAuthStore } from '@/hooks/use-auth-store';
+import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
+import { Check, Close } from '@/icons';
+import { handleVerifyEmail } from '@/api/user';
+import HypeAlert from '@/components/Common/HypeAlert/HypeAlert';
 import {
   SettingsProps, StyledBackgroundContainer,
   StyledIconContainer, StyledInfoContainer, StyledRow,
   StyledRowWithBorder,
 } from './SettingsSection.styles';
-import HypeButton from '@/components/Common/HypeButton/HypeButton';
-import { useAuthStore } from '@/hooks/use-auth-store';
-import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
-import { ArrowRight, Check, CheckSuccess, Close, SealCheck } from '@/icons';
-import { handleVerifyEmail } from '@/api/user';
-import HypeAlert from '@/components/Common/HypeAlert/HypeAlert';
 
 const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit, setOpenEmailEdit }) => {
+  const t = useTranslations('profile_settings');
   const { user } = useAuthStore();
   const [alertOpen, setAlertOpen] = useState(false);
   const { emailVerified, email } = user!;
@@ -20,7 +22,8 @@ const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit,
     handleVerifyEmail().then(() => {
       setAlertOpen(true);
     });
-  }
+  };
+
   return (
     <StyledBackgroundContainer>
       <StyledInfoContainer>
@@ -30,7 +33,7 @@ const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit,
         <Box>
           {items.map(({ label, content }, index) => (
             <StyledRowWithBorder key={index}>
-              <StyledRow >
+              <StyledRow>
                 <Typography color="primary.light" fontWeight={500}>
                   {label}
                 </Typography>
@@ -39,12 +42,19 @@ const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit,
                 )}
               </StyledRow>
               {label === 'Email' && !emailVerified && !openEmailEdit && (
-                <HypeButton color='success' fontweight='500' id='resend_button'>Resend Verification Email</HypeButton>
+                <HypeButton
+                  color="success"
+                  fontweight="500"
+                  id="resend_button"
+                  onClick={() => handleVerify()}
+                >
+                  {t('resend_Verification')}
+                </HypeButton>
               )}
               {openEmailEdit && label === 'Email' && setOpenEmailEdit && (
                 <StyledRow>
-                  <HypeInput backgroundcolor='#1C2147' value={email} />
-                  <Box display='flex' gap='10px' justifyContent='center'>
+                  <HypeInput backgroundcolor="#1C2147" value={email} />
+                  <Box display="flex" gap="10px" justifyContent="center">
                     <HypeButton
                       color="success"
                       width="48px"
@@ -56,8 +66,8 @@ const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit,
                       width="48px"
                       height="48px"
                       variant="contained"
-                      backgroundcolor='#FF8D8D33'
-                      textcolor='#FF8D8D'
+                      backgroundcolor="#FF8D8D33"
+                      textcolor="#FF8D8D"
                       startIcon={<Close size="24px" />}
                       onClick={() => setOpenEmailEdit(false)}
                     />
@@ -72,9 +82,10 @@ const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit,
         open={alertOpen}
         autoHideDuration={3000}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
+        onClose={() => setAlertOpen(false)}
       >
-        <HypeAlert severity="success" width='470px'>
-          Email verified successfully!
+        <HypeAlert severity="success" width="470px" onClose={() => setAlertOpen(false)}>
+          {t('verification_email')}
         </HypeAlert>
       </Snackbar>
     </StyledBackgroundContainer>

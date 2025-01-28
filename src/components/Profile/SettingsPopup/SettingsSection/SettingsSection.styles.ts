@@ -30,7 +30,7 @@ export const StyledInfoContainer = styled(Box)(({ theme }) => ({
   flexDirection: 'column',
 }));
 
-export const StyledRow = styled(Box)(({ theme }) => ({
+export const StyledRow = styled(Box)(() => ({
   display: 'flex',
   justifyContent: 'space-between',
 }));

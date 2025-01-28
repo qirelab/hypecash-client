@@ -188,7 +188,10 @@
     "referral_earnings": "Referral earnings",
     "date_joined": "Date joined",
     "refer_friends": "Refer friends",
-    "refer_your_friends": "Refer your friends and get rewarded with up to 30% of their earnings"
+    "refer_your_friends": "Refer your friends and get rewarded with up to 30% of their earnings",
+    "verification_email": "Verification email has been sent",
+    "resend_Verification": "Resend Verification",
+    "email_verified":"Email has been verified"
   },
   "logout": "Logout",
   "delete_account": "Delete account",

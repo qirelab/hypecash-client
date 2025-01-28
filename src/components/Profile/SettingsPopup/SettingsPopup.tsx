@@ -159,7 +159,12 @@ const SettingsPopup: React.FC = () => {
       </Box>
       <Box display="flex" gap="20px">
         <SettingsSection title={t('information')} items={informationItems} />
-        <SettingsSection title={t('settings')} items={settingsItems} openEmailEdit={openEmailEdit} setOpenEmailEdit={setOpenEmailEdit} />
+        <SettingsSection
+          title={t('settings')}
+          items={settingsItems}
+          openEmailEdit={openEmailEdit}
+          setOpenEmailEdit={setOpenEmailEdit}
+        />
       </Box>
       <StyledBackgroundContainer>
         <StyledInfoContainer>

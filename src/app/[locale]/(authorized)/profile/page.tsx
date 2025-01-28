@@ -1,7 +1,8 @@
 'use client';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { Box, Typography } from '@mui/material';
+import { useSearchParams } from 'next/navigation';
+import { Box, Snackbar, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { Gear } from '@/icons';
@@ -13,12 +14,23 @@ import { setModalState } from '@/store/slice/modal';
 import SettingsPopup from '@/components/Profile/SettingsPopup/SettingsPopup';
 import EarningsProgressBlock from '@/components/Profile/EarningsProgressBlock/EarningsProgressBlock';
 import EarningsProgress from '@/store/mocks/EarningsProgress.json'; // TODO: The data must be deleted after integration
+import HypeAlert from '@/components/Common/HypeAlert/HypeAlert';
 import { Earnings, StyledProfileContainer } from './page.styles';
 
 export default function ProfilePage() {
   const dispatch = useDispatch();
   const t = useTranslations();
+  const searchParams = useSearchParams();
+  const emailVerified = searchParams.get('emailverified') === 'true';
+  const [openSnackbar, setOpenSnackbar] = useState(emailVerified);
   const { user } = useAuthStore();
+
+  useEffect(() => {
+    if (emailVerified) {
+      setOpenSnackbar(true);
+    }
+  }, [emailVerified]);
+
   const {
     name, avatarUrl, createdAt,
     statistic: { earnings, countUserReffer, countCompletedOffers },
@@ -84,6 +96,16 @@ export default function ProfilePage() {
       <Box marginTop="40px">
         <EarningsProgressBlock data={EarningsProgress.data} />
       </Box>
+      <Snackbar
+        open={openSnackbar}
+        autoHideDuration={6000}
+        onClose={() => setOpenSnackbar(false)}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
+      >
+        <HypeAlert onClose={() => setOpenSnackbar(false)} severity="success" width="470px">
+          {t('profile_settings.email_verified')}
+        </HypeAlert>
+      </Snackbar>
     </StyledProfileContainer>
   );
 }
