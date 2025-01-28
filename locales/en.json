@@ -177,8 +177,8 @@
   "settings": "Settings",
   "hype_cash": "Hypecash",
   "cashout_via": "Cashout via",
+  "profile": "Profile",
   "profile_settings": {
-    "profile": "Profile",
     "public": "Public",
     "private": "Private",
     "show_USD": "Show USD",

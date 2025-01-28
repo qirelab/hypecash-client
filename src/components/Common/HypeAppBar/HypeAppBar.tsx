@@ -122,7 +122,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
                 color="secondary"
                 variant="contained"
                 height="68px"
-                fontweight="700"
+                fontWeight="700"
                 fontSize="16px"
                 textmaxwidth="100px"
                 onClick={handleCashoutClick}
@@ -136,11 +136,11 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
               <StyledBoxSeparator width="1px" height="32px" borderRadius="10px" />
               <Link href="/profile" passHref>
                 <StyledHypeButtonWithPadding
-                  startIcon={<HypeAvatar showborder={true} src={user.avatarUrl} size="36px" />}
+                  startIcon={<HypeAvatar showborder="true" src={user.avatarUrl} size="36px" />}
                   color="secondary"
                   variant="contained"
                   height="68px"
-                  fontweight="700"
+                  fontWeight="700"
                   fontSize="16px"
                   onClick={handleProfileClick}
                 >

@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { Box, Typography } from '@mui/material';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';

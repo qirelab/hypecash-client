@@ -5,7 +5,7 @@ export interface HypeButtonProps extends ButtonProps {
   width?: string;
   height?: string;
   borderradius?: string;
-  fontweight?: string;
+  fontWeight?: string;
   fontSize?: string;
   texttransform?: 'none' | 'uppercase' | 'lowercase';
   backgroundcolor?: string;
@@ -14,13 +14,13 @@ export interface HypeButtonProps extends ButtonProps {
 }
 
 export const StyledHypeButton = styled(Button)<HypeButtonProps>(({
-  width, height, borderradius, fontweight, fontSize,
+  width, height, borderradius, fontWeight, fontSize,
   texttransform, backgroundcolor, textcolor, hovercolor,
 }) => ({
   width,
   height,
   borderRadius: borderradius,
-  fontWeight: fontweight,
+  fontWeight: fontWeight,
   fontSize: fontSize,
   textTransform: texttransform,
   backgroundColor: backgroundcolor,

@@ -14,11 +14,11 @@ export const StyledOfferContainer = styled(Grid2)(() => ({
   alignContent: 'flex-start',
 }));
 
-export const StyledLoadingBox = styled(Box)(({ displayloading = false }: { displayloading?: boolean }) => ({
+export const StyledLoadingBox = styled(Box)(({ displayloading = 'false' }: { displayloading: string }) => ({
   background: 'rgba(77, 84, 146, 0.3)',
   alignItems: 'center',
   justifyContent: 'center',
   width: '100%',
   padding: '40px 0',
-  display: displayloading ? 'flex' : 'none',
+  display: displayloading === 'true' ? 'flex' : 'none',
 }));

@@ -93,7 +93,7 @@ export default function ProfilePage() {
           startIcon={<Gear />}
           textcolor="#91FF4D"
           backgroundcolor="#91FF4D33"
-          fontweight="700"
+          fontWeight="700"
         >
           {t('settings')}
         </HypeButton>
