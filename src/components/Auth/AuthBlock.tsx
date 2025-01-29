@@ -176,7 +176,7 @@ const AuthBlock: React.FC = () => {
           startIcon={<Google size="28px" />}
           onClick={() => handleSignInWithGoogle()}
         >
-          {t('google_button')}
+          {t('sign_up_with_google')}
         </StyledOAuthGoogle>
         <StyledOAuthFacebook
           height="48px"
@@ -185,7 +185,7 @@ const AuthBlock: React.FC = () => {
           startIcon={<Facebook size="28px" />}
           onClick={() => handleSignInWithFacebook()}
         >
-          {t('facebook_button')}
+          {t('sign_up_with_facebook')}
         </StyledOAuthFacebook>
       </Box>
     </StyledAuthBoxContainer>

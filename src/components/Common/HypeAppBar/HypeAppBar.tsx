@@ -20,6 +20,7 @@ import {
   StyledToolbar,
 } from './HypeAppBar.styles';
 import { useAppBarLogic } from './useAppBarLogic';
+import SignUpPopup from '@/components/HomePage/SignUpPopup/SignUpPopup';
 
 interface Notification {
   message: string;
@@ -117,7 +118,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
               color="success"
               variant="contained"
               borderradius="10px"
-              onClick={handleSignUp}
+              onClick={() => dispatch(setModalState({ content: <SignUpPopup />, showModal: true }))}
             >
               {authT('sign_up')}
             </HypeButton>
