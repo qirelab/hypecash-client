@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Box, Snackbar, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import { useDispatch } from 'react-redux';
 import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { Facebook, Google, Lock, Message, RocketLaunch, Steam } from '@/icons';
@@ -8,11 +9,13 @@ import { StyledOAuthFacebook, StyledOAuthGoogle, StyledOAuthSteam } from '@/comp
 import { useAuthLogic } from '@/components/Auth/useAuthLogic';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
 import HypeAlert from '@/components/Common/HypeAlert/HypeAlert';
+import { closeModalState } from '@/store/slice/modal';
 import { StyledImageContainer, StyledMoneyContainer } from './SignInPopup.styles';
 
 const SignInPopup: React.FC = () => {
   const t = useTranslations();
   const yesterdayCashouts = 182235;
+  const dispatch = useDispatch();
   const {
     error, errorEmail, errorPassword,
     handleEmailChange, handlePasswordChange,
@@ -26,6 +29,12 @@ const SignInPopup: React.FC = () => {
       setOpenSnackbar(true);
     }
   }, [error]);
+
+  const handleSign = async () => {
+    handleSignIn().then(() => {
+      dispatch(closeModalState());
+    });
+  };
 
   return (
     <Box width="965px" display="flex">
@@ -121,7 +130,7 @@ const SignInPopup: React.FC = () => {
             height="48px"
             texttransform="uppercase"
             startIcon={<RocketLaunch size="20px" />}
-            onClick={() => handleSignIn()}
+            onClick={handleSign}
           >
             {t('auth_block.sign_in')}
           </HypeButton>
