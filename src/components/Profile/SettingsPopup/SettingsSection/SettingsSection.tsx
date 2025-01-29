@@ -5,7 +5,7 @@ import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
 import { Check, Close } from '@/icons';
-import { handleVerifyEmail } from '@/api/user';
+import { handleUserUpdate, handleVerifyEmail } from '@/api/user';
 import HypeAlert from '@/components/Common/HypeAlert/HypeAlert';
 import {
   SettingsProps, StyledBackgroundContainer,
@@ -15,13 +15,29 @@ import {
 
 const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit, setOpenEmailEdit }) => {
   const t = useTranslations('profile_settings');
-  const { user } = useAuthStore();
+  const { user, set } = useAuthStore();
   const [alertOpen, setAlertOpen] = useState(false);
-  const { emailVerified, email } = user!;
+  const { uid, emailVerified, email } = user!;
+
+  const [emailEdit, setEmailEdit] = useState(email);
+
+
   const handleVerify = () => {
     handleVerifyEmail().then(() => {
       setAlertOpen(true);
     });
+  };
+
+  const handleUpdateUser = () => {
+    if (email != emailEdit) {
+      handleUserUpdate(uid, { email: emailEdit })
+        .then(async () => {
+          set({ user: null });
+        });
+    }
+    else {
+      return;
+    }
   };
 
   return (
@@ -53,14 +69,23 @@ const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit,
               )}
               {openEmailEdit && label === 'Email' && setOpenEmailEdit && (
                 <StyledRow>
-                  <HypeInput backgroundcolor="#1C2147" value={email} />
+                  <HypeInput
+                    backgroundcolor="#1C2147"
+                    value={emailEdit}
+                    onChange={(e) => setEmailEdit(e.target.value)}
+                  />
                   <Box display="flex" gap="10px" justifyContent="center">
                     <HypeButton
                       color="success"
                       width="48px"
                       height="48px"
                       variant="contained"
-                      startIcon={<Check size="24px" />}
+                      startIcon={
+                        <Check
+                          size="24px"
+                          onClick={handleUpdateUser}
+                        />
+                      }
                     />
                     <HypeButton
                       width="48px"
