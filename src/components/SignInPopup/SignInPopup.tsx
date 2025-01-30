@@ -8,9 +8,13 @@ import { useAuthLogic } from '@/components/Auth/useAuthLogic';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
 import HypeAlert from '@/components/Common/HypeAlert/HypeAlert';
 import { StyledImageContainer, StyledMoneyContainer, StyledOAuthButton } from './SignInPopup.styles';
+import { closeModal, openModal } from '@/store/slice/modal';
+import { useDispatch } from 'react-redux';
+import SignUpPopup from '../SignUpPopup/SignUpPopup';
 
 const SignInPopup: React.FC = () => {
   const t = useTranslations();
+  const dispatch = useDispatch();
   const yesterdayCashouts = 182235;
   const {
     error, errorEmail,
@@ -28,6 +32,11 @@ const SignInPopup: React.FC = () => {
 
   const handleSign = async () => {
     await handleSignIn();
+  };
+
+  const handleSignUp = async () => {
+    dispatch(closeModal('signin-popup'));
+    dispatch(openModal({ content: <SignUpPopup />, id: 'signup-popup' }));
   };
 
   return (
@@ -136,8 +145,9 @@ const SignInPopup: React.FC = () => {
               fontWeight="500"
               fontSize="14px"
               width="50px"
+              onClick={handleSignUp}
             >
-              {t('auth_block.sign_in')}
+              {t('auth_block.sign_up')}
             </HypeButton>
           </Typography>
           <Typography variant="subtitle2" fontWeight={500} color="primary.light">
