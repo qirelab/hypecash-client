@@ -18,13 +18,13 @@ export const StyledAuthForm = styled('form')({
   gap: '10px',
 });
 
-export const StyledAuthList = styled(List)<{ maxHeight?: string; opacity?: number }>(({ maxHeight, opacity = 1 }) => ({
+export const StyledAuthList = styled(List)<{ maxheight?: string; opacity?: number }>(({ maxheight, opacity = 1 }) => ({
   display: 'flex',
   flexDirection: 'column',
   transition: 'all 0.7s ease-in-out',
   gap: '10px',
   flexWrap: 'nowrap',
-  maxHeight: maxHeight || 'none',
+  maxHeight: maxheight || 'none',
   opacity,
   overflow: 'hidden',
 }));
@@ -65,11 +65,11 @@ export const StyledAuthAnimatedBox = styled(Box)(() => ({
 }));
 
 export const StyledAuthAnimatedInput = styled(HypeInput)<{
-  maxHeight?: string;
+  maxheight?: string;
   opacity?: number;
-}>(({ maxHeight, opacity = 1 }) => ({
+}>(({ maxheight, opacity = 1 }) => ({
   transition: 'all 0.7s ease-in-out',
   overflow: 'hidden',
-  maxHeight: maxHeight || 'none',
+  maxHeight: maxheight || 'none',
   opacity,
 }));

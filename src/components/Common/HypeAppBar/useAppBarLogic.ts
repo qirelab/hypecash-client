@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from '@/i18n/routing';
-import { setModalState } from '@/store/slice/modal';
 import { RootState } from '@/store/store';
 import { BellSimple } from '@/icons';
-import { useSession } from '@/hooks/use-session';
+import { openModal } from '@/store/slice/modal';
+import { useAuthStore } from '@/hooks/use-auth-store';
 
 export interface Notification {
   message: string;
@@ -13,11 +13,10 @@ export interface Notification {
 
 export function useAppBarLogic() {
   const [activeButton, setActiveButton] = useState<'notification' | 'chat' | null>(null);
-  const { status } = useSession();
-  const [hasUserLogged, setHasUserLogged] = useState(false);
+  const { user } = useAuthStore();
   const [unreadNotification, setUnreadNotification] = useState(false);
   const [notificationIcon, setNotificationIcon] = useState(() => BellSimple);
-  const [isBlurred, setIsBlurred] = useState(false);
+  const [isBlurred, setIsBlurred] = useState<boolean>(false);
   const router = useRouter();
   const notifications = useSelector((state: RootState) => state.notificationSliceMode.notifications);
   const dispatch = useDispatch();
@@ -42,9 +41,7 @@ export function useAppBarLogic() {
 
   const handleCashoutClick = () => router.push('/cashout');
 
-  const handleSignIn = () => dispatch(setModalState({ content: 'Welcome', showModal: true }));
-
-  const handleSignUp = () => dispatch(setModalState({ content: 'Sign Up', showModal: true }));
+  const handleSignUp = () => dispatch(openModal({ content: 'Sign Up', id: 'signup_popup' }));
 
   return {
     dispatch,
@@ -62,12 +59,9 @@ export function useAppBarLogic() {
     handleChatClick,
     handleProfileClick,
     handleCashoutClick,
-    handleSignIn,
     handleSignUp,
     setNotificationIcon,
     notificationIcon,
-    status,
-    hasUserLogged,
-    setHasUserLogged,
+    user,
   };
 }

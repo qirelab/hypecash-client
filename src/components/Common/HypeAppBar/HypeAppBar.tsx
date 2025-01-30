@@ -5,9 +5,8 @@ import { useTranslations } from 'next-intl';
 import { BellSimple, BellSimpleUnread, Chat, MoneyFlat } from '@/icons';
 import { setNotificationState } from '@/store/slice/notification';
 import { Link } from '@/i18n/routing';
-import { setModalState } from '@/store/slice/modal';
-import SignInPopup from '@/components/HomePage/SignInPopup/SignInPopup';
-import SignUpPopup from '@/components/HomePage/SignUpPopup/SignUpPopup';
+import SignInPopup from '@/components/SignInPopup/SignInPopup';
+import { openModal } from '@/store/slice/modal';
 import HypeAvatar from '../HypeAvatar/HypeAvatar';
 import HypeButton from '../HypeButton/HypeButton';
 import {
@@ -21,13 +20,14 @@ import {
   StyledToolbar,
 } from './HypeAppBar.styles';
 import { useAppBarLogic } from './useAppBarLogic';
+import SignUpPopup from '@/components/HomePage/SignUpPopup/SignUpPopup';
 
 interface Notification {
   message: string;
   read: boolean;
 }
 
-const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification, money, name, icon, ...props }) => {
+const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification, ...props }) => {
   const appBarT = useTranslations('app_bar');
   const authT = useTranslations('auth_block');
 
@@ -47,9 +47,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
     handleCashoutClick,
     setNotificationIcon,
     notificationIcon,
-    status,
-    hasUserLogged,
-    setHasUserLogged,
+    user,
   } = useAppBarLogic();
 
   useEffect(() => {
@@ -59,10 +57,6 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
   useEffect(() => {
     setNotificationIcon(() => (unreadNotification ? BellSimpleUnread : BellSimple));
   }, [unreadNotification]);
-
-  useEffect(() => {
-    setHasUserLogged(status === 'authenticated');
-  }, [status]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -89,7 +83,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
 
 
   return (
-    <StyledAppBar position="sticky" {...props} isBlurred={isBlurred}>
+    <StyledAppBar position="sticky" {...props} isblurred={isBlurred}>
       <StyledToolbar>
         <Link href="/" passHref>
           <StyledBoxLogo display="flex" alignItems="center" gap="24px">
@@ -97,7 +91,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
             <Typography fontWeight={900} fontSize={64}>{appBarT('brand.hype')}<span>{appBarT('brand.cash')}</span></Typography>
           </StyledBoxLogo>
         </Link>
-        {!hasUserLogged ? (
+        {!user ? (
           <Box display="flex" alignItems="center" gap="10px" fontSize="16px" fontWeight={900}>
             <StyledHypeButtonBackground
               texttransform="uppercase"
@@ -106,7 +100,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
               color="secondary"
               variant="contained"
               borderradius="10px"
-              onClick={() => dispatch(setModalState({ content: <SignInPopup />, showModal: true }))}
+              onClick={() => dispatch(openModal({ content: <SignInPopup />, id: 'signin-popup' }))}
             >
               {authT('sign_in')}
             </StyledHypeButtonBackground>
@@ -117,7 +111,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
               color="success"
               variant="contained"
               borderradius="10px"
-              onClick={() => dispatch(setModalState({ content: <SignUpPopup />, showModal: true }))}
+              onClick={() => dispatch(openModal({ content: <SignUpPopup />, id: 'signup-popup' }))}
             >
               {authT('sign_up')}
             </HypeButton>
@@ -129,34 +123,34 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
                 color="secondary"
                 variant="contained"
                 height="68px"
-                fontweight="700"
-                fontsize="16px"
-                textMaxWidth="100px"
+                fontWeight="700"
+                fontSize="16px"
+                textmaxwidth="100px"
                 onClick={handleCashoutClick}
               >
                 <Box display="flex" alignItems="center" gap="10px" justifyContent="center">
                   <MoneyFlat fill="#91FF4D" size="32px" />
                   <StyledBoxSeparator background="#A7B1F4" width="1px" height="16px" borderRadius="10px" />
-                  <p>${money}</p>
+                  <p>${user.statistic.earnings.earning}</p>
                 </Box>
               </StyledHypeButtonWithPadding>
               <StyledBoxSeparator width="1px" height="32px" borderRadius="10px" />
               <Link href="/profile" passHref>
                 <StyledHypeButtonWithPadding
-                  startIcon={<HypeAvatar showBorder={true} src={icon} size="36px" />}
+                  startIcon={<HypeAvatar showborder={true} src={user.avatarUrl} size="36px" />}
                   color="secondary"
                   variant="contained"
                   height="68px"
-                  fontweight="700"
-                  fontsize="16px"
+                  fontWeight="700"
+                  fontSize="16px"
                   onClick={handleProfileClick}
                 >
-                  <p>{name}</p>
+                  <p>{user.name}</p>
                 </StyledHypeButtonWithPadding>
               </Link>
             </Box>
             <StyledHypeButtonWithToogle
-              active={activeButton === 'notification'}
+              active={activeButton === 'chat'}
               startIcon={
                 React.createElement(notificationIcon, {
                   size: '32px',

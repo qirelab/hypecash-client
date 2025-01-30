@@ -1,3 +1,5 @@
+import { CSSObject } from '@emotion/react';
+
 const MuiTab = {
   styleOverrides: {
     root: {
@@ -7,7 +9,7 @@ const MuiTab = {
       fontWeight: '700',
       textTransform: 'none',
       padding: '10px',
-    },
+    } as CSSObject,
   },
 };
 

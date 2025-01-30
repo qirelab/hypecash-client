@@ -179,14 +179,8 @@ export function useAuthLogic() {
     try {
       setError('');
       setErrorEmail({ invalid: false, message: '' });
-      setErrorPassword(false);
 
       let flag = false;
-
-      if (hasAnyInvalidPassword(passwordValidation)) {
-        setErrorPassword(true);
-        flag = true;
-      }
 
       if (email === '') {
         setErrorEmail({
@@ -280,5 +274,6 @@ export function useAuthLogic() {
     handleSignUp,
     handleSignInWithSteam,
     handleSignIn,
+    loginMutation,
   };
 }

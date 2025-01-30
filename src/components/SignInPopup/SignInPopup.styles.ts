@@ -1,4 +1,5 @@
 import { Box, styled } from '@mui/material';
+import HypeButton from '../Common/HypeButton/HypeButton';
 
 export const StyledImageContainer = styled(Box)(() => ({
   backgroundImage: 'url(/images/sign-popup.png)',
@@ -24,3 +25,11 @@ export const StyledMoneyContainer = styled(Box)(() => ({
   justifyContent: 'center',
 }));
 
+export const StyledOAuthButton = styled(HypeButton)<{ fontcolor?: string }>(({
+  fontcolor,
+}) => ({
+  height: '48px',
+  width: '100%',
+  border: '1px solid rgba(0, 0, 0, 0.23)',
+  color: fontcolor,
+}));
