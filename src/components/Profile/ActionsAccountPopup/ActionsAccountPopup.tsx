@@ -7,7 +7,7 @@ import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { useSession } from '@/hooks/use-session';
 import { handleUserDelete } from '@/api/user';
 import { useAuthStore } from '@/hooks/use-auth-store';
-import { closeModal } from '@/store/slice/modal';
+import { closeAllModals, closeModal } from '@/store/slice/modal';
 import { ActionsAccountProps, StyledContainer } from './ActionsAccountPopup.styles';
 
 const codeWorld = 'DELETE';
@@ -25,9 +25,11 @@ const ActionsAccountPopup: React.FC<ActionsAccountProps> = ({ type }) => {
   }, [inputValue]);
   const isButtonEnabled = inputValue.trim().toUpperCase() === codeWorld;
   const handleLogout = async () => {
+    dispatch(closeAllModals());
     await signOut();
   };
   const handleDelete = async () => {
+    dispatch(closeAllModals());
     await handleUserDelete(uid);
     clear();
   };
