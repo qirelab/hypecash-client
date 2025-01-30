@@ -2,7 +2,7 @@ import { OfferCardPropsWithDimensions } from './IntroBlock.styles';
 
 export const offerCards: OfferCardPropsWithDimensions[] = [
   {
-    id: 1,
+    id: '1',
     name: 'Spotify',
     rating: 5.0,
     type: 'other',
@@ -12,7 +12,7 @@ export const offerCards: OfferCardPropsWithDimensions[] = [
     height: '260px',
   },
   {
-    id: 2,
+    id: '2',
     name: 'Royal Match',
     rating: 5.0,
     type: 'game',
@@ -22,7 +22,7 @@ export const offerCards: OfferCardPropsWithDimensions[] = [
     height: '285px',
   },
   {
-    id: 3,
+    id: '3',
     name: 'Netflix',
     rating: 5.0,
     type: 'other',

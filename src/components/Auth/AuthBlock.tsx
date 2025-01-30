@@ -67,7 +67,7 @@ const AuthBlock: React.FC = () => {
         <HypeInput
           placeholder={t('email_placeholder')}
           inputType="text"
-          leftIcon={<Message size="24px" />}
+          lefticon={<Message size="24px" />}
           error={errorEmail.invalid}
           onFocus={() => setEmailFocused(true)}
           onChange={handleEmailChange}
@@ -78,11 +78,11 @@ const AuthBlock: React.FC = () => {
           </Typography>
         )}
         <StyledAuthAnimatedInput
-          maxHeight={emailFocused ? '200px' : '0px'}
+          maxheight={emailFocused ? '200px' : '0px'}
           placeholder={t('password_placeholder')}
           inputType="password"
           error={errorPassword}
-          leftIcon={<Lock size="24px" />}
+          lefticon={<Lock size="24px" />}
           onChange={handlePasswordChange}
         />
         <StyledAuthAnimatedBox
@@ -90,7 +90,7 @@ const AuthBlock: React.FC = () => {
           padding="0 20px"
         >
           <StyledAuthList
-            maxHeight={showPasswordValidation ? '200px' : '0px'}
+            maxheight={showPasswordValidation ? '200px' : '0px'}
             opacity={showPasswordValidation ? 1 : 0}
           >
             {Object.values(passwordValidation).map((value, index) => (
@@ -147,7 +147,7 @@ const AuthBlock: React.FC = () => {
           variant="contained"
           color="success"
           startIcon={<RocketLaunch size="20px" />}
-          fontsize="14px"
+          fontSize="14px"
           texttransform="uppercase"
           onClick={() => handleSignUp()}
         >

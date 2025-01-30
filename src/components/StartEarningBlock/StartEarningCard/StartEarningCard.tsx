@@ -4,12 +4,12 @@ import { useTranslations } from 'next-intl';
 import { StartEarningCardProps, StyledCardContainer, StyledCardMedia } from './StartEarningCard.styles';
 
 const StartEarningCard: React.FC<StartEarningCardProps> = ({
-  id, title, description, imageSrc,
+  id, title, description, imagesrc,
 }) => {
   const t = useTranslations();
   return (
     <StyledCardContainer>
-      <StyledCardMedia imageSrc={imageSrc} />
+      <StyledCardMedia imagesrc={imagesrc} />
       <Box display="flex" flexDirection="column" gap="8px">
         <Typography variant="h6" fontWeight={700} lineHeight="27px">
           <Typography component="span" variant="inherit" color="success">

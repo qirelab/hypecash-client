@@ -31,7 +31,7 @@ export interface FiltersOffers {
 }
 
 export default function OffersPage() {
-  const [displayLoading, setDisplayLoading] = useState(false);
+  const [displayloading, setDisplayLoading] = useState(false);
   const [listOffers, setListOffers] = useState<OfferCardProps[]>([]);
   const [offset, setOffset] = useState(0);
   const [fetching, setFetching] = useState(false);
@@ -138,7 +138,7 @@ export default function OffersPage() {
       <FilterSection updateFilters={updateFilters} />
       <Box>
         <OfferList ListCard={listOffers} />
-        <StyledLoadingBox displayLoading={displayLoading}>
+        <StyledLoadingBox displayloading={displayloading}>
           <CircularProgress />
         </StyledLoadingBox>
       </Box>

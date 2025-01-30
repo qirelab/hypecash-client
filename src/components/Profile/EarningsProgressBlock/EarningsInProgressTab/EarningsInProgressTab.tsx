@@ -108,7 +108,7 @@ const EarningsInProgressTab: React.FC<EarningsInProgressTabProps> = ({ data, isC
                 isAndroid={isAndroid}
                 isDesktop={isDesktop}
                 isIos={isIos}
-                withButton
+                withbutton
               />
             </Box>
           ))}

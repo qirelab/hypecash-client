@@ -1,10 +1,10 @@
 import { Box, styled, Typography } from '@mui/material';
 
-export const StyledCardContainer = styled(Box)<{ withButton?: boolean }>(({
-  withButton,
+export const StyledCardContainer = styled(Box)<{ withbutton?: boolean }>(({
+  withbutton,
 }) => ({
   backgroundColor: '#3E4479',
-  aspectRatio: withButton ? undefined : '20 / 31',
+  aspectRatio: withbutton ? undefined : '20 / 31',
   height: 'auto',
   display: 'flex',
   flexDirection: 'column',
@@ -127,5 +127,5 @@ export interface OfferCardProps {
   isAndroid?: boolean;
   isIos?: boolean;
   isDesktop?: boolean;
-  withButton?: boolean;
+  withbutton?: boolean;
 }

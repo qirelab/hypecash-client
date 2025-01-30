@@ -16,7 +16,7 @@ const StartEarningBlock: React.FC<StartEarningBlockProps> = ({ cards }) => {
           id={card.id}
           title={card.title}
           description={card.description}
-          imageSrc={card.imageSrc}
+          imagesrc={card.imagesrc}
         />
       ))}
     </Box>
