@@ -24,6 +24,7 @@ const SettingsPopup: React.FC = () => {
   const t = useTranslations();
   const dispatch = useDispatch();
   const { user } = useAuthStore();
+  const [openEmailEdit, setOpenEmailEdit] = useState(false);
   const {
     name, email, uid, private: isPrivate,
     signUpCountryCode, avatarUrl, createdAt, emailVerified,
@@ -97,8 +98,10 @@ const SettingsPopup: React.FC = () => {
             <SealCheck size="20px" fill="#91FF4D" />
           ) : (
             <>
-              <Warning fill="#EFC045" />
-              <HypeButton startIcon={<PencilSimpleLine size="20px" fill="#91FF4D" />} />
+              <>
+                <Warning fill="#EFC045" />
+                <HypeButton startIcon={<PencilSimpleLine size="20px" fill="#91FF4D" />} onClick={() => setOpenEmailEdit(true)} />
+              </>
             </>
           )}
         </>
@@ -108,7 +111,7 @@ const SettingsPopup: React.FC = () => {
       label: t('profile_settings.receive_promotional_offers'),
       content: <HypeSwitch checked={settingsData.promoOffers} onChange={handlepromoOffersChange} />,
     },
-  ], [isPrivate, email, emailVerified, settingsData]);
+  ], [isPrivate, email, emailVerified, settingsData, openEmailEdit]);
   const informationItems = useMemo(() => [
     {
       label: 'Freecash ID',
@@ -160,7 +163,12 @@ const SettingsPopup: React.FC = () => {
       </Box>
       <Box display="flex" gap="20px">
         <SettingsSection title={t('information')} items={informationItems} />
-        <SettingsSection title={t('settings')} items={settingsItems} />
+        <SettingsSection
+          title={t('settings')}
+          items={settingsItems}
+          openEmailEdit={openEmailEdit}
+          setOpenEmailEdit={setOpenEmailEdit}
+        />
       </Box>
       <StyledBackgroundContainer>
         <StyledInfoContainer>
