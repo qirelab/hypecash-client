@@ -1,29 +1,29 @@
 import React, { useEffect, useState } from 'react';
 import { Box, Snackbar, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useDispatch } from 'react-redux';
 import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { Facebook, Google, Lock, Message, RocketLaunch, Steam } from '@/icons';
-import { StyledAuthAnimatedBox, StyledAuthAnimatedInput, StyledOAuthFacebook, StyledOAuthGoogle, StyledOAuthSteam } from '@/components/Auth/AuthBlock.styles';
+import {
+  StyledAuthAnimatedBox, StyledAuthList, StyledOAuthFacebook,
+  StyledOAuthGoogle, StyledOAuthSteam,
+} from '@/components/Auth/AuthBlock.styles';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
 import HypeAlert from '@/components/Common/HypeAlert/HypeAlert';
-import { closeModalState } from '@/store/slice/modal';
-import { StyledAuthList, StyledImageContainer, StyledMoneyContainer } from './SignUpPopup.styles';
 import ValidationItem from '@/components/Common/HypeValidationItem/HypeValidationItem';
 import HypeCheckbox from '@/components/Common/HypeCheckbox/HypeCheckbox';
 import { Link } from '@/i18n/routing';
-import { useAuthLogic } from '../useAuthLogic';
+import { useAuthLogic } from '@/components/Auth/useAuthLogic';
+import { StyledImageContainer, StyledMoneyContainer } from './SignUpPopup.styles';
 
 const SignUpPopup: React.FC = () => {
   const t = useTranslations();
   const yesterdayCashouts = 182235;
-  const dispatch = useDispatch();
   const {
-    error, errorEmail, errorPassword, emailFocused,
+    error, errorEmail, errorPassword,
     passwordValidation, showPasswordValidation,
     isChecked, showCheckBoxError,
-    getState, handleCheckboxChange, setEmailFocused,
+    getState, handleCheckboxChange,
     handleEmailChange, handlePasswordChange,
     handleSignInWithGoogle, handleSignInWithFacebook,
     handleSignInWithSteam, handleSignUp,
@@ -98,7 +98,7 @@ const SignUpPopup: React.FC = () => {
             placeholder={t('auth_block.email_placeholder')}
             inputType="text"
             leftIcon={<Message size="24px" />}
-            error={!!error || errorEmail.invalid}
+            error={errorEmail.invalid}
             backgroundcolor="#1C2147"
             onChange={handleEmailChange}
           />
@@ -114,7 +114,7 @@ const SignUpPopup: React.FC = () => {
             placeholder={t('auth_block.password_placeholder')}
             inputType="password"
             leftIcon={<Lock size="24px" />}
-            error={!!error || errorPassword}
+            error={errorPassword}
             backgroundcolor="#1C2147"
             onChange={handlePasswordChange}
           />
@@ -122,9 +122,9 @@ const SignUpPopup: React.FC = () => {
         <StyledAuthAnimatedBox
           maxHeight={showPasswordValidation ? '400px' : '0px'}
           padding="0 20px"
-          display='flex'
-          flexDirection='column'
-          gap='20px'
+          display="flex"
+          flexDirection="column"
+          gap="20px"
         >
           <StyledAuthList
             maxHeight={showPasswordValidation ? '200px' : '0px'}
@@ -138,33 +138,35 @@ const SignUpPopup: React.FC = () => {
               />
             ))}
           </StyledAuthList>
-          <HypeCheckbox
-            color={showCheckBoxError ? 'error' : 'success'}
-            checked={isChecked}
-            onChange={handleCheckboxChange}
-            label={
-              <Typography
-                color="#A7B1F4"
-                variant="body2"
-                textAlign="left"
-                lineHeight="1.5"
-              >
-                {t('auth_block.checkbox_agreement_policy_and_terms_part')}{' '}
-                <Link color="success" href="/terms-of-service">
-                  {t('auth_block.terms_of_service')}
-                </Link>{' '}
-                {t('auth_block.and')}{' '}
-                <Link color="success" href="/privacy-policy">
-                  {t('auth_block.privacy_policy')}
-                </Link>
+          <Box>
+            <HypeCheckbox
+              color={showCheckBoxError ? 'error' : 'success'}
+              checked={isChecked}
+              onChange={handleCheckboxChange}
+              label={
+                <Typography
+                  color="#A7B1F4"
+                  variant="body2"
+                  textAlign="left"
+                  lineHeight="1.5"
+                >
+                  {t('auth_block.checkbox_agreement_policy_and_terms_part')}{' '}
+                  <Link color="success" href="/terms-of-service">
+                    {t('auth_block.terms_of_service')}
+                  </Link>{' '}
+                  {t('auth_block.and')}{' '}
+                  <Link color="success" href="/privacy-policy">
+                    {t('auth_block.privacy_policy')}
+                  </Link>
+                </Typography>
+              }
+            />
+            {showCheckBoxError && (
+              <Typography color="error" variant="body2" textAlign="left" marginTop="5px">
+                {t('auth_block.error_agreement_privacy_and_terms_checkbox')}
               </Typography>
-            }
-          />
-          {showCheckBoxError && (
-            <Typography color="error" variant="body2" textAlign="left">
-              {t('auth_block.error_agreement_privacy_and_terms_checkbox')}
-            </Typography>
-          )}
+            )}
+          </Box>
         </StyledAuthAnimatedBox>
         <Box display="flex" flexDirection="column" gap="10px">
           <HypeButton
@@ -193,7 +195,7 @@ const SignUpPopup: React.FC = () => {
           </Typography>
         </Box>
       </Box>
-      <StyledImageContainer>
+      <StyledImageContainer showPasswordValidation={showPasswordValidation}>
         <Typography variant="h6" fontWeight={700}>{t('yesterday_users_cashed_out')}</Typography>
         <StyledMoneyContainer>
           <Typography fontSize="56px" fontWeight={800} color="black">

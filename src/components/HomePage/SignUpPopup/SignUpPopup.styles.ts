@@ -1,8 +1,11 @@
-import { Box, List, styled } from '@mui/material';
+import { Box, styled } from '@mui/material';
 
-export const StyledImageContainer = styled(Box)(() => ({
+export const StyledImageContainer = styled(Box)<{ showPasswordValidation: boolean }>(({
+  showPasswordValidation,
+}) => ({
   backgroundImage: 'url(/images/sign-popup.png)',
   backgroundSize: 'cover',
+  backgroundPosition: 'center',
   width: '50%',
   backgroundColor: '#0E112D',
   borderRadius: ' 0 16px 16px 0',
@@ -10,7 +13,8 @@ export const StyledImageContainer = styled(Box)(() => ({
   alignItems: 'center',
   flexDirection: 'column',
   gap: '10px',
-  paddingTop: '207px',
+  paddingTop: showPasswordValidation ? '280px' : '207px',
+  transition: 'padding-top 0.7s ease',
 }));
 
 export const StyledMoneyContainer = styled(Box)(() => ({
@@ -24,15 +28,4 @@ export const StyledMoneyContainer = styled(Box)(() => ({
   justifyContent: 'center',
 }));
 
-export const StyledAuthList = styled(List)<{ maxHeight?: string; opacity?: number }>(({ maxHeight, opacity = 1 }) => ({
-  display: 'flex',
-  flexDirection: 'column',
-  transition: 'all 0.7s ease-in-out',
-  gap: '10px',
-  flexWrap: 'nowrap',
-  maxHeight: maxHeight || 'none',
-  opacity,
-  overflow: 'hidden',
-  padding: '0px',
-}));
 

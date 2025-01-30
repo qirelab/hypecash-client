@@ -7,6 +7,7 @@ import { setNotificationState } from '@/store/slice/notification';
 import { Link } from '@/i18n/routing';
 import { setModalState } from '@/store/slice/modal';
 import SignInPopup from '@/components/HomePage/SignInPopup/SignInPopup';
+import SignUpPopup from '@/components/HomePage/SignUpPopup/SignUpPopup';
 import HypeAvatar from '../HypeAvatar/HypeAvatar';
 import HypeButton from '../HypeButton/HypeButton';
 import {
@@ -20,7 +21,6 @@ import {
   StyledToolbar,
 } from './HypeAppBar.styles';
 import { useAppBarLogic } from './useAppBarLogic';
-import SignUpPopup from '@/components/HomePage/SignUpPopup/SignUpPopup';
 
 interface Notification {
   message: string;
@@ -45,7 +45,6 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
     handleChatClick,
     handleProfileClick,
     handleCashoutClick,
-    handleSignUp,
     setNotificationIcon,
     notificationIcon,
     status,
