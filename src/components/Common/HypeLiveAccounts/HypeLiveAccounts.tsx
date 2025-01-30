@@ -28,7 +28,7 @@ const HypeLiveAccounts: React.FC<HypeLiveAccountsProps> = ({
           variant={variant}
         >
           <Box display="flex" justifyContent="center" alignItems="center" gap="10px">
-            <HypeAvatar showBorder={false} size="40px" src={item.src} />
+            <HypeAvatar size="40px" src={item.src} />
             <Box>
               {variant === 'row' && (
                 <StyledLiveAccountTypography>

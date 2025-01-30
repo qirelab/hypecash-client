@@ -57,7 +57,7 @@ const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit,
               {type && !emailVerified && !openEmailEdit && (
                 <HypeButton
                   color="success"
-                  fontweight="500"
+                  fontWeight="500"
                   id="resend_button"
                   onClick={() => handleVerify()}
                 >

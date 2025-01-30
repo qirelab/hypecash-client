@@ -10,22 +10,22 @@ import {
 } from './OfferCard.styles';
 
 const OfferCard: React.FC<OfferCardProps> = ({
-  name, type, price, rating, image, isDesktop, isAndroid, isIos, withButton,
+  name, type, price, rating, image, isDesktop, isAndroid, isIos, withbutton,
 }) => {
   const handleCardClick = () => {
     console.log('Card clicked');
   };
   return (
-    <StyledCardContainer onClick={handleCardClick} withButton>
+    <StyledCardContainer onClick={handleCardClick} withbutton={withbutton}>
       <StyledCardMedia backgroundimage={image}>
-        {(isAndroid || isIos || isDesktop) && !withButton && (
+        {(isAndroid || isIos || isDesktop) && !withbutton && (
           <StyledIconContainer>
             {isAndroid && <AndroidLogo size="20px" fill="white" />}
             {isIos && <AppleLogo size="20px" fill="white" />}
             {isDesktop && <Desktop size="20px" fill="white" />}
           </StyledIconContainer>
         )}
-        {!withButton && (
+        {!withbutton && (
           <StyledHoverContainer>
             <StyledPlayButton>
               <Play size="24px" fill="#91FF4D" />
@@ -40,7 +40,7 @@ const OfferCard: React.FC<OfferCardProps> = ({
         <StyledTypography variant="subtitle1" fontWeight={700} lineHeight="22px">
           {name}
         </StyledTypography>
-        {!withButton && (
+        {!withbutton && (
           <StyledTypography
             variant="body2"
             color="text.secondary"
@@ -52,7 +52,7 @@ const OfferCard: React.FC<OfferCardProps> = ({
         )}
       </Box>
       <Box display="flex" flexDirection="row" justifyContent="space-between" alignItems="center">
-        {withButton ? (
+        {withbutton ? (
           <HypeChip
             label={`$${price.toFixed(2)}`}
             size="medium"
@@ -75,7 +75,7 @@ const OfferCard: React.FC<OfferCardProps> = ({
             </Typography>
           </Box>
         )}
-        {withButton && (
+        {withbutton && (
           <Box display="flex" flexDirection="row" gap="5px" alignItems="center">
             <HypeButton
               startIcon={<ArrowRight size="20px" />}

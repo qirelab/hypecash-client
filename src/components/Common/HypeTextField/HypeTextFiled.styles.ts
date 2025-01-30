@@ -2,8 +2,8 @@ import { styled, TextField, TextFieldProps } from '@mui/material';
 
 export interface CustomInputProps {
   placeholder?: string;
-  leftIcon?: React.ReactNode;
-  rightIcon?: React.ReactNode;
+  lefticon?: React.ReactNode;
+  righticon?: React.ReactNode;
   onRightIconClick?: () => void;
   inputType?: 'password' | 'text';
   error?: boolean;
@@ -11,8 +11,8 @@ export interface CustomInputProps {
   helperText?: string;
 }
 
-const StyledTextField = styled(TextField)<CustomInputProps & TextFieldProps>(({ 
-  backgroundcolor, error, 
+const StyledTextField = styled(TextField)<CustomInputProps & TextFieldProps>(({
+  backgroundcolor, error,
 }) => ({
   '& .MuiOutlinedInput-root': {
     backgroundColor: backgroundcolor,

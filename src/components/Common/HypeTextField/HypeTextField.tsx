@@ -7,8 +7,8 @@ import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import StyledTextField, { CustomInputProps } from './HypeTextFiled.styles';
 
 const HypeInput: React.FC<CustomInputProps & TextFieldProps> = ({
-  leftIcon,
-  rightIcon,
+  lefticon,
+  righticon,
   onRightIconClick,
   inputType = 'text',
   error,
@@ -20,14 +20,14 @@ const HypeInput: React.FC<CustomInputProps & TextFieldProps> = ({
   return (
     <StyledTextField
       {...props}
-      leftIcon={leftIcon}
-      rightIcon={rightIcon}
+      lefticon={lefticon}
+      righticon={righticon}
       type={inputType === 'password' && !showPassword ? 'password' : 'text'}
       error={error || false}
       InputProps={{
-        startAdornment: leftIcon && (
+        startAdornment: lefticon && (
           <Box>
-            {leftIcon}
+            {lefticon}
             <span></span>
           </Box>
         ),
@@ -42,9 +42,9 @@ const HypeInput: React.FC<CustomInputProps & TextFieldProps> = ({
                 )}>
               </HypeButton>
             ) : (
-              rightIcon && (
+              righticon && (
                 <Typography color="success" onClick={onRightIconClick}>
-                  {rightIcon}
+                  {righticon}
                 </Typography>
               )
             )}

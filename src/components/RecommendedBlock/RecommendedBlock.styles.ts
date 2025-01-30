@@ -2,7 +2,7 @@ import { Box } from '@mui/material';
 import { BoxProps, styled } from '@mui/system';
 
 interface BackgroundBoxProps extends BoxProps {
-  logoSrc: string;
+  logosrc: string;
 }
 
 export const StyledContainer = styled(Box)(() => ({
@@ -15,10 +15,10 @@ export const StyledContainer = styled(Box)(() => ({
   backgroundColor: '#4D54924D',
 }));
 
-export const StyledBackgroundBox = styled(Box)<BackgroundBoxProps>(({ logoSrc }) => ({
+export const StyledBackgroundBox = styled(Box)<BackgroundBoxProps>(({ logosrc }) => ({
   width: '225px',
   height: '90px',
-  backgroundImage: `url(${logoSrc})`,
+  backgroundImage: `url(${logosrc})`,
   backgroundSize: 'cover',
   backgroundPosition: 'center',
   backgroundRepeat: 'no-repeat',

@@ -2,11 +2,13 @@ import { AppBar, AppBarProps, Box, BoxProps, styled, Toolbar, ToolbarProps } fro
 import { HypeButtonProps } from '../HypeButton/HypeButton.styles';
 import HypeButton from '../HypeButton/HypeButton';
 
-export const StyledAppBar = styled(AppBar)<AppBarProps & { isBlurred?: boolean }>((isBlurred) => ({
+export const StyledAppBar = styled(AppBar, {
+  shouldForwardProp: (prop) => prop !== 'isblurred',
+})<AppBarProps & { isblurred?: boolean }>(({ isblurred }) => ({
   height: '167px',
   background: 'none',
   boxShadow: 'none',
-  backdropFilter: isBlurred ? 'blur(10px)' : 'none',
+  backdropFilter: isblurred ? 'blur(10px)' : 'none',
   transition: 'backdrop-filter .3s ease',
 }));
 
@@ -30,36 +32,35 @@ export const StyledHypeButtonBackground = styled(HypeButton)<HypeButtonProps>(()
   '--variant-containedBg': 'rgba(62, 68, 121, 0.3)',
 }));
 
-export const StyledHypeButtonWithPadding = styled(StyledHypeButtonBackground)<HypeButtonProps & { textMaxWidth?: string }>(
-  ({ textMaxWidth = '70%' }) => ({
+export const StyledHypeButtonWithPadding = styled(StyledHypeButtonBackground)<HypeButtonProps & { textmaxwidth?: string }>(
+  ({ textmaxwidth = '70%' }) => ({
     padding: '0 16px',
     maxWidth: '180px',
     minWidth: '100px',
     '& p': {
       overflow: 'hidden',
       textOverflow: 'ellipsis',
-      maxWidth: textMaxWidth,
+      maxWidth: textmaxwidth,
       whiteSpace: 'nowrap',
     },
   })
 );
 
-export const StyledHypeButtonWithToogle = styled(StyledHypeButtonBackground)<HypeButtonProps & { active?: boolean }>(
+export const StyledHypeButtonWithToogle = styled(StyledHypeButtonBackground, {
+  shouldForwardProp: (prop) => prop !== 'active',
+})<HypeButtonProps & { active?: boolean }>(
   ({ active = false }) => ({
     border: active ? '1px solid #91FF4D' : 'none',
   })
 );
 
 export const StyledBoxSeparator = styled(Box)<BoxProps & { background?: string }>(
-  ( {background = '#292E5B'} ) => ({
+  ({ background = '#292E5B' }) => ({
     background,
   })
 );
 
 export interface HypeAppBarProps extends AppBarProps {
-  money?: number;
-  name?: string;
-  icon?: string;
   handleChat?: () => void;
   handleNotification?: () => void;
 }

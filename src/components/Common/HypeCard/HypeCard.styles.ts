@@ -38,17 +38,17 @@ export const StyledBackgroundContainer = styled(Box)(() => ({
 }));
 
 interface LimitedTypographyProps extends TypographyProps {
-  maxHeight?: string;
+  maxheight?: string;
   isExpanded?: boolean;
 }
 
 export const LimitedTypography = styled(Typography)<LimitedTypographyProps>(
-  ({ maxHeight, isExpanded }) => ({
+  ({ maxheight, isExpanded }) => ({
     overflow: 'hidden',
     display: '-webkit-box',
     WebkitBoxOrient: 'vertical',
     WebkitLineClamp: isExpanded ? 'none' : 'unset',
-    maxHeight: isExpanded ? '1500px' : `${maxHeight}px`,
+    maxheight: isExpanded ? '1500px' : `${maxheight}px`,
     transition: 'max-height 1s ease-in-out',
   })
 );

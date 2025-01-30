@@ -5,25 +5,30 @@ export interface HypeButtonProps extends ButtonProps {
   width?: string;
   height?: string;
   borderradius?: string;
-  fontweight?: string;
-  fontsize?: string;
+  fontWeight?: string;
+  fontSize?: string;
   texttransform?: 'none' | 'uppercase' | 'lowercase';
   backgroundcolor?: string;
   textcolor?: string;
+  hovercolor?: string;
 }
 
 export const StyledHypeButton = styled(Button)<HypeButtonProps>(({
-  width, height, borderradius, fontweight, fontsize, texttransform, backgroundcolor, textcolor,
+  width, height, borderradius, fontWeight, fontSize,
+  texttransform, backgroundcolor, textcolor, hovercolor,
 }) => ({
   width,
   height,
   borderRadius: borderradius,
-  fontWeight: fontweight,
-  fontSize: fontsize,
+  fontWeight: fontWeight,
+  fontSize: fontSize,
   textTransform: texttransform,
   backgroundColor: backgroundcolor,
   color: textcolor,
   'path': {
     fill: textcolor,
+  },
+  ':hover': {
+    backgroundColor: hovercolor,
   },
 }));
