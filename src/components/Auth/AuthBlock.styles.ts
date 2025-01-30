@@ -24,7 +24,7 @@ export const StyledAuthList = styled(List)<{ maxheight?: string; opacity?: numbe
   transition: 'all 0.7s ease-in-out',
   gap: '10px',
   flexWrap: 'nowrap',
-  maxheight: maxheight || 'none',
+  maxHeight: maxheight || 'none',
   opacity,
   overflow: 'hidden',
 }));
@@ -70,6 +70,6 @@ export const StyledAuthAnimatedInput = styled(HypeInput)<{
 }>(({ maxheight, opacity = 1 }) => ({
   transition: 'all 0.7s ease-in-out',
   overflow: 'hidden',
-  maxheight: maxheight || 'none',
+  maxHeight: maxheight || 'none',
   opacity,
 }));

@@ -7,6 +7,7 @@ export const StyledContainer = styled(Box)(() => ({
   flexDirection: 'column',
   width: '904px',
   marginTop: '70px',
+  padding: '20px',
 }));
 
 export const StyledIconContainer = styled(Box)(() => ({

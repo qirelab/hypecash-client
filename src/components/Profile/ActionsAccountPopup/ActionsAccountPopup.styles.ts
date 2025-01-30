@@ -10,4 +10,5 @@ export const StyledContainer = styled(Box)(() => ({
   gap: '20px',
   flexDirection: 'column',
   width: '680px',
+  padding: '20px',
 }));

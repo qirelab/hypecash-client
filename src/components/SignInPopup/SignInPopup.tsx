@@ -1,23 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import { Box, Snackbar, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useDispatch } from 'react-redux';
 import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { Facebook, Google, Lock, Message, RocketLaunch, Steam } from '@/icons';
-import { StyledOAuthFacebook, StyledOAuthGoogle, StyledOAuthSteam } from '@/components/Auth/AuthBlock.styles';
 import { useAuthLogic } from '@/components/Auth/useAuthLogic';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
 import HypeAlert from '@/components/Common/HypeAlert/HypeAlert';
-import { closeAllModals } from '@/store/slice/modal';
-import { StyledImageContainer, StyledMoneyContainer } from './SignInPopup.styles';
+import { StyledImageContainer, StyledMoneyContainer, StyledOAuthButton } from './SignInPopup.styles';
 
 const SignInPopup: React.FC = () => {
   const t = useTranslations();
   const yesterdayCashouts = 182235;
-  const dispatch = useDispatch();
   const {
-    error, errorEmail, errorPassword,
+    error, errorEmail,
     handleEmailChange, handlePasswordChange,
     handleSignInWithGoogle, handleSignInWithFacebook,
     handleSignInWithSteam, handleSignIn,
@@ -31,9 +27,7 @@ const SignInPopup: React.FC = () => {
   }, [error]);
 
   const handleSign = async () => {
-    handleSignIn().then(() => {
-      dispatch(closeAllModals());
-    });
+    await handleSignIn();
   };
 
   return (
@@ -44,34 +38,35 @@ const SignInPopup: React.FC = () => {
           <span>{t('auth_block.in')}</span>
         </HeaderTitle>
         <Box display="flex" flexDirection="column" gap="10px">
-          <StyledOAuthGoogle
-            height="48px"
-            width="100%"
+          <StyledOAuthButton
+            backgroundcolor="white"
+            fontcolor="#070C16"
             variant="contained"
             startIcon={<Google size="28px" />}
             onClick={() => handleSignInWithGoogle()}
           >
             {t('auth_block.sign_in_with_google')}
-          </StyledOAuthGoogle>
-          <StyledOAuthFacebook
-            height="48px"
-            width="100%"
+          </StyledOAuthButton>
+          <StyledOAuthButton
+            backgroundcolor="#1877f2"
+            fontcolor="white"
+            color="success"
             variant="contained"
             startIcon={<Facebook size="28px" />}
             onClick={() => handleSignInWithFacebook()}
           >
             {t('auth_block.sign_in_with_facebook')}
-          </StyledOAuthFacebook>
+          </StyledOAuthButton>
 
-          <StyledOAuthSteam
-            height="48px"
-            width="100%"
+          <StyledOAuthButton
+            backgroundcolor="#3E5B8D"
+            fontcolor="white"
             variant="contained"
             startIcon={<Steam size="28px" />}
             onClick={() => handleSignInWithSteam()}
           >
             {t('auth_block.sign_in_with_steam')}
-          </StyledOAuthSteam>
+          </StyledOAuthButton>
         </Box>
         <Box display="flex" alignItems="center" justifyContent="center">
           <img src="/images/left-line-icon.png" alt="divider-left" />
@@ -108,7 +103,7 @@ const SignInPopup: React.FC = () => {
             placeholder={t('auth_block.password_placeholder')}
             inputType="password"
             lefticon={<Lock size="24px" />}
-            error={!!error || errorPassword}
+            error={!!error}
             backgroundcolor="#1C2147"
             onChange={handlePasswordChange}
           />

@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { BellSimple, BellSimpleUnread, Chat, MoneyFlat } from '@/icons';
 import { setNotificationState } from '@/store/slice/notification';
 import { Link } from '@/i18n/routing';
-import SignInPopup from '@/components/HomePage/SignInPopup/SignInPopup';
+import SignInPopup from '@/components/SignInPopup/SignInPopup';
 import { openModal } from '@/store/slice/modal';
 import HypeAvatar from '../HypeAvatar/HypeAvatar';
 import HypeButton from '../HypeButton/HypeButton';
