@@ -9,7 +9,7 @@ import { StyledOAuthFacebook, StyledOAuthGoogle, StyledOAuthSteam } from '@/comp
 import { useAuthLogic } from '@/components/Auth/useAuthLogic';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
 import HypeAlert from '@/components/Common/HypeAlert/HypeAlert';
-import { closeModalState } from '@/store/slice/modal';
+import { closeAllModals } from '@/store/slice/modal';
 import { StyledImageContainer, StyledMoneyContainer } from './SignInPopup.styles';
 
 const SignInPopup: React.FC = () => {
@@ -32,7 +32,7 @@ const SignInPopup: React.FC = () => {
 
   const handleSign = async () => {
     handleSignIn().then(() => {
-      dispatch(closeModalState());
+      dispatch(closeAllModals());
     });
   };
 
@@ -91,7 +91,7 @@ const SignInPopup: React.FC = () => {
           <HypeInput
             placeholder={t('auth_block.email_placeholder')}
             inputType="text"
-            leftIcon={<Message size="24px" />}
+            lefticon={<Message size="24px" />}
             error={!!error || errorEmail.invalid}
             backgroundcolor="#1C2147"
             onChange={handleEmailChange}
@@ -107,7 +107,7 @@ const SignInPopup: React.FC = () => {
           <HypeInput
             placeholder={t('auth_block.password_placeholder')}
             inputType="password"
-            leftIcon={<Lock size="24px" />}
+            lefticon={<Lock size="24px" />}
             error={!!error || errorPassword}
             backgroundcolor="#1C2147"
             onChange={handlePasswordChange}
@@ -115,8 +115,8 @@ const SignInPopup: React.FC = () => {
           <Box display="flex" justifyContent="right">
             <HypeButton
               textcolor="#91FF4D"
-              fontweight="600"
-              fontsize="14px"
+              fontWeight="600"
+              fontSize="14px"
               width="150px"
             >
               {t('auth_block.forgot_your_password')}
@@ -138,8 +138,8 @@ const SignInPopup: React.FC = () => {
             {t('auth_block.no_account')}{' '}
             <HypeButton
               textcolor="#91FF4D"
-              fontweight="500"
-              fontsize="14px"
+              fontWeight="500"
+              fontSize="14px"
               width="50px"
             >
               {t('auth_block.sign_in')}
@@ -149,8 +149,8 @@ const SignInPopup: React.FC = () => {
             {t('auth_block.by_signing_in')}{' '}
             <HypeButton
               textcolor="#91FF4D"
-              fontweight="500"
-              fontsize="14px"
+              fontWeight="500"
+              fontSize="14px"
               width="110px"
             >
               {t('auth_block.terms_of_service')}
@@ -158,8 +158,8 @@ const SignInPopup: React.FC = () => {
             {t('auth_block.and')}{' '}
             <HypeButton
               textcolor="#91FF4D"
-              fontweight="500"
-              fontsize="14px"
+              fontWeight="500"
+              fontSize="14px"
               width="90px"
             >
               {t('auth_block.privacy_policy')}
