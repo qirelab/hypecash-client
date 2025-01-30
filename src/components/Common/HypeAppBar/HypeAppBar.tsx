@@ -7,6 +7,7 @@ import { setNotificationState } from '@/store/slice/notification';
 import { Link } from '@/i18n/routing';
 import SignInPopup from '@/components/SignInPopup/SignInPopup';
 import { openModal } from '@/store/slice/modal';
+import SignUpPopup from '@/components/SignUpPopup/SignUpPopup';
 import HypeAvatar from '../HypeAvatar/HypeAvatar';
 import HypeButton from '../HypeButton/HypeButton';
 import {
@@ -20,7 +21,6 @@ import {
   StyledToolbar,
 } from './HypeAppBar.styles';
 import { useAppBarLogic } from './useAppBarLogic';
-import SignUpPopup from '@/components/HomePage/SignUpPopup/SignUpPopup';
 
 interface Notification {
   message: string;

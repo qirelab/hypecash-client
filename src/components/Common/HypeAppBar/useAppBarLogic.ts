@@ -3,7 +3,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from '@/i18n/routing';
 import { RootState } from '@/store/store';
 import { BellSimple } from '@/icons';
-import { openModal } from '@/store/slice/modal';
 import { useAuthStore } from '@/hooks/use-auth-store';
 
 export interface Notification {
@@ -41,8 +40,6 @@ export function useAppBarLogic() {
 
   const handleCashoutClick = () => router.push('/cashout');
 
-  const handleSignUp = () => dispatch(openModal({ content: 'Sign Up', id: 'signup_popup' }));
-
   return {
     dispatch,
     notifications,
@@ -59,7 +56,6 @@ export function useAppBarLogic() {
     handleChatClick,
     handleProfileClick,
     handleCashoutClick,
-    handleSignUp,
     setNotificationIcon,
     notificationIcon,
     user,

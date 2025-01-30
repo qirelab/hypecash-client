@@ -1,7 +1,9 @@
 import { Box, styled } from '@mui/material';
 
-export const StyledImageContainer = styled(Box)<{ showPasswordValidation: boolean }>(({
-  showPasswordValidation,
+export const StyledImageContainer = styled(Box, {
+  shouldForwardProp: (prop) => prop !== 'showpasswordvalidation', 
+})<{ showpasswordvalidation: boolean }>(({
+  showpasswordvalidation,
 }) => ({
   backgroundImage: 'url(/images/sign-popup.png)',
   backgroundSize: 'cover',
@@ -13,7 +15,7 @@ export const StyledImageContainer = styled(Box)<{ showPasswordValidation: boolea
   alignItems: 'center',
   flexDirection: 'column',
   gap: '10px',
-  paddingTop: showPasswordValidation ? '280px' : '207px',
+  paddingTop: showpasswordvalidation ? '290px' : '207px',
   transition: 'padding-top 0.7s ease',
 }));
 

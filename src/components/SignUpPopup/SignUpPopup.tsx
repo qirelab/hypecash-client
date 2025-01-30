@@ -97,7 +97,7 @@ const SignUpPopup: React.FC = () => {
           <HypeInput
             placeholder={t('auth_block.email_placeholder')}
             inputType="text"
-            leftIcon={<Message size="24px" />}
+            lefticon={<Message size="24px" />}
             error={errorEmail.invalid}
             backgroundcolor="#1C2147"
             onChange={handleEmailChange}
@@ -113,7 +113,7 @@ const SignUpPopup: React.FC = () => {
           <HypeInput
             placeholder={t('auth_block.password_placeholder')}
             inputType="password"
-            leftIcon={<Lock size="24px" />}
+            lefticon={<Lock size="24px" />}
             error={errorPassword}
             backgroundcolor="#1C2147"
             onChange={handlePasswordChange}
@@ -127,7 +127,7 @@ const SignUpPopup: React.FC = () => {
           gap="20px"
         >
           <StyledAuthList
-            maxHeight={showPasswordValidation ? '200px' : '0px'}
+            maxheight={showPasswordValidation ? '200px' : '0px'}
             opacity={showPasswordValidation ? 1 : 0}
           >
             {Object.values(passwordValidation).map((value, index) => (
@@ -183,8 +183,8 @@ const SignUpPopup: React.FC = () => {
             {t('auth_block.get_an_account')}{' '}
             <HypeButton
               textcolor="#91FF4D"
-              fontweight="500"
-              fontsize="14px"
+              fontWeight="500"
+              fontSize="14px"
               width="50px"
             >
               {t('auth_block.sign_up')}
@@ -195,7 +195,7 @@ const SignUpPopup: React.FC = () => {
           </Typography>
         </Box>
       </Box>
-      <StyledImageContainer showPasswordValidation={showPasswordValidation}>
+      <StyledImageContainer showpasswordvalidation={showPasswordValidation}>
         <Typography variant="h6" fontWeight={700}>{t('yesterday_users_cashed_out')}</Typography>
         <StyledMoneyContainer>
           <Typography fontSize="56px" fontWeight={800} color="black">
