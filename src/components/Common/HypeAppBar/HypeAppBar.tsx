@@ -82,7 +82,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
 
 
   return (
-    <StyledAppBar position="sticky" {...props} isblurred={isBlurred.toString()}>
+    <StyledAppBar position="sticky" {...props} isblurred={isBlurred}>
       <StyledToolbar>
         <Link href="/" passHref>
           <StyledBoxLogo display="flex" alignItems="center" gap="24px">
@@ -149,7 +149,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
               </Link>
             </Box>
             <StyledHypeButtonWithToogle
-              active={activeButton === 'notification' ? true : undefined}
+              active={activeButton === 'chat'}
               startIcon={
                 React.createElement(notificationIcon, {
                   size: '32px',
@@ -164,7 +164,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
               onClick={handleNotificationClick}
             />
             <StyledHypeButtonWithToogle
-              active={activeButton === 'chat' ? true : undefined}
+              active={activeButton === 'chat'}
               startIcon={<Chat size="32px" fill={activeButton === 'chat' ? '#91FF4D' : '#A7B1F4'} />}
               width="68px"
               height="68px"

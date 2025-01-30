@@ -138,7 +138,7 @@ export default function OffersPage() {
       <FilterSection updateFilters={updateFilters} />
       <Box>
         <OfferList ListCard={listOffers} />
-        <StyledLoadingBox displayloading={displayloading.toString()}>
+        <StyledLoadingBox displayloading={displayloading}>
           <CircularProgress />
         </StyledLoadingBox>
       </Box>

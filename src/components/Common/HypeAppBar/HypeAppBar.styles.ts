@@ -2,11 +2,13 @@ import { AppBar, AppBarProps, Box, BoxProps, styled, Toolbar, ToolbarProps } fro
 import { HypeButtonProps } from '../HypeButton/HypeButton.styles';
 import HypeButton from '../HypeButton/HypeButton';
 
-export const StyledAppBar = styled(AppBar)<AppBarProps & { isblurred?: string }>(({ isblurred }) => ({
+export const StyledAppBar = styled(AppBar, {
+  shouldForwardProp: (prop) => prop !== 'isblurred',
+})<AppBarProps & { isblurred?: boolean }>(({ isblurred }) => ({
   height: '167px',
   background: 'none',
   boxShadow: 'none',
-  backdropFilter: isblurred === 'true' ? 'blur(10px)' : 'none',
+  backdropFilter: isblurred ? 'blur(10px)' : 'none',
   transition: 'backdrop-filter .3s ease',
 }));
 
@@ -44,7 +46,9 @@ export const StyledHypeButtonWithPadding = styled(StyledHypeButtonBackground)<Hy
   })
 );
 
-export const StyledHypeButtonWithToogle = styled(StyledHypeButtonBackground)<HypeButtonProps & { active?: boolean }>(
+export const StyledHypeButtonWithToogle = styled(StyledHypeButtonBackground, {
+  shouldForwardProp: (prop) => prop !== 'active',
+})<HypeButtonProps & { active?: boolean }>(
   ({ active = false }) => ({
     border: active ? '1px solid #91FF4D' : 'none',
   })
