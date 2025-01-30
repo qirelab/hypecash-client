@@ -248,5 +248,6 @@ export function useAuthLogic() {
     handleSignInWithGoogle,
     handleSignInWithFacebook,
     handleSignUp,
+    loginMutation,
   };
 }

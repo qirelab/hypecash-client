@@ -4,6 +4,7 @@ import { styled } from '@mui/system';
 
 export interface SettingsItem {
   label: string;
+  type?: 'email';
   content: React.ReactNode;
 }
 

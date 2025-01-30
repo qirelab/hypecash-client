@@ -4,14 +4,16 @@ import { useDispatch } from 'react-redux';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import Icon from '@/components/Common/Icon/Icon';
-import { ArrowRight, Copy, PencilSimpleLine, SealCheck, Warning } from '@/icons';
+import { ArrowRight, Check, Close, Copy, PencilSimpleLine, SealCheck, Warning } from '@/icons';
 import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
 import HypeSwitch from '@/components/Common/HypeSwitch/HypeSwitch';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { useAuthStore } from '@/hooks/use-auth-store';
+import { handleUserUpdate } from '@/api/user';
 import countries from '@/store/static/countries.json';
-import { UserSettings } from '@/configs/api-contracts';
+import { User, UserSettings } from '@/configs/api-contracts';
 import LocalStorageSDK from '@/store/storage/storage';
+import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
 import { openModal } from '@/store/slice/modal';
 import ActionsAccountPopup from '../ActionsAccountPopup/ActionsAccountPopup';
 import {
@@ -19,14 +21,17 @@ import {
   StyledIconContainer, StyledInfoContainer,
 } from './SettingsPopup.styles';
 import SettingsSection from './SettingsSection/SettingsSection';
+import { SettingsItem } from './SettingsSection/SettingsSection.styles';
+
 
 const SettingsPopup: React.FC = () => {
   const t = useTranslations();
+  const { user, set } = useAuthStore();
   const dispatch = useDispatch();
-  const { user } = useAuthStore();
   const [openEmailEdit, setOpenEmailEdit] = useState(false);
+  const [openNameEdit, setOpenNameEdit] = useState(false);
   const {
-    name, email, uid, private: isPrivate,
+    name, email, uid, private: privateAccount,
     signUpCountryCode, avatarUrl, createdAt, emailVerified,
     statistic: {
       earnings: {
@@ -34,6 +39,9 @@ const SettingsPopup: React.FC = () => {
       },
     },
   } = user!;
+
+  const [nameEdit, setNameEdit] = useState(name);
+  const [isPrivate, setIsPrivate] = useState(privateAccount);
   const country = countries.find((country) => country.code === signUpCountryCode);
   const [settingsData, setSettingsData] = useState<UserSettings>({
     showUSD: false,
@@ -65,18 +73,51 @@ const SettingsPopup: React.FC = () => {
   const handleCopy = useCallback(() => {
     navigator.clipboard.writeText(uid);
   }, [uid]);
-  const settingsItems = useMemo(() => [
+
+  const handleUpdateUser = (updateData: Partial<User>) => {
+    handleUserUpdate(uid, updateData)
+      .then(({ data }) => {
+        set({
+          user: {
+            ...user,
+            ...data,
+          },
+        });
+        if (updateData.name) {
+          setOpenNameEdit(false);
+        }
+      });
+  };
+
+  const handleUpdate = () => {
+    if (name !== nameEdit) {
+      handleUpdateUser({ name: nameEdit });
+    }
+  };
+
+  const handleToggle = (value: boolean) => {
+    setIsPrivate(value);
+    handleUpdateUser({ private: value });
+  };
+
+  const settingsItems: SettingsItem[] = useMemo(() => [
     {
       label: t('profile'),
       content: (
         <Box display="flex" gap="30px">
           <Box display="flex" alignItems="center" gap="10px">
             <Typography fontWeight={700}>{t('profile_settings.public')}</Typography>
-            <HypeRadio checked={!isPrivate} />
+            <HypeRadio
+              checked={!isPrivate}
+              onClick={() => handleToggle(false)}
+            />
           </Box>
           <Box display="flex" alignItems="center" gap="10px">
             <Typography fontWeight={700}>{t('profile_settings.private')}</Typography>
-            <HypeRadio checked={isPrivate} />
+            <HypeRadio
+              checked={isPrivate}
+              onClick={() => handleToggle(true)}
+            />
           </Box>
         </Box>
       ),
@@ -91,6 +132,7 @@ const SettingsPopup: React.FC = () => {
     },
     {
       label: 'Email',
+      type: 'email',
       content: (
         <>
           <Typography fontWeight={700}>{email}</Typography>
@@ -111,8 +153,8 @@ const SettingsPopup: React.FC = () => {
       label: t('profile_settings.receive_promotional_offers'),
       content: <HypeSwitch checked={settingsData.promoOffers} onChange={handlepromoOffersChange} />,
     },
-  ], [isPrivate, email, emailVerified, settingsData, openEmailEdit]);
-  const informationItems = useMemo(() => [
+  ], [isPrivate, email, emailVerified, settingsData, openEmailEdit, handleToggle]);
+  const informationItems: SettingsItem[] = useMemo(() => [
     {
       label: 'Freecash ID',
       content: (
@@ -145,12 +187,42 @@ const SettingsPopup: React.FC = () => {
       <Box display="flex" gap="20px" alignItems="center">
         <HypeAvatar size="80px" src={avatarUrl} />
         <Box display="flex" flexDirection="column" gap="10px">
-          <StyledIconContainer>
-            <Typography variant="h5" fontWeight={700}>{name}</Typography>
-            <HypeButton
-              startIcon={<PencilSimpleLine size="24px" fill="#91FF4D" />}
-            />
-          </StyledIconContainer>
+          {openNameEdit ? (
+            <Box display="flex" gap="10px" justifyContent="center">
+              <HypeInput
+                backgroundcolor="#1C2147"
+                value={nameEdit}
+                onChange={(e) => setNameEdit(e.target.value)}
+              />
+              <HypeButton
+                color="success"
+                width="48px"
+                height="48px"
+                variant="contained"
+                startIcon={
+                  <Check
+                    size="24px"
+                    onClick={handleUpdate}
+                  />}
+              />
+              <HypeButton
+                width="48px"
+                height="48px"
+                variant="contained"
+                backgroundcolor="#FF8D8D33"
+                textcolor="#FF8D8D"
+                startIcon={<Close size="24px" />}
+                onClick={() => setOpenNameEdit(false)}
+              />
+            </Box>
+          ) : (
+            <StyledIconContainer>
+              <Typography variant="h5" fontWeight={700}>{name}</Typography>
+              <HypeButton
+                startIcon={<PencilSimpleLine size="24px" fill="#91FF4D" onClick={() => setOpenNameEdit(true)} />}
+              />
+            </StyledIconContainer>
+          )}
           <StyledIconContainer>
             {country && (
               <>

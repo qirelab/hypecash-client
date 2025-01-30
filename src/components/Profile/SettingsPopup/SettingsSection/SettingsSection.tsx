@@ -5,7 +5,7 @@ import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
 import { Check, Close } from '@/icons';
-import { handleVerifyEmail } from '@/api/user';
+import { handleUserUpdate, handleVerifyEmail } from '@/api/user';
 import HypeAlert from '@/components/Common/HypeAlert/HypeAlert';
 import {
   SettingsProps, StyledBackgroundContainer,
@@ -15,13 +15,26 @@ import {
 
 const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit, setOpenEmailEdit }) => {
   const t = useTranslations('profile_settings');
-  const { user } = useAuthStore();
+  const { user, set } = useAuthStore();
   const [alertOpen, setAlertOpen] = useState(false);
-  const { emailVerified, email } = user!;
+  const { uid, emailVerified, email } = user!;
+
+  const [emailEdit, setEmailEdit] = useState(email);
+
+
   const handleVerify = () => {
     handleVerifyEmail().then(() => {
       setAlertOpen(true);
     });
+  };
+
+  const handleUpdateUser = () => {
+    if (email !== emailEdit) {
+      handleUserUpdate(uid, { email: emailEdit })
+        .then(async () => {
+          set({ user: null });
+        });
+    }
   };
 
   return (
@@ -31,36 +44,45 @@ const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit,
           {title}
         </Typography>
         <Box>
-          {items.map(({ label, content }, index) => (
+          {items.map(({ label, content, type }, index) => (
             <StyledRowWithBorder key={index}>
               <StyledRow>
                 <Typography color="primary.light" fontWeight={500}>
                   {label}
                 </Typography>
-                {!(label === 'Email' && openEmailEdit) && (
+                {!(type && openEmailEdit) && (
                   <StyledIconContainer>{content}</StyledIconContainer>
                 )}
               </StyledRow>
-              {label === 'Email' && !emailVerified && !openEmailEdit && (
+              {type && !emailVerified && !openEmailEdit && (
                 <HypeButton
                   color="success"
-                  fontweight="500"
+                  fontWeight="500"
                   id="resend_button"
                   onClick={() => handleVerify()}
                 >
                   {t('resend_Verification')}
                 </HypeButton>
               )}
-              {openEmailEdit && label === 'Email' && setOpenEmailEdit && (
+              {openEmailEdit && type && setOpenEmailEdit && (
                 <StyledRow>
-                  <HypeInput backgroundcolor="#1C2147" value={email} />
+                  <HypeInput
+                    backgroundcolor="#1C2147"
+                    value={emailEdit}
+                    onChange={(e) => setEmailEdit(e.target.value)}
+                  />
                   <Box display="flex" gap="10px" justifyContent="center">
                     <HypeButton
                       color="success"
                       width="48px"
                       height="48px"
                       variant="contained"
-                      startIcon={<Check size="24px" />}
+                      startIcon={
+                        <Check
+                          size="24px"
+                          onClick={handleUpdateUser}
+                        />
+                      }
                     />
                     <HypeButton
                       width="48px"

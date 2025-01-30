@@ -136,7 +136,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
               <StyledBoxSeparator width="1px" height="32px" borderRadius="10px" />
               <Link href="/profile" passHref>
                 <StyledHypeButtonWithPadding
-                  startIcon={<HypeAvatar showborder="true" src={user.avatarUrl} size="36px" />}
+                  startIcon={<HypeAvatar showborder={true} src={user.avatarUrl} size="36px" />}
                   color="secondary"
                   variant="contained"
                   height="68px"
