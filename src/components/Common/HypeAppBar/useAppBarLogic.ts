@@ -41,8 +41,6 @@ export function useAppBarLogic() {
 
   const handleCashoutClick = () => router.push('/cashout');
 
-  const handleSignIn = () => dispatch(openModal({ content: 'Sign In', id: 'signin_popup' }));
-
   const handleSignUp = () => dispatch(openModal({ content: 'Sign Up', id: 'signup_popup' }));
 
   return {
@@ -61,7 +59,6 @@ export function useAppBarLogic() {
     handleChatClick,
     handleProfileClick,
     handleCashoutClick,
-    handleSignIn,
     handleSignUp,
     setNotificationIcon,
     notificationIcon,

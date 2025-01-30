@@ -3,7 +3,7 @@
 import { useState, ChangeEvent } from 'react';
 import { FirebaseError } from 'firebase/app';
 import { useTranslations } from 'next-intl';
-import { createUserWithEmailAndPassword, getAuth } from 'firebase/auth';
+import { createUserWithEmailAndPassword, getAuth, signInWithEmailAndPassword } from 'firebase/auth';
 import { api } from '@/configs/api';
 import { signInWithGoogle, signInWithFacebook } from '@/configs/firebase-config';
 import { useAuthStore } from '@/hooks/use-auth-store';
@@ -115,6 +115,10 @@ export function useAuthLogic() {
     }
   }
 
+  async function handleSignInWithSteam(): Promise<void> {
+    // TODO: Add logic in H105
+  }
+
   async function handleSignUp(): Promise<void> {
     try {
       setError('');
@@ -171,23 +175,43 @@ export function useAuthLogic() {
     }
   }
 
-  //The function is used to authorize the client in the system,
-  //in the future it will be used in the authorization component
-  // async function handleSignIn(): Promise<void> {
-  //   try {
-  //     setError('');
-  //     const auth = getAuth();
-  //     const userCredentials = await signInWithEmailAndPassword(auth, email, password);
-  //     const accessToken = await userCredentials.user.getIdToken();
+  async function handleSignIn(): Promise<void> {
+    try {
+      setError('');
+      setErrorEmail({ invalid: false, message: '' });
 
-  //     await loginMutation.mutateAsync({
-  //       headers: { authorization: `Bearer ${accessToken}` },
-  //       body: null,
-  //     });
-  //   } catch (error: unknown) {
-  //     setError(error instanceof Error ? error.message : t('error_unknown'));
-  //   }
-  // }
+      let flag = false;
+
+      if (email === '') {
+        setErrorEmail({
+          invalid: true,
+          message: t('email_validation.required'),
+        });
+        flag = true;
+      } else if (invalidEmail(email)) {
+        setErrorEmail({
+          invalid: true,
+          message: t('email_validation.invalid'),
+        });
+        flag = true;
+      }
+
+      if (flag) {
+        return;
+      }
+
+      const auth = getAuth();
+      const userCredentials = await signInWithEmailAndPassword(auth, email, password);
+      const accessToken = await userCredentials.user.getIdToken();
+
+      await loginMutation.mutateAsync({
+        headers: { authorization: `Bearer ${accessToken}` },
+        body: null,
+      });
+    } catch (error: unknown) {
+      setError(error instanceof Error ? t('error_incorrect') : t('error_unknown'));
+    }
+  }
 
   const getState = (valid: boolean): 'error' | 'success' | 'info' => {
     if (valid) return 'success';
@@ -248,6 +272,8 @@ export function useAuthLogic() {
     handleSignInWithGoogle,
     handleSignInWithFacebook,
     handleSignUp,
+    handleSignInWithSteam,
+    handleSignIn,
     loginMutation,
   };
 }

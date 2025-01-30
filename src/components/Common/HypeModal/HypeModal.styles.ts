@@ -7,7 +7,6 @@ export interface HypeModalProps extends Omit<ModalProps, 'children' | 'open'> {
  
 export const StyledModalWrapper = styled(Box)(() => ({
   backgroundColor: '#252A55',
-  padding: '20px',
   borderRadius: '16px',
 }));
 
@@ -28,6 +27,6 @@ export const StyledModalContainer = styled(Box)(() => ({
   
 export const StyledModalCloseButton = styled(HypeButton)(() => ({
   position: 'absolute',
-  right: 0,
-  top: 0,
+  right: '20px',
+  top: '20px',
 }));

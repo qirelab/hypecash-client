@@ -24,7 +24,7 @@ export const StyledAuthList = styled(List)<{ maxheight?: string; opacity?: numbe
   transition: 'all 0.7s ease-in-out',
   gap: '10px',
   flexWrap: 'nowrap',
-  maxheight: maxheight || 'none',
+  maxHeight: maxheight || 'none',
   opacity,
   overflow: 'hidden',
 }));
@@ -41,6 +41,12 @@ export const StyledOAuthGoogle = styled(HypeButton)({
 
 export const StyledOAuthFacebook = styled(HypeButton)({
   backgroundColor: '#1877f2',
+  color: 'white',
+  border: '1px solid rgba(0, 0, 0, 0.23)',
+});
+
+export const StyledOAuthSteam = styled(HypeButton)({
+  backgroundColor: '#3E5B8D',
   color: 'white',
   border: '1px solid rgba(0, 0, 0, 0.23)',
 });
@@ -64,6 +70,6 @@ export const StyledAuthAnimatedInput = styled(HypeInput)<{
 }>(({ maxheight, opacity = 1 }) => ({
   transition: 'all 0.7s ease-in-out',
   overflow: 'hidden',
-  maxheight: maxheight || 'none',
+  maxHeight: maxheight || 'none',
   opacity,
 }));
