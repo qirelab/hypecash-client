@@ -1,17 +1,22 @@
 import React, { useEffect, useState } from 'react';
 import { Box, Snackbar, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import { useDispatch } from 'react-redux';
 import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { Facebook, Google, Lock, Message, RocketLaunch, Steam } from '@/icons';
 import { useAuthLogic } from '@/components/Auth/useAuthLogic';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
 import HypeAlert from '@/components/Common/HypeAlert/HypeAlert';
+import { closeModal, openModal } from '@/store/slice/modal';
+import staticData from '@/store/static/static.json';
+import SignUpPopup from '../SignUpPopup/SignUpPopup';
 import { StyledImageContainer, StyledMoneyContainer, StyledOAuthButton } from './SignInPopup.styles';
 
 const SignInPopup: React.FC = () => {
   const t = useTranslations();
-  const yesterdayCashouts = 182235;
+  const dispatch = useDispatch();
+  const { yesterdayCashouts } = staticData;
   const {
     error, errorEmail,
     handleEmailChange, handlePasswordChange,
@@ -28,6 +33,11 @@ const SignInPopup: React.FC = () => {
 
   const handleSign = async () => {
     await handleSignIn();
+  };
+
+  const handleSignUp = async () => {
+    dispatch(closeModal('signin-popup'));
+    dispatch(openModal({ content: <SignUpPopup />, id: 'signup-popup' }));
   };
 
   return (
@@ -136,8 +146,9 @@ const SignInPopup: React.FC = () => {
               fontWeight="500"
               fontSize="14px"
               width="50px"
+              onClick={handleSignUp}
             >
-              {t('auth_block.sign_in')}
+              {t('auth_block.sign_up')}
             </HypeButton>
           </Typography>
           <Typography variant="subtitle2" fontWeight={500} color="primary.light">

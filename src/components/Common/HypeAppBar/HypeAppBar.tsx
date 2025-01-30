@@ -7,6 +7,7 @@ import { setNotificationState } from '@/store/slice/notification';
 import { Link } from '@/i18n/routing';
 import SignInPopup from '@/components/SignInPopup/SignInPopup';
 import { openModal } from '@/store/slice/modal';
+import SignUpPopup from '@/components/SignUpPopup/SignUpPopup';
 import HypeAvatar from '../HypeAvatar/HypeAvatar';
 import HypeButton from '../HypeButton/HypeButton';
 import {
@@ -44,7 +45,6 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
     handleChatClick,
     handleProfileClick,
     handleCashoutClick,
-    handleSignUp,
     setNotificationIcon,
     notificationIcon,
     user,
@@ -111,7 +111,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
               color="success"
               variant="contained"
               borderradius="10px"
-              onClick={handleSignUp}
+              onClick={() => dispatch(openModal({ content: <SignUpPopup />, id: 'signup-popup' }))}
             >
               {authT('sign_up')}
             </HypeButton>

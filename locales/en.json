@@ -2,6 +2,7 @@
   "auth_block": {
     "sign": "sign",
     "in": "in",
+    "up": "up",
     "sign_in_with_google": "Sign in with Google",
     "sign_in_with_facebook": "Sign in with Facebook",
     "sign_in_with_steam": "Sign in with Steam",
@@ -17,8 +18,10 @@
     "password_placeholder": "Enter password",
     "or": "OR",
     "no_account": "No account?",
-    "google_button": "Sign Up with Google",
-    "facebook_button": "Sign Up with Facebook",
+    "get_an_account": "Get an account?",
+    "sign_up_with_google": "Sign Up with Google",
+    "sign_up_with_facebook": "Sign Up with Facebook",
+    "sign_up_with_steam": "Sign Up with Steam",
     "error_unknown": "An unknown error occurred",
     "error_incorrect": "Incorrect password or email",
     "account_already_exist": "Mail already in use",
@@ -30,6 +33,7 @@
     "and": "and",
     "by_signing_in": "By signing in, you are agreeing to our",
     "general_prohibited": ". General prohibited users using multiple accounts, completing offers on another user's account, or using any type of VPN, VPS or Emulator software.",
+    "users_are_prohibited": "Users are prohibited from using multiple accounts, completing offers on another user's account, or using any type of VPN, VPS, or Emulator software.",
     "email_validation": {
       "required": "Email is required",
       "invalid": "Please enter a valid email address"
