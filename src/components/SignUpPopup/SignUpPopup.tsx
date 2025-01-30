@@ -1,28 +1,26 @@
 import React, { useEffect, useState } from 'react';
 import { Box, Snackbar, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import { useDispatch } from 'react-redux';
 import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { Facebook, Google, Lock, Message, RocketLaunch, Steam } from '@/icons';
-import {
-  StyledAuthAnimatedBox, StyledAuthList, StyledOAuthFacebook,
-  StyledOAuthGoogle, StyledOAuthSteam,
-} from '@/components/Auth/AuthBlock.styles';
+import { StyledAuthAnimatedBox, StyledAuthList } from '@/components/Auth/AuthBlock.styles';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
 import HypeAlert from '@/components/Common/HypeAlert/HypeAlert';
 import ValidationItem from '@/components/Common/HypeValidationItem/HypeValidationItem';
 import HypeCheckbox from '@/components/Common/HypeCheckbox/HypeCheckbox';
 import { Link } from '@/i18n/routing';
 import { useAuthLogic } from '@/components/Auth/useAuthLogic';
-import { StyledImageContainer, StyledMoneyContainer } from './SignUpPopup.styles';
-import { useDispatch } from 'react-redux';
 import { closeModal, openModal } from '@/store/slice/modal';
+import staticData from '@/store/static/static.json';
 import SignInPopup from '../SignInPopup/SignInPopup';
+import { StyledOAuthButton } from '../SignInPopup/SignInPopup.styles';
+import { StyledImageContainer, StyledMoneyContainer } from './SignUpPopup.styles';
 
 const SignUpPopup: React.FC = () => {
   const t = useTranslations();
   const dispatch = useDispatch();
-  const yesterdayCashouts = 182235;
   const {
     error, errorEmail, errorPassword,
     passwordValidation, showPasswordValidation,
@@ -32,6 +30,7 @@ const SignUpPopup: React.FC = () => {
     handleSignInWithGoogle, handleSignInWithFacebook,
     handleSignInWithSteam, handleSignUp,
   } = useAuthLogic();
+  const { yesterdayCashouts } = staticData;
   const [openSnackbar, setOpenSnackbar] = useState(!!error);
 
   useEffect(() => {
@@ -53,34 +52,35 @@ const SignUpPopup: React.FC = () => {
           <span>{t('auth_block.up')}</span>
         </HeaderTitle>
         <Box display="flex" flexDirection="column" gap="10px">
-          <StyledOAuthGoogle
-            height="48px"
-            width="100%"
+          <StyledOAuthButton
+            backgroundcolor="white"
+            fontcolor="#070C16"
             variant="contained"
             startIcon={<Google size="28px" />}
             onClick={() => handleSignInWithGoogle()}
           >
-            {t('auth_block.sign_up_with_google')}
-          </StyledOAuthGoogle>
-          <StyledOAuthFacebook
-            height="48px"
-            width="100%"
+            {t('auth_block.sign_in_with_google')}
+          </StyledOAuthButton>
+          <StyledOAuthButton
+            backgroundcolor="#1877f2"
+            fontcolor="white"
+            color="success"
             variant="contained"
             startIcon={<Facebook size="28px" />}
             onClick={() => handleSignInWithFacebook()}
           >
-            {t('auth_block.sign_up_with_facebook')}
-          </StyledOAuthFacebook>
+            {t('auth_block.sign_in_with_facebook')}
+          </StyledOAuthButton>
 
-          <StyledOAuthSteam
-            height="48px"
-            width="100%"
+          <StyledOAuthButton
+            backgroundcolor="#3E5B8D"
+            fontcolor="white"
             variant="contained"
             startIcon={<Steam size="28px" />}
             onClick={() => handleSignInWithSteam()}
           >
-            {t('auth_block.sign_up_with_steam')}
-          </StyledOAuthSteam>
+            {t('auth_block.sign_in_with_steam')}
+          </StyledOAuthButton>
         </Box>
         <Box display="flex" alignItems="center" justifyContent="center">
           <img src="/images/left-line-icon.png" alt="divider-left" />

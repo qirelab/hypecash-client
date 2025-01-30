@@ -15,13 +15,13 @@ export const StyledImageContainer = styled(Box, {
   alignItems: 'center',
   flexDirection: 'column',
   gap: '10px',
-  paddingTop: showpasswordvalidation ? '290px' : '207px',
+  paddingTop: showpasswordvalidation ? '290px' : '205px',
   transition: 'padding-top 0.7s ease',
 }));
 
 export const StyledMoneyContainer = styled(Box)(() => ({
   width: '290px',
-  height: '96px',
+  height: '95px',
   padding: '10px 20px',
   backgroundColor: '#91FF4D',
   borderRadius: '16px',
@@ -29,5 +29,3 @@ export const StyledMoneyContainer = styled(Box)(() => ({
   alignItems: 'center',
   justifyContent: 'center',
 }));
-
-
