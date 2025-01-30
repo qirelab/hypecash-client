@@ -21,7 +21,7 @@ export default function ProfilePage() {
   const dispatch = useDispatch();
   const t = useTranslations();
   const searchParams = useSearchParams();
-  const emailVerified = searchParams.get('emailverified') === 'true';
+  const emailVerified = Boolean(searchParams.get('emailverified'));
   const [openSnackbar, setOpenSnackbar] = useState(emailVerified);
   const { user } = useAuthStore();
 

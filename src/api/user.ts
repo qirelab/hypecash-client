@@ -1,5 +1,5 @@
 import { protectedFetch } from './base';
 
 export const handleVerifyEmail = () => {
-  return protectedFetch.get(`/users/send-verification`);
+  return protectedFetch.get('/users/send-verification');
 };
