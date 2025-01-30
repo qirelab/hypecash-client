@@ -1,19 +1,23 @@
-import React from 'react';
+import React, { Dispatch, SetStateAction } from 'react';
 import { Box } from '@mui/material';
 import { styled } from '@mui/system';
 
 export interface SettingsItem {
   label: string;
+  type?: 'email';
   content: React.ReactNode;
 }
 
 export interface SettingsProps {
   title: string;
   items: SettingsItem[];
+  openEmailEdit?: boolean;
+  setOpenEmailEdit?: Dispatch<SetStateAction<boolean>>;
 }
 
 export const StyledIconContainer = styled(Box)(() => ({
   display: 'flex',
+  flexWrap: 'wrap',
   gap: '10px',
   alignItems: 'center',
 }));
@@ -27,12 +31,21 @@ export const StyledInfoContainer = styled(Box)(({ theme }) => ({
   flexDirection: 'column',
 }));
 
-export const StyledRow = styled(Box)(({ theme }) => ({
+export const StyledRow = styled(Box)(() => ({
   display: 'flex',
   justifyContent: 'space-between',
-  padding: '10px 0 10px 0',
+}));
+
+export const StyledRowWithBorder = styled(Box)(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  padding: '10px 0',
+  gap: '10px',
   '&:not(:last-child)': {
     borderBottom: `1px solid ${theme.palette.primary.dark}`,
+  },
+  '#resend_button': {
+    justifyContent: 'flex-start',
   },
 }));
 

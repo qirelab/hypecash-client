@@ -280,5 +280,6 @@ export function useAuthLogic() {
     handleSignUp,
     handleSignInWithSteam,
     handleSignIn,
+    loginMutation,
   };
 }
