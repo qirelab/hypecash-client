@@ -4,7 +4,7 @@ export interface StartEarningCardProps {
   id: string;
   title: string;
   description: string;
-  imageSrc: string;
+  imagesrc: string;
 }
 
 export const StyledCardContainer = styled(Box)(() => ({
@@ -17,10 +17,10 @@ export const StyledCardContainer = styled(Box)(() => ({
   padding: '12px 12px 20px 12px',
 }));
 
-export const StyledCardMedia = styled(Box)<{ imageSrc: string }>(({
-  imageSrc,
+export const StyledCardMedia = styled(Box)<{ imagesrc: string }>(({
+  imagesrc,
 }) => ({
-  backgroundImage: `url(${imageSrc})`,
+  backgroundImage: `url(${imagesrc})`,
   backgroundSize: 'cover',
   backgroundPosition: 'center',
   borderRadius: '18px',

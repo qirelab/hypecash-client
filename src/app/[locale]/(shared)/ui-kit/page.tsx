@@ -32,10 +32,10 @@ import HypeSwitch from '@/components/Common/HypeSwitch/HypeSwitch';
 import { HypeDropdownCollapse } from '@/components/Common/HypeList/HypeList.styles';
 import { ColumnDefinition } from '@/components/Common/HypeTable/HypeTable.styles';
 import HypeTable from '@/components/Common/HypeTable/HypeTable';
-import { setModalState } from '@/store/slice/modal';
 import HypeLanguageDropdown from '@/components/Common/HypeLanguageDropdown/HypeLanguageDropdown';
 import { LiveAccount } from '@/components/Common/HypeLiveAccounts/HypeLiveAccounts.styles';
 import HypeLiveAccounts from '@/components/Common/HypeLiveAccounts/HypeLiveAccounts';
+import { openModal } from '@/store/slice/modal';
 
 //TODO for liveAccounts block
 const data: LiveAccount[] = [
@@ -218,15 +218,15 @@ export default function UiPage() {
             <HypeInput
               placeholder={t('input_amount_placeholder')}
               inputType="text"
-              leftIcon={<Message size="24px" />}
-              rightIcon={t('input_amount_button')}
+              lefticon={<Message size="24px" />}
+              righticon={t('input_amount_button')}
               backgroundcolor="#1C2147"
             />
             <HypeInput
               placeholder={t('input_amount_placeholder')}
               inputType="password"
               error={true}
-              leftIcon={<Message size="24px" />}
+              lefticon={<Message size="24px" />}
               backgroundcolor="#1C2147"
             />
           </StyledGrid2>
@@ -234,7 +234,7 @@ export default function UiPage() {
             <StyledTypography>Modal</StyledTypography>
             <Box>
               <HypeButton
-                onClick={() => dispatch(setModalState({ content: 'Welcome', showModal: true }))}
+                onClick={() => dispatch(openModal({ content: 'Welcome', id: 'test-modal' }))}
                 texttransform="uppercase"
                 variant="contained"
                 color="success"
@@ -320,7 +320,7 @@ export default function UiPage() {
           <StyledGrid2 size={6}>
             <StyledTypography>Avatar</StyledTypography>
             <HypeAvatar size="128px">NK</HypeAvatar>
-            <HypeAvatar size="40px" showBorder={false} />
+            <HypeAvatar size="40px" showborder={false} />
           </StyledGrid2>
           <StyledGrid2 size={6}>
             <StyledTypography>Tooltip</StyledTypography>
@@ -344,7 +344,7 @@ export default function UiPage() {
                   <Typography>Title</Typography>
                 </Box>
                 <LimitedTypography
-                  maxHeight="172px"
+                  maxheight="172px"
                   isExpanded={isExpanded}
                 >
                   Lorem ipsum dolor sit amet, consectetur adipiscing elit,
@@ -400,7 +400,7 @@ export default function UiPage() {
               <CardActions>
                 <ListItem alignItems="center">
                   <ListItemAvatar>
-                    <HypeAvatar size="32px" showBorder={false} />
+                    <HypeAvatar size="32px" showborder={false} />
                   </ListItemAvatar>
                   <ListItemText
                     primary="John"
