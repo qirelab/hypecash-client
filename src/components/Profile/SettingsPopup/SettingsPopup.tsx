@@ -18,6 +18,7 @@ import {
   StyledIconContainer, StyledInfoContainer,
 } from './SettingsPopup.styles';
 import SettingsSection from './SettingsSection/SettingsSection';
+import { SettingsItem } from './SettingsSection/SettingsSection.styles';
 
 
 const SettingsPopup: React.FC = () => {
@@ -85,11 +86,8 @@ const SettingsPopup: React.FC = () => {
   };
 
   const handleUpdate = () => {
-    if (name != nameEdit) {
+    if (name !== nameEdit) {
       handleUpdateUser({ name: nameEdit });
-    }
-    else {
-      return;
     }
   };
 
@@ -98,7 +96,7 @@ const SettingsPopup: React.FC = () => {
     handleUpdateUser({ private: value });
   };
 
-  const settingsItems = useMemo(() => [
+  const settingsItems: SettingsItem[] = useMemo(() => [
     {
       label: t('profile'),
       content: (
@@ -130,6 +128,7 @@ const SettingsPopup: React.FC = () => {
     },
     {
       label: 'Email',
+      type: 'email',
       content: (
         <>
           <Typography fontWeight={700}>{email}</Typography>
@@ -151,7 +150,7 @@ const SettingsPopup: React.FC = () => {
       content: <HypeSwitch checked={settingsData.promoOffers} onChange={handlepromoOffersChange} />,
     },
   ], [isPrivate, email, emailVerified, settingsData, openEmailEdit, handleToggle]);
-  const informationItems = useMemo(() => [
+  const informationItems: SettingsItem[] = useMemo(() => [
     {
       label: 'Freecash ID',
       content: (

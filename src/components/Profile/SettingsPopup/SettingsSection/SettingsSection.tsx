@@ -29,14 +29,11 @@ const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit,
   };
 
   const handleUpdateUser = () => {
-    if (email != emailEdit) {
+    if (email !== emailEdit) {
       handleUserUpdate(uid, { email: emailEdit })
         .then(async () => {
           set({ user: null });
         });
-    }
-    else {
-      return;
     }
   };
 
@@ -47,17 +44,17 @@ const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit,
           {title}
         </Typography>
         <Box>
-          {items.map(({ label, content }, index) => (
+          {items.map(({ label, content, type }, index) => (
             <StyledRowWithBorder key={index}>
               <StyledRow>
                 <Typography color="primary.light" fontWeight={500}>
                   {label}
                 </Typography>
-                {!(label === 'Email' && openEmailEdit) && (
+                {!(type && openEmailEdit) && (
                   <StyledIconContainer>{content}</StyledIconContainer>
                 )}
               </StyledRow>
-              {label === 'Email' && !emailVerified && !openEmailEdit && (
+              {type && !emailVerified && !openEmailEdit && (
                 <HypeButton
                   color="success"
                   fontweight="500"
@@ -67,7 +64,7 @@ const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit,
                   {t('resend_Verification')}
                 </HypeButton>
               )}
-              {openEmailEdit && label === 'Email' && setOpenEmailEdit && (
+              {openEmailEdit && type && setOpenEmailEdit && (
                 <StyledRow>
                   <HypeInput
                     backgroundcolor="#1C2147"
