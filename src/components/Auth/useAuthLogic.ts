@@ -3,11 +3,13 @@
 import { useState, ChangeEvent } from 'react';
 import { FirebaseError } from 'firebase/app';
 import { useTranslations } from 'next-intl';
+import { AxiosError } from 'axios';
 import { createUserWithEmailAndPassword, getAuth, signInWithEmailAndPassword } from 'firebase/auth';
 import { api } from '@/configs/api';
 import { signInWithGoogle, signInWithFacebook } from '@/configs/firebase-config';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import LocalStorage from '@/store/storage/storage';
+import { handleResetPassword as fetchResetPassword } from '@/api/user';
 
 interface PasswordValidation {
   hasMinimumLength: { valid: boolean; rule: string };
@@ -213,6 +215,43 @@ export function useAuthLogic() {
     }
   }
 
+  async function handleResetPassword(): Promise<void> {
+    try {
+      setError('');
+      setErrorEmail({ invalid: false, message: '' });
+      const currentTime = Date.now();
+      const lastRequestTime = LocalStorage.get<number>('lastResetPasswordAt');
+      let flag = false;
+
+      if (email === '') {
+        setErrorEmail({
+          invalid: true,
+          message: t('email_validation.required'),
+        });
+        flag = true;
+      } else if (invalidEmail(email)) {
+        setErrorEmail({
+          invalid: true,
+          message: t('email_validation.invalid'),
+        });
+        flag = true;
+      } else if (lastRequestTime && currentTime - lastRequestTime < 60000) {
+        setError(t('error_please_wait'));
+        flag = true;
+      } else if (!lastRequestTime || currentTime - lastRequestTime > 60000) {
+        LocalStorage.set('lastResetPasswordAt', currentTime);
+      }
+
+      if (flag) {
+        return;
+      }
+
+      await fetchResetPassword(email);
+    } catch (error: unknown) {
+      setError(error instanceof AxiosError && error.status === 400 ? error.response?.data.message : t('error_unknown'));
+    }
+  }
+
   const getState = (valid: boolean): 'error' | 'success' | 'info' => {
     if (valid) return 'success';
     return secondAttempt ? 'error' : 'info';
@@ -274,6 +313,7 @@ export function useAuthLogic() {
     handleSignUp,
     handleSignInWithSteam,
     handleSignIn,
+    handleResetPassword,
     loginMutation,
   };
 }

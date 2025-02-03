@@ -11,6 +11,7 @@ import HypeAlert from '@/components/Common/HypeAlert/HypeAlert';
 import { closeModal, openModal } from '@/store/slice/modal';
 import staticData from '@/store/static/static.json';
 import SignUpPopup from '../SignUpPopup/SignUpPopup';
+import ForgetPasswordPopup from '../ForgetPasswordPopup/ForgetPasswordPopup';
 import { StyledImageContainer, StyledMoneyContainer, StyledOAuthButton } from './SignInPopup.styles';
 
 const SignInPopup: React.FC = () => {
@@ -123,6 +124,9 @@ const SignInPopup: React.FC = () => {
               fontWeight="600"
               fontSize="14px"
               width="150px"
+              onClick={() => {
+                dispatch(openModal({ content: <ForgetPasswordPopup />, id: 'forget-password-popup' }));
+              }}
             >
               {t('auth_block.forgot_your_password')}
             </HypeButton>
