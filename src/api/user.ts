@@ -5,7 +5,7 @@ export const handleVerifyEmail = () => {
   return protectedFetch.get('/users/send-verification');
 };
 
-export const handleResetPassword = async (email: string) => {
+export const handleResetPassword = (email: string) => {
   return protectedFetch.post('/users/reset-password', { email });
 };
 
