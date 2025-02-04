@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslations } from 'next-intl';
 import { Typography, Box } from '@mui/material';
 import { useDispatch } from 'react-redux';
 import { AndroidLogo, AppleLogo, ArrowRight, Desktop, Play, Star } from '@/icons';
@@ -6,7 +7,7 @@ import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import HypeChip from '@/components/Common/HypeChip/HypeChip';
 import { openModal } from '@/store/slice/modal';
 import { popularity, tasks } from '@/store/mocks/OfferDetails.json';
-import OfferDetailsPopup from '../OfferDetailsPopup/OfferDetailsPopup';
+import OfferDetailsPopup from '@/components/Offers/OfferDetailsPopup/OfferDetailsPopup';
 import {
   OfferCardProps, StyledCardContainer, StyledCardMedia, StyledHoverContainer,
   StyledIconContainer, StyledPlayButton,
@@ -16,6 +17,7 @@ import {
 const OfferCard: React.FC<OfferCardProps> = ({
   name, type, price, rating, image, isDesktop, isAndroid, isIos, withbutton, gameUrl,
 }) => {
+  const t = useTranslations();
   const dispatch = useDispatch();
   const handleCardClick = () => {
     dispatch(openModal({
@@ -46,7 +48,7 @@ const OfferCard: React.FC<OfferCardProps> = ({
               <Play size="24px" fill="#91FF4D" />
             </StyledPlayButton>
             <Typography color="success" variant="subtitle1" fontWeight={500}>
-              Start game
+              {t('start_game')}
             </Typography>
           </StyledHoverContainer>
         )}
