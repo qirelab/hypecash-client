@@ -128,4 +128,5 @@ export interface OfferCardProps {
   isIos?: boolean;
   isDesktop?: boolean;
   withbutton?: boolean;
+  gameUrl: string;
 }

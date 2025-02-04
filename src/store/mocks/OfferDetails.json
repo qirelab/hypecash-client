@@ -1,0 +1,15 @@
+{
+  "popularity": 3.2,
+  "tasks": [
+    {
+      "id": "1",
+      "price": 1000000,
+      "description": "Make deposit min $30 and reach level 10 playing on any games!"
+    },
+    {
+      "id": "2",
+      "price": 6000,
+      "description": "Win 5 matches in ranked mode!"
+    }
+  ]
+}

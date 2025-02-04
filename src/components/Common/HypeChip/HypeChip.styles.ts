@@ -13,7 +13,7 @@ export const StyledHypeChip = styled(Chip)<HypeChipProps>(({
 }) => ({
   backgroundColor: backgroundcolor,
   color: textcolor,
-  width: width,
+  minWidth: width,
   height: height,
   'span': {
     padding: padding,

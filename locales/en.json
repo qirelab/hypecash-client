@@ -234,5 +234,8 @@
     "delete_account": "Delete account",
     "delete_your_account": "Delete your account"
   },
+  "popularity_score": "Popularity Score",
+  "reward": "Reward",
+  "earn": "Earn",
   "cancel": "Cancel"
 }

@@ -9,7 +9,7 @@ import { OfferListProps, StyledOfferContainer } from './OfferList.styles';
 
 const OfferList: React.FC<OfferListProps> = ({ ListCard, columns = 14, ...props }) => {
   const t = useTranslations('offer_list');
-  
+
   return (
     <StyledOfferContainer
       {...props}
@@ -28,17 +28,19 @@ const OfferList: React.FC<OfferListProps> = ({ ListCard, columns = 14, ...props 
           isIos,
           isDesktop,
           type,
+          gameUrl,
         }, index) => (
           <Grid2 key={index} size={2}>
             <OfferCard
               id={id}
               name={name}
-              price={price/1000}
+              price={price / 1000}
               image={image}
               isAndroid={isAndroid}
               isIos={isIos}
               isDesktop={isDesktop}
               type={type}
+              gameUrl={gameUrl}
             />
           </Grid2>
         ))
