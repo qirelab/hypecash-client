@@ -219,8 +219,6 @@ export function useAuthLogic() {
     try {
       setError('');
       setErrorEmail({ invalid: false, message: '' });
-      const currentTime = Date.now();
-      const lastRequestTime = LocalStorage.get<number>('lastResetPasswordAt');
       let flag = false;
 
       if (email === '') {
@@ -235,11 +233,6 @@ export function useAuthLogic() {
           message: t('email_validation.invalid'),
         });
         flag = true;
-      } else if (lastRequestTime && currentTime - lastRequestTime < 60000) {
-        setError(t('error_please_wait'));
-        flag = true;
-      } else if (!lastRequestTime || currentTime - lastRequestTime > 60000) {
-        LocalStorage.set('lastResetPasswordAt', currentTime);
       }
 
       if (flag) {
