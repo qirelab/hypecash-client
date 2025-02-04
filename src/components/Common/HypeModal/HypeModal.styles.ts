@@ -29,4 +29,5 @@ export const StyledModalCloseButton = styled(HypeButton)(() => ({
   position: 'absolute',
   right: '20px',
   top: '20px',
+  background: 'rgba(77, 84, 146, 0.3)',
 }));

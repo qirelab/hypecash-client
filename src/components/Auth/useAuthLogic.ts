@@ -306,7 +306,11 @@ export function useAuthLogic() {
     handleSignUp,
     handleSignInWithSteam,
     handleSignIn,
-    handleResetPassword,
+    setShowPasswordValidation,
+    hasAnyInvalidPassword,
+    setErrorPassword,
+    setSecondAttempt,
     loginMutation,
+    handleResetPassword,
   };
 }
