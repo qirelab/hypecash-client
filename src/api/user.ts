@@ -5,6 +5,10 @@ export const handleVerifyEmail = () => {
   return protectedFetch.get('/users/send-verification');
 };
 
+export const handleResetPassword = (email: string) => {
+  return protectedFetch.post('/users/reset-password', { email });
+};
+
 export const handleUserUpdate = (uid: string, data: Partial<User>) => {
   return protectedFetch.patch(`/users/${uid}`, data);
 };
