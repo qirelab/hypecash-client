@@ -22,6 +22,7 @@ export const StyledContainer = styled(Box)(() => ({
   padding: '20px',
   justifyContent: 'center',
   height: '412px',
+  width: 'auto',
 }));
 
 export const StyledMoneyContainer = styled(Box)(() => ({
@@ -38,4 +39,6 @@ export const StyledBackgroundContainer = styled(Box)(() => ({
   padding: '3px',
   borderRadius: '20px',
   background: 'linear-gradient(180deg, #2e3462, #242954)',
+  maxWidth: '1105px',
+  width: 'auto',
 }));
