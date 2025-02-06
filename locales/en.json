@@ -241,5 +241,14 @@
   "reward": "Reward",
   "earn": "Earn",
   "cancel": "Cancel",
-  "start_game": "Start game"
+  "start_game": "Start game",
+  "description": "Description",
+  "status": "Status",
+  "category": "Category",
+  "provider": "Provider",
+  "more_info": "More info",
+  "not_started": "Not Started",
+  "in_progress": "In Progress",
+  "completed": "Completed",
+  "steps": "Steps"
 }

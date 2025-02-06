@@ -4,10 +4,13 @@ import HypeButton from '@/components/Common/HypeButton/HypeButton';
 export interface HypeModalProps extends Omit<ModalProps, 'children' | 'open'> {
   onClose?: () => void;
 }
- 
+
 export const StyledModalWrapper = styled(Box)(() => ({
   backgroundColor: '#252A55',
   borderRadius: '16px',
+  maxHeight: '95%',
+  overflowY: 'auto',
+  overflowX: 'hidden',
 }));
 
 export const StyledBackgroundContainer = styled(Box)(() => ({
@@ -24,7 +27,7 @@ export const StyledModalContainer = styled(Box)(() => ({
   minHeight: '100px',
   minWidth: '100px',
 }));
-  
+
 export const StyledModalCloseButton = styled(HypeButton)(() => ({
   position: 'absolute',
   right: '20px',
