@@ -26,6 +26,7 @@ import CashoutsViaBlock from '@/components/CashoutsViaBlock/CashoutsViaBlock';
 import LiveСashoutsBlock from '@/components/LiveСashoutsBlock/LiveСashoutsBlock';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import { closeAllModals } from '@/store/slice/modal';
+import ReviewBlock from '@/components/ReviewBlock/ReviewBlock';
 
 export default function HomePage() {
   const t = useTranslations();
@@ -33,6 +34,7 @@ export default function HomePage() {
   const { user } = useAuthStore();
   const tPaid = useTranslations('get_paid_for_testing_apps_block');
   const tWaysToEarn = useTranslations('ways_to_earn');
+  const tReviewBlock = useTranslations('ReviewBlock');
   const tSiteToMakeMoney = useTranslations('site_to_make_money');
   const tWantToEarn = useTranslations('want_to_earn_free_cash');
   const tInroBlock = useTranslations('intro_block');
@@ -113,6 +115,22 @@ export default function HomePage() {
         <Box component="section">
           <RecommendedBlock />
         </Box>
+        <Box
+          paddingRight="40px"
+          component="section"
+          display="flex"
+          flexDirection="column"
+          justifyContent="center"
+          alignItems="center"
+          gap="38px">
+          <HeaderTitle variant="h1">
+            {tReviewBlock('everyones_talking_about')}{' '}
+            <span>
+              {t('hype_cash')}
+            </span>
+          </HeaderTitle>
+          <ReviewBlock maxWidth="1105px" />
+        </Box>
         <Box component="section" display="flex" flexDirection="column" justifyContent="center" gap="38px" marginRight="40px">
           <HeaderTitle variant="h1">
             {tWaysToEarn('best')}
@@ -136,7 +154,7 @@ export default function HomePage() {
           <CashoutsViaBlock icons={CashoutsVia} />
         </Box>
       </Box>
-      <Box display="flex" flexDirection="column" gap="80px" marginRight="40px"  marginTop="40px" alignItems="center">
+      <Box display="flex" flexDirection="column" gap="80px" marginRight="40px" marginTop="40px" alignItems="center">
         <Box component="section">
           <LiveСashoutsBlock />
         </Box>
