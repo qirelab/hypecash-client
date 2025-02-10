@@ -2,7 +2,7 @@
 
 import { SelectProps } from '@mui/material';
 import React, { useState } from 'react';
-import { CaretDown, CaretUp } from '@/icons';
+import Icon from '@/components/Common/Icon/Icon';
 import { HypeMenuProps, StyledSelect, HypeSelectProps } from './HypeSelect.styles';
 
 const HypeSelect: React.FC<HypeSelectProps & SelectProps> = ({
@@ -16,11 +16,7 @@ const HypeSelect: React.FC<HypeSelectProps & SelectProps> = ({
       MenuProps={HypeMenuProps}
       onClick={() => setOpen(!open)}
       IconComponent={() => (
-        open ? (
-          <CaretUp size="20px" fill="#A7B1F4" />
-        ) : (
-          <CaretDown size="20px" fill="#A7B1F4" />
-        )
+        <Icon name={open ? 'CaretUp' : 'CaretDown'} size="20px" fill="white" />
       )}
     >
       {children}

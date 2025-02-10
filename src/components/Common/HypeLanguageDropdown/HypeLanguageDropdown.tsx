@@ -41,11 +41,7 @@ const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps & DropdownPro
       value={selectedLanguage}
       onChange={(event) => setSelectedLanguage(event.target.value as string)}
       IconComponent={() => (
-        open ? (
-          <Icon name="CaretUp" size="20px" fill="white" />
-        ) : (
-          <Icon name="CaretDown" size="20px" fill="white" />
-        )
+        <Icon name={open ? 'CaretUp' : 'CaretDown'} size="20px" fill="white" />
       )}
     >
       {languages.map(({ code, label, iconName }) => (
