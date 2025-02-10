@@ -98,6 +98,9 @@ export function useAuthLogic() {
         body: null,
       });
     } catch (error: unknown) {
+      if (error instanceof FirebaseError && error.code === 'auth/popup-closed-by-user') {
+        return;
+      }
       setError(error instanceof Error ? error.message : t('error_unknown'));
     }
   }
@@ -113,6 +116,9 @@ export function useAuthLogic() {
         body: null,
       });
     } catch (error: unknown) {
+      if (error instanceof FirebaseError && error.code === 'auth/popup-closed-by-user') {
+        return;
+      }
       setError(error instanceof Error ? error.message : t('error_unknown'));
     }
   }
