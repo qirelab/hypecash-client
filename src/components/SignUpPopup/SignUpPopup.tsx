@@ -16,7 +16,7 @@ import { closeModal, openModal } from '@/store/slice/modal';
 import staticData from '@/store/static/static.json';
 import SignInPopup from '../SignInPopup/SignInPopup';
 import { StyledOAuthButton } from '../SignInPopup/SignInPopup.styles';
-import { StyledImageContainer, StyledMoneyContainer } from './SignUpPopup.styles';
+import {  StyledContainerCheckBoxSignUpPopup, StyledImageContainer, StyledMoneyContainer } from './SignUpPopup.styles';
 
 const SignUpPopup: React.FC = () => {
   const t = useTranslations();
@@ -127,7 +127,7 @@ const SignUpPopup: React.FC = () => {
           padding="0 20px"
           display="flex"
           flexDirection="column"
-          gap="20px"
+          gap="10px"
         >
           <StyledAuthList
             maxheight={showPasswordValidation ? '200px' : '0px'}
@@ -141,7 +141,7 @@ const SignUpPopup: React.FC = () => {
               />
             ))}
           </StyledAuthList>
-          <Box>
+          <StyledContainerCheckBoxSignUpPopup>
             <HypeCheckbox
               color={showCheckBoxError ? 'error' : 'success'}
               checked={isChecked}
@@ -169,7 +169,7 @@ const SignUpPopup: React.FC = () => {
                 {t('auth_block.error_agreement_privacy_and_terms_checkbox')}
               </Typography>
             )}
-          </Box>
+          </StyledContainerCheckBoxSignUpPopup>
         </StyledAuthAnimatedBox>
         <Box display="flex" flexDirection="column" gap="10px">
           <HypeButton

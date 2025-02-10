@@ -1,7 +1,7 @@
 import { Box, styled } from '@mui/material';
 
 export const StyledImageContainer = styled(Box, {
-  shouldForwardProp: (prop) => prop !== 'showpasswordvalidation', 
+  shouldForwardProp: (prop) => prop !== 'showpasswordvalidation',
 })<{ showpasswordvalidation: boolean }>(({
   showpasswordvalidation,
 }) => ({
@@ -28,4 +28,10 @@ export const StyledMoneyContainer = styled(Box)(() => ({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
+}));
+
+export const StyledContainerCheckBoxSignUpPopup = styled(Box)(() => ({
+  '& label': {
+    marginLeft: 0,
+  },
 }));
