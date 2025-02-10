@@ -12,6 +12,11 @@ export interface OfferDetailsProps {
   price: number;
   popularity: number;
   gameUrl: string;
+  description: string;
+  requirements: string;
+  type: string;
+  provider: string;
+  status: string;
   tasks: Task[];
 }
 
@@ -24,6 +29,7 @@ export const StyledBackgroundContainer = styled(Box)(() => ({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
+  borderRadius: '8px',
 }));
 
 export const StyledImageContainer = styled(Box)<{ iconURL: string }>(({ iconURL }) => ({

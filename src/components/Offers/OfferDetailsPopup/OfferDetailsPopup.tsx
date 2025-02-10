@@ -1,19 +1,33 @@
 import { Box, Typography } from '@mui/material';
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import { RocketLaunch, Star } from '@/icons';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import TaskSection from './TaskSection/TaskSection';
 import { OfferDetailsProps, StyledBackgroundContainer, StyledImageContainer } from './OfferDetailsPopup.styles';
+import InfoSection from './InfoSection/InfoSection';
+import MoreInfoSection from './MoreInfoSection/MoreInfoSection';
 
 
 const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
   name, image, price, popularity, tasks, gameUrl,
+  description, provider, status, type, requirements,
 }) => {
   const t = useTranslations();
+  const items = useMemo(() => [
+    {
+      label: t('status'),
+      content: status === 'in-progress'
+        ? t('in_progress')
+        : (status === 'completed' ? t('completed') : t('not_started')),
+    },
+    { label: t('category'), content: type.charAt(0).toUpperCase() + type.slice(1) },
+    { label: t('provider'), content: provider },
+  ], [status, type, provider]);
   const handleOpenOffer = () => {
     console.log(gameUrl); // TODO: Change logic after implemention H128
   };
+  
   return (
     <Box width="520px" display="flex" padding="20px" flexDirection="column" gap="20px">
       <Typography variant="h6" fontWeight={900} textTransform="uppercase">{name}</Typography>
@@ -49,6 +63,9 @@ const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
           <TaskSection key={id} price={price} description={description} />
         ))}
       </Box>
+      <InfoSection title={t('description')} description={description} />
+      <MoreInfoSection title={t('more_info')} items={items} />
+      <InfoSection title={t('steps')} description={requirements} />
     </Box>
   );
 };

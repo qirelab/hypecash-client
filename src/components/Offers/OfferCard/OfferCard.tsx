@@ -6,7 +6,7 @@ import { AndroidLogo, AppleLogo, ArrowRight, Desktop, Play, Star } from '@/icons
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import HypeChip from '@/components/Common/HypeChip/HypeChip';
 import { openModal } from '@/store/slice/modal';
-import { popularity, tasks } from '@/store/mocks/OfferDetails.json';
+import { popularity, status, provider, tasks, description, requirements } from '@/store/mocks/OfferDetails.json';
 import OfferDetailsPopup from '@/components/Offers/OfferDetailsPopup/OfferDetailsPopup';
 import {
   OfferCardProps, StyledCardContainer, StyledCardMedia, StyledHoverContainer,
@@ -28,6 +28,11 @@ const OfferCard: React.FC<OfferCardProps> = ({
         popularity={popularity}
         gameUrl={gameUrl}
         tasks={tasks}
+        description={description}
+        requirements={requirements}
+        type={type}
+        status={status}
+        provider={provider}
       />,
       id: 'signup-popup',
     }));
