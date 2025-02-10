@@ -1,19 +1,22 @@
 import { Box, Typography } from '@mui/material';
 import React, { useMemo } from 'react';
 import { useTranslations } from 'next-intl';
+import { useDispatch } from 'react-redux';
 import { RocketLaunch, Star } from '@/icons';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
+import { openModal } from '@/store/slice/modal';
+import QROfferPopup from '@/components/Offers/QROfferPopup/QROfferPopup';
 import TaskSection from './TaskSection/TaskSection';
 import { OfferDetailsProps, StyledBackgroundContainer, StyledImageContainer } from './OfferDetailsPopup.styles';
 import InfoSection from './InfoSection/InfoSection';
 import MoreInfoSection from './MoreInfoSection/MoreInfoSection';
-
 
 const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
   name, image, price, popularity, tasks, gameUrl,
   description, provider, status, type, requirements,
 }) => {
   const t = useTranslations();
+  const dispatch = useDispatch();
   const items = useMemo(() => [
     {
       label: t('status'),
@@ -23,7 +26,21 @@ const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
     { label: t('provider'), content: provider },
   ], [status, type, provider]);
   const handleOpenOffer = () => {
-    console.log(gameUrl); // TODO: Change logic after implemention H128
+    dispatch(openModal({
+      content: (
+        <QROfferPopup
+          name={name}
+          description={description}
+          price={price}
+          image={image}
+          gameUrl={gameUrl}
+          isAndroid={false}
+          isDesktop={true}
+          isIos={true}
+        />
+      ),
+      id: 'qr-offer',
+    }));
   };
 
   return (

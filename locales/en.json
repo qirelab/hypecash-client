@@ -267,5 +267,10 @@
   "not-started": "Not Started",
   "in-progress": "In Progress",
   "completed": "Completed",
-  "steps": "Steps"
+  "steps": "Steps",
+  "go_back": "Go back",
+  "qr_offer": {
+    "scan_the_qr_code": "Scan the QR Code with your phone.",
+    "available_devices": "Available Devices"
+  }
 }

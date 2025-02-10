@@ -28,9 +28,9 @@ const HypeModal: React.FC = () => {
               <StyledModalCloseButton
                 onClick={() => closeModalHandler(id)}
                 variant="contained"
-                width="48px"
-                height="48px"
-                startIcon={<Close size="32px" fill="white" />}
+                width="32px"
+                height="32px"
+                startIcon={<Close size="20px" fill="white" />}
               />
               {content}
             </StyledModalContainer>
