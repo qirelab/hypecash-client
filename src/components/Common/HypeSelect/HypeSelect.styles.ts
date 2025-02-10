@@ -12,9 +12,9 @@ export const StyledSelect = styled(Select)<HypeSelectProps>(({
     width: `${width}`,
     height: `${height}`,
     padding: '10px 20px',
+    cursor: 'pointer',
     'svg': {
       flexShrink: 0,
-      cursor: 'pointer',
     },
   },
   '.MuiInputBase-root': {
