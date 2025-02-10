@@ -17,9 +17,7 @@ const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
   const items = useMemo(() => [
     {
       label: t('status'),
-      content: status === 'in-progress'
-        ? t('in_progress')
-        : (status === 'completed' ? t('completed') : t('not_started')),
+      content: t(status),
     },
     { label: t('category'), content: type.charAt(0).toUpperCase() + type.slice(1) },
     { label: t('provider'), content: provider },
@@ -27,7 +25,7 @@ const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
   const handleOpenOffer = () => {
     console.log(gameUrl); // TODO: Change logic after implemention H128
   };
-  
+
   return (
     <Box width="520px" display="flex" padding="20px" flexDirection="column" gap="20px">
       <Typography variant="h6" fontWeight={900} textTransform="uppercase">{name}</Typography>
@@ -35,7 +33,7 @@ const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
         <StyledImageContainer iconURL={image} />
       </StyledBackgroundContainer>
       <Box display="flex" justifyContent="space-between" alignItems="center">
-        <Typography variant="h6" fontWeight={900}>${price}</Typography>
+        <Typography variant="h6" fontWeight={900}>${price / 1000}</Typography>
         <Box display="flex" flexDirection="column" gap="10px">
           <Typography variant="subtitle2" fontWeight={500} color="primary.light" align="right">
             {t('popularity_score')}

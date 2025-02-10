@@ -264,8 +264,8 @@
   "category": "Category",
   "provider": "Provider",
   "more_info": "More info",
-  "not_started": "Not Started",
-  "in_progress": "In Progress",
+  "not-started": "Not Started",
+  "in-progress": "In Progress",
   "completed": "Completed",
   "steps": "Steps"
 }

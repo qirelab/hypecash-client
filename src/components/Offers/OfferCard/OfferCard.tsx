@@ -1,25 +1,31 @@
 import React from 'react';
 import { useTranslations } from 'next-intl';
+import { AxiosResponse } from 'axios';
 import { Typography, Box } from '@mui/material';
 import { useDispatch } from 'react-redux';
 import { AndroidLogo, AppleLogo, ArrowRight, Desktop, Play, Star } from '@/icons';
+import { handleOfferFetch } from '@/api/offer';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import HypeChip from '@/components/Common/HypeChip/HypeChip';
 import { openModal } from '@/store/slice/modal';
-import { popularity, status, provider, tasks, description, requirements } from '@/store/mocks/OfferDetails.json';
 import OfferDetailsPopup from '@/components/Offers/OfferDetailsPopup/OfferDetailsPopup';
 import {
-  OfferCardProps, StyledCardContainer, StyledCardMedia, StyledHoverContainer,
+  OfferCardProps, OfferWithTasks, StyledCardContainer, StyledCardMedia, StyledHoverContainer,
   StyledIconContainer, StyledPlayButton,
   StyledTypography,
 } from './OfferCard.styles';
 
 const OfferCard: React.FC<OfferCardProps> = ({
-  name, type, price, rating, image, isDesktop, isAndroid, isIos, withbutton, gameUrl,
+  id, name, type, price, rating, image, isDesktop, isAndroid, isIos, withbutton,
 }) => {
   const t = useTranslations();
   const dispatch = useDispatch();
-  const handleCardClick = () => {
+  const handleCardClick = async () => {
+    const { data }: AxiosResponse<OfferWithTasks> = await handleOfferFetch(id);
+    if (!data) {
+      return;
+    }
+    const { name, image, price, popularity, gameUrl, tasks, description, requirements, type, status, partner } = data;
     dispatch(openModal({
       content: <OfferDetailsPopup
         name={name}
@@ -32,9 +38,9 @@ const OfferCard: React.FC<OfferCardProps> = ({
         requirements={requirements}
         type={type}
         status={status}
-        provider={provider}
+        provider={partner}
       />,
-      id: 'signup-popup',
+      id: 'offer-details-popup',
     }));
   };
   return (
