@@ -101,3 +101,4 @@ export { default as Ticket } from './Ticket';
 export { default as ArrowSquareOut } from './ArrowSquareOut';
 export { default as Circle } from './Circle';
 export { default as Check } from './Check';
+export { default as CheckFat } from './CheckFat';

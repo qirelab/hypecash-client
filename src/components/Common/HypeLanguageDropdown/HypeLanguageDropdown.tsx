@@ -9,7 +9,7 @@ import {
 
 const languages = languagesData.map((lang) => ({
   ...lang,
-  iconName: lang.label, 
+  iconName: lang.label,
 }));
 
 const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps & DropdownProps> = ({
@@ -18,18 +18,13 @@ const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps & DropdownPro
   const [open, setOpen] = useState(false);
   const [selectedLanguage, setSelectedLanguage] = useState<string>('EN');
 
-  const handleToggle = () => {
-    setOpen((prev) => !prev);
-  };
-
   const selectComponent = (
     <StyledSelect
       size={size}
       {...props}
       MenuProps={HypeMenuProps}
       open={open}
-      onOpen={() => setOpen(true)}
-      onClose={() => setOpen(false)}
+      onClick={() => setOpen(!open)}
       renderValue={(value) => {
         const selectedLang = languages.find(language => language.code === value);
         return (
@@ -46,11 +41,7 @@ const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps & DropdownPro
       value={selectedLanguage}
       onChange={(event) => setSelectedLanguage(event.target.value as string)}
       IconComponent={() => (
-        open ? (
-          <Icon name="CaretUp" size="20px" fill="white" onClick={handleToggle} />
-        ) : (
-          <Icon name="CaretDown" size="20px" fill="white" onClick={handleToggle} />
-        )
+        <Icon name={open ? 'CaretUp' : 'CaretDown'} size="20px" fill="white" />
       )}
     >
       {languages.map(({ code, label, iconName }) => (

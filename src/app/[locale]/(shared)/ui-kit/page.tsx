@@ -37,6 +37,9 @@ import HypeLanguageDropdown from '@/components/Common/HypeLanguageDropdown/HypeL
 import { LiveAccount } from '@/components/Common/HypeLiveAccounts/HypeLiveAccounts.styles';
 import HypeLiveAccounts from '@/components/Common/HypeLiveAccounts/HypeLiveAccounts';
 import { openModal } from '@/store/slice/modal';
+import EmailInstructionsPopup from '@/components/EmailInstructionsPopup/EmailInstructionsPopup';
+import PasswordChangedPopup from '@/components/PasswordChangedPopup/PasswordChangedPopup';
+import ChangePasswordPopup from '@/components/ChangePasswordPopup/ChangePasswordPopup';
 
 //TODO for liveAccounts block
 const data: LiveAccount[] = [
@@ -164,6 +167,63 @@ export default function UiPage() {
         padding="32px"
       >
         <Grid2 container spacing={2} rowSpacing={1} border="1px solid grey" borderRadius="15px" width="1100px" padding="10px">
+          <StyledGrid2 size={6} height="250px">
+            <StyledTypography>Change password popup</StyledTypography>
+            <Box>
+              <HypeButton
+                onClick={() => dispatch(openModal(
+                  { content: <ChangePasswordPopup />, id: 'change-password' }
+                ))}
+                texttransform="uppercase"
+                variant="contained"
+                color="success"
+                width="150px"
+                height="40px"
+                borderradius="8px"
+              >
+                Test modal
+              </HypeButton>
+              <HypeModal />
+            </Box>
+          </StyledGrid2>
+          <StyledGrid2 size={6} height="250px">
+            <StyledTypography>Password changed popup</StyledTypography>
+            <Box>
+              <HypeButton
+                onClick={() => dispatch(openModal(
+                  { content: <PasswordChangedPopup />, id: 'password-changed' }
+                ))}
+                texttransform="uppercase"
+                variant="contained"
+                color="success"
+                width="150px"
+                height="40px"
+                borderradius="8px"
+              >
+                Test modal
+              </HypeButton>
+              <HypeModal />
+            </Box>
+          </StyledGrid2>
+          <StyledGrid2 size={6} height="250px">
+            <StyledTypography>Email instructions modal</StyledTypography>
+            <Box>
+              <HypeButton
+                onClick={() => dispatch(openModal(
+                  { content: <EmailInstructionsPopup email="nikita@gmail.com" />, id: 'email-instructions' }
+                ))}
+                texttransform="uppercase"
+                variant="contained"
+                color="success"
+                width="150px"
+                height="40px"
+                borderradius="8px"
+              >
+                Test modal
+              </HypeButton>
+              <HypeModal />
+            </Box>
+          </StyledGrid2>
           <StyledGrid2 size={6} height="250px">
             <HypeLiveAccounts cards={data} />
           </StyledGrid2>

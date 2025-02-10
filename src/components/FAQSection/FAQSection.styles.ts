@@ -15,4 +15,5 @@ export const StyledBackgroundContainer = styled(Box)(() => ({
   padding: '2px',
   borderRadius: '20px',
   background: 'linear-gradient(180deg, #292f5b, #242954)',
+  maxWidth: '1105px',
 }));

@@ -15,4 +15,5 @@ export const StyledContainer = styled(Box)(() => ({
   flexDirection: 'column',
   padding: '20px 5px',
   backgroundColor: '#4D54924D',
+  overflow: 'hidden',
 }));

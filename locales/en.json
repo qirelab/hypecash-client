@@ -237,6 +237,23 @@
     "delete_account": "Delete account",
     "delete_your_account": "Delete your account"
   },
+  "email_instructions": {
+    "email_instruction_sent": "email instruction sent",
+    "please_follow_the_reset_instruction": "Please follow the reset instruction in the email we sent to the following address:",
+    "didnt_receive_an_email": "Didn't receive an email?",
+    "resend_instructions": "Resend instructions"
+  },
+  "password_changed": {
+    "password_changed": "Password changed!",
+    "you_successfully_changed_your_password": "You successfully changed your password."
+  },
+  "change_password": {
+    "change_password": "Change password",
+    "please_enter_your_new_password": "Please enter your new password.",
+    "password_dont_match": "Password don't match",
+    "password_is_required": "Password is required",
+    "confirm_new_password": "Confirm new password"
+  },
   "popularity_score": "Popularity Score",
   "reward": "Reward",
   "earn": "Earn",
