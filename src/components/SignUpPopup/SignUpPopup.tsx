@@ -154,11 +154,11 @@ const SignUpPopup: React.FC = () => {
                   lineHeight="1.5"
                 >
                   {t('auth_block.checkbox_agreement_policy_and_terms_part')}{' '}
-                  <Link color="success" href="/terms-of-service">
+                  <Link color="success" href="/terms-of-service" target="_blank" rel="noopener noreferrer">
                     {t('auth_block.terms_of_service')}
                   </Link>{' '}
                   {t('auth_block.and')}{' '}
-                  <Link color="success" href="/privacy-policy">
+                  <Link color="success" href="/privacy-policy" target="_blank" rel="noopener noreferrer">
                     {t('auth_block.privacy_policy')}
                   </Link>
                 </Typography>
