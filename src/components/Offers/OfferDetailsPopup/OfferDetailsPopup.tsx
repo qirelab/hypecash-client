@@ -19,7 +19,7 @@ const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
       label: t('status'),
       content: status === 'in-progress'
         ? t('in_progress')
-        : (status === ' ' ? t('completed') : t('not_started')),
+        : (status === 'completed' ? t('completed') : t('not_started')),
     },
     { label: t('category'), content: type.charAt(0).toUpperCase() + type.slice(1) },
     { label: t('provider'), content: provider },
