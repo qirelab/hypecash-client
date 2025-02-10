@@ -20,7 +20,7 @@ const SignInPopup: React.FC = () => {
   const { yesterdayCashouts } = staticData;
   const {
     error, errorEmail,
-    handleEmailChange, handlePasswordChange,
+    handleEmailChange, handlePasswordChange, loading,
     handleSignInWithGoogle, handleSignInWithFacebook,
     handleSignInWithSteam, handleSignIn,
   } = useAuthLogic();
@@ -140,6 +140,7 @@ const SignInPopup: React.FC = () => {
             texttransform="uppercase"
             startIcon={<RocketLaunch size="20px" />}
             onClick={handleSign}
+            isLoading={loading}
           >
             {t('auth_block.sign_in')}
           </HypeButton>

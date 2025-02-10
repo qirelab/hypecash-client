@@ -28,7 +28,7 @@ const SignUpPopup: React.FC = () => {
     getState, handleCheckboxChange,
     handleEmailChange, handlePasswordChange,
     handleSignInWithGoogle, handleSignInWithFacebook,
-    handleSignInWithSteam, handleSignUp,
+    handleSignInWithSteam, handleSignUp, loading,
   } = useAuthLogic();
   const { yesterdayCashouts } = staticData;
   const [openSnackbar, setOpenSnackbar] = useState(!!error);
@@ -179,6 +179,7 @@ const SignUpPopup: React.FC = () => {
             texttransform="uppercase"
             startIcon={<RocketLaunch size="20px" />}
             onClick={handleSignUp}
+            isLoading={loading}
           >
             {t('auth_block.sign_up')}
           </HypeButton>
