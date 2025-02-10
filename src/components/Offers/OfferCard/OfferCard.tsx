@@ -21,10 +21,11 @@ const OfferCard: React.FC<OfferCardProps> = ({
   const t = useTranslations();
   const dispatch = useDispatch();
   const handleCardClick = async () => {
-    const {
-      data:
-      { name, image, price, popularity, gameUrl, tasks, description, requirements, type, status, partner },
-    }: AxiosResponse<OfferWithTasks> = await handleOfferFetch(id);
+    const { data }: AxiosResponse<OfferWithTasks> = await handleOfferFetch(id);
+    if (!data) {
+      return;
+    }
+    const { name, image, price, popularity, gameUrl, tasks, description, requirements, type, status, partner } = data;
     dispatch(openModal({
       content: <OfferDetailsPopup
         name={name}
