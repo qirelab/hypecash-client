@@ -13,7 +13,7 @@ const WithoutAuth: React.FC<BoxProps> = ({ children }) => {
   useEffect(() => {
     if (pathname.includes('/') && status !== 'unauthenticated') {
       if (status === 'authenticated') {
-        router.push('/dashboard/offers');
+        router.push('/earn');
       } else {
         setLoading(true);
       }
