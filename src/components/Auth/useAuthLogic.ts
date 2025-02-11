@@ -21,7 +21,7 @@ interface PasswordValidation {
 export function useAuthLogic() {
   const t = useTranslations('auth_block');
   const authStore = useAuthStore();
-  const [loading, setLoading] = useState(false); 
+  const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isChecked, setIsChecked] = useState(false);
@@ -188,6 +188,7 @@ export function useAuthLogic() {
     try {
       setError('');
       setErrorEmail({ invalid: false, message: '' });
+      setErrorPassword(false);
 
       let flag = false;
 
@@ -202,6 +203,11 @@ export function useAuthLogic() {
           invalid: true,
           message: t('email_validation.invalid'),
         });
+        flag = true;
+      }
+
+      if (password === '') {
+        setErrorPassword(true);
         flag = true;
       }
 
