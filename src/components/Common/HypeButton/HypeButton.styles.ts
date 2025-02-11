@@ -11,6 +11,7 @@ export interface HypeButtonProps extends ButtonProps {
   backgroundcolor?: string;
   textcolor?: string;
   hovercolor?: string;
+  isLoading?: boolean; 
 }
 
 export const StyledHypeButton = styled(Button)<HypeButtonProps>(({

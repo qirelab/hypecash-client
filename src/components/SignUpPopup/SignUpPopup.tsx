@@ -16,7 +16,7 @@ import { closeModal, openModal } from '@/store/slice/modal';
 import staticData from '@/store/static/static.json';
 import SignInPopup from '../SignInPopup/SignInPopup';
 import { StyledOAuthButton } from '../SignInPopup/SignInPopup.styles';
-import { StyledImageContainer, StyledMoneyContainer } from './SignUpPopup.styles';
+import {  StyledContainerCheckBoxSignUpPopup, StyledImageContainer, StyledMoneyContainer } from './SignUpPopup.styles';
 
 const SignUpPopup: React.FC = () => {
   const t = useTranslations();
@@ -28,7 +28,7 @@ const SignUpPopup: React.FC = () => {
     getState, handleCheckboxChange,
     handleEmailChange, handlePasswordChange,
     handleSignInWithGoogle, handleSignInWithFacebook,
-    handleSignInWithSteam, handleSignUp,
+    handleSignInWithSteam, handleSignUp, loading,
   } = useAuthLogic();
   const { yesterdayCashouts } = staticData;
   const [isLoading, setIsLoading] = useState(false);
@@ -137,7 +137,7 @@ const SignUpPopup: React.FC = () => {
           padding="0 20px"
           display="flex"
           flexDirection="column"
-          gap="20px"
+          gap="10px"
         >
           <StyledAuthList
             maxheight={showPasswordValidation ? '200px' : '0px'}
@@ -151,7 +151,7 @@ const SignUpPopup: React.FC = () => {
               />
             ))}
           </StyledAuthList>
-          <Box>
+          <StyledContainerCheckBoxSignUpPopup>
             <HypeCheckbox
               color={showCheckBoxError ? 'error' : 'success'}
               checked={isChecked}
@@ -164,11 +164,11 @@ const SignUpPopup: React.FC = () => {
                   lineHeight="1.5"
                 >
                   {t('auth_block.checkbox_agreement_policy_and_terms_part')}{' '}
-                  <Link color="success" href="/terms-of-service">
+                  <Link color="success" href="/terms-of-service" target="_blank" rel="noopener noreferrer">
                     {t('auth_block.terms_of_service')}
                   </Link>{' '}
                   {t('auth_block.and')}{' '}
-                  <Link color="success" href="/privacy-policy">
+                  <Link color="success" href="/privacy-policy" target="_blank" rel="noopener noreferrer">
                     {t('auth_block.privacy_policy')}
                   </Link>
                 </Typography>
@@ -179,7 +179,7 @@ const SignUpPopup: React.FC = () => {
                 {t('auth_block.error_agreement_privacy_and_terms_checkbox')}
               </Typography>
             )}
-          </Box>
+          </StyledContainerCheckBoxSignUpPopup>
         </StyledAuthAnimatedBox>
         <Box display="flex" flexDirection="column" gap="10px">
           <HypeButton
@@ -187,9 +187,9 @@ const SignUpPopup: React.FC = () => {
             variant="contained"
             height="48px"
             texttransform="uppercase"
-            startIcon={isLoading ? <CircularProgress size="20px" /> : <RocketLaunch size="20px" />}
+            startIcon={<RocketLaunch size="20px" />}
             onClick={handleSign}
-            disabled={isLoading}
+            isLoading={loading}
           >
             {!isLoading && t('auth_block.sign_up')}
           </HypeButton>

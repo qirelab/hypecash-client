@@ -34,6 +34,7 @@ const AuthBlock: React.FC = () => {
     handleSignInWithGoogle,
     handleSignInWithFacebook,
     handleSignUp,
+    loading,
   } = useAuthLogic();
 
   return (
@@ -149,6 +150,7 @@ const AuthBlock: React.FC = () => {
           startIcon={<RocketLaunch size="20px" />}
           fontSize="14px"
           texttransform="uppercase"
+          isLoading={loading}
           onClick={() => handleSignUp()}
         >
           {t('start_button')}

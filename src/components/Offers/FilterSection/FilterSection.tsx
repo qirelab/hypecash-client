@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import HypeSelect from '@/components/Common/HypeSelect/HypeSelect';
 import HypeCheckbox from '@/components/Common/HypeCheckbox/HypeCheckbox';
 import { AndroidLogo, AppleLogo, ArrowDown, ArrowUp, Desktop, Search, Star } from '@/icons';
-import { FiltersOffers } from '@/app/[locale]/(authorized)/dashboard/offers/page';
+import { FiltersOffers } from '@/app/[locale]/(authorized)/offers/page';
 import { StyledFilterSearch, StyledFilterSectionContainer, StyledTypography } from './FilterSection.styles';
 
 interface FilterSectionProps {
