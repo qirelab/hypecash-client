@@ -1,5 +1,6 @@
 import { Box, styled } from '@mui/material';
-import HypeButton from '../Common/HypeButton/HypeButton';
+import { Link } from '@/i18n/routing';
+import HypeButton from '@/components/Common/HypeButton/HypeButton';
 
 export const StyledImageContainer = styled(Box)(() => ({
   backgroundImage: 'url(/images/sign-popup.png)',
@@ -23,6 +24,15 @@ export const StyledMoneyContainer = styled(Box)(() => ({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
+}));
+
+export const StyledLink = styled(Link)(() => ({
+  fontSize: '14px',
+  color: '#91FF4D',
+  fontWeight: 500,
+  '&:hover': {
+    color: '#5BEF00',
+  },
 }));
 
 export const StyledOAuthButton = styled(HypeButton)<{ fontcolor?: string }>(({
