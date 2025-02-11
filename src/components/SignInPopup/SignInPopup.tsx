@@ -35,8 +35,11 @@ const SignInPopup: React.FC = () => {
 
   const handleSign = async () => {
     setIsLoading(true);
-    await handleSignIn();
-    setIsLoading(false);
+    handleSignIn().then(() => {
+      dispatch(closeModal('signin-popup'));
+    }).catch(() => {
+      setIsLoading(false);
+    });
   };
 
   const handleSignUp = async () => {
