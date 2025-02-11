@@ -1,9 +1,8 @@
-import { Box, styled } from '@mui/material';
+import { styled } from '@mui/material';
 import HypeButton from '../Common/HypeButton/HypeButton';
+import { StyledAfterForMoneyContainer, StyledExpansionForBgContainer } from '../SignUpPopup/SignUpPopup.styles';
 
-export const StyledImageContainer = styled(Box)(() => ({
-  backgroundImage: 'url(/images/sign-popup.png)',
-  backgroundSize: 'cover',
+export const StyledImageContainer = styled(StyledExpansionForBgContainer)(() => ({
   width: '50%',
   backgroundColor: '#0E112D',
   borderRadius: ' 0 16px 16px 0',
@@ -14,7 +13,7 @@ export const StyledImageContainer = styled(Box)(() => ({
   paddingTop: '207px',
 }));
 
-export const StyledMoneyContainer = styled(Box)(() => ({
+export const StyledMoneyContainer = styled(StyledAfterForMoneyContainer)(() => ({
   width: '290px',
   height: '96px',
   padding: '10px 20px',

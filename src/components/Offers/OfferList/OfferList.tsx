@@ -28,7 +28,6 @@ const OfferList: React.FC<OfferListProps> = ({ ListCard, columns = 14, ...props 
           isIos,
           isDesktop,
           type,
-          gameUrl,
         }, index) => (
           <Grid2 key={index} size={2}>
             <OfferCard
@@ -40,7 +39,6 @@ const OfferList: React.FC<OfferListProps> = ({ ListCard, columns = 14, ...props 
               isIos={isIos}
               isDesktop={isDesktop}
               type={type}
-              gameUrl={gameUrl}
             />
           </Grid2>
         ))
