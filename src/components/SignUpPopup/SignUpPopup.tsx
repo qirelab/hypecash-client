@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box, CircularProgress, Snackbar, Typography } from '@mui/material';
+import { Box, Snackbar, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useDispatch } from 'react-redux';
 import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
@@ -16,7 +16,7 @@ import { closeModal, openModal } from '@/store/slice/modal';
 import staticData from '@/store/static/static.json';
 import SignInPopup from '../SignInPopup/SignInPopup';
 import { StyledOAuthButton } from '../SignInPopup/SignInPopup.styles';
-import {  StyledContainerCheckBoxSignUpPopup, StyledImageContainer, StyledMoneyContainer } from './SignUpPopup.styles';
+import { StyledContainerCheckBoxSignUpPopup, StyledImageContainer, StyledMoneyContainer } from './SignUpPopup.styles';
 
 const SignUpPopup: React.FC = () => {
   const t = useTranslations();
@@ -31,7 +31,6 @@ const SignUpPopup: React.FC = () => {
     handleSignInWithSteam, handleSignUp, loading,
   } = useAuthLogic();
   const { yesterdayCashouts } = staticData;
-  const [isLoading, setIsLoading] = useState(false);
   const [openSnackbar, setOpenSnackbar] = useState(!!error);
 
   useEffect(() => {
@@ -41,12 +40,8 @@ const SignUpPopup: React.FC = () => {
   }, [error]);
 
   const handleSign = async () => {
-    setIsLoading(true);
-    handleSignUp().then(() => {
-      dispatch(closeModal('signup-popup'));
-    }).catch(() => {
-      setIsLoading(false);
-    });
+    await handleSignUp();
+    dispatch(closeModal('signup-popup'));
   };
 
   const handleSignIn = async () => {
@@ -191,7 +186,7 @@ const SignUpPopup: React.FC = () => {
             onClick={handleSign}
             isLoading={loading}
           >
-            {!isLoading && t('auth_block.sign_up')}
+            {t('auth_block.sign_up')}
           </HypeButton>
           <Typography variant="subtitle2" fontWeight={500} color="primary.light" align="center">
             {t('auth_block.get_an_account')}{' '}

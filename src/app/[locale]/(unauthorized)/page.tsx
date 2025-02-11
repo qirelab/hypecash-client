@@ -22,8 +22,6 @@ import FAQSection from '@/components/FAQSection/FAQSection';
 import HypeLanguageDropdown from '@/components/Common/HypeLanguageDropdown/HypeLanguageDropdown';
 import CashoutsViaBlock from '@/components/CashoutsViaBlock/CashoutsViaBlock';
 import LiveСashoutsBlock from '@/components/LiveСashoutsBlock/LiveСashoutsBlock';
-import { useAuthStore } from '@/hooks/use-auth-store';
-import { closeAllModals } from '@/store/slice/modal';
 import ReviewBlock from '@/components/ReviewBlock/ReviewBlock';
 
 export default function HomePage() {

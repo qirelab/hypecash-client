@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box, CircularProgress, Snackbar, Typography } from '@mui/material';
+import { Box, Snackbar, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useDispatch } from 'react-redux';
 import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
@@ -24,7 +24,6 @@ const SignInPopup: React.FC = () => {
     handleSignInWithGoogle, handleSignInWithFacebook,
     handleSignInWithSteam, handleSignIn,
   } = useAuthLogic();
-  const [isLoading, setIsLoading] = useState(false);
   const [openSnackbar, setOpenSnackbar] = useState(!!error);
 
   useEffect(() => {
@@ -34,12 +33,8 @@ const SignInPopup: React.FC = () => {
   }, [error]);
 
   const handleSign = async () => {
-    setIsLoading(true);
-    handleSignIn().then(() => {
-      dispatch(closeModal('signin-popup'));
-    }).catch(() => {
-      setIsLoading(false);
-    });
+    await handleSignIn();
+    dispatch(closeModal('signin-popup'));
   };
 
   const handleSignUp = async () => {
@@ -148,7 +143,7 @@ const SignInPopup: React.FC = () => {
             onClick={handleSign}
             isLoading={loading}
           >
-            {!isLoading && t('auth_block.sign_up')}
+            {t('auth_block.sign_in')}
           </HypeButton>
           <Typography variant="subtitle2" fontWeight={500} color="primary.light" align="center">
             {t('auth_block.no_account')}{' '}
