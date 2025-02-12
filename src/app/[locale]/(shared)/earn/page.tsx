@@ -1,6 +1,7 @@
 'use client';
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import { useDispatch } from 'react-redux';
 import HypeLiveAccounts from '@/components/Common/HypeLiveAccounts/HypeLiveAccounts';
 import dataAccounts from '@/store/mocks/LiveAccounts.json'; // TODO: The data must be deleted after integration
 import languagesData from '@/store/static/Languages.json';
@@ -11,10 +12,13 @@ import { StyledRaitingContainer } from '@/components/HomePage/IntroBlock/IntroBl
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { Signature } from '@/icons';
 import { reviewsCount } from '@/store/static/static.json'; // TODO: The data must be deleted after integration
+import SignUpPopup from '@/components/SignUpPopup/SignUpPopup';
+import { openModal } from '@/store/slice/modal';
 
 
 export default function EarnPage() {
   const t = useTranslations();
+  const dispatch = useDispatch();
   const { status } = useAuthStore();
 
   if (status === 'unauthenticated')
@@ -45,6 +49,7 @@ export default function EarnPage() {
               width="600px"
               texttransform="uppercase"
               startIcon={<Signature size="20px" />}
+              onClick={() => dispatch(openModal({ content: <SignUpPopup />, id: 'signup-popup' }))}
             >
               {t('auth_block.sign_up_now')}
             </HypeButton>
