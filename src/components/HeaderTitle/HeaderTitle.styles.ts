@@ -2,6 +2,7 @@ import { styled, Typography, TypographyProps } from '@mui/material';
 
 export interface HeaderTitleProps extends TypographyProps {
   subtitle?: string;
+  subtitlePadding?: string;
 }
 
 export const StyledSubTitle = styled(Typography)(() => ({
