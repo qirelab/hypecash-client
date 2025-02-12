@@ -29,6 +29,7 @@ import { closeAllModals } from '@/store/slice/modal';
 import ReviewBlock from '@/components/ReviewBlock/ReviewBlock';
 import HypeLiveAccounts from '@/components/Common/HypeLiveAccounts/HypeLiveAccounts';
 import dataAccounts from '@/store/mocks/LiveAccounts.json'; // TODO: The data must be deleted after integration
+import { reviewsCount } from '@/store/static/static.json'; // TODO: The data must be deleted after integration
 
 export default function HomePage() {
   const t = useTranslations();
@@ -42,7 +43,6 @@ export default function HomePage() {
   const tInroBlock = useTranslations('intro_block');
   const offersCount = 190;
   const offerEarning = 15;
-  const reviewsCount = 82235;
   useEffect(() => {
     if (user) {
       dispatch(closeAllModals());
