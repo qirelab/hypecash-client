@@ -1,5 +1,9 @@
 import { Box, styled } from '@mui/material';
 
+export interface FeaturedPartnersSectionProps {
+  images: string[];
+}
+
 export const StyledContainer = styled(Box)(() => ({
   position: 'relative',
   display: 'flex',

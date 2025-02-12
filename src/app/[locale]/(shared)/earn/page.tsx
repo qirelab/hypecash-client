@@ -15,6 +15,7 @@ import { reviewsCount } from '@/store/static/static.json'; // TODO: The data mus
 import SignUpPopup from '@/components/SignUpPopup/SignUpPopup';
 import { openModal } from '@/store/slice/modal';
 import FeaturedPartnersSection from '@/components/FeaturedPartnersSection/FeaturedPartnersSection';
+import images from '@/store/static/FeaturedPartners.json';
 
 
 export default function EarnPage() {
@@ -56,7 +57,7 @@ export default function EarnPage() {
             </HypeButton>
           </Box>
           <Box component="section" marginTop="60px">
-            <FeaturedPartnersSection />
+            <FeaturedPartnersSection images={images} />
           </Box>
         </Box>
       </Box>

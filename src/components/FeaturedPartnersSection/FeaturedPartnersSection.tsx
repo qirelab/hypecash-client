@@ -1,11 +1,10 @@
 import React from 'react';
 import { Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import images from '@/store/static/FeaturedPartners.json';
-import { StyledContainer } from './FeaturedPartnersSection.styles';
+import { FeaturedPartnersSectionProps, StyledContainer } from './FeaturedPartnersSection.styles';
 import MotionSection from './MotionSection/MotionSection';
 
-const FeaturedPartnersSection: React.FC = () => {
+const FeaturedPartnersSection: React.FC<FeaturedPartnersSectionProps> = ({ images }) => {
   const t = useTranslations();
 
   return (
