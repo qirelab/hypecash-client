@@ -29,7 +29,7 @@ export default function EarnPage() {
           <HypeLiveAccounts cards={dataAccounts} variant="row" />
         </Box>
         <Box component="main" marginTop="40px">
-          <Box component="section" display="flex" flexDirection="column" gap="40px" alignItems="center">
+          <Box component="section" display="flex" flexDirection="column" gap="40px" alignItems="center" marginRight="40px">
             <HeaderTitle variant="h2" subtitle={t('earn_money.we_have_got')} subtitlePadding="10px">
               {t('earn_money.earn_money')}<br />{t('earn_money.in_the_next')}{' '}
               <span>
