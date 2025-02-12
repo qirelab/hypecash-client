@@ -14,6 +14,7 @@ import { Signature } from '@/icons';
 import { reviewsCount } from '@/store/static/static.json'; // TODO: The data must be deleted after integration
 import SignUpPopup from '@/components/SignUpPopup/SignUpPopup';
 import { openModal } from '@/store/slice/modal';
+import FeaturedPartnersSection from '@/components/FeaturedPartnersSection/FeaturedPartnersSection';
 
 
 export default function EarnPage() {
@@ -53,6 +54,9 @@ export default function EarnPage() {
             >
               {t('auth_block.sign_up_now')}
             </HypeButton>
+          </Box>
+          <Box component="section" marginTop="60px">
+            <FeaturedPartnersSection />
           </Box>
         </Box>
       </Box>

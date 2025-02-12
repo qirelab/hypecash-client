@@ -20,11 +20,13 @@ export const StyledContainer = styled(Box)(() => ({
 
   '&::before': {
     left: 0,
-    background: 'linear-gradient(90deg, #272C5A 0%, rgba(39, 44, 90, 0.8) 30%, rgba(39, 44, 90, 0.6) 70%, rgba(39, 44, 90, 0) 100%)',
+    background:
+      'linear-gradient(90deg, #272C5A 0%, rgba(39, 44, 90, 0.8) 30%, rgba(39, 44, 90, 0.6) 70%, rgba(39, 44, 90, 0) 100%)',
   },
 
   '&::after': {
     right: 0,
-    background: 'linear-gradient(270deg, #272C5A 0%, rgba(39, 44, 90, 0.8) 30%, rgba(39, 44, 90, 0.6) 70%, rgba(39, 44, 90, 0) 100%)',
+    background:
+      'linear-gradient(270deg, #272C5A 0%, rgba(39, 44, 90, 0.8) 30%, rgba(39, 44, 90, 0.6) 70%, rgba(39, 44, 90, 0) 100%)',
   },
 }));

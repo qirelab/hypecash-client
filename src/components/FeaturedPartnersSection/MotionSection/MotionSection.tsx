@@ -1,7 +1,6 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Box } from '@mui/material';
 import { motion, useAnimation } from 'framer-motion';
-import { useEffect, useRef } from 'react';
 import { MotionSectionProps, StyledImageBgContainer, StyledMotionContainer } from './MotionSection.styles';
 
 const MotionSection: React.FC<MotionSectionProps> = ({ images }) => {
@@ -17,7 +16,7 @@ const MotionSection: React.FC<MotionSectionProps> = ({ images }) => {
 
       const distance = contentWidth - containerWidth;
 
-      while (true) {
+      while (true) { // eslint-disable-line no-constant-condition
         await controls.start({
           x: -distance,
           transition: { duration: 5, ease: 'easeInOut' },
