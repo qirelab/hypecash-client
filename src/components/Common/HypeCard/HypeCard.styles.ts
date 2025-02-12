@@ -13,6 +13,7 @@ export const StyledCard = styled(Card)<HypeCardProps>(({
 }) => ({
   width: width ? `calc(${width} - 2px)` : 'auto',
   height,
+  justifyContent: 'space-between',
   '& .MuiCardContent-root': {
     gap: align === 'center' ? '5px' : '10px',
     justifyContent: align === 'right' ? 'flex-end' : align === 'center' ? 'center' : 'flex-start',

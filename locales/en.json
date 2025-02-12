@@ -192,6 +192,28 @@
     "in_the_next": "in the next",
     "we_have_got": "We've got an incredible range of money-making opportunities in the form of tasks waiting for you."
   },
+  "categories": {
+    "categories": "Categories",
+    "discover_offer": "Discover the perfect offer tailored just for you.",
+    "explore_categories": "Explore our categories below to find offers that match your interests.",
+    "complete_simple_tasks": "Complete simple tasks in apps and earn money.",
+    "play_sought_after": "Play sought-after games and earn while you do it.",
+    "fill_out_different": "Fill out different surveys online to earn cash.",
+    "simply_sign_up": "Simply sign up for different products and get rewarded.",
+    "get_lucky": "Get lucky with casino offers and win big!",
+    "complete_free_trial": "Complete free trial offers and withdraw funds into your account.",
+    "complete_app_tasks": "Complete App tasks",
+    "play_games_and_earn": "Play Games and earn",
+    "go_to_surveys": "Go to Surveys",
+    "sign_up_to_win": "Sign up to win",
+    "casino_offers": "Casino Offers",
+    "free_trial": "Free trial"
+  },
+  "app": "App",
+  "games": "Games",
+  "surveys": "Surveys",
+  "casino": "Casino",
+  "free_trial": "Free Trial",
   "recommended_block": {
     "recommended_by": "Recommended by"
   },

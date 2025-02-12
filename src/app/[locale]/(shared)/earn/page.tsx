@@ -1,6 +1,7 @@
 'use client';
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import React from 'react';
 import { useDispatch } from 'react-redux';
 import HypeLiveAccounts from '@/components/Common/HypeLiveAccounts/HypeLiveAccounts';
 import dataAccounts from '@/store/mocks/LiveAccounts.json'; // TODO: The data must be deleted after integration
@@ -14,7 +15,8 @@ import { Signature } from '@/icons';
 import { reviewsCount } from '@/store/static/static.json'; // TODO: The data must be deleted after integration
 import SignUpPopup from '@/components/SignUpPopup/SignUpPopup';
 import { openModal } from '@/store/slice/modal';
-
+import CategoriesStatisticsBlock from '@/components/CategoriesStatisticsBlock/CategoriesStatisticsBlock';
+import categories from '@/store/static/categories.json';
 
 export default function EarnPage() {
   const t = useTranslations();
@@ -53,6 +55,20 @@ export default function EarnPage() {
             >
               {t('auth_block.sign_up_now')}
             </HypeButton>
+          </Box>
+          <Box component="section" display="flex" flexDirection="column" gap="40px" alignItems="center" margin="80px 40px 0 0">
+            <HeaderTitle
+              variant="h2"
+              subtitle={
+                <React.Fragment>{t('categories.discover_offer')}<br />{t('categories.explore_categories')}</React.Fragment>
+              }
+              subtitlePadding="10px"
+            >
+              <span>
+                {t('categories.categories')}
+              </span>
+            </HeaderTitle>
+            <CategoriesStatisticsBlock cards={categories} />
           </Box>
         </Box>
       </Box>
