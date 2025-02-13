@@ -55,7 +55,7 @@ export const authContract = c.router({
     path: '/me',
     strictStatusCodes: true,
     responses: {
-      200: c.type<User>(),
+      200: c.type<{ user: User | null; message: string }>(),
       403: c.type<{ message: string }>(),
       404: c.type<{ message: string }>(),
       500: c.type<{ message: string }>(),
