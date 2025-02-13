@@ -78,7 +78,7 @@ export function useAuthLogic() {
     if (secondAttempt) {
       setErrorEmail({
         invalid: invalidEmail(newEmail),
-        message: 'Please enter a valid email address',
+        message: newEmail === '' ? t('email_validation.required') : t('email_validation.invalid'),
       });
     }
   };
@@ -215,6 +215,8 @@ export function useAuthLogic() {
         flag = true;
       }
       if (flag) {
+        setSecondAttempt(true);
+        setLoading(false);
         throw new Error('Validation failed');
       }
 
