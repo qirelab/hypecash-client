@@ -34,6 +34,7 @@ const SignInPopup: React.FC = () => {
 
   const handleSign = async () => {
     await handleSignIn();
+    dispatch(closeModal('signin-popup'));
   };
 
   const handleSignUp = async () => {

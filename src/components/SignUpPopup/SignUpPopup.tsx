@@ -16,7 +16,7 @@ import { closeModal, openModal } from '@/store/slice/modal';
 import staticData from '@/store/static/static.json';
 import SignInPopup from '../SignInPopup/SignInPopup';
 import { StyledOAuthButton } from '../SignInPopup/SignInPopup.styles';
-import {  StyledContainerCheckBoxSignUpPopup, StyledImageContainer, StyledMoneyContainer } from './SignUpPopup.styles';
+import { StyledContainerCheckBoxSignUpPopup, StyledImageContainer, StyledMoneyContainer } from './SignUpPopup.styles';
 
 const SignUpPopup: React.FC = () => {
   const t = useTranslations();
@@ -38,6 +38,11 @@ const SignUpPopup: React.FC = () => {
       setOpenSnackbar(true);
     }
   }, [error]);
+
+  const handleSign = async () => {
+    await handleSignUp();
+    dispatch(closeModal('signup-popup'));
+  };
 
   const handleSignIn = async () => {
     dispatch(closeModal('signup-popup'));
@@ -178,7 +183,7 @@ const SignUpPopup: React.FC = () => {
             height="48px"
             texttransform="uppercase"
             startIcon={<RocketLaunch size="20px" />}
-            onClick={handleSignUp}
+            onClick={handleSign}
             isLoading={loading}
           >
             {t('auth_block.sign_up')}

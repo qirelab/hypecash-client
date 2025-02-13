@@ -21,7 +21,7 @@ interface PasswordValidation {
 export function useAuthLogic() {
   const t = useTranslations('auth_block');
   const authStore = useAuthStore();
-  const [loading, setLoading] = useState(false); 
+  const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isChecked, setIsChecked] = useState(false);
@@ -167,8 +167,7 @@ export function useAuthLogic() {
       if (flag) {
         setSecondAttempt(true);
         setShowPasswordValidation(true);
-        setLoading(false);
-        return;
+        throw new Error('Validation failed');
       }
 
       const auth = getAuth();
@@ -184,13 +183,12 @@ export function useAuthLogic() {
         body: null,
       });
 
-      setLoading(false);
     } catch (error: unknown) {
       if (error instanceof FirebaseError && error.code === 'auth/email-already-in-use') {
         setError(t('account_already_exist'));
-      } else {
-        setError(error instanceof Error ? error.message : t('error_unknown'));
-      }
+      } 
+      throw error; 
+    } finally {
       setLoading(false);
     }
   }
@@ -216,10 +214,8 @@ export function useAuthLogic() {
         });
         flag = true;
       }
-
       if (flag) {
-        setLoading(false);
-        return;
+        throw new Error('Validation failed');
       }
 
       const auth = getAuth();
@@ -230,9 +226,12 @@ export function useAuthLogic() {
         headers: { authorization: `Bearer ${accessToken}` },
         body: null,
       });
-      setLoading(false);
     } catch (error: unknown) {
-      setError(error instanceof Error ? t('error_incorrect') : t('error_unknown'));
+      if (error instanceof FirebaseError) {
+        setError(t('error_incorrect'));
+      }
+      throw error;
+    } finally {
       setLoading(false);
     }
   }
