@@ -9,7 +9,7 @@ import { api } from '@/configs/api';
 import { signInWithGoogle, signInWithFacebook } from '@/configs/firebase-config';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import LocalStorage from '@/store/storage/storage';
-import { handleResetPassword as fetchResetPassword } from '@/api/user';
+import { handleResetPassword as fetchResetPassword, handleIntervalCheck } from '@/api/user';
 
 interface PasswordValidation {
   hasMinimumLength: { valid: boolean; rule: string };
@@ -21,7 +21,7 @@ interface PasswordValidation {
 export function useAuthLogic() {
   const t = useTranslations('auth_block');
   const authStore = useAuthStore();
-  const [loading, setLoading] = useState(false); 
+  const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isChecked, setIsChecked] = useState(false);
@@ -159,6 +159,8 @@ export function useAuthLogic() {
         return;
       }
 
+      await handleIntervalCheck();
+
       const auth = getAuth();
       const userCredentials = await createUserWithEmailAndPassword(
         auth,
@@ -176,6 +178,8 @@ export function useAuthLogic() {
     } catch (error: unknown) {
       if (error instanceof FirebaseError && error.code === 'auth/email-already-in-use') {
         setError(t('account_already_exist'));
+      } else if (error instanceof AxiosError && error.status === 400) {
+        setError(error.response?.data.message);
       } else {
         setError(error instanceof Error ? error.message : t('error_unknown'));
       }
