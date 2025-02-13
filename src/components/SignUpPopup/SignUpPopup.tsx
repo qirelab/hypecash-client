@@ -59,7 +59,7 @@ const SignUpPopup: React.FC = () => {
             startIcon={<Google size="28px" />}
             onClick={() => handleSignInWithGoogle()}
           >
-            {t('auth_block.sign_in_with_google')}
+            {t('auth_block.sign_up_with_google')}
           </StyledOAuthButton>
           <StyledOAuthButton
             backgroundcolor="#1877f2"
@@ -69,7 +69,7 @@ const SignUpPopup: React.FC = () => {
             startIcon={<Facebook size="28px" />}
             onClick={() => handleSignInWithFacebook()}
           >
-            {t('auth_block.sign_in_with_facebook')}
+            {t('auth_block.sign_up_with_facebook')}
           </StyledOAuthButton>
 
           <StyledOAuthButton
@@ -79,7 +79,7 @@ const SignUpPopup: React.FC = () => {
             startIcon={<Steam size="28px" />}
             onClick={() => handleSignInWithSteam()}
           >
-            {t('auth_block.sign_in_with_steam')}
+            {t('auth_block.sign_up_with_steam')}
           </StyledOAuthButton>
         </Box>
         <Box display="flex" alignItems="center" justifyContent="center">
