@@ -22,12 +22,12 @@ export default function EarnPage() {
 
   if (status === 'unauthenticated')
     return (
-      <Box component="main" marginBottom="80px" >
+      <Box component="main" marginBottom="80px">
         <Box component="section" display="flex" alignItems="center" justifyContent="space-between" gap="10px" padding="20px 0">
           <HypeLanguageDropdown size="small" langs={languagesData} />
           <HypeLiveAccounts cards={dataAccounts} variant="row" />
         </Box>
-        <Box component="section" display="flex" flexDirection="column" gap="40px" alignItems="center" marginRight="40px" marginTop="40px">
+        <Box component="section" display="flex" flexDirection="column" gap="40px" alignItems="center" margin="40px 40px 0 0">
           <HeaderTitle variant="h2" subtitle={t('earn_money.we_have_got')} subtitlePadding="10px">
             {t('earn_money.earn_money')}<br />{t('earn_money.in_the_next')}{' '}
             <span>
