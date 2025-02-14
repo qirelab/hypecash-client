@@ -23,6 +23,8 @@ import HypeLanguageDropdown from '@/components/Common/HypeLanguageDropdown/HypeL
 import CashoutsViaBlock from '@/components/CashoutsViaBlock/CashoutsViaBlock';
 import LiveСashoutsBlock from '@/components/LiveСashoutsBlock/LiveСashoutsBlock';
 import ReviewBlock from '@/components/ReviewBlock/ReviewBlock';
+import HypeLiveAccounts from '@/components/Common/HypeLiveAccounts/HypeLiveAccounts';
+import dataAccounts from '@/store/mocks/LiveAccounts.json'; // TODO: The data must be deleted after integration
 
 export default function HomePage() {
   const t = useTranslations();
@@ -37,8 +39,9 @@ export default function HomePage() {
   const reviewsCount = 82235;
   return (
     <Box display="flex" flexDirection="column" gap="40px" marginBottom="80px">
-      <Box display="flex" alignItems="center" justifyContent="space-between" gap="10px" padding="20px 0">
+      <Box component="section" display="flex" alignItems="center" justifyContent="space-between" gap="10px">
         <HypeLanguageDropdown size="small" langs={languagesData} />
+        <HypeLiveAccounts cards={dataAccounts} variant="row" />
       </Box>
       <Box component="main" display="flex" gap="80px" flexDirection="column">
         <Box component="section" display="flex" flexDirection="column" gap="91px" marginRight="40px">
