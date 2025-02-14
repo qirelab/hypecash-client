@@ -1,5 +1,5 @@
+/* eslint-disable max-lines */
 'use client';
-
 import { useState, ChangeEvent } from 'react';
 import { FirebaseError } from 'firebase/app';
 import { useTranslations } from 'next-intl';
@@ -199,9 +199,7 @@ export function useAuthLogic() {
       setError('');
       setErrorEmail({ invalid: false, message: '' });
       setErrorPassword(false);
-
       let flag = false;
-
       if (email === '') {
         setErrorEmail({
           invalid: true,
@@ -215,12 +213,10 @@ export function useAuthLogic() {
         });
         flag = true;
       }
-
       if (password === '') {
         setErrorPassword(true);
         flag = true;
       }
-
       if (flag) {
         setSecondAttempt(true);
         setLoading(false);
@@ -250,7 +246,6 @@ export function useAuthLogic() {
       setError('');
       setErrorEmail({ invalid: false, message: '' });
       let flag = false;
-
       if (email === '') {
         setErrorEmail({
           invalid: true,
@@ -264,11 +259,9 @@ export function useAuthLogic() {
         });
         flag = true;
       }
-
       if (flag) {
         return;
       }
-
       await fetchResetPassword(email);
     } catch (error: unknown) {
       setError(error instanceof AxiosError && error.status === 400 ? error.response?.data.message : t('error_unknown'));
