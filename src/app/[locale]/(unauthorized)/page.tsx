@@ -34,9 +34,9 @@ export default function HomePage() {
   const tSiteToMakeMoney = useTranslations('site_to_make_money');
   const tWantToEarn = useTranslations('want_to_earn_free_cash');
   const tInroBlock = useTranslations('intro_block');
-  const offersCount = 190;
-  const offerEarning = 15;
-  const reviewsCount = 82235;
+  const offersCount = 190; // TODO: The data must be deleted after integration
+  const offerEarning = 15; // TODO: The data must be deleted after integration
+  const reviewsCount = 82235; // TODO: The data must be deleted after integration
   return (
     <Box display="flex" flexDirection="column" gap="40px" marginBottom="80px">
       <Box component="section" display="flex" alignItems="center" justifyContent="space-between" gap="10px">
