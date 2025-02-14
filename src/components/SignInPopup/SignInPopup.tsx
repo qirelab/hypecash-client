@@ -19,7 +19,7 @@ const SignInPopup: React.FC = () => {
   const dispatch = useDispatch();
   const { yesterdayCashouts } = staticData;
   const {
-    error, errorEmail,
+    error, errorEmail, errorPassword,
     handleEmailChange, handlePasswordChange, loading,
     handleSignInWithGoogle, handleSignInWithFacebook,
     handleSignInWithSteam, handleSignIn,
@@ -115,7 +115,7 @@ const SignInPopup: React.FC = () => {
             placeholder={t('auth_block.password_placeholder')}
             inputType="password"
             lefticon={<Lock size="24px" />}
-            error={!!error}
+            error={!!error || errorPassword}
             backgroundcolor="#1C2147"
             onChange={handlePasswordChange}
           />
