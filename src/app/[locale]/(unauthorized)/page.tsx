@@ -36,11 +36,11 @@ export default function HomePage() {
   const offerEarning = 15;
   const reviewsCount = 82235;
   return (
-    <Box display="flex" flexDirection="column" gap="40px" marginBottom="80px">
+    <Box component="main" display="flex" flexDirection="column" gap="40px" marginBottom="80px">
       <Box display="flex" alignItems="center" justifyContent="space-between" gap="10px" padding="20px 0">
         <HypeLanguageDropdown size="small" langs={languagesData} />
       </Box>
-      <Box component="main" display="flex" gap="80px" flexDirection="column">
+      <Box display="flex" gap="80px" flexDirection="column">
         <Box component="section" display="flex" flexDirection="column" gap="91px" marginRight="40px">
           <Box>
             <HeaderTitle variant="h1">
