@@ -1,5 +1,5 @@
+/* eslint-disable max-lines */
 'use client';
-
 import { useState, ChangeEvent } from 'react';
 import { FirebaseError } from 'firebase/app';
 import { useTranslations } from 'next-intl';
@@ -78,7 +78,7 @@ export function useAuthLogic() {
     if (secondAttempt) {
       setErrorEmail({
         invalid: invalidEmail(newEmail),
-        message: 'Please enter a valid email address',
+        message: newEmail === '' ? t('email_validation.required') : t('email_validation.invalid'),
       });
     }
   };
@@ -99,6 +99,12 @@ export function useAuthLogic() {
         body: null,
       });
     } catch (error: unknown) {
+      if (
+        error instanceof FirebaseError &&
+        (error.code === 'auth/popup-closed-by-user' || error.code === 'auth/cancelled-popup-request')
+      ) {
+        return;
+      }
       setError(error instanceof Error ? error.message : t('error_unknown'));
     }
   }
@@ -114,6 +120,12 @@ export function useAuthLogic() {
         body: null,
       });
     } catch (error: unknown) {
+      if (
+        error instanceof FirebaseError &&
+        (error.code === 'auth/popup-closed-by-user' || error.code === 'auth/cancelled-popup-request')
+      ) {
+        return;
+      }
       setError(error instanceof Error ? error.message : t('error_unknown'));
     }
   }
@@ -155,8 +167,7 @@ export function useAuthLogic() {
       if (flag) {
         setSecondAttempt(true);
         setShowPasswordValidation(true);
-        setLoading(false);
-        return;
+        throw new Error('Validation failed');
       }
 
       await handleIntervalCheck();
@@ -174,15 +185,14 @@ export function useAuthLogic() {
         body: null,
       });
 
-      setLoading(false);
     } catch (error: unknown) {
       if (error instanceof FirebaseError && error.code === 'auth/email-already-in-use') {
         setError(t('account_already_exist'));
       } else if (error instanceof AxiosError && error.status === 400) {
         setError(error.response?.data.message);
-      } else {
-        setError(error instanceof Error ? error.message : t('error_unknown'));
       }
+      throw error;
+    } finally {
       setLoading(false);
     }
   }
@@ -192,9 +202,8 @@ export function useAuthLogic() {
     try {
       setError('');
       setErrorEmail({ invalid: false, message: '' });
-
+      setErrorPassword(false);
       let flag = false;
-
       if (email === '') {
         setErrorEmail({
           invalid: true,
@@ -208,10 +217,14 @@ export function useAuthLogic() {
         });
         flag = true;
       }
-
+      if (password === '') {
+        setErrorPassword(true);
+        flag = true;
+      }
       if (flag) {
+        setSecondAttempt(true);
         setLoading(false);
-        return;
+        throw new Error('Validation failed');
       }
 
       const auth = getAuth();
@@ -222,9 +235,12 @@ export function useAuthLogic() {
         headers: { authorization: `Bearer ${accessToken}` },
         body: null,
       });
-      setLoading(false);
     } catch (error: unknown) {
-      setError(error instanceof Error ? t('error_incorrect') : t('error_unknown'));
+      if (error instanceof FirebaseError) {
+        setError(t('error_incorrect'));
+      }
+      throw error;
+    } finally {
       setLoading(false);
     }
   }
@@ -234,7 +250,6 @@ export function useAuthLogic() {
       setError('');
       setErrorEmail({ invalid: false, message: '' });
       let flag = false;
-
       if (email === '') {
         setErrorEmail({
           invalid: true,
@@ -248,11 +263,9 @@ export function useAuthLogic() {
         });
         flag = true;
       }
-
       if (flag) {
         return;
       }
-
       await fetchResetPassword(email);
     } catch (error: unknown) {
       setError(error instanceof AxiosError && error.status === 400 ? error.response?.data.message : t('error_unknown'));
