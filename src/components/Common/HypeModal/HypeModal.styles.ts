@@ -30,6 +30,7 @@ export const StyledModalContainer = styled(Box)(() => ({
 
 export const StyledModalCloseButton = styled(HypeButton)(() => ({
   position: 'absolute',
+  zIndex: 1,
   right: '20px',
   top: '20px',
   background: 'rgba(77, 84, 146, 0.3)',

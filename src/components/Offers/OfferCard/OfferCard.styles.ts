@@ -120,7 +120,7 @@ export const StyledTypography = styled(Typography)(() => ({
 export interface OfferCardProps {
   id: string;
   name: string;
-  type: 'game' | 'other';
+  type?: 'game' | 'other';
   price: number;
   rating?: number;
   image: string;
@@ -128,7 +128,6 @@ export interface OfferCardProps {
   isIos?: boolean;
   isDesktop?: boolean;
   withbutton?: boolean;
-  gameUrl: string;
 }
 
 export interface TaskWithUserStatus {
