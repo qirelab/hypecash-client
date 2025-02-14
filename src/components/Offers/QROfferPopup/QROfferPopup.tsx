@@ -143,7 +143,7 @@ const QROfferPopup: React.FC<QROfferPopupProps> = ({
             fontWeight={700}
             fontSize={16}
           >
-            ${price}
+            ${price / 1000}
           </Typography>
         </StyledMoneyContainerPopup>
       </Box>

@@ -1,8 +1,6 @@
 'use client';
 import { useTranslations } from 'next-intl';
 import { Box, Typography } from '@mui/material';
-import { useEffect } from 'react';
-import { useDispatch } from 'react-redux';
 import languagesData from '@/store/static/Languages.json';
 import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
 import AuthBlock from '@/components/Auth/AuthBlock';
@@ -24,16 +22,12 @@ import FAQSection from '@/components/FAQSection/FAQSection';
 import HypeLanguageDropdown from '@/components/Common/HypeLanguageDropdown/HypeLanguageDropdown';
 import CashoutsViaBlock from '@/components/CashoutsViaBlock/CashoutsViaBlock';
 import LiveСashoutsBlock from '@/components/LiveСashoutsBlock/LiveСashoutsBlock';
-import { useAuthStore } from '@/hooks/use-auth-store';
-import { closeAllModals } from '@/store/slice/modal';
 import ReviewBlock from '@/components/ReviewBlock/ReviewBlock';
 import HypeLiveAccounts from '@/components/Common/HypeLiveAccounts/HypeLiveAccounts';
 import dataAccounts from '@/store/mocks/LiveAccounts.json'; // TODO: The data must be deleted after integration
 
 export default function HomePage() {
   const t = useTranslations();
-  const dispatch = useDispatch();
-  const { user } = useAuthStore();
   const tPaid = useTranslations('get_paid_for_testing_apps_block');
   const tWaysToEarn = useTranslations('ways_to_earn');
   const tReviewBlock = useTranslations('ReviewBlock');
@@ -43,11 +37,6 @@ export default function HomePage() {
   const offersCount = 190; // TODO: The data must be deleted after integration
   const offerEarning = 15; // TODO: The data must be deleted after integration
   const reviewsCount = 82235; // TODO: The data must be deleted after integration
-  useEffect(() => {
-    if (user) {
-      dispatch(closeAllModals());
-    }
-  }, [user]);
   return (
     <Box display="flex" flexDirection="column" gap="40px" marginBottom="80px">
       <Box component="section" display="flex" alignItems="center" justifyContent="space-between" gap="10px">
