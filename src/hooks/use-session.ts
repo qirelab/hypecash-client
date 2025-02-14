@@ -36,12 +36,18 @@ export function useSession(): UseSessionReturn {
         authStore.clear();
       }
     },
-    onSuccess(res) {
-      authStore.set({
-        status: 'authenticated',
-        user: res.body,
-      });
-      LocalStorage.init();
+    onSuccess({ body: { user } }) {
+      if (user) {
+        authStore.set({
+          status: 'authenticated',
+          user,
+        });
+        LocalStorage.init();
+      } else {
+        authStore.set({
+          status: 'unauthenticated',
+        });
+      }
     },
   });
 

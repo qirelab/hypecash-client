@@ -12,7 +12,7 @@ import { closeModal, openModal } from '@/store/slice/modal';
 import staticData from '@/store/static/static.json';
 import SignUpPopup from '../SignUpPopup/SignUpPopup';
 import ForgetPasswordPopup from '../ForgetPasswordPopup/ForgetPasswordPopup';
-import { StyledImageContainer, StyledMoneyContainer, StyledOAuthButton } from './SignInPopup.styles';
+import { StyledImageContainer, StyledLink, StyledMoneyContainer, StyledOAuthButton } from './SignInPopup.styles';
 
 const SignInPopup: React.FC = () => {
   const t = useTranslations();
@@ -34,6 +34,7 @@ const SignInPopup: React.FC = () => {
 
   const handleSign = async () => {
     await handleSignIn();
+    dispatch(closeModal('signin-popup'));
   };
 
   const handleSignUp = async () => {
@@ -158,23 +159,14 @@ const SignInPopup: React.FC = () => {
           </Typography>
           <Typography variant="subtitle2" fontWeight={500} color="primary.light">
             {t('auth_block.by_signing_in')}{' '}
-            <HypeButton
-              textcolor="#91FF4D"
-              fontWeight="500"
-              fontSize="14px"
-              width="110px"
-            >
+            <StyledLink href="/terms-of-service" onClick={() => dispatch(closeModal('signin-popup'))}>
               {t('auth_block.terms_of_service')}
-            </HypeButton>{' '}
+            </StyledLink>
+            {' '}
             {t('auth_block.and')}{' '}
-            <HypeButton
-              textcolor="#91FF4D"
-              fontWeight="500"
-              fontSize="14px"
-              width="90px"
-            >
+            <StyledLink href="/privacy-policy" onClick={() => dispatch(closeModal('signin-popup'))}>
               {t('auth_block.privacy_policy')}
-            </HypeButton>
+            </StyledLink>
             {t('auth_block.general_prohibited')}
           </Typography>
         </Box>
