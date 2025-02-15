@@ -19,6 +19,7 @@ import { StyledOAuthButton } from '../SignInPopup/SignInPopup.styles';
 import { StyledContainerCheckBoxSignUpPopup, StyledImageContainer, StyledMoneyContainer } from './SignUpPopup.styles';
 
 const SignUpPopup: React.FC = () => {
+  const steamRedirectUrl = process.env.NEXT_PUBLIC_SERVER + '/auth/steam/redirect';
   const t = useTranslations();
   const dispatch = useDispatch();
   const {
@@ -28,7 +29,7 @@ const SignUpPopup: React.FC = () => {
     getState, handleCheckboxChange,
     handleEmailChange, handlePasswordChange,
     handleSignInWithGoogle, handleSignInWithFacebook,
-    handleSignInWithSteam, handleSignUp, loading,
+    handleSignUp, loading,
   } = useAuthLogic();
   const { yesterdayCashouts } = staticData;
   const [openSnackbar, setOpenSnackbar] = useState(!!error);
@@ -78,11 +79,12 @@ const SignUpPopup: React.FC = () => {
           </StyledOAuthButton>
 
           <StyledOAuthButton
+            component="a"
+            href={steamRedirectUrl}
             backgroundcolor="#3E5B8D"
             fontcolor="white"
             variant="contained"
             startIcon={<Steam size="28px" />}
-            onClick={() => handleSignInWithSteam()}
           >
             {t('auth_block.sign_up_with_steam')}
           </StyledOAuthButton>

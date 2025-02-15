@@ -15,6 +15,7 @@ import ForgetPasswordPopup from '../ForgetPasswordPopup/ForgetPasswordPopup';
 import { StyledImageContainer, StyledLink, StyledMoneyContainer, StyledOAuthButton } from './SignInPopup.styles';
 
 const SignInPopup: React.FC = () => {
+  const steamRedirectUrl = process.env.NEXT_PUBLIC_SERVER + '/auth/steam/redirect';
   const t = useTranslations();
   const dispatch = useDispatch();
   const { yesterdayCashouts } = staticData;
@@ -22,7 +23,7 @@ const SignInPopup: React.FC = () => {
     error, errorEmail, errorPassword,
     handleEmailChange, handlePasswordChange, loading,
     handleSignInWithGoogle, handleSignInWithFacebook,
-    handleSignInWithSteam, handleSignIn,
+    handleSignIn,
   } = useAuthLogic();
   const [openSnackbar, setOpenSnackbar] = useState(!!error);
 
@@ -71,11 +72,12 @@ const SignInPopup: React.FC = () => {
           </StyledOAuthButton>
 
           <StyledOAuthButton
+            component="a"
+            href={steamRedirectUrl}
             backgroundcolor="#3E5B8D"
             fontcolor="white"
             variant="contained"
             startIcon={<Steam size="28px" />}
-            onClick={() => handleSignInWithSteam()}
           >
             {t('auth_block.sign_in_with_steam')}
           </StyledOAuthButton>

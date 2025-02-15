@@ -4,7 +4,7 @@ import { useState, ChangeEvent } from 'react';
 import { FirebaseError } from 'firebase/app';
 import { useTranslations } from 'next-intl';
 import { AxiosError } from 'axios';
-import { createUserWithEmailAndPassword, getAuth, signInWithEmailAndPassword } from 'firebase/auth';
+import { createUserWithEmailAndPassword, getAuth, signInWithCustomToken, signInWithEmailAndPassword } from 'firebase/auth';
 import { api } from '@/configs/api';
 import { signInWithGoogle, signInWithFacebook } from '@/configs/firebase-config';
 import { useAuthStore } from '@/hooks/use-auth-store';
@@ -109,6 +109,23 @@ export function useAuthLogic() {
     }
   }
 
+  async function handleSignInWithSteam(token: string): Promise<void> {
+    setError('');
+    try {
+      const auth = getAuth();
+      const userCredentials = await signInWithCustomToken(auth, token);
+      const accessToken = await userCredentials.user.getIdToken();
+
+      await loginMutation.mutateAsync({
+        headers: { authorization: `Bearer ${accessToken}` },
+        body: null,
+      });
+    } catch (error: unknown) {
+      setError(error instanceof Error ? error.message : t('error_unknown'));
+      throw error instanceof Error ? error : new Error(t('error_unknown'));
+    }
+  }
+
   async function handleSignInWithFacebook(): Promise<void> {
     try {
       setError('');
@@ -128,10 +145,6 @@ export function useAuthLogic() {
       }
       setError(error instanceof Error ? error.message : t('error_unknown'));
     }
-  }
-
-  async function handleSignInWithSteam(): Promise<void> {
-    // TODO: Add logic in H105
   }
 
   async function handleSignUp(): Promise<void> {
