@@ -1,4 +1,4 @@
-import { Box } from '@mui/material';
+import { Box, BoxProps } from '@mui/material';
 import { styled } from '@mui/system';
 
 export interface FAQItem {
@@ -7,7 +7,7 @@ export interface FAQItem {
   content: string;
 }
 
-export interface FAQsectionProps {
+export interface FAQsectionProps extends BoxProps{
   data: FAQItem[];
 }
 

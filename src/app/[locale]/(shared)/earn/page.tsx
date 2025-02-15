@@ -1,29 +1,41 @@
 'use client';
 import { Box, Typography } from '@mui/material';
-import { useTranslations } from 'next-intl';
 import { useDispatch } from 'react-redux';
+import { useTranslations } from 'next-intl';
 import HypeLiveAccounts from '@/components/Common/HypeLiveAccounts/HypeLiveAccounts';
 import dataAccounts from '@/store/mocks/LiveAccounts.json'; // TODO: The data must be deleted after integration
 import languagesData from '@/store/static/Languages.json';
 import HypeLanguageDropdown from '@/components/Common/HypeLanguageDropdown/HypeLanguageDropdown';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
+import FeedbacksBlock from '@/components/FeedbacksBlock/FeedbacksBlock';
 import { StyledRaitingContainer } from '@/components/HomePage/IntroBlock/IntroBlock.styles';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { Signature } from '@/icons';
 import SignUpPopup from '@/components/SignUpPopup/SignUpPopup';
 import { openModal } from '@/store/slice/modal';
+import Reviews from '@/store/mocks/Reviews.json';
+import MakeMoneyCards from '@/store/mocks/MakeMoneyData.json';
+import MakeMoneyBlock from '@/components/MakeMoneyBlock/MakeMoneyBlock';
+import { StyledSubTitle } from '@/components/HeaderTitle/HeaderTitle.styles';
+import FAQSection from '@/components/FAQSection/FAQSection';
+import FAQ from '@/store/static/FAQ.json';
 
 export default function EarnPage() {
-  const t = useTranslations();
+  const reviewsCount = 82235; //TODO: The data is temporarily mocked
   const dispatch = useDispatch();
+  const t = useTranslations('');
+  const tInroBlock = useTranslations('intro_block');
+  const tAuthBlock = useTranslations('auth_block');
+  const tFAQ = useTranslations('faq');
+  const tReviewBlock = useTranslations('ReviewBlock');
+  const tSiteToMakeMoney = useTranslations('site_to_make_money');
   const { status } = useAuthStore();
-  const reviewsCount = 82235; // TODO: The data must be deleted after integration
 
   if (status === 'unauthenticated')
     return (
-      <Box component="main" marginBottom="80px">
-        <Box component="section" display="flex" alignItems="center" justifyContent="space-between" gap="10px" padding="20px 0">
+      <Box component="main" display="flex" flexDirection="column" width="100%">
+        <Box component="section" display="flex" alignItems="center" justifyContent="space-between" gap="10px">
           <HypeLanguageDropdown size="small" langs={languagesData} />
           <HypeLiveAccounts cards={dataAccounts} variant="row" />
         </Box>
@@ -51,6 +63,83 @@ export default function EarnPage() {
           >
             {t('auth_block.sign_up_now')}
           </HypeButton>
+        </Box>
+        <Box
+          component="section"
+          display="flex"
+          justifyContent="center"
+          alignItems="center"
+          flexDirection="column"
+          width="100%"
+          margin="75px 0"
+          padding="0 40px"
+          gap="40px"
+        >
+          <HeaderTitle variant="h2" lineHeight="55px">
+            {tReviewBlock('everyones_talking_about')}{' '}
+            <span>
+              {t('hype_cash')}
+            </span>
+          </HeaderTitle>
+          <FeedbacksBlock feedBacks={Reviews.slice(0, 6)} />
+          <Box display="flex" alignItems="center" justifyContent="center" flexDirection="column" gap="10px">
+            <Box display="flex" alignItems="center" gap="10px">
+              <Typography variant="subtitle1" color="primary.light" fontWeight={700} textAlign="center">
+                {tInroBlock('see_our')} {reviewsCount.toLocaleString('en-US')} {tInroBlock('reviews_on')}
+              </Typography>
+              <StyledRaitingContainer />
+            </Box>
+            <HypeButton
+              variant="contained"
+              color="success"
+              height="70px"
+              width="600px"
+              texttransform="uppercase"
+              startIcon={<Signature size="20px" />}
+              onClick={() => dispatch(openModal({ content: <SignUpPopup />, id: 'signup-popup' }))}
+            >
+              {tAuthBlock('sign_up')}
+            </HypeButton>
+          </Box>
+        </Box>
+        <Box
+          component="section"
+          display="flex"
+          justifyContent="center"
+          alignItems="center"
+          flexDirection="column"
+          width="100%"
+          marginBottom="75px"
+          padding="0 40px"
+        >
+          <HeaderTitle variant="h2" lineHeight="55px">
+            {tSiteToMakeMoney('we_are_the_1_site_to_make_money')}{'.'}<br />
+            <span>
+              {tSiteToMakeMoney('here_is_why')}{':'}
+            </span>
+          </HeaderTitle>
+          <StyledSubTitle maxWidth="455px" lineHeight="22px">
+            {tSiteToMakeMoney('where_profitable_opportunity')}
+          </StyledSubTitle>
+          <MakeMoneyBlock cards={MakeMoneyCards} marginTop="40px" />
+        </Box>
+        <Box
+          component="section"
+          display="flex"
+          flexDirection="column"
+          alignItems="center"
+          width="100%"
+          marginBottom="75px"
+          padding="0 40px"
+          gap="40px"
+        >
+          <HeaderTitle variant="h2" lineHeight="55px">
+            {tFAQ('frequently')}{' '}
+            <span>
+              {tFAQ('asked_questions')}
+            </span>
+          </HeaderTitle>
+          <FAQSection data={FAQ} />
         </Box>
       </Box>
     );

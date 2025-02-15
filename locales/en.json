@@ -115,7 +115,20 @@
     "most_offers": "Most offers are very simple and have already earned money for thousands of people. Most offers take around 5-10 minutes to complete.",
     "for_each_task": "For each task you complete, you’ll be rewarded with coins: 1000 coins = $1,00. Cashout the coins and get your hands on your free cash!"
   },
+  "how_it_works_block": {
+    "how_it_works": "How it works",
+    "to_withdraw_your_earned_coins": "To withdraw your earned coins, simply sign up.",
+    "you_are_just_three_easy_steps": "You're just three easy steps away from getting your favorite gift cards! Follow our quick and easy tutorial below to learn how to do it.",
+    "select_an_offer": "Select an offer",
+    "earn_hypecash_coins": "Earn Hypecash coins",
+    "get_rewarded": "Get rewarded",
+    "explore_our_earn_page": "Explore our <a href='/earn'>Earn page</a> and choose from our wide variety of offers that you can complete.",
+    "watch_entertaining_videos": "Watch entertaining videos, play games, fill out surveys, or simply download apps.",
+    "for_every_completed_task": "For every completed task, we'll award you with Free cash coins."
+  },
   "faq": {
+    "frequently": "Frequently",
+    "asked_questions": "Asked Questions",
     "how_to_make": "How to make money on HypeCash?",
     "how_much_money": "How much money can you really earn on HepeCash?",
     "how_long": "How long does it take to cash out your money?",
@@ -134,7 +147,8 @@
   },
   "site_to_make_money": {
     "we_are_the_1_site_to_make_money": "We’re the #1 site to make money",
-    "here_is_why": "Here’s why"
+    "here_is_why": "Here’s why",
+    "where_profitable_opportunity": "Where profitable opportunity meets ease of use. Join our leading money-making platform today!"
   },
   "start_earning": "start earning now",
   "statistic": {
