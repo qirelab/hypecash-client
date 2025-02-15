@@ -59,12 +59,12 @@ export default function HomePage() {
     handleToken();
   }, [token]);
   return (
-    <Box display="flex" flexDirection="column" gap="40px" marginBottom="80px">
-      <Box component="section" display="flex" alignItems="center" justifyContent="space-between" gap="10px">
+    <Box component="main" display="flex" flexDirection="column" gap="40px" marginBottom="80px">
+      <Box component="section" display="flex" alignItems="center" justifyContent="space-between" gap="10px" padding="20px 0">
         <HypeLanguageDropdown size="small" langs={languagesData} />
         <HypeLiveAccounts cards={dataAccounts} variant="row" />
       </Box>
-      <Box component="main" display="flex" gap="80px" flexDirection="column">
+      <Box display="flex" gap="80px" flexDirection="column">
         <Box component="section" display="flex" flexDirection="column" gap="91px" marginRight="40px">
           <Box>
             <HeaderTitle variant="h1">
