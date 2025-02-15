@@ -1,19 +1,56 @@
 'use client';
-import { Box } from '@mui/material';
+import { Box, Typography } from '@mui/material';
+import { useTranslations } from 'next-intl';
+import { useDispatch } from 'react-redux';
 import HypeLiveAccounts from '@/components/Common/HypeLiveAccounts/HypeLiveAccounts';
 import dataAccounts from '@/store/mocks/LiveAccounts.json'; // TODO: The data must be deleted after integration
 import languagesData from '@/store/static/Languages.json';
 import HypeLanguageDropdown from '@/components/Common/HypeLanguageDropdown/HypeLanguageDropdown';
 import { useAuthStore } from '@/hooks/use-auth-store';
+import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
+import { StyledRaitingContainer } from '@/components/HomePage/IntroBlock/IntroBlock.styles';
+import HypeButton from '@/components/Common/HypeButton/HypeButton';
+import { Signature } from '@/icons';
+import SignUpPopup from '@/components/SignUpPopup/SignUpPopup';
+import { openModal } from '@/store/slice/modal';
 
 export default function EarnPage() {
+  const t = useTranslations();
+  const dispatch = useDispatch();
   const { status } = useAuthStore();
+  const reviewsCount = 82235; // TODO: The data must be deleted after integration
+
   if (status === 'unauthenticated')
     return (
-      <Box>
-        <Box component="section" display="flex" alignItems="center" justifyContent="space-between" gap="10px">
+      <Box component="main" marginBottom="80px">
+        <Box component="section" display="flex" alignItems="center" justifyContent="space-between" gap="10px" padding="20px 0">
           <HypeLanguageDropdown size="small" langs={languagesData} />
           <HypeLiveAccounts cards={dataAccounts} variant="row" />
+        </Box>
+        <Box component="section" display="flex" flexDirection="column" gap="40px" alignItems="center" margin="40px 40px 0 0">
+          <HeaderTitle variant="h2" subtitle={t('earn_money.we_have_got')} subtitlePadding="10px">
+            {t('earn_money.earn_money')}<br />{t('earn_money.in_the_next')}{' '}
+            <span>
+              15 {t('minutes')}
+            </span>
+          </HeaderTitle>
+          <Box>
+            <Typography variant="subtitle1" color="primary.light" fontWeight={700} textAlign="center">
+              {t('intro_block.see_our')} {reviewsCount.toLocaleString('en-US')} {t('intro_block.reviews_on')}
+            </Typography>
+            <StyledRaitingContainer />
+          </Box>
+          <HypeButton
+            variant="contained"
+            color="success"
+            height="70px"
+            width="600px"
+            texttransform="uppercase"
+            startIcon={<Signature size="20px" />}
+            onClick={() => dispatch(openModal({ content: <SignUpPopup />, id: 'signup-popup' }))}
+          >
+            {t('auth_block.sign_up_now')}
+          </HypeButton>
         </Box>
       </Box>
     );
