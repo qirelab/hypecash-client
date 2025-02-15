@@ -9,7 +9,7 @@ import { api } from '@/configs/api';
 import { signInWithGoogle, signInWithFacebook } from '@/configs/firebase-config';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import LocalStorage from '@/store/storage/storage';
-import { handleResetPassword as fetchResetPassword } from '@/api/user';
+import { handleResetPassword as fetchResetPassword, handleIntervalCheck } from '@/api/user';
 
 interface PasswordValidation {
   hasMinimumLength: { valid: boolean; rule: string };
@@ -183,6 +183,8 @@ export function useAuthLogic() {
         throw new Error('Validation failed');
       }
 
+      await handleIntervalCheck();
+
       const auth = getAuth();
       const userCredentials = await createUserWithEmailAndPassword(
         auth,
@@ -199,8 +201,10 @@ export function useAuthLogic() {
     } catch (error: unknown) {
       if (error instanceof FirebaseError && error.code === 'auth/email-already-in-use') {
         setError(t('account_already_exist'));
-      } 
-      throw error; 
+      } else if (error instanceof AxiosError && error.status === 400) {
+        setError(error.response?.data.message);
+      }
+      throw error;
     } finally {
       setLoading(false);
     }

@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Box, Snackbar, Typography } from '@mui/material';
+import ReCAPTCHA from 'react-google-recaptcha';
 import { useTranslations } from 'next-intl';
+import { AxiosError } from 'axios';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
@@ -16,16 +18,27 @@ import {
 const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit, setOpenEmailEdit }) => {
   const t = useTranslations('profile_settings');
   const { user, set } = useAuthStore();
-  const [alertOpen, setAlertOpen] = useState(false);
-  const { uid, emailVerified, email } = user!;
 
+  const [alertOpen, setAlertOpen] = useState({
+    message: '',
+    error: false,
+  });
+  const [token, setToken] = useState<string | null>(null);
+  const [openCaptcha, setOpenCaptcha] = useState(false);
+  const { uid, emailVerified, email } = user!;
   const [emailEdit, setEmailEdit] = useState(email);
 
-
   const handleVerify = () => {
-    handleVerifyEmail().then(() => {
-      setAlertOpen(true);
+    setOpenCaptcha(true);
+    handleVerifyEmail(token).then(({ data: { message } }
+    ) => {
+      setAlertOpen({ message: message, error: false });
+    }).catch((error: AxiosError<{ message: string }>) => {
+      if (error.response?.status === 400) {
+        setAlertOpen({ message: error.response.data.message, error: true });
+      }
     });
+    setToken(null);
   };
 
   const handleUpdateUser = () => {
@@ -55,14 +68,17 @@ const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit,
                 )}
               </StyledRow>
               {type && !emailVerified && !openEmailEdit && (
-                <HypeButton
-                  color="success"
-                  fontWeight="500"
-                  id="resend_button"
-                  onClick={() => handleVerify()}
-                >
-                  {t('resend_Verification')}
-                </HypeButton>
+                <Box display="flex" flexDirection="column" gap="5px">
+                  {openCaptcha && <ReCAPTCHA sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!} onChange={setToken} />}
+                  <HypeButton
+                    color="success"
+                    fontWeight="500"
+                    id="resend_button"
+                    onClick={() => handleVerify()}
+                  >
+                    {t('resend_Verification')}
+                  </HypeButton>
+                </Box>
               )}
               {openEmailEdit && type && setOpenEmailEdit && (
                 <StyledRow>
@@ -101,13 +117,17 @@ const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit,
         </Box>
       </StyledInfoContainer>
       <Snackbar
-        open={alertOpen}
+        open={!!alertOpen.message}
         autoHideDuration={3000}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
-        onClose={() => setAlertOpen(false)}
+        onClose={() => setAlertOpen(prev => ({ ...prev, message: '' }))}
       >
-        <HypeAlert severity="success" width="470px" onClose={() => setAlertOpen(false)}>
-          {t('verification_email')}
+        <HypeAlert
+          severity={alertOpen.error ? 'error' : 'success'}
+          width="470px"
+          onClose={() => setAlertOpen(prev => ({ ...prev, message: '' }))}
+        >
+          {alertOpen.message}
         </HypeAlert>
       </Snackbar>
     </StyledBackgroundContainer>
