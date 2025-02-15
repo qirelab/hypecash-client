@@ -3,7 +3,6 @@ import { useTranslations } from 'next-intl';
 import { useDispatch } from 'react-redux';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
-import Icon from '@/components/Common/Icon/Icon';
 import { ArrowRight, Check, Close, Copy, PencilSimpleLine, SealCheck, Warning } from '@/icons';
 import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
 import HypeSwitch from '@/components/Common/HypeSwitch/HypeSwitch';
@@ -18,6 +17,7 @@ import { openModal } from '@/store/slice/modal';
 import ActionsAccountPopup from '../ActionsAccountPopup/ActionsAccountPopup';
 import {
   StyledBackgroundContainer, StyledContainer,
+  StyledFlagContainer,
   StyledIconContainer, StyledInfoContainer,
 } from './SettingsPopup.styles';
 import SettingsSection from './SettingsSection/SettingsSection';
@@ -42,7 +42,6 @@ const SettingsPopup: React.FC = () => {
 
   const [nameEdit, setNameEdit] = useState(name);
   const [isPrivate, setIsPrivate] = useState(privateAccount);
-  const country = countries.find((country) => country.code === signUpCountryCode);
   const [settingsData, setSettingsData] = useState<UserSettings>({
     showUSD: false,
     liveStats: false,
@@ -156,7 +155,7 @@ const SettingsPopup: React.FC = () => {
   ], [isPrivate, email, emailVerified, settingsData, openEmailEdit, handleToggle]);
   const informationItems: SettingsItem[] = useMemo(() => [
     {
-      label: 'Freecash ID',
+      label: 'Hypecash ID',
       content: (
         <StyledIconContainer>
           <Typography fontWeight={700}>{uid}</Typography>
@@ -224,12 +223,8 @@ const SettingsPopup: React.FC = () => {
             </StyledIconContainer>
           )}
           <StyledIconContainer>
-            {country && (
-              <>
-                <Icon name={country.icon} size="20px" />
-                <Typography fontWeight={700}>{country.label}</Typography>
-              </>
-            )}
+            <StyledFlagContainer countryCode={signUpCountryCode.toLocaleLowerCase()} />
+            <Typography fontWeight={700}>{countries[signUpCountryCode as keyof typeof countries]}</Typography>
           </StyledIconContainer>
         </Box>
       </Box>
