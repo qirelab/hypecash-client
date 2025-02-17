@@ -14,6 +14,9 @@ import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { Signature } from '@/icons';
 import SignUpPopup from '@/components/SignUpPopup/SignUpPopup';
 import { openModal } from '@/store/slice/modal';
+import FeaturedPartnersSection from '@/components/FeaturedPartnersSection/FeaturedPartnersSection';
+import images from '@/store/static/FeaturedPartners.json';
+
 import Reviews from '@/store/mocks/Reviews.json';
 import MakeMoneyCards from '@/store/mocks/MakeMoneyData.json';
 import MakeMoneyBlock from '@/components/MakeMoneyBlock/MakeMoneyBlock';
@@ -63,6 +66,9 @@ export default function EarnPage() {
           >
             {t('auth_block.sign_up_now')}
           </HypeButton>
+        </Box>
+        <Box component="section" marginTop="60px">
+          <FeaturedPartnersSection images={images} />
         </Box>
         <Box
           component="section"
