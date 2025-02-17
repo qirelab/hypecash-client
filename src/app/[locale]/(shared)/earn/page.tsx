@@ -60,7 +60,7 @@ export default function EarnPage() {
             <HeaderTitle
               variant="h2"
               subtitle={
-                <React.Fragment>{t('categories.discover_offer')}<br />{t('categories.explore_categories')}</React.Fragment>
+                <>{t('categories.discover_offer')}<br />{t('categories.explore_categories')}</>
               }
               subtitlePadding="10px"
             >
