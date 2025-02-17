@@ -2,7 +2,9 @@ import React from 'react';
 import { Box } from '@mui/material';
 import { HeaderTitleProps, StyledMainTitle, StyledSubTitle } from './HeaderTitle.styles';
 
-const HeaderTitle: React.FC<HeaderTitleProps> = ({ children, subtitle, subtitlePadding, ...props }) => {
+const HeaderTitle: React.FC<HeaderTitleProps> = ({
+  children, subtitle, subtitlePadding, subtitleMaxWidth, ...props
+}) => {
   return (
     <Box>
       <StyledMainTitle
@@ -12,7 +14,7 @@ const HeaderTitle: React.FC<HeaderTitleProps> = ({ children, subtitle, subtitleP
       </StyledMainTitle>
       {
         subtitle && (
-          <StyledSubTitle marginTop={subtitlePadding || '20px'}>
+          <StyledSubTitle marginTop={subtitlePadding || '20px'} maxWidth={subtitleMaxWidth || '100%'}>
             {subtitle}
           </StyledSubTitle>
         )

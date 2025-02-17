@@ -32,8 +32,9 @@ export default function CashoutPage() {
           <HeaderTitle
             variant="h2"
             color="#91FF4D"
-            subtitle={<>{tHowItWorks('you_are_just_three_easy_steps')}<br />{tHowItWorks('and_easy_tutorial')}</>}
+            subtitle={<>{tHowItWorks('you_are_just_three_easy_steps')}</>}
             subtitlePadding="10px"
+            subtitleMaxWidth="850px"
           >
             {tHowItWorks('how_it_works')}
           </HeaderTitle>
