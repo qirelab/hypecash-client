@@ -9,7 +9,6 @@ import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { Signature } from '@/icons';
 import SignUpPopup from '@/components/SignUpPopup/SignUpPopup';
 import { openModal } from '@/store/slice/modal';
-import { StyledSubTitle } from '@/components/HeaderTitle/HeaderTitle.styles';
 import StartEarningBlock from '@/components/StartEarningBlock/StartEarningBlock';
 
 export default function CashoutPage() {
@@ -30,12 +29,14 @@ export default function CashoutPage() {
           margin="75px 0"
           padding="0 40px"
         >
-          <HeaderTitle variant="h2" color="#91FF4D">
+          <HeaderTitle
+            variant="h2"
+            color="#91FF4D"
+            subtitle={<>{tHowItWorks('you_are_just_three_easy_steps')}<br />{tHowItWorks('and_easy_tutorial')}</>}
+            subtitlePadding="10px"
+          >
             {tHowItWorks('how_it_works')}
           </HeaderTitle>
-          <StyledSubTitle marginTop="10px" color="#A7B1F4" maxWidth="840px" lineHeight="22px">
-            {tHowItWorks('you_are_just_three_easy_steps')}
-          </StyledSubTitle>
           <StartEarningBlock margin="35px 0" cards={HowItWorksData} />
           <Typography fontWeight={700} fontSize={16} color="#A7B1F4" marginBottom="20px">
             {tHowItWorks('to_withdraw_your_earned_coins')}

@@ -25,6 +25,8 @@ import MakeMoneyBlock from '@/components/MakeMoneyBlock/MakeMoneyBlock';
 import { StyledSubTitle } from '@/components/HeaderTitle/HeaderTitle.styles';
 import FAQSection from '@/components/FAQSection/FAQSection';
 import FAQ from '@/store/static/FAQ.json';
+import HowItWorksData from '@/store/static/HowItWorksEarn.json';
+import StartEarningBlock from '@/components/StartEarningBlock/StartEarningBlock';
 
 export default function EarnPage() {
   const reviewsCount = 82235; //TODO: The data is temporarily mocked
@@ -33,6 +35,7 @@ export default function EarnPage() {
   const tInroBlock = useTranslations('intro_block');
   const tAuthBlock = useTranslations('auth_block');
   const tFAQ = useTranslations('faq');
+  const tHowItWorks = useTranslations('how_it_works_block');
   const tReviewBlock = useTranslations('ReviewBlock');
   const tSiteToMakeMoney = useTranslations('site_to_make_money');
   const { status } = useAuthStore();
@@ -101,6 +104,41 @@ export default function EarnPage() {
             </span>
           </HeaderTitle>
           <CategoriesStatisticsBlock cards={categories} />
+        </Box>
+        <Box
+          component="section"
+          display="flex"
+          flexDirection="column"
+          gap="40px"
+          alignItems="center"
+          marginTop="80px"
+          padding="0 40px"
+        >
+          <HeaderTitle
+            variant="h2"
+            color="#91FF4D"
+            subtitle={<>{tHowItWorks('you_are_just_three_easy_steps')}<br />{tHowItWorks('and_easy_tutorial')}</>}
+            subtitlePadding="10px"
+          >
+            {tHowItWorks('how_it_works')}
+          </HeaderTitle>
+          <StartEarningBlock cards={HowItWorksData} />
+          <Box display="flex" flexDirection="column" gap="20px">
+            <Typography fontWeight={700} fontSize={16} color="#A7B1F4" align="center">
+              {tHowItWorks('to_withdraw_your_earned_coins')}
+            </Typography>
+            <HypeButton
+              variant="contained"
+              color="success"
+              height="70px"
+              width="600px"
+              texttransform="uppercase"
+              startIcon={<Signature size="20px" />}
+              onClick={() => dispatch(openModal({ content: <SignUpPopup />, id: 'signup-popup' }))}
+            >
+              {tAuthBlock('sign_up')}
+            </HypeButton>
+          </Box>
         </Box>
         <Box
           component="section"
