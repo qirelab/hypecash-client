@@ -1,7 +1,8 @@
 'use client';
 import { Box, Typography } from '@mui/material';
-import { useDispatch } from 'react-redux';
 import { useTranslations } from 'next-intl';
+import React from 'react';
+import { useDispatch } from 'react-redux';
 import HypeLiveAccounts from '@/components/Common/HypeLiveAccounts/HypeLiveAccounts';
 import dataAccounts from '@/store/mocks/LiveAccounts.json'; // TODO: The data must be deleted after integration
 import languagesData from '@/store/static/Languages.json';
@@ -14,9 +15,10 @@ import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { Signature } from '@/icons';
 import SignUpPopup from '@/components/SignUpPopup/SignUpPopup';
 import { openModal } from '@/store/slice/modal';
+import CategoriesStatisticsBlock from '@/components/CategoriesStatisticsBlock/CategoriesStatisticsBlock';
+import categories from '@/store/static/categories.json';
 import FeaturedPartnersSection from '@/components/FeaturedPartnersSection/FeaturedPartnersSection';
 import images from '@/store/static/FeaturedPartners.json';
-
 import Reviews from '@/store/mocks/Reviews.json';
 import MakeMoneyCards from '@/store/mocks/MakeMoneyData.json';
 import MakeMoneyBlock from '@/components/MakeMoneyBlock/MakeMoneyBlock';
@@ -42,7 +44,15 @@ export default function EarnPage() {
           <HypeLanguageDropdown size="small" langs={languagesData} />
           <HypeLiveAccounts cards={dataAccounts} variant="row" />
         </Box>
-        <Box component="section" display="flex" flexDirection="column" gap="40px" alignItems="center" margin="40px 40px 0 0">
+        <Box
+          component="section"
+          display="flex"
+          flexDirection="column"
+          gap="40px"
+          alignItems="center"
+          marginTop="40px"
+          padding="0 40px"
+        >
           <HeaderTitle variant="h2" subtitle={t('earn_money.we_have_got')} subtitlePadding="10px">
             {t('earn_money.earn_money')}<br />{t('earn_money.in_the_next')}{' '}
             <span>
@@ -69,6 +79,28 @@ export default function EarnPage() {
         </Box>
         <Box component="section" marginTop="60px">
           <FeaturedPartnersSection images={images} />
+        </Box>
+        <Box
+          component="section"
+          display="flex"
+          flexDirection="column"
+          gap="40px"
+          alignItems="center"
+          marginTop="80px"
+          padding="0 40px"
+        >
+          <HeaderTitle
+            variant="h2"
+            subtitle={
+              <>{t('categories.discover_offer')}<br />{t('categories.explore_categories')}</>
+            }
+            subtitlePadding="10px"
+          >
+            <span>
+              {t('categories.categories')}
+            </span>
+          </HeaderTitle>
+          <CategoriesStatisticsBlock cards={categories} />
         </Box>
         <Box
           component="section"

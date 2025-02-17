@@ -1,0 +1,38 @@
+[
+  {
+    "icon": "DeviceMobileCamera",
+    "title": "app",
+    "description": "categories.complete_simple_tasks",
+    "buttonText": "categories.complete_app_tasks"
+  },
+  {
+    "icon": "GameController",
+    "title": "games",
+    "description": "categories.play_sought_after",
+    "buttonText": "categories.play_games_and_earn"
+  },
+  {
+    "icon": "ClipboardText",
+    "title": "surveys",
+    "description": "categories.fill_out_different",
+    "buttonText": "categories.go_to_surveys"
+  },
+  {
+    "icon": "Signature",
+    "title": "auth_block.sign_up",
+    "description": "categories.simply_sign_up",
+    "buttonText": "categories.sign_up_to_win"
+  },
+  {
+    "icon": "Spade",
+    "title": "casino",
+    "description": "categories.get_lucky",
+    "buttonText": "categories.casino_offers"
+  },
+  {
+    "icon": "Gift",
+    "title": "free_trial",
+    "description": "categories.complete_free_trial",
+    "buttonText": "categories.free_trial"
+  }
+]
