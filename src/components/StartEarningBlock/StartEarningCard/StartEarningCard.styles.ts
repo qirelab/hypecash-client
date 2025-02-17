@@ -15,6 +15,9 @@ export const StyledCardContainer = styled(Box)(() => ({
   width: '353px',
   borderRadius: '20px',
   padding: '12px 12px 20px 12px',
+  '& p': {
+    margin: '0px',
+  },
 }));
 
 export const StyledCardMedia = styled(Box)<{ imagesrc: string }>(({

@@ -16,6 +16,20 @@ export const StyledIconContainer = styled(Box)(() => ({
   alignItems: 'center',
 }));
 
+export const StyledFlagContainer = styled(Box)<{ countryCode: string }>(({
+  countryCode,
+}) => ({
+  position: 'relative',
+  width: '20px',
+  height: '20px',
+  backgroundImage: `url(/images/flags/${countryCode}.svg)`,
+  backgroundSize: 'cover',
+  backgroundPosition: 'center',
+  backgroundRepeat: 'no-repeat',
+  borderRadius: '50%',
+  boxShadow: '0px 2px 2px 0px #00000017',
+}));
+
 export const StyledInfoContainer = styled(Box)(() => ({
   display: 'flex',
   gap: '20px',

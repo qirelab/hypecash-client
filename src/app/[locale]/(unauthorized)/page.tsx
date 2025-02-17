@@ -2,7 +2,7 @@
 import { useTranslations } from 'next-intl';
 import { Box, Typography } from '@mui/material';
 import { useEffect } from 'react';
-import { useDispatch } from 'react-redux';
+import { useSearchParams } from 'next/navigation';
 import languagesData from '@/store/static/Languages.json';
 import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
 import AuthBlock from '@/components/Auth/AuthBlock';
@@ -24,37 +24,47 @@ import FAQSection from '@/components/FAQSection/FAQSection';
 import HypeLanguageDropdown from '@/components/Common/HypeLanguageDropdown/HypeLanguageDropdown';
 import CashoutsViaBlock from '@/components/CashoutsViaBlock/CashoutsViaBlock';
 import LiveСashoutsBlock from '@/components/LiveСashoutsBlock/LiveСashoutsBlock';
-import { useAuthStore } from '@/hooks/use-auth-store';
-import { closeAllModals } from '@/store/slice/modal';
 import ReviewBlock from '@/components/ReviewBlock/ReviewBlock';
 import HypeLiveAccounts from '@/components/Common/HypeLiveAccounts/HypeLiveAccounts';
 import dataAccounts from '@/store/mocks/LiveAccounts.json'; // TODO: The data must be deleted after integration
-import { reviewsCount } from '@/store/static/static.json'; // TODO: The data must be deleted after integration
+import { useAuthLogic } from '@/components/Auth/useAuthLogic';
 
 export default function HomePage() {
+  const searchParams = useSearchParams();
+  const token = searchParams.get('token');
   const t = useTranslations();
-  const dispatch = useDispatch();
-  const { user } = useAuthStore();
   const tPaid = useTranslations('get_paid_for_testing_apps_block');
   const tWaysToEarn = useTranslations('ways_to_earn');
   const tReviewBlock = useTranslations('ReviewBlock');
   const tSiteToMakeMoney = useTranslations('site_to_make_money');
   const tWantToEarn = useTranslations('want_to_earn_free_cash');
   const tInroBlock = useTranslations('intro_block');
-  const offersCount = 190;
-  const offerEarning = 15;
-  useEffect(() => {
-    if (user) {
-      dispatch(closeAllModals());
+  const offersCount = 190; // TODO: The data must be deleted after integration
+  const offerEarning = 15; // TODO: The data must be deleted after integration
+  const reviewsCount = 82235; // TODO: The data must be deleted after integration
+  const {
+    handleSignInWithSteam,
+  } = useAuthLogic();
+
+  const handleToken = async () => {
+    if (!token) return;
+    try {
+      await handleSignInWithSteam(token);
+    } catch {
+      console.error(t('authentication_failed')); //TODO: display the error in the snackbar
     }
-  }, [user]);
+  };
+
+  useEffect(() => {
+    handleToken();
+  }, [token]);
   return (
-    <Box display="flex" flexDirection="column" gap="40px" marginBottom="80px">
-      <Box component="section" display="flex" alignItems="center" justifyContent="space-between" gap="10px">
+    <Box component="main" display="flex" flexDirection="column" gap="40px" marginBottom="80px">
+      <Box component="section" display="flex" alignItems="center" justifyContent="space-between" gap="10px" padding="20px 0">
         <HypeLanguageDropdown size="small" langs={languagesData} />
         <HypeLiveAccounts cards={dataAccounts} variant="row" />
       </Box>
-      <Box component="main" display="flex" gap="80px" flexDirection="column">
+      <Box display="flex" gap="80px" flexDirection="column">
         <Box component="section" display="flex" flexDirection="column" gap="91px" marginRight="40px">
           <Box>
             <HeaderTitle variant="h1">

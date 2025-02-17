@@ -1,8 +1,9 @@
+import { AxiosResponse } from 'axios';
 import { User } from '@/configs/api-contracts';
-import { protectedFetch } from './base';
+import { basicFetch, protectedFetch } from './base';
 
-export const handleVerifyEmail = () => {
-  return protectedFetch.get('/users/send-verification');
+export const handleVerifyEmail = async (token: string | null): Promise<AxiosResponse<{ message: string }>> => {
+  return protectedFetch.post('/users/send-verification', { token });
 };
 
 export const handleResetPassword = (email: string) => {
@@ -15,4 +16,8 @@ export const handleUserUpdate = (uid: string, data: Partial<User>) => {
 
 export const handleUserDelete = (uid: string) => {
   return protectedFetch.delete(`/users/${uid}`);
+};
+
+export const handleIntervalCheck = () => {
+  return basicFetch.get(`/auth/sign-up`);
 };
