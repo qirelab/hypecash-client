@@ -320,5 +320,7 @@
     "available_devices": "Available Devices"
   },
   "authentication_failed": "Authentication failed",
-  "minutes": "minutes"
+  "minutes": "minutes",
+  "your_referral_link": "Your referral link",
+  "share_your_referral_link": "Share your referral link"
 }
