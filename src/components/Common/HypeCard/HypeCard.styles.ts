@@ -49,7 +49,7 @@ export const LimitedTypography = styled(Typography)<LimitedTypographyProps>(
     display: '-webkit-box',
     WebkitBoxOrient: 'vertical',
     WebkitLineClamp: isExpanded ? 'none' : 'unset',
-    maxheight: isExpanded ? '1500px' : `${maxheight}px`,
+    maxHeight: isExpanded ? '1500px' : `${maxheight}`,
     transition: 'max-height 1s ease-in-out',
   })
 );

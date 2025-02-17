@@ -9,38 +9,121 @@ import languagesData from '@/store/static/Languages.json';
 import HypeLanguageDropdown from '@/components/Common/HypeLanguageDropdown/HypeLanguageDropdown';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
+import FeedbacksBlock from '@/components/FeedbacksBlock/FeedbacksBlock';
 import { StyledRaitingContainer } from '@/components/HomePage/IntroBlock/IntroBlock.styles';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { Signature } from '@/icons';
-import { reviewsCount } from '@/store/static/static.json'; // TODO: The data must be deleted after integration
 import SignUpPopup from '@/components/SignUpPopup/SignUpPopup';
 import { openModal } from '@/store/slice/modal';
 import CategoriesStatisticsBlock from '@/components/CategoriesStatisticsBlock/CategoriesStatisticsBlock';
 import categories from '@/store/static/categories.json';
+import FeaturedPartnersSection from '@/components/FeaturedPartnersSection/FeaturedPartnersSection';
+import images from '@/store/static/FeaturedPartners.json';
+import Reviews from '@/store/mocks/Reviews.json';
+import MakeMoneyCards from '@/store/mocks/MakeMoneyData.json';
+import MakeMoneyBlock from '@/components/MakeMoneyBlock/MakeMoneyBlock';
+import { StyledSubTitle } from '@/components/HeaderTitle/HeaderTitle.styles';
+import FAQSection from '@/components/FAQSection/FAQSection';
+import FAQ from '@/store/static/FAQ.json';
 
 export default function EarnPage() {
-  const t = useTranslations();
+  const reviewsCount = 82235; //TODO: The data is temporarily mocked
   const dispatch = useDispatch();
+  const t = useTranslations('');
+  const tInroBlock = useTranslations('intro_block');
+  const tAuthBlock = useTranslations('auth_block');
+  const tFAQ = useTranslations('faq');
+  const tReviewBlock = useTranslations('ReviewBlock');
+  const tSiteToMakeMoney = useTranslations('site_to_make_money');
   const { status } = useAuthStore();
 
   if (status === 'unauthenticated')
     return (
-      <Box marginBottom="80px">
+      <Box component="main" display="flex" flexDirection="column" width="100%">
         <Box component="section" display="flex" alignItems="center" justifyContent="space-between" gap="10px">
           <HypeLanguageDropdown size="small" langs={languagesData} />
           <HypeLiveAccounts cards={dataAccounts} variant="row" />
         </Box>
-        <Box component="main" marginTop="40px">
-          <Box component="section" display="flex" flexDirection="column" gap="40px" alignItems="center" marginRight="40px">
-            <HeaderTitle variant="h2" subtitle={t('earn_money.we_have_got')} subtitlePadding="10px">
-              {t('earn_money.earn_money')}<br />{t('earn_money.in_the_next')}{' '}
-              <span>
-                15 {t('minutes')}
-              </span>
-            </HeaderTitle>
-            <Box>
+        <Box
+          component="section"
+          display="flex"
+          flexDirection="column"
+          gap="40px"
+          alignItems="center"
+          marginTop="40px"
+          padding="0 40px"
+        >
+          <HeaderTitle variant="h2" subtitle={t('earn_money.we_have_got')} subtitlePadding="10px">
+            {t('earn_money.earn_money')}<br />{t('earn_money.in_the_next')}{' '}
+            <span>
+              15 {t('minutes')}
+            </span>
+          </HeaderTitle>
+          <Box>
+            <Typography variant="subtitle1" color="primary.light" fontWeight={700} textAlign="center">
+              {t('intro_block.see_our')} {reviewsCount.toLocaleString('en-US')} {t('intro_block.reviews_on')}
+            </Typography>
+            <StyledRaitingContainer />
+          </Box>
+          <HypeButton
+            variant="contained"
+            color="success"
+            height="70px"
+            width="600px"
+            texttransform="uppercase"
+            startIcon={<Signature size="20px" />}
+            onClick={() => dispatch(openModal({ content: <SignUpPopup />, id: 'signup-popup' }))}
+          >
+            {t('auth_block.sign_up_now')}
+          </HypeButton>
+        </Box>
+        <Box component="section" marginTop="60px">
+          <FeaturedPartnersSection images={images} />
+        </Box>
+        <Box
+          component="section"
+          display="flex"
+          flexDirection="column"
+          gap="40px"
+          alignItems="center"
+          marginTop="80px"
+          padding="0 40px"
+        >
+          <HeaderTitle
+            variant="h2"
+            subtitle={
+              <>{t('categories.discover_offer')}<br />{t('categories.explore_categories')}</>
+            }
+            subtitlePadding="10px"
+          >
+            <span>
+              {t('categories.categories')}
+            </span>
+          </HeaderTitle>
+          <CategoriesStatisticsBlock cards={categories} />
+        </Box>
+        <Box
+          component="section"
+          display="flex"
+          justifyContent="center"
+          alignItems="center"
+          flexDirection="column"
+          width="100%"
+          margin="75px 0"
+          padding="0 40px"
+          gap="40px"
+        >
+          <HeaderTitle variant="h2" lineHeight="55px">
+            {tReviewBlock('everyones_talking_about')}{' '}
+            <span>
+              {t('hype_cash')}
+            </span>
+          </HeaderTitle>
+          <FeedbacksBlock feedBacks={Reviews.slice(0, 6)} />
+          <Box display="flex" alignItems="center" justifyContent="center" flexDirection="column" gap="10px">
+            <Box display="flex" alignItems="center" gap="10px">
               <Typography variant="subtitle1" color="primary.light" fontWeight={700} textAlign="center">
-                {t('intro_block.see_our')} {reviewsCount.toLocaleString('en-US')} {t('intro_block.reviews_on')}
+                {tInroBlock('see_our')} {reviewsCount.toLocaleString('en-US')} {tInroBlock('reviews_on')}
               </Typography>
               <StyledRaitingContainer />
             </Box>
@@ -53,23 +136,48 @@ export default function EarnPage() {
               startIcon={<Signature size="20px" />}
               onClick={() => dispatch(openModal({ content: <SignUpPopup />, id: 'signup-popup' }))}
             >
-              {t('auth_block.sign_up_now')}
+              {tAuthBlock('sign_up')}
             </HypeButton>
           </Box>
-          <Box component="section" display="flex" flexDirection="column" gap="40px" alignItems="center" margin="80px 40px 0 0">
-            <HeaderTitle
-              variant="h2"
-              subtitle={
-                <>{t('categories.discover_offer')}<br />{t('categories.explore_categories')}</>
-              }
-              subtitlePadding="10px"
-            >
-              <span>
-                {t('categories.categories')}
-              </span>
-            </HeaderTitle>
-            <CategoriesStatisticsBlock cards={categories} />
-          </Box>
+        </Box>
+        <Box
+          component="section"
+          display="flex"
+          justifyContent="center"
+          alignItems="center"
+          flexDirection="column"
+          width="100%"
+          marginBottom="75px"
+          padding="0 40px"
+        >
+          <HeaderTitle variant="h2" lineHeight="55px">
+            {tSiteToMakeMoney('we_are_the_1_site_to_make_money')}{'.'}<br />
+            <span>
+              {tSiteToMakeMoney('here_is_why')}{':'}
+            </span>
+          </HeaderTitle>
+          <StyledSubTitle maxWidth="455px" lineHeight="22px">
+            {tSiteToMakeMoney('where_profitable_opportunity')}
+          </StyledSubTitle>
+          <MakeMoneyBlock cards={MakeMoneyCards} marginTop="40px" />
+        </Box>
+        <Box
+          component="section"
+          display="flex"
+          flexDirection="column"
+          alignItems="center"
+          width="100%"
+          marginBottom="75px"
+          padding="0 40px"
+          gap="40px"
+        >
+          <HeaderTitle variant="h2" lineHeight="55px">
+            {tFAQ('frequently')}{' '}
+            <span>
+              {tFAQ('asked_questions')}
+            </span>
+          </HeaderTitle>
+          <FAQSection data={FAQ} />
         </Box>
       </Box>
     );

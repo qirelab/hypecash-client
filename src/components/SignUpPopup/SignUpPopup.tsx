@@ -16,9 +16,10 @@ import { closeModal, openModal } from '@/store/slice/modal';
 import staticData from '@/store/static/static.json';
 import SignInPopup from '../SignInPopup/SignInPopup';
 import { StyledOAuthButton } from '../SignInPopup/SignInPopup.styles';
-import {  StyledContainerCheckBoxSignUpPopup, StyledImageContainer, StyledMoneyContainer } from './SignUpPopup.styles';
+import { StyledContainerCheckBoxSignUpPopup, StyledImageContainer, StyledMoneyContainer } from './SignUpPopup.styles';
 
 const SignUpPopup: React.FC = () => {
+  const steamRedirectUrl = process.env.NEXT_PUBLIC_SERVER + '/auth/steam/redirect';
   const t = useTranslations();
   const dispatch = useDispatch();
   const {
@@ -28,7 +29,7 @@ const SignUpPopup: React.FC = () => {
     getState, handleCheckboxChange,
     handleEmailChange, handlePasswordChange,
     handleSignInWithGoogle, handleSignInWithFacebook,
-    handleSignInWithSteam, handleSignUp, loading,
+    handleSignUp, loading,
   } = useAuthLogic();
   const { yesterdayCashouts } = staticData;
   const [openSnackbar, setOpenSnackbar] = useState(!!error);
@@ -38,6 +39,11 @@ const SignUpPopup: React.FC = () => {
       setOpenSnackbar(true);
     }
   }, [error]);
+
+  const handleSign = async () => {
+    await handleSignUp();
+    dispatch(closeModal('signup-popup'));
+  };
 
   const handleSignIn = async () => {
     dispatch(closeModal('signup-popup'));
@@ -59,7 +65,7 @@ const SignUpPopup: React.FC = () => {
             startIcon={<Google size="28px" />}
             onClick={() => handleSignInWithGoogle()}
           >
-            {t('auth_block.sign_in_with_google')}
+            {t('auth_block.sign_up_with_google')}
           </StyledOAuthButton>
           <StyledOAuthButton
             backgroundcolor="#1877f2"
@@ -69,17 +75,18 @@ const SignUpPopup: React.FC = () => {
             startIcon={<Facebook size="28px" />}
             onClick={() => handleSignInWithFacebook()}
           >
-            {t('auth_block.sign_in_with_facebook')}
+            {t('auth_block.sign_up_with_facebook')}
           </StyledOAuthButton>
 
           <StyledOAuthButton
+            component="a"
+            href={steamRedirectUrl}
             backgroundcolor="#3E5B8D"
             fontcolor="white"
             variant="contained"
             startIcon={<Steam size="28px" />}
-            onClick={() => handleSignInWithSteam()}
           >
-            {t('auth_block.sign_in_with_steam')}
+            {t('auth_block.sign_up_with_steam')}
           </StyledOAuthButton>
         </Box>
         <Box display="flex" alignItems="center" justifyContent="center">
@@ -178,7 +185,7 @@ const SignUpPopup: React.FC = () => {
             height="48px"
             texttransform="uppercase"
             startIcon={<RocketLaunch size="20px" />}
-            onClick={handleSignUp}
+            onClick={handleSign}
             isLoading={loading}
           >
             {t('auth_block.sign_up')}

@@ -17,9 +17,12 @@ const StartEarningCard: React.FC<StartEarningCardProps> = ({
           </Typography>{' '}
           {t(title)}
         </Typography>
-        <Typography variant="subtitle1" fontWeight={500} color="primary.light" lineHeight="22px">
-          {t(description)}
-        </Typography>
+        <Typography
+          variant="subtitle1"
+          fontWeight={500}
+          color="primary.light"
+          lineHeight="22px"
+          dangerouslySetInnerHTML={{ __html: t.raw(`${description}`) }} />
       </Box>
     </StyledCardContainer>
   );

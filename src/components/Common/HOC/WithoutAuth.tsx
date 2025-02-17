@@ -9,9 +9,10 @@ const WithoutAuth: React.FC<BoxProps> = ({ children }) => {
   const router = useRouter();
   const pathname = usePathname();
   const { status } = useSession();
+  const restrictedPaths = ['/', '/steam'];
 
   useEffect(() => {
-    if (pathname.includes('/') && status !== 'unauthenticated') {
+    if (restrictedPaths.some(path => pathname.includes(path)) && status !== 'unauthenticated') {
       if (status === 'authenticated') {
         router.push('/earn');
       } else {

@@ -10,11 +10,7 @@ const BothAuth: React.FC<BoxProps> = ({ children }) => {
   const { status } = useSession();
 
   useEffect(() => {
-    if (pathname.includes('/earn') && status === 'loading') {
-      setLoading(true);
-    } else {
-      setLoading(false);
-    }
+    setLoading(pathname.includes('/earn') && status === 'loading');
   }, [pathname, status]);
 
   return (

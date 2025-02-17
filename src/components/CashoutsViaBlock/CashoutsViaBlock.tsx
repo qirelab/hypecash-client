@@ -13,7 +13,7 @@ const CashoutsViaBlock: React.FC<CashoutsViaBlockProps> = ({ icons }) => {
     offset: ['start end', 'end start'],
   });
 
-  const x = useTransform(scrollYProgress, [0, 1], ['0%', '8%']);
+  const x = useTransform(scrollYProgress, [0, 1], ['0%', '3%']);
 
   return (
     <StyledContainer ref={containerRef}>
