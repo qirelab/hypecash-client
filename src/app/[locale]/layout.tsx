@@ -21,9 +21,21 @@ export default async function LocaleLayout({
   }
 
   const messages = await getMessages();
-
+  const getPaidText = String(messages['get_paid']);
   return (
     <html lang={locale}>
+      <head>
+        <title>HypeCash</title>
+        <meta property="og:title" content="Earn - Freecash.com" />
+        <meta property="og:description" content={getPaidText} />
+        <meta property="og:image" content="/images/start_earning1.png" /> {/* TODO: Image should be replaced after it appears */}
+        <meta property="og:url" content="https://example.com" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:title" content="Earn - Freecash.com" /> 
+        <meta name="twitter:description" content={getPaidText} />
+        <meta name="twitter:image" content="/images/start_earning1.png" /> {/* TODO: Image should be replaced after it appears */}
+        <meta name="twitter:card" content="summary_large_image" />
+      </head>
       <body style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
         <NextIntlClientProvider messages={messages}>
           <ClientProviders>

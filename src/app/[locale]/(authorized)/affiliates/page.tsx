@@ -1,9 +1,8 @@
 'use client';
 import { Box, CircularProgress } from '@mui/material';
 import ReferralLinkSection from '@/components/Affiliates/ReferralLinkSection/ReferralLinkSection';
-import { StyledAffiliatesContainer } from './page.styles';
 import { useAuthStore } from '@/hooks/use-auth-store';
-import { useDispatch } from 'react-redux';
+import { StyledAffiliatesContainer } from './page.styles';
 
 export default function AffiliatesPage() {
   const { user } = useAuthStore();

@@ -28,7 +28,7 @@ const MuiButton = {
       '&.MuiButton-colorError': {
         backgroundColor: '#FF8D8D33',
         'path': {
-          fill: '#FF8D8D'
+          fill: '#FF8D8D',
         },
       },
     } as CSSObject,

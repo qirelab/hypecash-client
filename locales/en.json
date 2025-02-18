@@ -1,4 +1,5 @@
 {
+  "get_paid": "Get paid for testing apps, games & surveys",
   "auth_block": {
     "sign": "sign",
     "in": "in",
@@ -322,5 +323,12 @@
   "authentication_failed": "Authentication failed",
   "minutes": "minutes",
   "your_referral_link": "Your referral link",
-  "share_your_referral_link": "Share your referral link"
+  "share_your_referral_link": "Share your referral link",
+  "referral": {
+    "i_earning_money": "I’m earning money by completing tasks such as testing apps and playing games on",
+    "if_you_sign": "If you sign up through my link you can open a free case and win up to $250."
+  },
+  "success": "Success",
+  "incorrect_value": "Incorrect value",
+  "copied": "Copied"
 }

@@ -87,6 +87,11 @@ import {
   Vault,
   Visa,
   Xbox,
+  XLogo,
+  TelegramLogo,
+  FacebookLogo,
+  WhatsappLogo,
+  MailLogo,
 } from '@/icons';
 
 import CustomSVGProps from '@/types/CustomSVGProps';
@@ -180,6 +185,11 @@ const icons = {
   Vault,
   Visa,
   Xbox,
+  XLogo,
+  TelegramLogo,
+  FacebookLogo,
+  WhatsappLogo,
+  MailLogo,
 };
 
 interface IconProps extends CustomSVGProps {
