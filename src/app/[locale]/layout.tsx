@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
+import type { Metadata } from 'next';
 import { getMessages } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { ClientProviders } from '@/app/[locale]/ClientProvider';
@@ -9,6 +10,11 @@ export interface LocaleLayoutProps {
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
 }
+
+export const metadata: Metadata = {
+  title: 'HypeCash',
+  description: 'HypeCash',
+};
 
 export default async function LocaleLayout({
   children,
