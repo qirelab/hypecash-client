@@ -22,14 +22,17 @@ export const StyledSection = styled(Box)(() => ({
 export const StyledButton = styled(HypeButton)(() => ({
   width: '48px',
   height: '48px',
+  flexShrink: 0,
+}));
+
+export const StyledButtonWithBg = styled(StyledButton)(() => ({
   backgroundColor: '#A7B1F433',
   'path': {
     fill: '#A7B1F4',
   },
-  flexShrink: 0,
 }));
 
-export const StyledButtonWithRadius = styled(StyledButton)(() => ({
+export const StyledButtonWithRadius = styled(StyledButtonWithBg)(() => ({
   borderRadius: '40px',
   '&:hover': {
     'path': {
