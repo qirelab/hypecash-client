@@ -321,6 +321,11 @@
   },
   "authentication_failed": "Authentication failed",
   "minutes": "minutes",
+  "cashout_earnings": {
+    "sign_up_and_cashout": "Sign up and cashout",
+    "your_earnings": "your earnings",
+    "use_your_earned_coins": "Use your earned coins on Freecash.com to withdraw PayPal, Bitcoin, VISA, Amazon & much more! Crypto withdrawals start from $0.50, Stake withdrawals at $0.25"
+  },
   "ways_to_earn_block": {
     "methods_of_earning": "Methods of Earning",
     "paypal_money": "PayPal Money",
