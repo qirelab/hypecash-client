@@ -1,0 +1,501 @@
+[
+  {
+    "title": "PayPal Money",
+    "cards": [
+      {
+        "id": "1",
+        "title": "$5",
+        "imagesrc": "/images/withdraw/paypal.png",
+        "background": "#5FCDFF"
+      },
+      {
+        "id": "2",
+        "title": "$10",
+        "imagesrc": "/images/withdraw/paypal.png",
+        "background": "#5FCDFF"
+      },
+      {
+        "id": "3",
+        "title": "$20",
+        "imagesrc": "/images/withdraw/paypal.png",
+        "background": "#5FCDFF"
+      },
+      {
+        "id": "4",
+        "title": "$40",
+        "imagesrc": "/images/withdraw/paypal.png",
+        "background": "#5FCDFF"
+      },
+      {
+        "id": "5",
+        "title": "$50",
+        "imagesrc": "/images/withdraw/paypal.png",
+        "background": "#5FCDFF"
+      },
+      {
+        "id": "6",
+        "title": "$75",
+        "imagesrc": "/images/withdraw/paypal.png",
+        "background": "#5FCDFF"
+      },
+      {
+        "id": "7",
+        "title": "$100",
+        "imagesrc": "/images/withdraw/paypal.png",
+        "background": "#5FCDFF"
+      },
+      {
+        "id": "8",
+        "title": "$200",
+        "imagesrc": "/images/withdraw/paypal.png",
+        "background": "#5FCDFF"
+      }
+    ]
+  },
+  {
+    "title": "Amazon Gift Cards",
+    "cards": [
+      {
+        "id": "1",
+        "title": "$5",
+        "imagesrc": "/images/withdraw/amazon.png",
+        "background": "#FFF"
+      },
+      {
+        "id": "2",
+        "title": "$10",
+        "imagesrc": "/images/withdraw/amazon.png",
+        "background": "#FFF"
+      },
+      {
+        "id": "3",
+        "title": "$20",
+        "imagesrc": "/images/withdraw/amazon.png",
+        "background": "#FFF"
+      },
+      {
+        "id": "4",
+        "title": "$40",
+        "imagesrc": "/images/withdraw/amazon.png",
+        "background": "#FFF"
+      }
+    ]
+  },
+  {
+    "title": "Visa Gift Cards",
+    "cards": [
+      {
+        "id": "1",
+        "title": "$5",
+        "imagesrc": "/images/withdraw/visa.png",
+        "background": "#1534CC"
+      },
+      {
+        "id": "2",
+        "title": "$10",
+        "imagesrc": "/images/withdraw/visa.png",
+        "background": "#1534CC"
+      },
+      {
+        "id": "3",
+        "title": "$20",
+        "imagesrc": "/images/withdraw/visa.png",
+        "background": "#1534CC"
+      },
+      {
+        "id": "4",
+        "title": "$40",
+        "imagesrc": "/images/withdraw/visa.png",
+        "background": "#1534CC"
+      }
+    ]
+  },
+  {
+    "title": "Google Play Gift Cards",
+    "cards": [
+      {
+        "id": "1",
+        "title": "$5",
+        "imagesrc": "/images/withdraw/google-play.png",
+        "background": "#FFF"
+      },
+      {
+        "id": "2",
+        "title": "$10",
+        "imagesrc": "/images/withdraw/google-play.png",
+        "background": "#FFF"
+      },
+      {
+        "id": "3",
+        "title": "$20",
+        "imagesrc": "/images/withdraw/google-play.png",
+        "background": "#FFF"
+      },
+      {
+        "id": "4",
+        "title": "$40",
+        "imagesrc": "/images/withdraw/google-play.png",
+        "background": "#FFF"
+      }
+    ]
+  },
+  {
+    "title": "Apple Gift Cards",
+    "cards": [
+      {
+        "id": "1",
+        "title": "$5",
+        "imagesrc": "/images/withdraw/apple.png",
+        "background": "#000"
+      },
+      {
+        "id": "2",
+        "title": "$10",
+        "imagesrc": "/images/withdraw/apple.png",
+        "background": "#000"
+      },
+      {
+        "id": "3",
+        "title": "$20",
+        "imagesrc": "/images/withdraw/apple.png",
+        "background": "#000"
+      },
+      {
+        "id": "4",
+        "title": "$40",
+        "imagesrc": "/images/withdraw/apple.png",
+        "background": "#000"
+      }
+    ]
+  },
+  {
+    "title": "Netflix Gift Cards",
+    "cards": [
+      {
+        "id": "1",
+        "title": "$5",
+        "imagesrc": "/images/withdraw/netflix.png",
+        "background": "#FFF"
+      },
+      {
+        "id": "2",
+        "title": "$10",
+        "imagesrc": "/images/withdraw/netflix.png",
+        "background": "#FFF"
+      },
+      {
+        "id": "3",
+        "title": "$20",
+        "imagesrc": "/images/withdraw/netflix.png",
+        "background": "#FFF"
+      },
+      {
+        "id": "4",
+        "title": "$40",
+        "imagesrc": "/images/withdraw/netflix.png",
+        "background": "#FFF"
+      }
+    ]
+  },
+  {
+    "title": "Spotify Gift Cards",
+    "cards": [
+      {
+        "id": "1",
+        "title": "$5",
+        "imagesrc": "/images/withdraw/spotify.png",
+        "background": "#000"
+      },
+      {
+        "id": "2",
+        "title": "$10",
+        "imagesrc": "/images/withdraw/spotify.png",
+        "background": "#000"
+      },
+      {
+        "id": "3",
+        "title": "$20",
+        "imagesrc": "/images/withdraw/spotify.png",
+        "background": "#000"
+      },
+      {
+        "id": "4",
+        "title": "$40",
+        "imagesrc": "/images/withdraw/spotify.png",
+        "background": "#000"
+      }
+    ]
+  },
+  {
+    "title": "Zalando Gift Cards",
+    "cards": [
+      {
+        "id": "1",
+        "title": "$5",
+        "imagesrc": "/images/withdraw/zalando.png",
+        "background": "#FF6900"
+      },
+      {
+        "id": "2",
+        "title": "$10",
+        "imagesrc": "/images/withdraw/zalando.png",
+        "background": "#FF6900"
+      },
+      {
+        "id": "3",
+        "title": "$20",
+        "imagesrc": "/images/withdraw/zalando.png",
+        "background": "#FF6900"
+      },
+      {
+        "id": "4",
+        "title": "$40",
+        "imagesrc": "/images/withdraw/zalando.png",
+        "background": "#FF6900"
+      }
+    ]
+  },
+  {
+    "title": "Steam Gift Cards",
+    "cards": [
+      {
+        "id": "1",
+        "title": "$5",
+        "imagesrc": "/images/withdraw/steam.png",
+        "background": "#000"
+      },
+      {
+        "id": "2",
+        "title": "$10",
+        "imagesrc": "/images/withdraw/steam.png",
+        "background": "#000"
+      },
+      {
+        "id": "3",
+        "title": "$20",
+        "imagesrc": "/images/withdraw/steam.png",
+        "background": "#000"
+      },
+      {
+        "id": "4",
+        "title": "$40",
+        "imagesrc": "/images/withdraw/steam.png",
+        "background": "#000"
+      }
+    ]
+  },
+  {
+    "title": "PlayStation Gift Cards",
+    "cards": [
+      {
+        "id": "1",
+        "title": "$5",
+        "imagesrc": "/images/withdraw/playstation.png",
+        "background": "#003791"
+      },
+      {
+        "id": "2",
+        "title": "$10",
+        "imagesrc": "/images/withdraw/playstation.png",
+        "background": "#003791"
+      },
+      {
+        "id": "3",
+        "title": "$20",
+        "imagesrc": "/images/withdraw/playstation.png",
+        "background": "#003791"
+      },
+      {
+        "id": "4",
+        "title": "$40",
+        "imagesrc": "/images/withdraw/playstation.png",
+        "background": "#003791"
+      }
+    ]
+  },
+  {
+    "title": "Xbox Gift Cards",
+    "cards": [
+      {
+        "id": "1",
+        "title": "$5",
+        "imagesrc": "/images/withdraw/xbox.png",
+        "background": "#91C535"
+      },
+      {
+        "id": "2",
+        "title": "$10",
+        "imagesrc": "/images/withdraw/xbox.png",
+        "background": "#91C535"
+      },
+      {
+        "id": "3",
+        "title": "$20",
+        "imagesrc": "/images/withdraw/xbox.png",
+        "background": "#91C535"
+      },
+      {
+        "id": "4",
+        "title": "$40",
+        "imagesrc": "/images/withdraw/xbox.png",
+        "background": "#91C535"
+      }
+    ]
+  },
+  {
+    "title": "Nintendo Gift Cards",
+    "cards": [
+      {
+        "id": "1",
+        "title": "$5",
+        "imagesrc": "/images/withdraw/nintendo.png",
+        "background": "#C80019"
+      },
+      {
+        "id": "2",
+        "title": "$10",
+        "imagesrc": "/images/withdraw/nintendo.png",
+        "background": "#C80019"
+      },
+      {
+        "id": "3",
+        "title": "$20",
+        "imagesrc": "/images/withdraw/nintendo.png",
+        "background": "#C80019"
+      },
+      {
+        "id": "4",
+        "title": "$40",
+        "imagesrc": "/images/withdraw/nintendo.png",
+        "background": "#C80019"
+      }
+    ]
+  },
+  {
+    "title": "Blizzard Gift Cards",
+    "cards": [
+      {
+        "id": "1",
+        "title": "$5",
+        "imagesrc": "/images/withdraw/blizzard.png",
+        "background": "#0566B0"
+      },
+      {
+        "id": "2",
+        "title": "$10",
+        "imagesrc": "/images/withdraw/blizzard.png",
+        "background": "#0566B0"
+      },
+      {
+        "id": "3",
+        "title": "$20",
+        "imagesrc": "/images/withdraw/blizzard.png",
+        "background": "#0566B0"
+      },
+      {
+        "id": "4",
+        "title": "$40",
+        "imagesrc": "/images/withdraw/blizzard.png",
+        "background": "#0566B0"
+      }
+    ]
+  },
+  {
+    "title": "Uber Eats Gift Cards",
+    "cards": [
+      {
+        "id": "1",
+        "title": "$5",
+        "imagesrc": "/images/withdraw/uber-eats.png",
+        "background": "#152228"
+      },
+      {
+        "id": "2",
+        "title": "$10",
+        "imagesrc": "/images/withdraw/uber-eats.png",
+        "background": "#152228"
+      },
+      {
+        "id": "3",
+        "title": "$20",
+        "imagesrc": "/images/withdraw/uber-eats.png",
+        "background": "#152228"
+      },
+      {
+        "id": "4",
+        "title": "$40",
+        "imagesrc": "/images/withdraw/uber-eats.png",
+        "background": "#152228"
+      }
+    ]
+  },
+  {
+    "title": "Doordash Gift Cards",
+    "cards": [
+      {
+        "id": "1",
+        "title": "$5",
+        "imagesrc": "/images/withdraw/doordash.png",
+        "background": "#D83521"
+      },
+      {
+        "id": "2",
+        "title": "$10",
+        "imagesrc": "/images/withdraw/doordash.png",
+        "background": "#D83521"
+      },
+      {
+        "id": "3",
+        "title": "$20",
+        "imagesrc": "/images/withdraw/doordash.png",
+        "background": "#D83521"
+      },
+      {
+        "id": "4",
+        "title": "$40",
+        "imagesrc": "/images/withdraw/doordash.png",
+        "background": "#D83521"
+      }
+    ]
+  },
+  {
+    "title": "Just Eat Gift Cards",
+    "cards": [
+      {
+        "id": "1",
+        "title": "$5",
+        "imagesrc": "/images/withdraw/justeat.png",
+        "background": "#F58021"
+      },
+      {
+        "id": "2",
+        "title": "$10",
+        "imagesrc": "/images/withdraw/justeat.png",
+        "background": "#F58021"
+      },
+      {
+        "id": "3",
+        "title": "$20",
+        "imagesrc": "/images/withdraw/justeat.png",
+        "background": "#F58021"
+      },
+      {
+        "id": "4",
+        "title": "$40",
+        "imagesrc": "/images/withdraw/justeat.png",
+        "background": "#F58021"
+      }
+    ]
+  },
+  {
+    "title": "Minecraft Java Edition PC Key",
+    "cards": [
+      {
+        "id": "1",
+        "title": "$10",
+        "imagesrc": "/images/withdraw/minecraft.png",
+        "background": "#FFF"
+      }
+    ]
+  }
+]

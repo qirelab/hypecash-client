@@ -4,7 +4,7 @@ import { HypeAvatarProps, StyledAvatar } from './HypeAvatar.styles';
 
 const HypeAvatar: React.FC<HypeAvatarProps> = ({ showborder, ...props }) => {
   return (
-    <StyledAvatar showborder={showborder} {...props} />
+    <StyledAvatar showborder={showborder} {...props} slotProps={{ img: { referrerPolicy: 'no-referrer' } }} />
   );
 };
 export default HypeAvatar;

@@ -320,5 +320,25 @@
     "available_devices": "Available Devices"
   },
   "authentication_failed": "Authentication failed",
-  "minutes": "minutes"
+  "minutes": "minutes",
+  "withdraw": {
+    "withdraw_giftcards": "Withdraw Giftcards",
+    "withdraw_cash": "Withdraw Cash",
+    "withdraw_skins": "Withdraw Skins"
+  },
+  "how_to_earn_money_easily": {
+    "how_to_earn_paypal_money_easily": "How To <span>Earn PayPal</span> Money Easily",
+    "PayPal_is_one_of_the_most": "PayPal is one of the most convenient payment methods since you can use it to buy various products or services in a snap, or even send money to someone. Unfortunately, there are many articles out there claiming that you can get free PayPal money, but most of these methods are not legit. If you're looking for a way to earn PayPal money without spending your hard-earned cash, you'll learn how to easily do it here! To withdraw your earned coins, simply sign up."
+  },
+  "available_ways": {
+    "currently_available_ways": "Currently Available Ways to Withdraw",
+    "bitcoin_address": "Bitcoin Address",
+    "crypto_withdrawals": "Crypto withdrawals take a few minutes to be sent. New users have to earn $2.00 in order to make their first withdrawal.",
+    "stake_account": "Stake Account",
+    "stake_crypto_withdrawals": "Stake crypto withdrawals are sent within a few minutes. Minimum Cashout for Stake withdrawals is . Minimum withdrawals on Stake are for 'Recommended' currencies and higher for 'Other' currencies. Only STAKE.COM withdrawals are processed. STAKE.US unfortunately will not work at this time.",
+    "ether_address": "Ether Address",
+    "litecoin_address": "Litecoin Address",
+    "dogecoin_address": "Dogecoin Address"
+  },
+  "many_more": "Many More"
 }

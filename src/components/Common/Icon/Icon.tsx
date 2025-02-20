@@ -87,6 +87,8 @@ import {
   Vault,
   Visa,
   Xbox,
+  Receipt,
+  DiceFive,
 } from '@/icons';
 
 import CustomSVGProps from '@/types/CustomSVGProps';
@@ -180,6 +182,8 @@ const icons = {
   Vault,
   Visa,
   Xbox,
+  Receipt,
+  DiceFive,
 };
 
 interface IconProps extends CustomSVGProps {
