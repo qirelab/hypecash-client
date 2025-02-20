@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Box, Snackbar, Typography } from '@mui/material';
+import React, { useEffect } from 'react';
+import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useDispatch } from 'react-redux';
 import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
@@ -7,9 +7,9 @@ import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { Facebook, Google, Lock, Message, RocketLaunch, Steam } from '@/icons';
 import { useAuthLogic } from '@/components/Auth/useAuthLogic';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
-import HypeAlert from '@/components/Common/HypeAlert/HypeAlert';
 import { closeModal, openModal } from '@/store/slice/modal';
 import staticData from '@/store/static/static.json';
+import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import SignUpPopup from '../SignUpPopup/SignUpPopup';
 import ForgetPasswordPopup from '../ForgetPasswordPopup/ForgetPasswordPopup';
 import { StyledImageContainer, StyledLink, StyledMoneyContainer, StyledOAuthButton } from './SignInPopup.styles';
@@ -25,11 +25,10 @@ const SignInPopup: React.FC = () => {
     handleSignInWithGoogle, handleSignInWithFacebook,
     handleSignIn,
   } = useAuthLogic();
-  const [openSnackbar, setOpenSnackbar] = useState(!!error);
 
   useEffect(() => {
     if (error) {
-      setOpenSnackbar(true);
+      showSnackbar(error, 'error');
     }
   }, [error]);
 
@@ -181,16 +180,6 @@ const SignInPopup: React.FC = () => {
           </Typography>
         </StyledMoneyContainer>
       </StyledImageContainer>
-      <Snackbar
-        open={openSnackbar}
-        autoHideDuration={3000}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
-        onClose={() => setOpenSnackbar(false)}
-      >
-        <HypeAlert severity="error" width="470px" onClose={() => setOpenSnackbar(false)}>
-          {error}
-        </HypeAlert>
-      </Snackbar>
     </Box>
   );
 };

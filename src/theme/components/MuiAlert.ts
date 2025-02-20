@@ -9,11 +9,19 @@ const MuiAlert = {
       color: '#070C16',
       fontWeight: 700,
       gap: '10px',
+      overflow: 'hidden',
       '& .MuiAlert-icon': {
         padding: 0,
         margin: 0,
+        display: 'flex',
+        alignItems: 'center',
       },
       '& .MuiAlert-message': {
+        display: '-webkit-box',
+        WebkitLineClamp: 3,
+        WebkitBoxOrient: 'vertical',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
         padding: 0,
       },
       '& .MuiAlert-action': {
