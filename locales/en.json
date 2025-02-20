@@ -321,6 +321,22 @@
   },
   "authentication_failed": "Authentication failed",
   "minutes": "minutes",
+  "ways_to_earn_block": {
+    "methods_of_earning": "Methods of Earning",
+    "paypal_money": "PayPal Money",
+    "first": {
+      "title": "Using Hypecash",
+      "description": "The quickest and the most straightforward way of earning PayPal money is by using Freecash, as we offer PayPal money denominations starting from as low as $5! You are only three steps away from earning PayPal money here at Freecash because you'll only need to create a new account, complete any tasks of your choice (we have various tasks for everyone's preference), and use Freecash coins which you've earned to get PayPal gift card. It's as easy as ABC!"
+    },
+    "second": {
+      "title": "Using Rakuten",
+      "description": "Another easy, but not technically 100% free method of earning PayPal money is by using Rakuten - the cashback service which you can use for your favorite online stores, collect points, and earn cashback. This website supports more than 2500 stores, and the more purchases you make - the more PayPal money you'll get. Unfortunately, you'd have to wait quite a lot to actually receive it - up to three months, so if you are not patient, there are faster options out there."
+    },
+    "third": {
+      "title": "Using Honey",
+      "description": "Similarly to Rakuten, you can also earn PayPal money using Honey Gold - a cashback service that is actually owned by PayPal, and which has coupon options, so you can save money on all online purchases too. Unlike the previous service, Honey actually pays out instantly, and the minimum amount you'll be able to withdraw is $10."
+    }
+  },
   "withdraw": {
     "withdraw_giftcards": "Withdraw Giftcards",
     "withdraw_cash": "Withdraw Cash",
