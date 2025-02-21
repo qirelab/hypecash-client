@@ -323,6 +323,8 @@
   },
   "authentication_failed": "Authentication failed",
   "minutes": "minutes",
+  "your_referral_link": "Your referral link",
+  "share_your_referral_link": "Share your referral link",
   "cashout_earnings": {
     "sign_up_and_cashout": "Sign up and cashout",
     "your_earnings": "your earnings",

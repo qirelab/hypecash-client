@@ -46,6 +46,16 @@ const MuiOutlinedInput = {
       '& input::placeholder': {
         color: '#A7B1F4',
       },
+      '&.Mui-disabled': {
+        color: 'transparent',
+        '& .MuiOutlinedInput-input': {
+          color: '#A7B1F4 !important',
+          WebkitTextFillColor: '#A7B1F4 !important',
+        },
+        '&:hover .MuiOutlinedInput-notchedOutline': {
+          borderColor: 'transparent',
+        },
+      },
     },
   },
 };
