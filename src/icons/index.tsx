@@ -102,3 +102,5 @@ export { default as ArrowSquareOut } from './ArrowSquareOut';
 export { default as Circle } from './Circle';
 export { default as Check } from './Check';
 export { default as CheckFat } from './CheckFat';
+export { default as DiceFive } from './DiceFive';
+export { default as Receipt } from './Receipt';

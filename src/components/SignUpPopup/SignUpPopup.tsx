@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Box, Snackbar, Typography } from '@mui/material';
+import React, { useEffect } from 'react';
+import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useDispatch } from 'react-redux';
 import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
@@ -7,17 +7,16 @@ import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { Facebook, Google, Lock, Message, RocketLaunch, Steam } from '@/icons';
 import { StyledAuthAnimatedBox, StyledAuthList } from '@/components/Auth/AuthBlock.styles';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
-import HypeAlert from '@/components/Common/HypeAlert/HypeAlert';
 import ValidationItem from '@/components/Common/HypeValidationItem/HypeValidationItem';
 import HypeCheckbox from '@/components/Common/HypeCheckbox/HypeCheckbox';
 import { Link } from '@/i18n/routing';
 import { useAuthLogic } from '@/components/Auth/useAuthLogic';
 import { closeModal, openModal } from '@/store/slice/modal';
 import staticData from '@/store/static/static.json';
+import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import SignInPopup from '../SignInPopup/SignInPopup';
 import { StyledOAuthButton } from '../SignInPopup/SignInPopup.styles';
 import { StyledContainerCheckBoxSignUpPopup, StyledImageContainer, StyledMoneyContainer } from './SignUpPopup.styles';
-
 const SignUpPopup: React.FC = () => {
   const steamRedirectUrl = process.env.NEXT_PUBLIC_SERVER + '/auth/steam/redirect';
   const t = useTranslations();
@@ -32,11 +31,10 @@ const SignUpPopup: React.FC = () => {
     handleSignUp, loading,
   } = useAuthLogic();
   const { yesterdayCashouts } = staticData;
-  const [openSnackbar, setOpenSnackbar] = useState(!!error);
 
   useEffect(() => {
     if (error) {
-      setOpenSnackbar(true);
+      showSnackbar(error, 'error');
     }
   }, [error]);
 
@@ -215,16 +213,6 @@ const SignUpPopup: React.FC = () => {
           </Typography>
         </StyledMoneyContainer>
       </StyledImageContainer>
-      <Snackbar
-        open={openSnackbar}
-        autoHideDuration={3000}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
-        onClose={() => setOpenSnackbar(false)}
-      >
-        <HypeAlert severity="error" width="470px" onClose={() => setOpenSnackbar(false)}>
-          {error}
-        </HypeAlert>
-      </Snackbar>
     </Box>
   );
 };

@@ -322,5 +322,46 @@
     "available_devices": "Available Devices"
   },
   "authentication_failed": "Authentication failed",
-  "minutes": "minutes"
+  "minutes": "minutes",
+  "cashout_earnings": {
+    "sign_up_and_cashout": "Sign up and cashout",
+    "your_earnings": "your earnings",
+    "use_your_earned_coins": "Use your earned coins on Freecash.com to withdraw PayPal, Bitcoin, VISA, Amazon & much more! Crypto withdrawals start from $0.50, Stake withdrawals at $0.25"
+  },
+  "ways_to_earn_block": {
+    "methods_of_earning": "Methods of Earning",
+    "paypal_money": "PayPal Money",
+    "first": {
+      "title": "Using Hypecash",
+      "description": "The quickest and the most straightforward way of earning PayPal money is by using Freecash, as we offer PayPal money denominations starting from as low as $5! You are only three steps away from earning PayPal money here at Freecash because you'll only need to create a new account, complete any tasks of your choice (we have various tasks for everyone's preference), and use Freecash coins which you've earned to get PayPal gift card. It's as easy as ABC!"
+    },
+    "second": {
+      "title": "Using Rakuten",
+      "description": "Another easy, but not technically 100% free method of earning PayPal money is by using Rakuten - the cashback service which you can use for your favorite online stores, collect points, and earn cashback. This website supports more than 2500 stores, and the more purchases you make - the more PayPal money you'll get. Unfortunately, you'd have to wait quite a lot to actually receive it - up to three months, so if you are not patient, there are faster options out there."
+    },
+    "third": {
+      "title": "Using Honey",
+      "description": "Similarly to Rakuten, you can also earn PayPal money using Honey Gold - a cashback service that is actually owned by PayPal, and which has coupon options, so you can save money on all online purchases too. Unlike the previous service, Honey actually pays out instantly, and the minimum amount you'll be able to withdraw is $10."
+    }
+  },
+  "withdraw": {
+    "withdraw_giftcards": "Withdraw Giftcards",
+    "withdraw_cash": "Withdraw Cash",
+    "withdraw_skins": "Withdraw Skins"
+  },
+  "how_to_earn_money_easily": {
+    "how_to_earn_paypal_money_easily": "How To <span>Earn PayPal</span> Money Easily",
+    "PayPal_is_one_of_the_most": "PayPal is one of the most convenient payment methods since you can use it to buy various products or services in a snap, or even send money to someone. Unfortunately, there are many articles out there claiming that you can get free PayPal money, but most of these methods are not legit. If you're looking for a way to earn PayPal money without spending your hard-earned cash, you'll learn how to easily do it here! To withdraw your earned coins, simply sign up."
+  },
+  "available_ways": {
+    "currently_available_ways": "Currently Available Ways to Withdraw",
+    "bitcoin_address": "Bitcoin Address",
+    "crypto_withdrawals": "Crypto withdrawals take a few minutes to be sent. New users have to earn $2.00 in order to make their first withdrawal.",
+    "stake_account": "Stake Account",
+    "stake_crypto_withdrawals": "Stake crypto withdrawals are sent within a few minutes. Minimum Cashout for Stake withdrawals is . Minimum withdrawals on Stake are for 'Recommended' currencies and higher for 'Other' currencies. Only STAKE.COM withdrawals are processed. STAKE.US unfortunately will not work at this time.",
+    "ether_address": "Ether Address",
+    "litecoin_address": "Litecoin Address",
+    "dogecoin_address": "Dogecoin Address"
+  },
+  "many_more": "Many More"
 }

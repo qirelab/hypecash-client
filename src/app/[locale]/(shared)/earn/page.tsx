@@ -119,7 +119,7 @@ export default function EarnPage() {
             color="#91FF4D"
             subtitle={tHowItWorks('you_are_just_three_easy_steps')}
             subtitlePadding="10px"
-            subtitleMaxWidth="850px"
+            maxWidth="850px"
           >
             {tHowItWorks('how_it_works')}
           </HeaderTitle>
