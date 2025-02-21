@@ -123,8 +123,10 @@
     "earn_hypecash_coins": "Earn Hypecash coins",
     "get_rewarded": "Get rewarded",
     "explore_our_earn_page": "Explore our <a href='/earn'>Earn page</a> and choose from our wide variety of offers that you can complete.",
+    "explore_our": "Explore our earn page and choose from our wide variety of offers to complete.",
     "watch_entertaining_videos": "Watch entertaining videos, play games, fill out surveys, or simply download apps.",
-    "for_every_completed_task": "For every completed task, we'll award you with Free cash coins."
+    "for_every_completed_task": "For every completed task, we'll award you with Free cash coins.",
+    "once_you_reach": "Once you reach the withdrawal threshold, choose your reward on the Cashout page."
   },
   "faq": {
     "frequently": "Frequently",
