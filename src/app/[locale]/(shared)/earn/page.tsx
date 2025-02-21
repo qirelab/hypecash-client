@@ -117,7 +117,7 @@ export default function EarnPage() {
           <HeaderTitle
             variant="h2"
             color="#91FF4D"
-            subtitle={<>{tHowItWorks('you_are_just_three_easy_steps')}</>}
+            subtitle={tHowItWorks('you_are_just_three_easy_steps')}
             subtitlePadding="10px"
             subtitleMaxWidth="850px"
           >
