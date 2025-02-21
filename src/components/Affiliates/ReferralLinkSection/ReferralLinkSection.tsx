@@ -1,4 +1,4 @@
-import { Box, Snackbar, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
 import { AxiosError } from 'axios';
