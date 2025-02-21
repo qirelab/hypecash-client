@@ -14,7 +14,7 @@ export default function AffiliatesPage() {
     );
   }
   return (
-    <StyledAffiliatesContainer as="main">
+    <StyledAffiliatesContainer component="main">
       <Box component="section" display="flex" justifyContent="center">
         <ReferralLinkSection />
       </Box>
