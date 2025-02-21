@@ -118,7 +118,7 @@ const SignInPopup: React.FC = () => {
             lefticon={<Lock size="24px" />}
             error={!!error || errorPassword}
             backgroundcolor="#1C2147"
-            onChange={handlePasswordChange}
+            onChange={(e) => handlePasswordChange(e, 'signin')}
           />
           <Box display="flex" justifyContent="right">
             <HypeButton
