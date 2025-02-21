@@ -1,0 +1,17 @@
+[
+  {
+    "title": "ways_to_earn_block.first.title",
+    "description": "ways_to_earn_block.first.description",
+    "imagesrc": "/images/logo.svg"
+  },
+  {
+    "title": "ways_to_earn_block.second.title",
+    "description": "ways_to_earn_block.second.description",
+    "imagesrc": "/images/rakuten.png"
+  },
+  {
+    "title": "ways_to_earn_block.third.title",
+    "description": "ways_to_earn_block.third.description",
+    "imagesrc": "/images/paypal-honey.png"
+  }
+]

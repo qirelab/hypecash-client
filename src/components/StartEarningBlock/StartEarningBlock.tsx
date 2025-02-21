@@ -9,7 +9,7 @@ interface StartEarningBlockProps extends BoxProps {
 
 const StartEarningBlock: React.FC<StartEarningBlockProps> = ({ cards, ...props }) => {
   return (
-    <Box {...props} display="flex" gap="20px" justifyContent="center">
+    <Box {...props} display="flex" width="100%" gap="20px" justifyContent="center">
       {cards.map((card) => (
         <StartEarningCard
           key={card.id}

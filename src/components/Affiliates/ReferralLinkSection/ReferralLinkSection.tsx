@@ -6,9 +6,9 @@ import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
 import { Check, Close, ContainedCopy, ContainedEdit } from '@/icons';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import { handleUserUpdate } from '@/api/user';
-import HypeAlert from '@/components/Common/HypeAlert/HypeAlert';
 import socialButtonsData from '@/store/static/socialButtons.json';
 import Icon from '@/components/Common/Icon/Icon';
+import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import {
   StyledButton, StyledButtonWithBg, StyledButtonWithRadius,
   StyledContainer, StyledSection,
@@ -20,45 +20,45 @@ const ReferralLinkSection: React.FC = () => {
   const { uid, referralLink } = user!;
   const [openEdit, setOpenEdit] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [alertOpen, setAlertOpen] = useState({
-    message: '',
-    error: false,
-  });
-  const referralLinkParts = referralLink.split('/r/');
-  const [newReferralLink, setNewReferralLink] = useState(referralLinkParts[1]);
+  const [baseUrl, referralCode] = referralLink.split('/r/');
+  const [newReferralLink, setNewReferralLink] = useState(referralCode);
   const handleCopy = async () => {
     await navigator.clipboard.writeText(referralLink);
-    setAlertOpen({ message: `${t('copied')} ${referralLink}`, error: false });
+    showSnackbar(`${t('copied')} ${referralLink}`, 'success');
   };
   const handleClose = async () => {
     setOpenEdit(false);
-    setNewReferralLink(referralLinkParts[1]);
+    setNewReferralLink(referralCode);
   };
 
   const handleEdit = async () => {
-    if (newReferralLink === '' && !/^[a-zA-Z0-9]+$/.test(newReferralLink)) {
-      setAlertOpen({ message: t('incorrect_value'), error: true });
-    } else if (referralLinkParts[1] !== newReferralLink) {
-      setLoading(true);
-      handleUserUpdate(uid, { referralLink: referralLinkParts[0] + '/r/' + newReferralLink })
-        .then(({ data }) => {
-          set({
-            user: {
-              ...user,
-              ...data,
-            },
-          });
-          setOpenEdit(false);
-          setAlertOpen({ message: t('success'), error: false });
-        }).catch((error: AxiosError<{ message: string }>) => {
-          if (error.response?.status === 400) {
-            setAlertOpen({ message: error.response.data.message, error: true });
-          }
-        }).finally(() => setLoading(false));
+    if (newReferralLink === '' || !/^[a-zA-Z0-9]+$/.test(newReferralLink)) {
+      showSnackbar(t('incorrect_value'), 'error');
+      return;
+    }
+    if (referralCode !== newReferralLink) {
+      try {
+        setLoading(true);
+        const { data } = await handleUserUpdate(uid, { referralLink: `${baseUrl}/r/${newReferralLink}` });
+        set({
+          user: {
+            ...user,
+            ...data,
+          },
+        });
+        setOpenEdit(false);
+        showSnackbar(t('success'), 'success');
+      } catch (error) {
+        const axiosError = error as AxiosError<{ message: string }>;
+        showSnackbar(axiosError.response!.data.message, 'error');
+      } finally {
+        setLoading(false);
+      }
     } else {
       setOpenEdit(false);
     }
   };
+
 
   const openSocialMediaShare = (platform: string) => {
     let url = '';
@@ -96,7 +96,7 @@ const ReferralLinkSection: React.FC = () => {
       <StyledSection>
         <Typography variant="h6" fontWeight={700}>{t('your_referral_link')}</Typography>
         <Box display="flex" gap="10px" alignItems="center">
-          {openEdit && <Typography fontWeight={500}>{referralLinkParts[0] + '/r/'}</Typography>}
+          {openEdit && <Typography fontWeight={500}>{`${baseUrl}/r/`}</Typography>}
           <HypeInput
             value={openEdit ? newReferralLink : referralLink}
             backgroundcolor="#1C2147"
@@ -149,20 +149,6 @@ const ReferralLinkSection: React.FC = () => {
           ))}
         </Box>
       </StyledSection>
-      <Snackbar
-        open={!!alertOpen.message}
-        autoHideDuration={3000}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
-        onClose={() => setAlertOpen(prev => ({ ...prev, message: '' }))}
-      >
-        <HypeAlert
-          severity={alertOpen.error ? 'error' : 'success'}
-          width="470px"
-          onClose={() => setAlertOpen(prev => ({ ...prev, message: '' }))}
-        >
-          {alertOpen.message}
-        </HypeAlert>
-      </Snackbar>
     </StyledContainer>
   );
 };

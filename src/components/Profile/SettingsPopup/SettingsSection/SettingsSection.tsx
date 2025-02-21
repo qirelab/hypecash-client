@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Box, Snackbar, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import ReCAPTCHA from 'react-google-recaptcha';
 import { useTranslations } from 'next-intl';
 import { AxiosError } from 'axios';
@@ -8,7 +8,7 @@ import { useAuthStore } from '@/hooks/use-auth-store';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
 import { Check, Close } from '@/icons';
 import { handleUserUpdate, handleVerifyEmail } from '@/api/user';
-import HypeAlert from '@/components/Common/HypeAlert/HypeAlert';
+import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import {
   SettingsProps, StyledBackgroundContainer,
   StyledIconContainer, StyledInfoContainer, StyledRow,
@@ -18,11 +18,6 @@ import {
 const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit, setOpenEmailEdit }) => {
   const t = useTranslations('profile_settings');
   const { user, set } = useAuthStore();
-
-  const [alertOpen, setAlertOpen] = useState({
-    message: '',
-    error: false,
-  });
   const [token, setToken] = useState<string | null>(null);
   const [openCaptcha, setOpenCaptcha] = useState(false);
   const { uid, emailVerified, email } = user!;
@@ -32,10 +27,10 @@ const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit,
     setOpenCaptcha(true);
     handleVerifyEmail(token).then(({ data: { message } }
     ) => {
-      setAlertOpen({ message: message, error: false });
+      showSnackbar(message, 'success');
     }).catch((error: AxiosError<{ message: string }>) => {
       if (error.response?.status === 400) {
-        setAlertOpen({ message: error.response.data.message, error: true });
+        showSnackbar(error.response.data.message, 'error');
       }
     });
     setToken(null);
@@ -116,20 +111,6 @@ const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit,
           ))}
         </Box>
       </StyledInfoContainer>
-      <Snackbar
-        open={!!alertOpen.message}
-        autoHideDuration={3000}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
-        onClose={() => setAlertOpen(prev => ({ ...prev, message: '' }))}
-      >
-        <HypeAlert
-          severity={alertOpen.error ? 'error' : 'success'}
-          width="470px"
-          onClose={() => setAlertOpen(prev => ({ ...prev, message: '' }))}
-        >
-          {alertOpen.message}
-        </HypeAlert>
-      </Snackbar>
     </StyledBackgroundContainer>
   );
 };

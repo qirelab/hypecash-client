@@ -1,0 +1,20 @@
+[
+  {
+    "id": "1",
+    "title": "how_it_works_block.select_an_offer",
+    "description": "how_it_works_block.explore_our",
+    "imagesrc": "/images/how-it-works3.png"
+  },
+  {
+    "id": "2",
+    "title": "how_it_works_block.earn_hypecash_coins",
+    "description": "how_it_works_block.watch_entertaining_videos",
+    "imagesrc": "/images/how-it-works4.png"
+  },
+  {
+    "id": "3",
+    "title": "how_it_works_block.get_rewarded",
+    "description": "how_it_works_block.once_you_reach",
+    "imagesrc": "/images/how-it-works5.png"
+  }
+]

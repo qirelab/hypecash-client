@@ -92,6 +92,8 @@ import {
   FacebookLogo,
   WhatsappLogo,
   MailLogo,
+  Receipt,
+  DiceFive,
 } from '@/icons';
 
 import CustomSVGProps from '@/types/CustomSVGProps';
@@ -190,6 +192,8 @@ const icons = {
   FacebookLogo,
   WhatsappLogo,
   MailLogo,
+  Receipt,
+  DiceFive,
 };
 
 interface IconProps extends CustomSVGProps {
