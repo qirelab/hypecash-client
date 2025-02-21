@@ -109,3 +109,5 @@ export { default as TelegramLogo } from './TelegramLogo';
 export { default as WhatsappLogo } from './WhatsappLogo';
 export { default as MailLogo } from './MailLogo';
 export { default as XLogo } from './XLogo';
+export { default as DiceFive } from './DiceFive';
+export { default as Receipt } from './Receipt';

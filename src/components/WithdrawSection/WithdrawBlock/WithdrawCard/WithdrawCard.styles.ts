@@ -1,0 +1,57 @@
+import { Box, BoxProps, styled } from '@mui/material';
+
+export const StyledWithdrawCardContainer = styled(Box)<{ hashover?: boolean }>(({
+  hashover = false,
+}) => ({
+  willChange: 'transform', //removes text shaking during transform
+  background: '#3E4479',
+  borderRadius: '16px',
+  border: '2px solid transparent',
+  minWidth: '120px',
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  padding: '10px',
+  gap: '10px',
+  transformOrigin: 'center',
+  transition: 'transform 0.4s ease, border 0.4s ease',
+  cursor: hashover ? 'pointer' : 'default',
+  '&:hover': {
+    ...(hashover && {
+      transform: 'scale(1.11)',
+      border: '2px solid #91FF4D',
+    }),
+  },
+}));
+
+export const StyledBackgroundCashout = styled(Box)(() => ({
+  background: 'rgba(77, 84, 146, 0.3)',
+  display: 'flex',
+  flexDirection: 'column',
+  width: '100%',
+  borderRadius: '20px 20px 0 0',
+  paddingTop: '40px',
+}));
+
+
+export const StyledWithdrawCardBoxImage = styled(Box)<{ background: string }>(({ background }) => ({
+  borderRadius: '15px',
+  width: '100%',
+  height: '135px',
+  backgroundColor: background,
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  overflow: 'hidden',
+  '& img': {
+    maxWidth: '100%',
+  },
+}));
+
+export interface WithdrawCardProps extends BoxProps {
+  id?: string;
+  title: string;
+  imagesrc: string;
+  background: string;
+  onClick?: () => void;
+}

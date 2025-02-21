@@ -1,0 +1,47 @@
+[
+  {
+    "title": "CS 2 Skins",
+    "cards": [
+      {
+        "id": "1",
+        "imagesrc": "/images/withdraw/skins/skin1.png"
+      },
+      {
+        "id": "2",
+        "imagesrc": "/images/withdraw/skins/skin2.png"
+      },
+      {
+        "id": "3",
+        "imagesrc": "/images/withdraw/skins/skin3.png"
+      },
+      {
+        "id": "4",
+        "imagesrc": "/images/withdraw/skins/skin4.png"
+      },
+      {
+        "id": "5",
+        "imagesrc": "/images/withdraw/skins/skin5.png"
+      },
+      {
+        "id": "6",
+        "imagesrc": "/images/withdraw/skins/skin6.png"
+      },
+      {
+        "id": "7",
+        "imagesrc": "/images/withdraw/skins/skin7.png"
+      },
+      {
+        "id": "8",
+        "imagesrc": "/images/withdraw/skins/skin8.png"
+      },
+      {
+        "id": "9",
+        "imagesrc": "/images/withdraw/skins/skin9.png"
+      },
+      {
+        "id": "10",
+        "imagesrc": "/images/withdraw/skins/skin10.png"
+      }
+    ]
+  }
+]

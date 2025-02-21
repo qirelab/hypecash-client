@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from 'react';
-import { Box, Snackbar, Typography } from '@mui/material';
+import React, { useEffect } from 'react';
+import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { Lock, Message } from '@/icons';
 import { useAuthLogic } from '@/components/Auth/useAuthLogic';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
-import HypeAlert from '@/components/Common/HypeAlert/HypeAlert';
+import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import { StyledIconContainer } from './ForgetPasswordPopup.styles';
 
 const ForgetPasswordPopup: React.FC = () => {
@@ -14,11 +14,10 @@ const ForgetPasswordPopup: React.FC = () => {
     error, errorEmail,
     handleEmailChange, handleResetPassword,
   } = useAuthLogic();
-  const [openSnackbar, setOpenSnackbar] = useState(!!error);
 
   useEffect(() => {
     if (error) {
-      setOpenSnackbar(true);
+      showSnackbar(error, 'error');
     }
   }, [error]);
 
@@ -65,16 +64,6 @@ const ForgetPasswordPopup: React.FC = () => {
       >
         {t('auth_block.send_instructions')}
       </HypeButton>
-      <Snackbar
-        open={openSnackbar}
-        autoHideDuration={3000}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
-        onClose={() => setOpenSnackbar(false)}
-      >
-        <HypeAlert severity="error" width="470px" onClose={() => setOpenSnackbar(false)}>
-          {error}
-        </HypeAlert>
-      </Snackbar>
     </Box>
   );
 };

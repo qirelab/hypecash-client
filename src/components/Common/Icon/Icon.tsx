@@ -94,6 +94,8 @@ import {
   TelegramLogo,
   XLogo,
   MailLogo,
+  Receipt,
+  DiceFive,
 } from '@/icons';
 
 import CustomSVGProps from '@/types/CustomSVGProps';
@@ -194,6 +196,8 @@ const icons = {
   TelegramLogo,
   XLogo,
   MailLogo,
+  Receipt,
+  DiceFive,
 };
 
 interface IconProps extends CustomSVGProps {
