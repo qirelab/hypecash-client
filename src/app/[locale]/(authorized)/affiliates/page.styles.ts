@@ -1,6 +1,6 @@
-import { Box, styled } from '@mui/material';
+import { Box, BoxProps, styled } from '@mui/material';
 
-export const StyledAffiliatesContainer = styled(Box)(() => ({
+export const StyledAffiliatesContainer = styled(Box)<BoxProps>(() => ({
   padding: '40px',
   backgroundColor: '#4D54924D',
   height: '100%',
