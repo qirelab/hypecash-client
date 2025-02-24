@@ -3,9 +3,10 @@
 import { Box, Typography } from '@mui/material';
 import React from 'react';
 import { useTranslations } from 'next-intl';
-import HypeAvatar from '../HypeAvatar/HypeAvatar';
-import HypeChip from '../HypeChip/HypeChip';
-import Icon from '../Icon/Icon';
+import { getTimeAgo } from '@/utils/utils';
+import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
+import HypeChip from '@/components/Common/HypeChip/HypeChip';
+import Icon from '@/components/Common/Icon/Icon';
 import {
   HypeLiveAccountsProps,
   StyledLiveAccountBoxSeparator,
@@ -23,12 +24,12 @@ const HypeLiveAccounts: React.FC<HypeLiveAccountsProps> = ({
 
   return (
     <StyledLiveAccountList {...props} variant={variant}>
-      {cards.map((item, index) => (
+      {cards.map(({ src, name, time, money, method }, index) => (
         <StyledLiveCardBox key={index}
           variant={variant}
         >
           <Box display="flex" justifyContent="center" alignItems="center" gap="10px">
-            <HypeAvatar size="40px" src={item.src} />
+            <HypeAvatar size="40px" src={src} />
             <Box>
               {variant === 'row' && (
                 <StyledLiveAccountTypography>
@@ -36,18 +37,18 @@ const HypeLiveAccounts: React.FC<HypeLiveAccountsProps> = ({
                 </StyledLiveAccountTypography>
               )}
               <Typography fontSize={14} fontWeight={700}>
-                {item.name}
+                {name}
               </Typography>
-              {variant === 'column' && (
+              {variant === 'column' && time && (
                 <StyledLiveAccountTypography>
-                  {item.time}
+                  {getTimeAgo(time)}
                 </StyledLiveAccountTypography>
               )}
             </Box>
           </Box>
           <Box display="flex" justifyContent="center" alignItems="center" gap="8px">
             <HypeChip
-              label={item.money}
+              label={money}
               size="medium"
               backgroundcolor={variant === 'row' ? '#3E4479' : '#252A58'}
               textcolor="white"
@@ -55,7 +56,7 @@ const HypeLiveAccounts: React.FC<HypeLiveAccountsProps> = ({
             {variant === 'column' && (
               <>
                 <StyledLiveAccountBoxSeparator />
-                {item.method && <Icon name={item.method} fill="#A7B1F4" size="40px" />}
+                {method && <Icon name={method} fill="#A7B1F4" size="40px" />}
               </>
             )}
           </Box>

@@ -12,7 +12,7 @@ export interface LiveAccount {
   name: string;
   money: string;
   method?: string;
-  time?: string;
+  time?: number;
 }
 
 export const StyledLiveCardBox = styled(Box)<Omit<HypeLiveAccountsProps, 'cards'>>(
