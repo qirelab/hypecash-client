@@ -1,26 +1,37 @@
 'use client';
 
 import { Box, Typography } from '@mui/material';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import HypeAvatar from '../HypeAvatar/HypeAvatar';
 import HypeChip from '../HypeChip/HypeChip';
 import Icon from '../Icon/Icon';
 import {
   HypeLiveAccountsProps,
+  LiveAccount,
   StyledLiveAccountBoxSeparator,
   StyledLiveAccountList,
   StyledLiveAccountTypography,
   StyledLiveCardBox,
 } from './HypeLiveAccounts.styles';
+import { socket } from '@/configs/socket';
+import { handleCashoutsFetch } from '@/api/cashout';
 
 const HypeLiveAccounts: React.FC<HypeLiveAccountsProps> = ({
   variant = 'column',
-  cards,
   ...props
 }) => {
   const t = useTranslations('');
-
+  const [cards, setCards] = useState<LiveAccount[]>([]);
+  useEffect(() => {
+    const handleNewCashout = (cashout: LiveAccount) => {
+      setCards((prevCards) => [cashout, ...prevCards]);
+    };
+    socket.on('newCashout', handleNewCashout);
+    return () => {
+      socket.off('newCashout', handleNewCashout);
+    };
+  }, []);
   return (
     <StyledLiveAccountList {...props} variant={variant}>
       {cards.map((item, index) => (
@@ -28,7 +39,7 @@ const HypeLiveAccounts: React.FC<HypeLiveAccountsProps> = ({
           variant={variant}
         >
           <Box display="flex" justifyContent="center" alignItems="center" gap="10px">
-            <HypeAvatar size="40px" src={item.src} />
+            <HypeAvatar size="40px" src={item.avatarUrl} />
             <Box>
               {variant === 'row' && (
                 <StyledLiveAccountTypography>
@@ -40,14 +51,14 @@ const HypeLiveAccounts: React.FC<HypeLiveAccountsProps> = ({
               </Typography>
               {variant === 'column' && (
                 <StyledLiveAccountTypography>
-                  {item.time}
+                  {item.completedAt}
                 </StyledLiveAccountTypography>
               )}
             </Box>
           </Box>
           <Box display="flex" justifyContent="center" alignItems="center" gap="8px">
             <HypeChip
-              label={item.money}
+              label={`$${(item.amount / 1000).toFixed(2)}`}
               size="medium"
               backgroundcolor={variant === 'row' ? '#3E4479' : '#252A58'}
               textcolor="white"

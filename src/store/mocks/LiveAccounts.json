@@ -1,42 +1,42 @@
 [
   {
-    "src": "https://sun9-3.userapi.com/impf/c855628/v855628042/ab42a/sgawiLypY7I.jpg?size=320x213&quality=96&crop=29,0,901,600&sign=438d27c8f76ad87c80dbcbc2729cd443&type=album",
+    "avatarUrl": "https://sun9-3.userapi.com/impf/c855628/v855628042/ab42a/sgawiLypY7I.jpg?size=320x213&quality=96&crop=29,0,901,600&sign=438d27c8f76ad87c80dbcbc2729cd443&type=album",
     "name": "Nikita",
-    "money": "1,600$",
+    "amount": "1,600$",
     "method": "Visa",
-    "time": "55 seconds ago"
+    "completedAt": "55 seconds ago"
   },
   {
-    "src": "https://sun9-54.userapi.com/QEleNauURgIQaTYksMnDNCr4KVC_HNM343EUlA/R9GL0CqvxJQ.jpg",
+    "avatarUrl": "https://sun9-54.userapi.com/QEleNauURgIQaTYksMnDNCr4KVC_HNM343EUlA/R9GL0CqvxJQ.jpg",
     "name": "Maks",
-    "money": "1,600$",
+    "amount": "1,600$",
     "method": "PayPal",
-    "time": "55 seconds ago"
+    "completedAt": "55 seconds ago"
   },
   {
-    "src": "https://sun9-22.userapi.com/c5336/u156326201/-6/x_c9e92345.jpg",
+    "avatarUrl": "https://sun9-22.userapi.com/c5336/u156326201/-6/x_c9e92345.jpg",
     "name": "Polina",
-    "money": "1,600$",
+    "amount": "1,600$",
     "method": "PayPal",
-    "time": "55 seconds ago"
+    "completedAt": "55 seconds ago"
   },
   {
     "name": "Nikita",
-    "money": "1,600$",
+    "amount": "1,600$",
     "method": "Visa",
-    "time": "55 seconds ago"
+    "completedAt": "55 seconds ago"
   },
   {
-    "src": "https://pbs.twimg.com/media/FHY8L6AXEBIOLS9.jpg",
+    "avatarUrl": "https://pbs.twimg.com/media/FHY8L6AXEBIOLS9.jpg",
     "name": "Maks",
-    "money": "1,600$",
+    "amount": "1,600$",
     "method": "PayPal",
-    "time": "55 seconds ago"
+    "completedAt": "55 seconds ago"
   },
   {
     "name": "Polina",
-    "money": "1,600$",
+    "amount": "1,600$",
     "method": "PayPal",
-    "time": "55 seconds ago"
+    "completedAt": "55 seconds ago"
   }
 ]

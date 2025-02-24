@@ -2,17 +2,17 @@ import styled from '@emotion/styled';
 import { Box, BoxProps, Typography } from '@mui/material';
 import { StyledBoxSeparator } from '../HypeAppBar/HypeAppBar.styles';
 
-export interface HypeLiveAccountsProps extends BoxProps{
+export interface HypeLiveAccountsProps extends BoxProps {
   variant?: 'row' | 'column';
   cards: LiveAccount[];
 }
 
 export interface LiveAccount {
-  src?: string;
+  amount: number;
+  method: string;
+  completedAt: string;
   name: string;
-  money: string;
-  method?: string;
-  time?: string;
+  avatarUrl: string;
 }
 
 export const StyledLiveCardBox = styled(Box)<Omit<HypeLiveAccountsProps, 'cards'>>(
