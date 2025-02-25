@@ -60,6 +60,7 @@ const ForgetPasswordPopup: React.FC = () => {
         texttransform="uppercase"
         color="success"
         height="48px"
+        fontSize="14px"
         onClick={handleSignUp}
       >
         {t('auth_block.send_instructions')}
