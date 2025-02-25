@@ -262,6 +262,7 @@ export function useAuthLogic() {
   }
 
   async function handleResetPassword(): Promise<void> {
+    setLoading(true);
     try {
       setError('');
       setErrorEmail({ invalid: false, message: '' });
@@ -281,11 +282,16 @@ export function useAuthLogic() {
       }
       if (flag) {
         setSecondAttempt(true);
-        return;
+        throw new Error('Validation failed');
       }
       await fetchResetPassword(email);
     } catch (error: unknown) {
-      setError(error instanceof AxiosError && error.status === 400 ? error.response?.data.message : t('error_unknown'));
+      if (error instanceof AxiosError && error.status === 400) {
+        setError(error.response?.data.message);
+      }
+      throw error;
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -367,5 +373,6 @@ export function useAuthLogic() {
     loginMutation,
     loading,
     handleResetPassword,
+    setEmail,
   };
 }
