@@ -71,14 +71,16 @@ export function useAuthLogic() {
     return !emailRegex.test(value);
   };
 
-  const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleEmailChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    flag: 'reset' | 'sign' = 'sign'
+  ): void => {
     const newEmail = e.target.value;
     setEmail(newEmail);
 
     if (secondAttempt) {
       setErrorEmail({
         invalid: invalidEmail(newEmail),
-        message: newEmail === '' ? t('email_validation.required') : t('email_validation.invalid'),
+        message: newEmail === '' ? t('email_validation.required') : flag === 'sign' ? t('email_validation.invalid'):t('email_validation.incorrect'),
       });
     }
   };
@@ -277,6 +279,7 @@ export function useAuthLogic() {
         flag = true;
       }
       if (flag) {
+        setSecondAttempt(true);
         return;
       }
       await fetchResetPassword(email);
@@ -325,7 +328,7 @@ export function useAuthLogic() {
         return;
       }
     } else {
-      if (newPassword === ''){
+      if (newPassword === '') {
         setErrorPassword(true);
         return;
       }

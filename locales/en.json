@@ -41,7 +41,8 @@
     "users_are_prohibited": "Users are prohibited from using multiple accounts, completing offers on another user's account, or using any type of VPN, VPS, or Emulator software.",
     "email_validation": {
       "required": "Email is required",
-      "invalid": "Please enter a valid email address"
+      "invalid": "Please enter a valid email address",
+      "incorrect": "The email is incorrect"
     },
     "password_validation": {
       "min_length": "Must have at least 8 characters",

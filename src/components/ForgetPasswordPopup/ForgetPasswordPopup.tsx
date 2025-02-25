@@ -47,7 +47,7 @@ const ForgetPasswordPopup: React.FC = () => {
           lefticon={<Message size="24px" />}
           error={!!error || errorEmail.invalid}
           backgroundcolor="#1C2147"
-          onChange={handleEmailChange}
+          onChange={(e) => handleEmailChange(e, 'reset')}
         />
         {errorEmail.invalid && (
           <Typography color="error" variant="body2" textAlign="left">
