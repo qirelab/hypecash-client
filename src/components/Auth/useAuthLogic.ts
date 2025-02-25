@@ -290,35 +290,45 @@ export function useAuthLogic() {
     return secondAttempt ? 'error' : 'info';
   };
 
-  const handlePasswordChange = (e: ChangeEvent<HTMLInputElement>): void => {
+  const handlePasswordChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    flag: 'signin' | 'signup' = 'signup'
+  ): void => {
     const newPassword = e.target.value;
     setPassword(newPassword);
-    setShowPasswordValidation(true);
 
-    const updatedValidation: PasswordValidation = {
-      hasMinimumLength: {
-        valid: newPassword.length >= 8,
-        rule: t('password_validation.min_length'),
-      },
-      hasNumber: {
-        valid: /\d/.test(newPassword),
-        rule: t('password_validation.number'),
-      },
-      hasUpperCase: {
-        valid: /[A-Z]/.test(newPassword),
-        rule: t('password_validation.uppercase'),
-      },
-      hasLowerCase: {
-        valid: /[a-z]/.test(newPassword),
-        rule: t('password_validation.lowercase'),
-      },
-    };
+    if (flag === 'signup') {
+      setShowPasswordValidation(true);
+      const updatedValidation: PasswordValidation = {
+        hasMinimumLength: {
+          valid: newPassword.length >= 8,
+          rule: t('password_validation.min_length'),
+        },
+        hasNumber: {
+          valid: /\d/.test(newPassword),
+          rule: t('password_validation.number'),
+        },
+        hasUpperCase: {
+          valid: /[A-Z]/.test(newPassword),
+          rule: t('password_validation.uppercase'),
+        },
+        hasLowerCase: {
+          valid: /[a-z]/.test(newPassword),
+          rule: t('password_validation.lowercase'),
+        },
+      };
 
-    setPasswordValidation(updatedValidation);
+      setPasswordValidation(updatedValidation);
 
-    if (secondAttempt && hasAnyInvalidPassword(updatedValidation)) {
-      setErrorPassword(true);
-      return;
+      if (secondAttempt && hasAnyInvalidPassword(updatedValidation)) {
+        setErrorPassword(true);
+        return;
+      }
+    } else {
+      if (newPassword === ''){
+        setErrorPassword(true);
+        return;
+      }
     }
 
     setErrorPassword(false);

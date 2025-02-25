@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
-interface CashoutWithUser {
+export interface CashoutWithUser {
   id: string;
   amount: number;
   method: string;

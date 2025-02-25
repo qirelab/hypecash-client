@@ -1,0 +1,27 @@
+[
+  {
+    "platform": "email",
+    "hoverColor": "#ec4b40",
+    "icon": "MailLogo"
+  },
+  {
+    "platform": "facebook",
+    "hoverColor": "#2B65FB",
+    "icon": "FacebookLogo"
+  },
+  {
+    "platform": "whatsapp",
+    "hoverColor": "#1bd741",
+    "icon": "WhatsappLogo"
+  },
+  {
+    "platform": "twitter",
+    "hoverColor": "#1da1f2",
+    "icon": "XLogo"
+  },
+  {
+    "platform": "telegram",
+    "hoverColor": "#00aef0",
+    "icon": "TelegramLogo"
+  }
+]
