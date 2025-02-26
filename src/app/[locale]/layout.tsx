@@ -5,6 +5,7 @@ import { routing } from '@/i18n/routing';
 import { ClientProviders } from '@/app/[locale]/ClientProvider';
 import HypeModal from '@/components/Common/HypeModal/HypeModal';
 import HypeSnackbarProvider from '@/app/[locale]/HypeSnackbarProvider';
+import WebSocketInitializer from './WebSocketInitializer';
 
 export interface LocaleLayoutProps {
   children: React.ReactNode;
@@ -32,7 +33,7 @@ export default async function LocaleLayout({
         <meta property="og:image" content="/images/start_earning1.png" /> {/* TODO: Image should be replaced after it appears */}
         <meta property="og:url" content="https://example.com" />
         <meta property="og:type" content="website" />
-        <meta name="twitter:title" content="Earn - Freecash.com" /> 
+        <meta name="twitter:title" content="Earn - Freecash.com" />
         <meta name="twitter:description" content={getPaidText} />
         <meta name="twitter:image" content="/images/start_earning1.png" /> {/* TODO: Image should be replaced after it appears */}
         <meta name="twitter:card" content="summary_large_image" />
@@ -40,6 +41,7 @@ export default async function LocaleLayout({
       <body style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
         <NextIntlClientProvider messages={messages}>
           <ClientProviders>
+            <WebSocketInitializer />
             <HypeModal />
             <HypeSnackbarProvider>
               {children}

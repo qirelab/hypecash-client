@@ -2,7 +2,6 @@ import React from 'react';
 import { useTranslations } from 'next-intl';
 import { Box, Typography } from '@mui/material';
 import { Circle } from '@/icons';
-import dataAccounts from '@/store/mocks/LiveAccounts.json'; // TODO: The data must be deleted after integration
 import HypeLiveAccounts from '../Common/HypeLiveAccounts/HypeLiveAccounts';
 import {
   StyledBackgroundContainer, StyledContainer,
@@ -27,7 +26,7 @@ const LiveCashoutsBlock: React.FC = () => {
               {t('live_cashouts')}
             </Typography>
           </Box>
-          <HypeLiveAccounts cards={dataAccounts} />
+          <HypeLiveAccounts />
         </Box>
         <StyledImageContainer>
           <Typography variant="h6" fontWeight={700}>

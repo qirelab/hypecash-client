@@ -4,15 +4,6 @@ import { StyledBoxSeparator } from '../HypeAppBar/HypeAppBar.styles';
 
 export interface HypeLiveAccountsProps extends BoxProps {
   variant?: 'row' | 'column';
-  cards: LiveAccount[];
-}
-
-export interface LiveAccount {
-  amount: number;
-  method: string;
-  completedAt: string;
-  name: string;
-  avatarUrl: string;
 }
 
 export const StyledLiveCardBox = styled(Box)<Omit<HypeLiveAccountsProps, 'cards'>>(
@@ -53,5 +44,18 @@ export const StyledLiveAccountList = styled(Box)<Omit<HypeLiveAccountsProps, 'ca
       scrollSnapAlign: 'center',
     },
     '::-webkit-scrollbar': { display: 'none' },
+  })
+);
+
+export const StyledNameTypography = styled(Typography)<{ alignVariant: 'row' | 'column' }>(
+  ({ alignVariant }) => ({
+    fontSize: 14,
+    fontWeight: 700,
+    ...(alignVariant === 'row' && {
+      maxWidth: '70px',
+      overflow: 'hidden',
+      textOverflow: 'ellipsis',
+      whiteSpace: 'nowrap',
+    }),
   })
 );

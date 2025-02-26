@@ -1,52 +1,43 @@
 'use client';
 
-import { Box, Typography } from '@mui/material';
-import React, { useEffect, useRef, useState } from 'react';
+import { Box } from '@mui/material';
+import React, { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
+import { useDispatch, useSelector } from 'react-redux';
 import { getTimeAgo } from '@/utils/utils';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import HypeChip from '@/components/Common/HypeChip/HypeChip';
 import Icon from '@/components/Common/Icon/Icon';
+import { handleCashoutsFetch } from '@/api/cashout';
+import { setCashouts } from '@/store/slice/cashout';
+import { RootState } from '@/store/store';
 import {
   HypeLiveAccountsProps,
   StyledLiveAccountBoxSeparator,
   StyledLiveAccountList,
   StyledLiveAccountTypography,
   StyledLiveCardBox,
+  StyledNameTypography,
 } from './HypeLiveAccounts.styles';
-import { socket } from '@/configs/socket';
-import { handleCashoutsFetch } from '@/api/cashout';
-import { CashoutWithUser } from '@/store/slice/cashout';
 
 const HypeLiveAccounts: React.FC<HypeLiveAccountsProps> = ({
   variant = 'column',
   ...props
 }) => {
   const t = useTranslations('');
-  const [cards, setCards] = useState<CashoutWithUser[]>([]);
-  const isFetchedRef = useRef(false);
+  const dispatch = useDispatch();
+  const cashouts = useSelector((state: RootState) => state.cashouts.cashouts);
   useEffect(() => {
-    if (!isFetchedRef.current) {
-      isFetchedRef.current = true; 
+    if (cashouts.length === 0) {
       handleCashoutsFetch(20)
         .then((response) => {
-          setCards(response.data);
-        })
-        .catch((error) => {
-          console.error('Ошибка загрузки cashouts:', error);
+          dispatch(setCashouts(response.data));
         });
     }
-    const handleNewCashout = (cashout: CashoutWithUser) => {
-      setCards((prevCards) => [cashout, ...prevCards.slice(0, 19)]);
-    };
-    socket.on('newCashout', handleNewCashout);
-    return () => {
-      socket.off('newCashout', handleNewCashout);
-    };
   }, []);
   return (
     <StyledLiveAccountList {...props} variant={variant}>
-      {cards.map(({ avatarUrl, name, completedAt, amount, method }, index) => (
+      {cashouts.map(({ avatarUrl, name, completedAt, amount, method }, index) => (
         <StyledLiveCardBox key={index}
           variant={variant}
         >
@@ -58,9 +49,9 @@ const HypeLiveAccounts: React.FC<HypeLiveAccountsProps> = ({
                   {t('hype_cash')}
                 </StyledLiveAccountTypography>
               )}
-              <Typography fontSize={14} fontWeight={700}>
+              <StyledNameTypography alignVariant={variant}>
                 {name}
-              </Typography>
+              </StyledNameTypography>
               {variant === 'column' && completedAt && (
                 <StyledLiveAccountTypography>
                   {getTimeAgo(new Date(completedAt).getTime())}

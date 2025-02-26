@@ -13,4 +13,6 @@ export const getTimeAgo = (time: number) => {
     const count = Math.floor(seconds / interval.seconds);
     if (count >= 1) return `${count} ${interval.label}${count > 1 ? 's' : ''} ago`;
   }
+
+  return '0 seconds ago';
 };
