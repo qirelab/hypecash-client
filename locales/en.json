@@ -373,5 +373,14 @@
     "litecoin_address": "Litecoin Address",
     "dogecoin_address": "Dogecoin Address"
   },
-  "many_more": "Many More"
+  "many_more": "Many More",
+  "offers": "offers",
+  "cashout": "cashout",
+  "leaderboard": "leaderboard",
+  "rewards": "rewards",
+  "affiliates": "affiliates",
+  "my_offers": "my offers",
+  "all": "all",
+  "game": "game",
+  "other": "other"
 }

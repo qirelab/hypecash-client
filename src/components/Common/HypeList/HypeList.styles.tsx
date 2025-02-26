@@ -19,13 +19,12 @@ export const HypeDropdownCollapse = styled(Collapse)<CollapseProps>(() => ({
   '& .MuiList-root': {
     display: 'flex',
     flexDirection: 'column',
-    gap: '20px',
     borderLeft: '1px solid #4D54924D',
   },
   '& .MuiButtonBase-root': {
     width: '176px',
-    padding: '0 0 0 10px',
-    height: '19px',
+    padding: '5px 2px 5px 10px',
+    height: 'auto',
     '&[color="success"]': {
       '& .MuiTypography-root': {
         color: '#91FF4D',

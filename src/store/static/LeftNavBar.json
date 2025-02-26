@@ -1,0 +1,79 @@
+[
+  {
+    "id": "0",
+    "icon": "PiggyBank",
+    "title": "earn",
+    "url": "/earn",
+    "mode": "shared",
+    "links": []
+  },
+  {
+    "id": "1",
+    "icon": "Tag",
+    "title": "offers",
+    "url": "/offers",
+    "mode": "authenticated",
+    "links": [
+      {
+        "id": "0",
+        "title": "my_offers",
+        "query": "my-offers"
+      },
+      {
+        "id": "1",
+        "title": "all",
+        "query": "all"
+      },
+      {
+        "id": "2",
+        "title": "game",
+        "query": "game"
+      },
+      {
+        "id": "3",
+        "title": "other",
+        "query": "other"
+      }
+    ]
+  },
+  {
+    "id": "2",
+    "icon": "Notepad",
+    "title": "surveys",
+    "url": "/surveys",
+    "mode": "authenticated",
+    "links": []
+  },
+  {
+    "id": "3",
+    "icon": "MoneyWavy",
+    "title": "cashout",
+    "url": "/cashout",
+    "mode": "shared",
+    "links": []
+  },
+  {
+    "id": "4",
+    "icon": "CrownSimple",
+    "title": "leaderboard",
+    "url": "/leaderboard",
+    "mode": "authenticated",
+    "links": []
+  },
+  {
+    "id": "5",
+    "icon": "SketchLogo",
+    "title": "rewards",
+    "url": "/rewards",
+    "mode": "authenticated",
+    "links": []
+  },
+  {
+    "id": "6",
+    "icon": "UsersThree",
+    "title": "affiliates",
+    "url": "/affiliates",
+    "mode": "authenticated",
+    "links": []
+  }
+]
