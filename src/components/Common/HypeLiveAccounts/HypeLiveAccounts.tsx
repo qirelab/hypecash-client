@@ -30,8 +30,8 @@ const HypeLiveAccounts: React.FC<HypeLiveAccountsProps> = ({
   useEffect(() => {
     if (cashouts.length === 0) {
       handleCashoutsFetch(20)
-        .then((response) => {
-          dispatch(setCashouts(response.data));
+        .then(({ data }) => {
+          dispatch(setCashouts(data));
         });
     }
   }, []);
