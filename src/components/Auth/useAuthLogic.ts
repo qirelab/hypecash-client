@@ -4,12 +4,14 @@ import { useState, ChangeEvent } from 'react';
 import { FirebaseError } from 'firebase/app';
 import { useTranslations } from 'next-intl';
 import { AxiosError } from 'axios';
+import { useDispatch } from 'react-redux';
 import { createUserWithEmailAndPassword, getAuth, signInWithCustomToken, signInWithEmailAndPassword } from 'firebase/auth';
 import { api } from '@/configs/api';
 import { signInWithGoogle, signInWithFacebook } from '@/configs/firebase-config';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import LocalStorage from '@/store/storage/storage';
 import { handleResetPassword as fetchResetPassword, handleIntervalCheck } from '@/api/user';
+import { closeAllModals } from '@/store/slice/modal';
 
 interface PasswordValidation {
   hasMinimumLength: { valid: boolean; rule: string };
@@ -21,6 +23,7 @@ interface PasswordValidation {
 export function useAuthLogic() {
   const t = useTranslations('auth_block');
   const authStore = useAuthStore();
+  const dispatch = useDispatch();
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -98,6 +101,7 @@ export function useAuthLogic() {
         headers: { authorization: `Bearer ${accessToken}` },
         body: null,
       });
+      dispatch(closeAllModals());
     } catch (error: unknown) {
       if (
         error instanceof FirebaseError &&
@@ -120,6 +124,7 @@ export function useAuthLogic() {
         headers: { authorization: `Bearer ${accessToken}` },
         body: null,
       });
+      dispatch(closeAllModals());
     } catch (error: unknown) {
       setError(error instanceof Error ? error.message : t('error_unknown'));
       throw error instanceof Error ? error : new Error(t('error_unknown'));
@@ -136,6 +141,7 @@ export function useAuthLogic() {
         headers: { authorization: `Bearer ${accessToken}` },
         body: null,
       });
+      dispatch(closeAllModals());
     } catch (error: unknown) {
       if (
         error instanceof FirebaseError &&
@@ -325,7 +331,7 @@ export function useAuthLogic() {
         return;
       }
     } else {
-      if (newPassword === ''){
+      if (newPassword === '') {
         setErrorPassword(true);
         return;
       }
