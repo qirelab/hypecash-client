@@ -80,8 +80,11 @@ export function useAuthLogic() {
     if (secondAttempt) {
       setErrorEmail({
         invalid: invalidEmail(newEmail),
-        message: newEmail === '' ?
-          t('email_validation.required') : flag === 'sign' ? t('email_validation.invalid') : t('email_validation.incorrect'),
+        message: newEmail === ''
+          ? t('email_validation.required')
+          : flag === 'sign'
+            ? t('email_validation.invalid')
+            : t('email_validation.incorrect'),
       });
     }
   };
