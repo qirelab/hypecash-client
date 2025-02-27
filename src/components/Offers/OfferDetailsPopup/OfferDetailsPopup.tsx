@@ -57,7 +57,7 @@ const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
           </Typography>
           <Box display="flex" gap="5px">
             {[...Array(5)].map((_, index) => (
-              <Star key={index} size="20px" fill={index < Math.round(popularity) ? '#EFC045' : 'black'} />
+              <Star key={index} size="20px" fill={index < Math.round(popularity) ? '#EFC045' : '#EFC04580'} />
             ))}
           </Box>
         </Box>
@@ -66,6 +66,7 @@ const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
         variant="contained"
         color="success"
         height="48px"
+        fontSize="14px"
         texttransform="uppercase"
         startIcon={<RocketLaunch size="20px" />}
         onClick={handleOpenOffer}
