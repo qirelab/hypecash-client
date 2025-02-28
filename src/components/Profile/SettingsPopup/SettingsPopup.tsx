@@ -14,9 +14,10 @@ import { User, UserSettings } from '@/configs/api-contracts';
 import LocalStorageSDK from '@/store/storage/storage';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
 import { openModal } from '@/store/slice/modal';
+import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import ActionsAccountPopup from '../ActionsAccountPopup/ActionsAccountPopup';
 import {
-  StyledBackgroundContainer, StyledContainer,
+  StyledBackgroundContainer, StyledButton, StyledContainer,
   StyledFlagContainer,
   StyledIconContainer, StyledInfoContainer,
 } from './SettingsPopup.styles';
@@ -26,12 +27,14 @@ import { SettingsItem } from './SettingsSection/SettingsSection.styles';
 
 const SettingsPopup: React.FC = () => {
   const t = useTranslations();
+  const tSettings = useTranslations('profile_settings');
   const { user, set } = useAuthStore();
   const dispatch = useDispatch();
   const [openEmailEdit, setOpenEmailEdit] = useState(false);
   const [openNameEdit, setOpenNameEdit] = useState(false);
+  const [loading, setLoading] = useState(false);
   const {
-    name, email, uid, private: privateAccount,
+    name, email, uid, private: privateAccount, promoEmailsOn,
     signUpCountryCode, avatarUrl, createdAt, emailVerified,
     statistic: {
       earnings: {
@@ -42,10 +45,10 @@ const SettingsPopup: React.FC = () => {
 
   const [nameEdit, setNameEdit] = useState(name);
   const [isPrivate, setIsPrivate] = useState(privateAccount);
+  const [isPromoEmailsOn, setIsPromoEmailsOn] = useState(promoEmailsOn);
   const [settingsData, setSettingsData] = useState<UserSettings>({
     showUSD: false,
     liveStats: false,
-    promoOffers: false,
   });
   useEffect(() => {
     const savedSettings = LocalStorageSDK.get('userSettings');
@@ -65,38 +68,44 @@ const SettingsPopup: React.FC = () => {
     const updatedSettings = { ...settingsData, liveStats: checked };
     saveSettings(updatedSettings);
   }, [settingsData, saveSettings]);
-  const handlepromoOffersChange = useCallback(({ target: { checked } }: React.ChangeEvent<HTMLInputElement>) => {
-    const updatedSettings = { ...settingsData, promoOffers: checked };
-    saveSettings(updatedSettings);
-  }, [settingsData, saveSettings]);
   const handleCopy = useCallback(() => {
     navigator.clipboard.writeText(uid);
   }, [uid]);
 
-  const handleUpdateUser = (updateData: Partial<User>) => {
-    handleUserUpdate(uid, updateData)
-      .then(({ data }) => {
-        set({
-          user: {
-            ...user,
-            ...data,
-          },
-        });
-        if (updateData.name) {
-          setOpenNameEdit(false);
-        }
-      });
+  const handleUpdateUser = async (updateData: Partial<User>) => {
+    const { data } = await handleUserUpdate(uid, updateData);
+    set({
+      user: {
+        ...user,
+        ...data,
+      },
+    });
   };
 
-  const handleUpdate = () => {
-    if (name !== nameEdit) {
-      handleUpdateUser({ name: nameEdit });
+  const handleUpdate = async () => {
+    setLoading(true);
+    if (nameEdit.trim() === '') {
+      setNameEdit(name);
+    } else {
+      if (name !== nameEdit) {
+        await handleUpdateUser({ name: nameEdit });
+      }
+      showSnackbar(tSettings('username_changed'), 'success');
     }
+    setLoading(false);
+    setOpenNameEdit(false);
   };
 
-  const handleToggle = (value: boolean) => {
+  const handleToggle = async (value: boolean) => {
     setIsPrivate(value);
-    handleUpdateUser({ private: value });
+    await handleUpdateUser({ private: value });
+    showSnackbar(`${tSettings('your_profile_visibility')} ${tSettings(value ? 'public' : 'private')}`, 'success');
+  };
+
+  const handlepromoOffersChange = async (value: boolean) => {
+    setIsPromoEmailsOn(value);
+    await handleUpdateUser({ promoEmailsOn: value });
+    showSnackbar(`${tSettings('promotional_emails')} ${tSettings(value ? 'enabled' : 'disabled')}`, 'success');
   };
 
   const settingsItems: SettingsItem[] = useMemo(() => [
@@ -105,14 +114,14 @@ const SettingsPopup: React.FC = () => {
       content: (
         <Box display="flex" gap="30px">
           <Box display="flex" alignItems="center" gap="10px">
-            <Typography fontWeight={700}>{t('profile_settings.public')}</Typography>
+            <Typography fontWeight={700}>{tSettings('public')}</Typography>
             <HypeRadio
               checked={!isPrivate}
               onClick={() => handleToggle(false)}
             />
           </Box>
           <Box display="flex" alignItems="center" gap="10px">
-            <Typography fontWeight={700}>{t('profile_settings.private')}</Typography>
+            <Typography fontWeight={700}>{tSettings('private')}</Typography>
             <HypeRadio
               checked={isPrivate}
               onClick={() => handleToggle(true)}
@@ -122,11 +131,11 @@ const SettingsPopup: React.FC = () => {
       ),
     },
     {
-      label: t('profile_settings.show_USD'),
+      label: tSettings('show_USD'),
       content: <HypeSwitch checked={settingsData.showUSD} onChange={handleShowUSDChange} />,
     },
     {
-      label: t('profile_settings.live_stats'),
+      label: tSettings('live_stats'),
       content: <HypeSwitch checked={settingsData.liveStats} onChange={handleliveStatsChange} />,
     },
     {
@@ -149,8 +158,8 @@ const SettingsPopup: React.FC = () => {
       ),
     },
     {
-      label: t('profile_settings.receive_promotional_offers'),
-      content: <HypeSwitch checked={settingsData.promoOffers} onChange={handlepromoOffersChange} />,
+      label: tSettings('receive_promotional_offers'),
+      content: <HypeSwitch checked={isPromoEmailsOn} onChange={(event) => handlepromoOffersChange(event.target.checked)} />,
     },
   ], [isPrivate, email, emailVerified, settingsData, openEmailEdit, handleToggle]);
   const informationItems: SettingsItem[] = useMemo(() => [
@@ -164,15 +173,15 @@ const SettingsPopup: React.FC = () => {
       ),
     },
     {
-      label: t('profile_settings.referrer'),
+      label: tSettings('referrer'),
       content: <Typography fontWeight={700}>-</Typography>, //TODO: Data should be replaced after the referral system is developed
     },
     {
-      label: t('profile_settings.referral_earnings'),
+      label: tSettings('referral_earnings'),
       content: <Typography fontWeight={700}>{referral} coins</Typography>,
     },
     {
-      label: t('profile_settings.date_joined'),
+      label: tSettings('date_joined'),
       content: (
         <Typography fontWeight={700}>
           {new Date(createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
@@ -203,6 +212,7 @@ const SettingsPopup: React.FC = () => {
                     size="24px"
                     onClick={handleUpdate}
                   />}
+                isLoading={loading}
               />
               <HypeButton
                 width="48px"
@@ -241,10 +251,10 @@ const SettingsPopup: React.FC = () => {
         <StyledInfoContainer>
           <Box display="flex" flexDirection="column" gap="10px">
             <Typography variant="h6" fontWeight={700}>
-              {t('profile_settings.refer_friends')}
+              {tSettings('refer_friends')}
             </Typography>
             <Typography color="primary.light" fontWeight={500}>
-              {t('profile_settings.refer_your_friends')}
+              {tSettings('refer_your_friends')}
             </Typography>
           </Box>
           <HypeButton
@@ -256,22 +266,20 @@ const SettingsPopup: React.FC = () => {
           />
         </StyledInfoContainer>
       </StyledBackgroundContainer>
-      <HypeButton
-        textcolor="#EFC045"
-        fontWeight="700"
-        fontSize="20px"
-        onClick={() => dispatch(openModal({ content: <ActionsAccountPopup type="logout" />, id: 'logout_popup' }))}
-      >
-        {t('logout')}
-      </HypeButton>
-      <HypeButton
-        textcolor="#FF8D8D"
-        fontWeight="700"
-        fontSize="20px"
-        onClick={() => dispatch(openModal({ content: <ActionsAccountPopup type="delete" />, id: 'delete_popup' }))}
-      >
-        {t('delete_account')}
-      </HypeButton>
+      <Box display="flex" flexDirection="column" gap="10px" alignItems="center">
+        <StyledButton
+          textcolor="#EFC045"
+          onClick={() => dispatch(openModal({ content: <ActionsAccountPopup type="logout" />, id: 'logout_popup' }))}
+        >
+          {t('logout')}
+        </StyledButton>
+        <StyledButton
+          textcolor="#FF8D8D"
+          onClick={() => dispatch(openModal({ content: <ActionsAccountPopup type="delete" />, id: 'delete_popup' }))}
+        >
+          {t('delete_account')}
+        </StyledButton>
+      </Box>
     </StyledContainer>
   );
 };

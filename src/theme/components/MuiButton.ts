@@ -21,12 +21,8 @@ const MuiButton = {
       },
       '&.MuiButton-text': {
         background: 'none',
-        '&:hover': {
-          color: 'var(--variant-containedBg)',
-        },
       },
       '&.MuiButton-colorError': {
-        backgroundColor: '#FF8D8D33',
         'path': {
           fill: '#FF8D8D',
         },

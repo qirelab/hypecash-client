@@ -259,7 +259,12 @@
     "refer_your_friends": "Refer your friends and get rewarded with up to 30% of their earnings",
     "verification_email": "Verification email has been sent",
     "resend_Verification": "Resend Verification",
-    "email_verified": "Email has been verified"
+    "email_verified": "Email has been verified",
+    "username_changed": "Username successfully changed",
+    "your_profile_visibility": "Your profile visibility has been set to",
+    "promotional_emails": "Your promotional emails have been",
+    "enabled": "enabled",
+    "disabled": "disabled"
   },
   "logout": "Logout",
   "delete_account": "Delete account",
@@ -284,7 +289,8 @@
     "below_please_note": "below. Please note that this action is irreversible, and all your data will be permanently removed.",
     "you_are_about": "You are about log out of your account, are sure you sure about this?",
     "delete_account": "Delete account",
-    "delete_your_account": "Delete your account"
+    "delete_your_account": "Delete your account",
+    "account_deleted": "Account successfully deleted. Refreshing page..."
   },
   "email_instructions": {
     "email_instruction_sent": "email instruction sent",

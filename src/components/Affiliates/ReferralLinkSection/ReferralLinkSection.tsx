@@ -130,6 +130,7 @@ const ReferralLinkSection: React.FC = () => {
                 <StyledButton
                   variant="contained"
                   color="error"
+                  backgroundcolor="#FF8D8D33"
                   startIcon={<Close size="24px" />}
                   onClick={handleClose}
                 />

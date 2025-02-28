@@ -29,6 +29,7 @@ export const StyledInfoContainer = styled(Box)(({ theme }) => ({
   backgroundColor: theme.palette.secondary.main,
   borderRadius: '16px',
   flexDirection: 'column',
+  height: '100%',
 }));
 
 export const StyledRow = styled(Box)(() => ({

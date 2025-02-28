@@ -1,5 +1,6 @@
 import { Box } from '@mui/material';
 import { styled } from '@mui/system';
+import HypeButton from '@/components/Common/HypeButton/HypeButton';
 
 export const StyledContainer = styled(Box)(() => ({
   display: 'flex',
@@ -44,4 +45,11 @@ export const StyledBackgroundContainer = styled(Box)(() => ({
   padding: '2px',
   borderRadius: '16px',
   background: 'linear-gradient(180deg, #373c6f, #313668)',
+}));
+
+export const StyledButton = styled(HypeButton)(() => ({
+  fontWeight: 700,
+  fontSize: '20px',
+  height: '35px',
+  width: '30%',
 }));

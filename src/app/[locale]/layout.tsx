@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
+import Head from 'next/head';
 import { getMessages } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { ClientProviders } from '@/app/[locale]/ClientProvider';
@@ -25,7 +26,7 @@ export default async function LocaleLayout({
   const getPaidText = String(messages['get_paid']);
   return (
     <html lang={locale}>
-      <head>
+      <Head>
         <title>HypeCash</title>
         <meta property="og:title" content="Earn - Freecash.com" />
         <meta property="og:description" content={getPaidText} />
@@ -36,7 +37,7 @@ export default async function LocaleLayout({
         <meta name="twitter:description" content={getPaidText} />
         <meta name="twitter:image" content="/images/start_earning1.png" /> {/* TODO: Image should be replaced after it appears */}
         <meta name="twitter:card" content="summary_large_image" />
-      </head>
+      </Head>
       <body style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
         <NextIntlClientProvider messages={messages}>
           <ClientProviders>
