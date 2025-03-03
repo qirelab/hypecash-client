@@ -1,18 +1,28 @@
-export const getTimeAgo = (time: number) => {
-  const seconds = Math.floor((Date.now() - time) / 1000);
-  const intervals = [
-    { label: 'year', seconds: 31536000 },
-    { label: 'month', seconds: 2592000 },
-    { label: 'day', seconds: 86400 },
-    { label: 'hour', seconds: 3600 },
-    { label: 'minute', seconds: 60 },
-    { label: 'second', seconds: 1 },
-  ];
+'use client';
+import { useTranslations } from 'next-intl';
 
-  for (const interval of intervals) {
-    const count = Math.floor(seconds / interval.seconds);
-    if (count >= 1) return `${count} ${interval.label}${count > 1 ? 's' : ''} ago`;
-  }
+export function useGetTimeAgo() {
+  const t = useTranslations();
+  const getTimeAgo = (time: number): string => {
+    const seconds = Math.floor((Date.now() - time) / 1000);
+    const intervals = [
+      { label: t('year'), seconds: 31536000 },
+      { label: t('month'), seconds: 2592000 },
+      { label: t('day'), seconds: 86400 },
+      { label: t('hour'), seconds: 3600 },
+      { label: t('minute'), seconds: 60 },
+      { label: t('second'), seconds: 1 },
+    ];
 
-  return '0 seconds ago';
-};
+    for (const interval of intervals) {
+      const count = Math.floor(seconds / interval.seconds);
+      if (count >= 1) return `${count} ${interval.label}${count > 1 ? 's' : ''} ago`;
+    }
+
+    return `0 ${t('second')} ${t('ago')}`;
+  };
+
+  return {
+    getTimeAgo,
+  };
+}

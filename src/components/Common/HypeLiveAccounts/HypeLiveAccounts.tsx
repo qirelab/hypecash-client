@@ -4,7 +4,7 @@ import { Box } from '@mui/material';
 import React, { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { useDispatch, useSelector } from 'react-redux';
-import { getTimeAgo } from '@/utils/utils';
+import { useGetTimeAgo } from '@/utils/utils';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import HypeChip from '@/components/Common/HypeChip/HypeChip';
 import Icon from '@/components/Common/Icon/Icon';
@@ -25,6 +25,7 @@ const HypeLiveAccounts: React.FC<HypeLiveAccountsProps> = ({
   ...props
 }) => {
   const t = useTranslations('');
+  const { getTimeAgo } = useGetTimeAgo();
   const dispatch = useDispatch();
   const cashouts = useSelector((state: RootState) => state.cashouts.cashouts);
   useEffect(() => {

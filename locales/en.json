@@ -373,5 +373,12 @@
     "litecoin_address": "Litecoin Address",
     "dogecoin_address": "Dogecoin Address"
   },
-  "many_more": "Many More"
+  "many_more": "Many More",
+  "year": "year",
+  "month": "month",
+  "day": "day",
+  "hour": "hour",
+  "minute": "minute",
+  "second": "second",
+  "ago": "ago"
 }
