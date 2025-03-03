@@ -3,12 +3,12 @@ import React, { useCallback, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { Box, Typography } from '@mui/material';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
-import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { useSession } from '@/hooks/use-session';
 import { handleUserDelete } from '@/api/user';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import { closeAllModals, closeModal } from '@/store/slice/modal';
-import { ActionsAccountProps, StyledContainer } from './ActionsAccountPopup.styles';
+import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
+import { ActionsAccountProps, StyledButton, StyledContainer } from './ActionsAccountPopup.styles';
 
 const codeWorld = 'DELETE';
 
@@ -19,6 +19,7 @@ const ActionsAccountPopup: React.FC<ActionsAccountProps> = ({ type }) => {
   const { uid } = user!;
   const { signOut } = useSession();
   const [inputValue, setInputValue] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const handleInputChange = useCallback(({ target: { value } }: React.ChangeEvent<HTMLInputElement>) => {
     setInputValue(value);
@@ -29,9 +30,12 @@ const ActionsAccountPopup: React.FC<ActionsAccountProps> = ({ type }) => {
     await signOut();
   };
   const handleDelete = async () => {
-    dispatch(closeAllModals());
+    setLoading(true);
     await handleUserDelete(uid);
+    setLoading(false);
     clear();
+    dispatch(closeAllModals());
+    showSnackbar(t('acount_actions.account_deleted'), 'success');
   };
 
   return (
@@ -60,28 +64,24 @@ const ActionsAccountPopup: React.FC<ActionsAccountProps> = ({ type }) => {
         <HypeInput backgroundcolor="#1C2147" placeholder="Delete" onChange={handleInputChange} />
       )}
       <Box display="flex" gap="20px">
-        <HypeButton
-          width="50%"
-          height="68px"
+        <StyledButton
           variant="contained"
           color="error"
-          textcolor="white"
           hovercolor="#E46F6F"
           onClick={() => dispatch(closeModal(type === 'delete' ? 'delete_popup' : 'logout_popup'))}
         >
           {t('cancel')}
-        </HypeButton>
-        <HypeButton
-          width="50%"
-          height="68px"
+        </StyledButton>
+        <StyledButton
           variant="contained"
           backgroundcolor="#4D54924D"
           hovercolor="#4E548A"
           disabled={!isButtonEnabled && type === 'delete'}
           onClick={type === 'delete' ? handleDelete : handleLogout}
+          isLoading={loading}
         >
           {type === 'delete' ? t('acount_actions.delete_account') : t('logout')}
-        </HypeButton>
+        </StyledButton>
       </Box>
     </StyledContainer>
   );

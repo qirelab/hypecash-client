@@ -11,7 +11,6 @@ interface Storage {
 const userSettings: UserSettings = {
   showUSD: false,
   liveStats: false,
-  promoOffers: false,
 };
 
 const LocalStorage: Storage = {

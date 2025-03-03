@@ -14,7 +14,6 @@ interface UserStatistic {
 export interface UserSettings {
   showUSD: boolean;
   liveStats: boolean;
-  promoOffers: boolean;
 }
 
 export interface User {
@@ -29,6 +28,7 @@ export interface User {
   referralLink: string;
   statistic: UserStatistic;
   emailVerified: boolean;
+  promoEmailsOn: boolean;
 }
 
 const c = initContract();

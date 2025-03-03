@@ -19,12 +19,10 @@ const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit,
   const t = useTranslations('profile_settings');
   const { user, set } = useAuthStore();
   const [token, setToken] = useState<string | null>(null);
-  const [openCaptcha, setOpenCaptcha] = useState(false);
   const { uid, emailVerified, email } = user!;
   const [emailEdit, setEmailEdit] = useState(email);
 
   const handleVerify = () => {
-    setOpenCaptcha(true);
     handleVerifyEmail(token).then(({ data: { message } }
     ) => {
       showSnackbar(message, 'success');
@@ -64,7 +62,7 @@ const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit,
               </StyledRow>
               {type && !emailVerified && !openEmailEdit && (
                 <Box display="flex" flexDirection="column" gap="5px">
-                  {openCaptcha && <ReCAPTCHA sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!} onChange={setToken} />}
+                  <ReCAPTCHA sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!} onChange={setToken} />
                   <HypeButton
                     color="success"
                     fontWeight="500"
