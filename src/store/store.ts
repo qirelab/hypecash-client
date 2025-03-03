@@ -3,6 +3,7 @@ import notificationSliceReducer from './slice/notification';
 import modalSliceReducer from './slice/modal';
 import leftNavBarSliceReducer from './slice/leftNavBar';
 import cashoutSliceReducer from './slice/cashout';
+import statisticSliceReducer from './slice/statistic';
 
 const store = configureStore({
   reducer: {
@@ -10,6 +11,7 @@ const store = configureStore({
     notificationSliceMode: notificationSliceReducer,
     modalSliceMode: modalSliceReducer,
     cashouts: cashoutSliceReducer,
+    statisticSliceMode: statisticSliceReducer,
   },
   middleware: (getDefaultMiddleware) => getDefaultMiddleware({
     serializableCheck: false,

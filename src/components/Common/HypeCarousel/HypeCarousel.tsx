@@ -1,10 +1,10 @@
 'use client';
 import React, { useState, useRef } from 'react';
-import { Swiper, SwiperSlide } from 'swiper/react';
+import { Swiper } from 'swiper/react';
 import type SwiperCore from 'swiper';
 import { Box } from '@mui/material';
 import 'swiper/css';
-import { HypeCarouselProps, StyledPaginationCarousel } from './HypeCarousel.styles';
+import { HypeCarouselProps, StyledPaginationCarousel, StyledSwiperSlide } from './HypeCarousel.styles';
 
 const HypeCarousel: React.FC<HypeCarouselProps> = ({ children, slidesPerView = 3, ...swiperProps }) => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -28,9 +28,9 @@ const HypeCarousel: React.FC<HypeCarouselProps> = ({ children, slidesPerView = 3
         onSwiper={(swiper) => (swiperRef.current = swiper)}
       >
         {React.Children.map(children, (child, index) => (
-          <SwiperSlide key={index} style={{ display: 'flex' }}>
+          <StyledSwiperSlide key={index}>
             {child}
-          </SwiperSlide>
+          </StyledSwiperSlide>
         ))}
       </Swiper>
       <Box display="flex" justifyContent="center" marginTop="40px">

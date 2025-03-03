@@ -9,6 +9,7 @@ import { handleUserUpdate } from '@/api/user';
 import socialButtonsData from '@/store/static/socialButtons.json';
 import Icon from '@/components/Common/Icon/Icon';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
+import HypeTooltip from '@/components/Common/HypeTooltip/HypeTooltip';
 import {
   StyledButton, StyledButtonWithBg, StyledButtonWithRadius,
   StyledContainer, StyledSection,
@@ -96,7 +97,19 @@ const ReferralLinkSection: React.FC = () => {
       <StyledSection>
         <Typography variant="h6" fontWeight={700}>{t('your_referral_link')}</Typography>
         <Box display="flex" gap="10px" alignItems="center">
-          {openEdit && <Typography fontWeight={500}>{`${baseUrl}/r/`}</Typography>}
+          {openEdit &&
+            <HypeTooltip variant="light" title={`${baseUrl}/r/`}>
+              <Typography
+                fontWeight={500}
+                maxWidth="150px"
+                overflow="hidden"
+                whiteSpace="nowrap"
+                textOverflow="ellipsis"
+              >
+                {`${baseUrl}/r/`}
+              </Typography>
+            </HypeTooltip>
+          }
           <HypeInput
             value={openEdit ? newReferralLink : referralLink}
             backgroundcolor="#1C2147"

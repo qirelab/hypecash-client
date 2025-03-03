@@ -43,7 +43,7 @@ const Footer: React.FC<BoxProps> = ({ ...props }) => {
           flexWrap="nowrap"
         >
           <StyledLinkContainerFooter alignItems="center">
-            <Typography component="h4">{tFooter('language')}</Typography>
+            <Typography component="h4" marginBottom="8px">{tFooter('language')}</Typography>
             <HypeLanguageDropdown size="medium" langs={languagesData} />
           </StyledLinkContainerFooter>
           <StyledLinkContainerFooter alignItems="start">

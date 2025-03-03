@@ -30,10 +30,19 @@ export const StyledButtonWithBg = styled(StyledButton)(() => ({
   'path': {
     fill: '#A7B1F4',
   },
+  '&:hover': {
+    'path': {
+      fill: 'white',
+    },
+    backgroundColor: '#A7B1F41A',
+  },
 }));
 
-export const StyledButtonWithRadius = styled(StyledButtonWithBg)(() => ({
+export const StyledButtonWithRadius = styled(StyledButton)(() => ({
   borderRadius: '40px',
+  'path': {
+    fill: '#A7B1F4',
+  },
   '&:hover': {
     'path': {
       fill: 'white',

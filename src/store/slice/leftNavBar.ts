@@ -1,8 +1,8 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
-  section: 'offers',
-  sectionElement: 'game',
+  section: '',
+  sectionElement: '',
 };
 
 const leftNavBarSlice = createSlice({

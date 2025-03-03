@@ -92,7 +92,7 @@ const OfferCard: React.FC<OfferCardProps> = ({
           />
         ) : (
           <StyledTypography variant="subtitle1" fontWeight={700} lineHeight="22px">
-            ${price.toFixed(2)}
+            ${(price / 1000).toFixed(2)}
           </StyledTypography>
         )}
         {rating && (

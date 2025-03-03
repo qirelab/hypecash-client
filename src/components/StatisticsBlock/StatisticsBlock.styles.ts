@@ -21,10 +21,11 @@ export const StyledCardContent = styled(CardContent)(() => ({
 
 export interface StatisticCard {
   icon?: string;
-  title: string;
+  title: string | number;
   description: string;
   range?: string;
   addition?: string;
+  fetch?: string;
 }
 
 export interface StatisticCardsSection extends BoxProps {

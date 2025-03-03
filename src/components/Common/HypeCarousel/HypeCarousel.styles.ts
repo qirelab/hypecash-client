@@ -1,7 +1,7 @@
 import styled from '@emotion/styled';
 import { Pagination } from '@mui/material';
 import { ReactNode } from 'react';
-import { SwiperProps } from 'swiper/react';
+import { SwiperProps, SwiperSlide } from 'swiper/react';
 
 export const StyledPaginationCarousel = styled(Pagination)(() => ({
   height: '28px',
@@ -11,6 +11,9 @@ export const StyledPaginationCarousel = styled(Pagination)(() => ({
   '& li': {
     width: '28px',
     height: '28px',
+    '& > div': {
+      backgroundColor: 'transparent',
+    },
     '&:last-child button, &:first-child button': {
       background: '#91FF4D',
       cursor: 'pointer',
@@ -54,6 +57,11 @@ export const StyledPaginationCarousel = styled(Pagination)(() => ({
   },
 }));
 
+export const StyledSwiperSlide = styled(SwiperSlide)(() => ({
+  display: 'flex',
+  height: 'auto',
+}));
+
 export interface Review {
   id: number;
   title: string;
@@ -63,6 +71,6 @@ export interface Review {
 }
 
 export interface HypeCarouselProps extends SwiperProps {
-  children: ReactNode[];
+  children: ReactNode[] | ReactNode;
   slidesPerView?: number;
 }
