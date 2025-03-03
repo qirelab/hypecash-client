@@ -1,6 +1,7 @@
 'use client';
 import { useTranslations } from 'next-intl';
-import { Box, Typography } from '@mui/material';
+import { useSelector } from 'react-redux';
+import { Box, CircularProgress, Typography } from '@mui/material';
 import { useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import languagesData from '@/store/static/Languages.json';
@@ -13,7 +14,6 @@ import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { RocketLaunch } from '@/icons';
 import { StyledRaitingContainer } from '@/components/HomePage/IntroBlock/IntroBlock.styles';
 import StatisticsBlock from '@/components/StatisticsBlock/StatisticsBlock';
-import AvaregeStatisticCards from '@/store/static/AvaregeStatisticCards.json';
 import WaysToEarn from '@/store/static/WaysToEarn.json';
 import StartEarning from '@/store/static/StartEarning.json';
 import ReasonsToMakeMoney from '@/store/static/ReasonsToMakeMoney.json';
@@ -28,9 +28,13 @@ import ReviewBlock from '@/components/ReviewBlock/ReviewBlock';
 import HypeLiveAccounts from '@/components/Common/HypeLiveAccounts/HypeLiveAccounts';
 import dataAccounts from '@/store/mocks/LiveAccounts.json'; // TODO: The data must be deleted after integration
 import { useAuthLogic } from '@/components/Auth/useAuthLogic';
+import { RootState } from '@/store/store';
+import useStatistics from '@/hooks/use-statistics';
+import { showSnackbar } from '../HypeSnackbarProvider';
 
 export default function HomePage() {
   const searchParams = useSearchParams();
+  const { fetchOffers, fetchReviews, fetchEarning, updatedStatisticCards } = useStatistics();
   const token = searchParams.get('token');
   const t = useTranslations();
   const tPaid = useTranslations('get_paid_for_testing_apps_block');
@@ -39,9 +43,8 @@ export default function HomePage() {
   const tSiteToMakeMoney = useTranslations('site_to_make_money');
   const tWantToEarn = useTranslations('want_to_earn_free_cash');
   const tInroBlock = useTranslations('intro_block');
-  const offersCount = 190; // TODO: The data must be deleted after integration
   const offerEarning = 15; // TODO: The data must be deleted after integration
-  const reviewsCount = 82235; // TODO: The data must be deleted after integration
+  const { offers, reviews } = useSelector((state: RootState) => state.statisticSliceMode);
   const {
     handleSignInWithSteam,
   } = useAuthLogic();
@@ -51,13 +54,20 @@ export default function HomePage() {
     try {
       await handleSignInWithSteam(token);
     } catch {
-      console.error(t('authentication_failed')); //TODO: display the error in the snackbar
+      showSnackbar(t('authentication_failed'), 'error');
     }
   };
 
   useEffect(() => {
     handleToken();
   }, [token]);
+
+  useEffect(() => {
+    fetchReviews();
+    fetchOffers();
+    fetchEarning();
+  }, []);
+
   return (
     <Box component="main" display="flex" flexDirection="column" gap="40px" marginBottom="80px">
       <Box component="section" display="flex" alignItems="center" justifyContent="space-between" gap="10px" padding="20px 0">
@@ -85,7 +95,7 @@ export default function HomePage() {
                 <Box borderRadius="50%" width="6px" height="6px" sx={{ backgroundColor: 'success.main' }} />
                 <StyledSubTitle>
                   <Typography component="span" variant="inherit" color="white">
-                    {offersCount}
+                    {offers ? offers.meta.total : <CircularProgress size={14} />}
                   </Typography>{' '}
                   {tPaid('title.available_offers_now')}
                 </StyledSubTitle>
@@ -98,7 +108,11 @@ export default function HomePage() {
           </Box>
         </Box>
         <Box component="section" display="flex" marginRight="40px">
-          <StatisticsBlock cards={AvaregeStatisticCards} />
+          {updatedStatisticCards ? <StatisticsBlock cards={updatedStatisticCards} /> :
+            <Box display="flex" alignItems="center" justifyContent="center" width="100%" height="100%">
+              <CircularProgress />
+            </Box>
+          }
         </Box>
         <Box component="section" display="flex" flexDirection="column" gap="40px" alignItems="center" marginRight="40px">
           <HeaderTitle variant="h2">
@@ -120,7 +134,7 @@ export default function HomePage() {
           </HypeButton>
           <Box>
             <Typography variant="subtitle1" color="primary.light" fontWeight={700} textAlign="center">
-              {tInroBlock('see_our')} {reviewsCount.toLocaleString('en-US')} {tInroBlock('reviews_on')}
+              {tInroBlock('see_our')} {reviews ? reviews.total : <CircularProgress size={14} />} {tInroBlock('reviews_on')}
             </Typography>
             <StyledRaitingContainer />
           </Box>

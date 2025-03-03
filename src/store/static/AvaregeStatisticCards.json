@@ -1,17 +1,20 @@
 [
   {
     "icon": "Alarm",
-    "title": "statistic.avarage.first.title",
-    "description": "statistic.avarage.first.description"
+    "title": "averageTime",
+    "description": "statistic.avarage.first.description",
+    "fetch": "title"
   },
   {
     "icon": "Coin",
-    "title": "statistic.avarage.second.title",
-    "description": "statistic.avarage.second.description"
+    "title": "averageEarningYesterday",
+    "description": "statistic.avarage.second.description",
+    "fetch": "title"
   },
   {
     "icon": "Vault",
-    "title": "statistic.avarage.third.title",
-    "description": "statistic.avarage.third.description"
+    "title": "total",
+    "description": "statistic.avarage.third.description",
+    "fetch": "title"
   }
 ]

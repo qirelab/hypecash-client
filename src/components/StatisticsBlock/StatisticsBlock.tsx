@@ -19,7 +19,11 @@ const StatisticsBlock: React.FC<StatisticCardsSection> = ({
           <StyledCardContent>
             <Box>
               {card.icon && <Icon name={card.icon} />}
-              <Typography>{t(`${card.title}`)}</Typography>
+              <Typography>{
+                card.fetch ?
+                  card.fetch === 'title' ? card.title : t(`${card.title}`)
+                  : t(`${card.title}`)}
+              </Typography>
             </Box>
             <Typography maxWidth={typographyWidth}>
               {t(`${card.description}`)}

@@ -14,3 +14,10 @@ export const getTimeAgo = (time: number) => {
     if (count >= 1) return `${count} ${interval.label}${count > 1 ? 's' : ''} ago`;
   }
 };
+
+export const formatDateToMonthDay = (date: Date | string, locale: string) => {
+  const parsedDate = new Date(date);
+  const month = parsedDate.toLocaleString(locale, { month: 'long' });
+  const day = parsedDate.getDate();
+  return `${month} ${day}`;
+};

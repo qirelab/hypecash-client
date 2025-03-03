@@ -1,14 +1,15 @@
 import React, { useEffect } from 'react';
-import { Box, Typography } from '@mui/material';
+import { Box, CircularProgress, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { Facebook, Google, Lock, Message, RocketLaunch, Steam } from '@/icons';
 import { useAuthLogic } from '@/components/Auth/useAuthLogic';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
 import { closeModal, openModal } from '@/store/slice/modal';
-import staticData from '@/store/static/static.json';
+import { RootState } from '@/store/store';
+import useStatistics from '@/hooks/use-statistics';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import SignUpPopup from '../SignUpPopup/SignUpPopup';
 import ForgetPasswordPopup from '../ForgetPasswordPopup/ForgetPasswordPopup';
@@ -16,9 +17,9 @@ import { StyledImageContainer, StyledLink, StyledMoneyContainer, StyledOAuthButt
 
 const SignInPopup: React.FC = () => {
   const steamRedirectUrl = process.env.NEXT_PUBLIC_SERVER + '/auth/steam/redirect';
+  const { earning } = useSelector((state: RootState) => state.statisticSliceMode);
   const t = useTranslations();
   const dispatch = useDispatch();
-  const { yesterdayCashouts } = staticData;
   const {
     error, errorEmail, errorPassword,
     handleEmailChange, handlePasswordChange, loading,
@@ -41,6 +42,12 @@ const SignInPopup: React.FC = () => {
     dispatch(closeModal('signin-popup'));
     dispatch(openModal({ content: <SignUpPopup />, id: 'signup-popup' }));
   };
+
+  const { fetchEarning } = useStatistics();
+
+  useEffect(() => {
+    fetchEarning();
+  }, []);
 
   return (
     <Box width="965px" display="flex">
@@ -176,7 +183,7 @@ const SignInPopup: React.FC = () => {
         <Typography variant="h6" fontWeight={700}>{t('yesterday_users_cashed_out')}</Typography>
         <StyledMoneyContainer>
           <Typography fontSize="56px" fontWeight={800} color="black">
-            ${yesterdayCashouts.toLocaleString('en-US')}
+            {earning ? '$' + earning.cashoutsYesterday.toLocaleString('en-US') : <CircularProgress />}
           </Typography>
         </StyledMoneyContainer>
       </StyledImageContainer>

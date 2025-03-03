@@ -1,8 +1,8 @@
 'use client';
-import { Box, Typography } from '@mui/material';
+import { Box, CircularProgress, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import React from 'react';
-import { useDispatch } from 'react-redux';
+import React, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import HypeLiveAccounts from '@/components/Common/HypeLiveAccounts/HypeLiveAccounts';
 import dataAccounts from '@/store/mocks/LiveAccounts.json'; // TODO: The data must be deleted after integration
 import languagesData from '@/store/static/Languages.json';
@@ -19,7 +19,6 @@ import CategoriesStatisticsBlock from '@/components/CategoriesStatisticsBlock/Ca
 import categories from '@/store/static/categories.json';
 import FeaturedPartnersSection from '@/components/FeaturedPartnersSection/FeaturedPartnersSection';
 import images from '@/store/static/FeaturedPartners.json';
-import Reviews from '@/store/mocks/Reviews.json';
 import MakeMoneyCards from '@/store/mocks/MakeMoneyData.json';
 import MakeMoneyBlock from '@/components/MakeMoneyBlock/MakeMoneyBlock';
 import { StyledSubTitle } from '@/components/HeaderTitle/HeaderTitle.styles';
@@ -27,9 +26,11 @@ import FAQSection from '@/components/FAQSection/FAQSection';
 import FAQ from '@/store/static/FAQ.json';
 import HowItWorksData from '@/store/static/HowItWorksEarn.json';
 import StartEarningBlock from '@/components/StartEarningBlock/StartEarningBlock';
+import useStatistics from '@/hooks/use-statistics';
+import { RootState } from '@/store/store';
 
 export default function EarnPage() {
-  const reviewsCount = 82235; //TODO: The data is temporarily mocked
+  const { fetchReviews } = useStatistics();
   const dispatch = useDispatch();
   const t = useTranslations('');
   const tInroBlock = useTranslations('intro_block');
@@ -39,6 +40,11 @@ export default function EarnPage() {
   const tReviewBlock = useTranslations('ReviewBlock');
   const tSiteToMakeMoney = useTranslations('site_to_make_money');
   const { status } = useAuthStore();
+  const { reviews } = useSelector((state: RootState) => state.statisticSliceMode);
+
+  useEffect(() => {
+    fetchReviews();
+  }, []);
 
   if (status === 'unauthenticated')
     return (
@@ -64,7 +70,7 @@ export default function EarnPage() {
           </HeaderTitle>
           <Box>
             <Typography variant="subtitle1" color="primary.light" fontWeight={700} textAlign="center">
-              {t('intro_block.see_our')} {reviewsCount.toLocaleString('en-US')} {t('intro_block.reviews_on')}
+              {t('intro_block.see_our')} {reviews ? reviews.total : <CircularProgress size={14} />} {t('intro_block.reviews_on')}
             </Typography>
             <StyledRaitingContainer />
           </Box>
@@ -158,11 +164,11 @@ export default function EarnPage() {
               {t('hype_cash')}
             </span>
           </HeaderTitle>
-          <FeedbacksBlock feedBacks={Reviews.slice(0, 6)} />
+          <FeedbacksBlock />
           <Box display="flex" alignItems="center" justifyContent="center" flexDirection="column" gap="10px">
             <Box display="flex" alignItems="center" gap="10px">
               <Typography variant="subtitle1" color="primary.light" fontWeight={700} textAlign="center">
-                {tInroBlock('see_our')} {reviewsCount.toLocaleString('en-US')} {tInroBlock('reviews_on')}
+                {tInroBlock('see_our')} {reviews ? reviews.total : <CircularProgress size={14} />} {tInroBlock('reviews_on')}
               </Typography>
               <StyledRaitingContainer />
             </Box>

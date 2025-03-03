@@ -1,14 +1,32 @@
 'use client';
 
-import { Box, CardActions, CardContent, Grid2, ListItem, ListItemAvatar, ListItemText, Typography } from '@mui/material';
+import {
+  Box, CardActions, CardContent,
+  CircularProgress, Grid2, Grid2Props,
+  ListItem, ListItemAvatar, ListItemText,
+  Typography,
+} from '@mui/material';
+import { useLocale } from 'next-intl';
+import { useEffect } from 'react';
+import { useSelector } from 'react-redux';
 import HypeCard from '@/components/Common/HypeCard/HypeCard';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
-import { FeedbacksBlockProps, StyledGridFeedBack } from './FeedbacksBlock.styles';
+import { RootState } from '@/store/store';
+import useStatistics from '@/hooks/use-statistics';
+import { formatDateToMonthDay } from '@/utils/utils';
+import { StyledGridFeedBack } from './FeedbacksBlock.styles';
 
-const FeedbacksBlock: React.FC<FeedbacksBlockProps> = ({ maxWidth='1105px' ,feedBacks, ...props }) => {
+const FeedbacksBlock: React.FC<Grid2Props> = ({ maxWidth = '1105px', ...props }) => {
+  const { fetchReviews } = useStatistics();
+  const { reviews } = useSelector((state: RootState) => state.statisticSliceMode);
+  const locale = useLocale();
+
+  useEffect(() => {
+    fetchReviews();
+  }, []);
   return (
     <Grid2 {...props} container spacing="10px" rowSpacing="10px" width="100%" maxWidth={maxWidth}>
-      {feedBacks.map(({ id, title, text, author, date, image }) => (
+      {reviews ? reviews.data.slice(0, 6).map(({ id, title, text, author, date, image }) => (
         <StyledGridFeedBack key={id} size={4}>
           <HypeCard type="feedback" height="100%">
             <CardContent>
@@ -25,13 +43,17 @@ const FeedbacksBlock: React.FC<FeedbacksBlockProps> = ({ maxWidth='1105px' ,feed
                 </ListItemAvatar>
                 <ListItemText
                   primary={author}
-                  secondary={date}
+                  secondary={formatDateToMonthDay(date, locale)}
                 />
               </ListItem>
             </CardActions>
           </HypeCard>
         </StyledGridFeedBack>
-      ))}
+      )) :
+        <Box display="flex" alignItems="center" justifyContent="center" width="100%" height="100%">
+          <CircularProgress />
+        </Box>
+      }
     </Grid2>
   );
 };

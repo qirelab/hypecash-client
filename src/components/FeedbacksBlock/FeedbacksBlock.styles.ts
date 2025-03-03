@@ -15,7 +15,7 @@ export interface FeedBack {
   title: string;
   text: string;
   author: string;
-  date: string;
+  date: Date;
   image: string;
 }
 
