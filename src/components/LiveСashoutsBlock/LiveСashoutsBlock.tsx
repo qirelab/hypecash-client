@@ -3,7 +3,6 @@ import { useTranslations } from 'next-intl';
 import { useSelector } from 'react-redux';
 import { Box, CircularProgress, Typography } from '@mui/material';
 import { Circle } from '@/icons';
-import dataAccounts from '@/store/mocks/LiveAccounts.json'; // TODO: The data must be deleted after integration
 import { RootState } from '@/store/store';
 import useStatistics from '@/hooks/use-statistics';
 import HypeLiveAccounts from '../Common/HypeLiveAccounts/HypeLiveAccounts';
@@ -34,7 +33,7 @@ const LiveCashoutsBlock: React.FC = () => {
               {t('live_cashouts')}
             </Typography>
           </Box>
-          <HypeLiveAccounts cards={dataAccounts} />
+          <HypeLiveAccounts />
         </Box>
         <StyledImageContainer>
           <Typography variant="h6" fontWeight={700}>

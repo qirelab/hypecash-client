@@ -4,7 +4,6 @@ import { useTranslations } from 'next-intl';
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import HypeLiveAccounts from '@/components/Common/HypeLiveAccounts/HypeLiveAccounts';
-import dataAccounts from '@/store/mocks/LiveAccounts.json'; // TODO: The data must be deleted after integration
 import languagesData from '@/store/static/Languages.json';
 import HypeLanguageDropdown from '@/components/Common/HypeLanguageDropdown/HypeLanguageDropdown';
 import { useAuthStore } from '@/hooks/use-auth-store';
@@ -51,7 +50,7 @@ export default function EarnPage() {
       <Box component="main" display="flex" flexDirection="column" width="100%">
         <Box component="section" display="flex" alignItems="center" justifyContent="space-between" gap="10px">
           <HypeLanguageDropdown size="small" langs={languagesData} />
-          <HypeLiveAccounts cards={dataAccounts} variant="row" />
+          <HypeLiveAccounts variant="row" />
         </Box>
         <Box
           component="section"

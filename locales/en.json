@@ -375,6 +375,13 @@
     "dogecoin_address": "Dogecoin Address"
   },
   "many_more": "Many More",
+  "year": "year",
+  "month": "month",
+  "day": "day",
+  "hour": "hour",
+  "minute": "minute",
+  "second": "second",
+  "ago": "ago",
   "offers": "offers",
   "cashout": "cashout",
   "leaderboard": "leaderboard",

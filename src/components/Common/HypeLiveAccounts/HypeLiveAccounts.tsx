@@ -1,54 +1,68 @@
 'use client';
 
-import { Box, Typography } from '@mui/material';
-import React from 'react';
+import { Box } from '@mui/material';
+import React, { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
-import { getTimeAgo } from '@/utils/utils';
+import { useDispatch, useSelector } from 'react-redux';
+import { useGetTimeAgo } from '@/utils/utils';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import HypeChip from '@/components/Common/HypeChip/HypeChip';
 import Icon from '@/components/Common/Icon/Icon';
+import { handleCashoutsFetch } from '@/api/cashout';
+import { setCashouts } from '@/store/slice/cashout';
+import { RootState } from '@/store/store';
 import {
   HypeLiveAccountsProps,
   StyledLiveAccountBoxSeparator,
   StyledLiveAccountList,
   StyledLiveAccountTypography,
   StyledLiveCardBox,
+  StyledNameTypography,
 } from './HypeLiveAccounts.styles';
 
 const HypeLiveAccounts: React.FC<HypeLiveAccountsProps> = ({
   variant = 'column',
-  cards,
   ...props
 }) => {
   const t = useTranslations('');
-
+  const { getTimeAgo } = useGetTimeAgo();
+  const dispatch = useDispatch();
+  const cashouts = useSelector((state: RootState) => state.cashouts.cashouts);
+  useEffect(() => {
+    if (cashouts.length === 0) {
+      handleCashoutsFetch(20)
+        .then(({ data }) => {
+          dispatch(setCashouts(data));
+        });
+    }
+  }, []);
   return (
     <StyledLiveAccountList {...props} variant={variant}>
-      {cards.map(({ src, name, time, money, method }, index) => (
+      {cashouts.map(({ avatarUrl, name, completedAt, amount, method }, index) => (
         <StyledLiveCardBox key={index}
           variant={variant}
         >
           <Box display="flex" justifyContent="center" alignItems="center" gap="10px">
-            <HypeAvatar size="40px" src={src} />
+            <HypeAvatar size="40px" src={avatarUrl} />
             <Box>
               {variant === 'row' && (
                 <StyledLiveAccountTypography>
                   {t('hype_cash')}
                 </StyledLiveAccountTypography>
               )}
-              <Typography fontSize={14} fontWeight={700}>
+              <StyledNameTypography alignVariant={variant}>
                 {name}
-              </Typography>
-              {variant === 'column' && time && (
+              </StyledNameTypography>
+              {variant === 'column' && completedAt && (
                 <StyledLiveAccountTypography>
-                  {getTimeAgo(time)}
+                  {getTimeAgo(new Date(completedAt).getTime())}
                 </StyledLiveAccountTypography>
               )}
             </Box>
           </Box>
           <Box display="flex" justifyContent="center" alignItems="center" gap="8px">
             <HypeChip
-              label={money}
+              label={`$${(amount / 1000).toFixed(2)}`}
               size="medium"
               backgroundcolor={variant === 'row' ? '#3E4479' : '#252A58'}
               textcolor="white"
