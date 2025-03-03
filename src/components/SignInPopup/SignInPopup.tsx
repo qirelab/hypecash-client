@@ -50,7 +50,15 @@ const SignInPopup: React.FC = () => {
   }, []);
 
   return (
-    <Box width="965px" display="flex">
+    <Box
+      width="965px"
+      display="flex"
+      onKeyDown={(e) => {
+        if (e.key === 'Enter') {
+          handleSign();
+        }
+      }}
+    >
       <Box width="50%" display="flex" flexDirection="column" gap="20px" padding="20px 10px">
         <HeaderTitle variant="h5" fontWeight={900} textTransform="uppercase">
           {t('auth_block.sign')}{' '}
