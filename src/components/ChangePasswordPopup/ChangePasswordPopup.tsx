@@ -4,6 +4,8 @@ import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useCallback, useState } from 'react';
 import { useDispatch } from 'react-redux';
+import { useSearchParams } from 'next/navigation';
+import { confirmPasswordReset, verifyPasswordResetCode } from 'firebase/auth';
 import { Lock } from '@/icons';
 import { useAuthLogic } from '@/components/Auth/useAuthLogic';
 import { closeModal, openModal } from '@/store/slice/modal';
@@ -11,13 +13,11 @@ import HypeBorderIcon from '@/components/Common/HypeBorderIcon/HypeBorderIcon';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
 import { StyledAuthAnimatedBox, StyledAuthList } from '@/components/Auth/AuthBlock.styles';
 import ValidationItem from '@/components/Common/HypeValidationItem/HypeValidationItem';
-import { StyledBoxInputPopup, StyledButtonPopup } from './ChangePasswordPopup.styles';
-import { useSearchParams } from 'next/navigation';
-import { confirmPasswordReset, verifyPasswordResetCode } from 'firebase/auth';
 import { auth } from '@/configs/firebase-config';
-import PasswordChangedPopup from '../PasswordChangedPopup/PasswordChangedPopup';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import { useRouter } from '@/i18n/routing';
+import PasswordChangedPopup from '@/components/PasswordChangedPopup/PasswordChangedPopup';
+import { StyledBoxInputPopup, StyledButtonPopup } from './ChangePasswordPopup.styles';
 
 const ChangePasswordPopup: React.FC = () => {
   const tChangePassword = useTranslations('change_password');
@@ -87,7 +87,7 @@ const ChangePasswordPopup: React.FC = () => {
       await verifyPasswordResetCode(auth, oobCode);
       await confirmPasswordReset(auth, oobCode, password);
       dispatch(openModal({ content: <PasswordChangedPopup />, id: 'password-changed' }));
-    } catch (error) {
+    } catch {
       showSnackbar(tChangePassword('invalid_code'), 'error');
     }
   };

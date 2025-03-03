@@ -1,16 +1,14 @@
 'use client';
-import ChangePasswordPopup from '@/components/ChangePasswordPopup/ChangePasswordPopup';
-import { openModal } from '@/store/slice/modal';
 import { Box, CircularProgress } from '@mui/material';
 import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { useSearchParams } from 'next/navigation';
-import { applyActionCode, checkActionCode } from 'firebase/auth';
+import { applyActionCode } from 'firebase/auth';
 import { auth } from '@/configs/firebase-config';
 import { useRouter } from '@/i18n/routing';
-import { useAuthLogic } from '@/components/Auth/useAuthLogic';
-import { useAuthStore } from '@/hooks/use-auth-store';
 import { useSession } from '@/hooks/use-session';
+import ChangePasswordPopup from '@/components/ChangePasswordPopup/ChangePasswordPopup';
+import { openModal } from '@/store/slice/modal';
 
 export default function ResetPasswordPage() {
   const dispatch = useDispatch();
@@ -18,7 +16,6 @@ export default function ResetPasswordPage() {
   const searchParams = useSearchParams();
   const mode = searchParams.get('mode');
   const oobCode = searchParams.get('oobCode');
-  const { set, user } = useAuthStore();
   const { refresh } = useSession();
   useEffect(() => {
     if (mode === 'verifyEmail' && oobCode) {
@@ -34,7 +31,7 @@ export default function ResetPasswordPage() {
       await refresh();
       router.push('/profile?emailverified=true');
     } catch {
-      // router.push('/');
+      router.push('/');
     }
   };
 
