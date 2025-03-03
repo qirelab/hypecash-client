@@ -1,7 +1,7 @@
 'use client';
 import { useTranslations } from 'next-intl';
 
-export function useGetTimeAgo() {
+export function useUtils() {
   const t = useTranslations();
   const getTimeAgo = (time: number): string => {
     const seconds = Math.floor((Date.now() - time) / 1000);
@@ -22,7 +22,16 @@ export function useGetTimeAgo() {
     return `0 ${t('second')} ${t('ago')}`;
   };
 
+
+  const formatDateToMonthDay = (date: Date | string, locale: string) => {
+    const parsedDate = new Date(date);
+    const month = parsedDate.toLocaleString(locale, { month: 'long' });
+    const day = parsedDate.getDate();
+    return `${month} ${day}`;
+  };
+
   return {
     getTimeAgo,
+    formatDateToMonthDay,
   };
 }

@@ -7,10 +7,11 @@ import HypeCarousel from '@/components/Common/HypeCarousel/HypeCarousel';
 import HypeCard from '@/components/Common/HypeCard/HypeCard';
 import useStatistics from '@/hooks/use-statistics';
 import { RootState } from '@/store/store';
-import { formatDateToMonthDay } from '@/utils/utils';
+import { useUtils } from '@/utils/utils';
 
 const ReviewBlock: React.FC<BoxProps> = ({ width = '100%', ...props }) => {
   const { fetchReviews } = useStatistics();
+  const { formatDateToMonthDay } = useUtils();
   const { reviews } = useSelector((state: RootState) => state.statisticSliceMode);
   const locale = useLocale();
 
