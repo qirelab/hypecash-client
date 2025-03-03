@@ -13,11 +13,12 @@ import HypeCard from '@/components/Common/HypeCard/HypeCard';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import { RootState } from '@/store/store';
 import useStatistics from '@/hooks/use-statistics';
-import { formatDateToMonthDay } from '@/utils/utils';
+import { useUtils } from '@/utils/utils';
 import { StyledGridFeedBack } from './FeedbacksBlock.styles';
 
 const FeedbacksBlock: React.FC<Grid2Props> = ({ maxWidth = '1105px', ...props }) => {
   const { fetchReviews } = useStatistics();
+  const { formatDateToMonthDay } = useUtils();
   const { reviews } = useSelector((state: RootState) => state.statisticSliceMode);
   const locale = useLocale();
 

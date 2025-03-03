@@ -14,7 +14,6 @@ import { StyledSubTitle } from '@/components/HeaderTitle/HeaderTitle.styles';
 import StartEarningBlock from '@/components/StartEarningBlock/StartEarningBlock';
 import HypeLanguageDropdown from '@/components/Common/HypeLanguageDropdown/HypeLanguageDropdown';
 import HypeLiveAccounts from '@/components/Common/HypeLiveAccounts/HypeLiveAccounts';
-import dataAccounts from '@/store/mocks/LiveAccounts.json'; // TODO: The data must be deleted after integration
 import languagesData from '@/store/static/Languages.json';
 import { StyledRaitingContainer } from '@/components/HomePage/IntroBlock/IntroBlock.styles';
 import WithdrawSection from '@/components/WithdrawSection/WithdrawSection';
@@ -32,7 +31,7 @@ export default function CashoutPage() {
       <Box component="main" display="flex" flexDirection="column" width="100%">
         <Box component="section" display="flex" alignItems="center" justifyContent="space-between" gap="10px">
           <HypeLanguageDropdown size="small" langs={languagesData} />
-          <HypeLiveAccounts cards={dataAccounts} variant="row" />
+          <HypeLiveAccounts variant="row" />
         </Box>
         <Box
           component="section"
