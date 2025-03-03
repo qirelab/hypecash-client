@@ -34,58 +34,11 @@ import { HypeDropdownCollapse } from '@/components/Common/HypeList/HypeList.styl
 import { ColumnDefinition } from '@/components/Common/HypeTable/HypeTable.styles';
 import HypeTable from '@/components/Common/HypeTable/HypeTable';
 import HypeLanguageDropdown from '@/components/Common/HypeLanguageDropdown/HypeLanguageDropdown';
-import { LiveAccount } from '@/components/Common/HypeLiveAccounts/HypeLiveAccounts.styles';
 import HypeLiveAccounts from '@/components/Common/HypeLiveAccounts/HypeLiveAccounts';
 import { openModal } from '@/store/slice/modal';
 import EmailInstructionsPopup from '@/components/EmailInstructionsPopup/EmailInstructionsPopup';
 import PasswordChangedPopup from '@/components/PasswordChangedPopup/PasswordChangedPopup';
 import ChangePasswordPopup from '@/components/ChangePasswordPopup/ChangePasswordPopup';
-
-//TODO for liveAccounts block
-const data: LiveAccount[] = [
-  {
-    src: 'https://images.unsplash.com/photo-1502657877623-f66bf489d236',
-    name: 'Nikita',
-    money: '1,600$',
-    method: 'Visa',
-    time: '55 seconds ago',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1527549993586-dff825b37782',
-    name: 'Maks',
-    money: '1,600$',
-    method: 'PayPal',
-    time: '55 seconds ago',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1532614338840-ab30cf10ed36',
-    name: 'Polina',
-    money: '1,600$',
-    method: 'PayPal',
-    time: '55 seconds ago',
-  },
-  {
-    // src: 'https://images.unsplash.com/photo-1502657877623-f66bf489d236',
-    name: 'Nikita',
-    money: '1,600$',
-    method: 'Visa',
-    time: '55 seconds ago',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1527549993586-dff825b37782',
-    name: 'Maks',
-    money: '1,600$',
-    method: 'PayPal',
-    time: '55 seconds ago',
-  },
-  {
-    //src: 'https://images.unsplash.com/photo-1532614338840-ab30cf10ed36',
-    name: 'Polina',
-    money: '1,600$',
-    method: 'PayPal',
-    time: '55 seconds ago',
-  },
-];
 
 const StyledGrid2 = styled(Grid2)(() => ({
   display: 'flex',
@@ -225,10 +178,10 @@ export default function UiPage() {
             </Box>
           </StyledGrid2>
           <StyledGrid2 size={6} height="250px">
-            <HypeLiveAccounts cards={data} />
+            <HypeLiveAccounts />
           </StyledGrid2>
           <StyledGrid2 size={6}>
-            <HypeLiveAccounts cards={data} variant="row" />
+            <HypeLiveAccounts variant="row" />
           </StyledGrid2>
           <StyledGrid2 size={6}>
             <StyledTypography>Button</StyledTypography>
