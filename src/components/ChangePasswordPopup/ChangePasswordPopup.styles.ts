@@ -13,4 +13,5 @@ export const StyledButtonPopup = styled(HypeButton)<HypeButtonProps>(() => ({
   width: '220px',
   height: '48px',
   textTransform: 'uppercase',
+  fontSize: '14px',
 }));

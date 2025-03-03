@@ -2,8 +2,11 @@
 
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import { useEffect } from 'react';
 import { Message } from '@/icons';
-import HypeBorderIcon from '../Common/HypeBorderIcon/HypeBorderIcon';
+import HypeBorderIcon from '@/components/Common/HypeBorderIcon/HypeBorderIcon';
+import { useAuthLogic } from '@/components/Auth/useAuthLogic';
+import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import {
   EmailInstructionsPopupProps,
   StyledResendTypographyPopup,
@@ -13,9 +16,23 @@ import {
 const EmailInstructionsPopup: React.FC<EmailInstructionsPopupProps> = ({ email }) => {
   const t = useTranslations('email_instructions');
 
-  //TODO: add logic for resending emails 
-  const handleResendClick = () => {
-    console.log('Resend instructions clicked');
+  const {
+    error, handleResetPassword, setEmail,
+  } = useAuthLogic();
+
+  useEffect(() => {
+    setEmail(email);
+  }, [email, setEmail]); 
+
+  useEffect(() => {
+    if (error) {
+      showSnackbar(error, 'error');
+    }
+  }, [error]);
+
+  const handleResendClick = async () => {
+    await handleResetPassword();
+    showSnackbar(t('email_instruction_sent'), 'success');
   };
 
   return (
@@ -30,7 +47,7 @@ const EmailInstructionsPopup: React.FC<EmailInstructionsPopupProps> = ({ email }
       padding="0 40px"
     >
       <Box display="flex" alignItems="center" justifyContent="center">
-        <HypeBorderIcon icon={ <Message fill="#91FF4D" /> } />
+        <HypeBorderIcon icon={<Message fill="#91FF4D" />} />
       </Box>
       <Box
         display="flex"

@@ -41,7 +41,8 @@
     "users_are_prohibited": "Users are prohibited from using multiple accounts, completing offers on another user's account, or using any type of VPN, VPS, or Emulator software.",
     "email_validation": {
       "required": "Email is required",
-      "invalid": "Please enter a valid email address"
+      "invalid": "Please enter a valid email address",
+      "incorrect": "The email is incorrect"
     },
     "password_validation": {
       "min_length": "Must have at least 8 characters",
@@ -287,7 +288,7 @@
     "delete_your_account": "Delete your account"
   },
   "email_instructions": {
-    "email_instruction_sent": "email instruction sent",
+    "email_instruction_sent": "Email instruction sent",
     "please_follow_the_reset_instruction": "Please follow the reset instruction in the email we sent to the following address:",
     "didnt_receive_an_email": "Didn't receive an email?",
     "resend_instructions": "Resend instructions"

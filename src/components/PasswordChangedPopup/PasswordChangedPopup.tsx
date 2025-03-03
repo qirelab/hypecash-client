@@ -60,6 +60,7 @@ const PasswordChangedPopup: React.FC<BoxProps> = () => {
         color="success"
         variant="contained"
         height="48px"
+        fontSize="14px"
         texttransform="uppercase"
         onClick={handleSignIn}
       >
