@@ -292,7 +292,7 @@ export function useAuthLogic() {
 
   const handlePasswordChange = (
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-    flag: 'signin' | 'signup' = 'signup'
+    flag: 'signin' | 'signup' | 'change-password' = 'signup'
   ): void => {
     const newPassword = e.target.value;
     setPassword(newPassword);
@@ -324,8 +324,34 @@ export function useAuthLogic() {
         setErrorPassword(true);
         return;
       }
+    } else if (flag === 'change-password') {
+      const updatedValidation: PasswordValidation = {
+        hasMinimumLength: {
+          valid: newPassword.length >= 8,
+          rule: t('password_validation.min_length'),
+        },
+        hasNumber: {
+          valid: /\d/.test(newPassword),
+          rule: t('password_validation.number'),
+        },
+        hasUpperCase: {
+          valid: /[A-Z]/.test(newPassword),
+          rule: t('password_validation.uppercase'),
+        },
+        hasLowerCase: {
+          valid: /[a-z]/.test(newPassword),
+          rule: t('password_validation.lowercase'),
+        },
+      };
+      setShowPasswordValidation(hasAnyInvalidPassword(updatedValidation));
+      setPasswordValidation(updatedValidation);
+
+      if (secondAttempt && hasAnyInvalidPassword(updatedValidation)) {
+        setErrorPassword(true);
+        return;
+      }
     } else {
-      if (newPassword === ''){
+      if (newPassword === '') {
         setErrorPassword(true);
         return;
       }

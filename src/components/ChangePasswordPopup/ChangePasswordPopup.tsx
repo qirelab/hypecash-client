@@ -6,27 +6,34 @@ import { useCallback, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { Lock } from '@/icons';
 import { useAuthLogic } from '@/components/Auth/useAuthLogic';
-import { closeModal } from '@/store/slice/modal';
+import { closeModal, openModal } from '@/store/slice/modal';
 import HypeBorderIcon from '@/components/Common/HypeBorderIcon/HypeBorderIcon';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
 import { StyledAuthAnimatedBox, StyledAuthList } from '@/components/Auth/AuthBlock.styles';
 import ValidationItem from '@/components/Common/HypeValidationItem/HypeValidationItem';
 import { StyledBoxInputPopup, StyledButtonPopup } from './ChangePasswordPopup.styles';
+import { useSearchParams } from 'next/navigation';
+import { confirmPasswordReset, verifyPasswordResetCode } from 'firebase/auth';
+import { auth } from '@/configs/firebase-config';
+import PasswordChangedPopup from '../PasswordChangedPopup/PasswordChangedPopup';
+import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
+import { useRouter } from '@/i18n/routing';
 
 const ChangePasswordPopup: React.FC = () => {
   const tChangePassword = useTranslations('change_password');
+  const router = useRouter();
   const t = useTranslations('');
   const dispatch = useDispatch();
   const [confirmPassword, setConfirmPassword] = useState('');
   const [confirmPasswordError, setConfirmPasswordError] = useState(false);
   const [errorConfirmPassword, setErrorConfirmPassword] = useState({ invalid: false, message: '' });
-
+  const searchParams = useSearchParams();
+  const oobCode = searchParams.get('oobCode');
   const {
     errorPassword, password,
     passwordValidation, showPasswordValidation,
     getState, handlePasswordChange, setErrorPassword,
-    hasAnyInvalidPassword, setShowPasswordValidation,
-    setSecondAttempt,
+    hasAnyInvalidPassword, setSecondAttempt,
   } = useAuthLogic();
 
   const handleConfirmPasswordChange = useCallback(
@@ -39,10 +46,11 @@ const ChangePasswordPopup: React.FC = () => {
   );
 
   const handleClose = async () => {
+    router.push('/');
     dispatch(closeModal('change-password'));
   };
 
-  const handleChangePassword = () => {
+  const handleChangePassword = async () => {
     let flag = false;
 
     if (hasAnyInvalidPassword(passwordValidation)) {
@@ -57,7 +65,7 @@ const ChangePasswordPopup: React.FC = () => {
           message: tChangePassword('password_dont_match'),
         });
       }
-      if(confirmPassword === '') {
+      if (confirmPassword === '') {
         setErrorConfirmPassword({
           invalid: true,
           message: tChangePassword('password_is_required'),
@@ -69,11 +77,19 @@ const ChangePasswordPopup: React.FC = () => {
 
     if (flag) {
       setSecondAttempt(true);
-      setShowPasswordValidation(true);
       return;
     }
-
-    //TODO: Add further steps to change password.
+    if (!oobCode) {
+      showSnackbar(tChangePassword('reset_url_expired'), 'error');
+      return;
+    }
+    try {
+      await verifyPasswordResetCode(auth, oobCode);
+      await confirmPasswordReset(auth, oobCode, password);
+      dispatch(openModal({ content: <PasswordChangedPopup />, id: 'password-changed' }));
+    } catch (error) {
+      showSnackbar(tChangePassword('invalid_code'), 'error');
+    }
   };
 
   return (
@@ -127,7 +143,7 @@ const ChangePasswordPopup: React.FC = () => {
             inputType="password"
             lefticon={<Lock size="24px" />}
             backgroundcolor="#1C2147"
-            onChange={handlePasswordChange}
+            onChange={(e) => handlePasswordChange(e, 'change-password')}
             error={errorPassword}
           />
           <StyledAuthAnimatedBox

@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useDispatch } from 'react-redux';
 import { useSearchParams } from 'next/navigation';
 import { Box, Typography, CircularProgress } from '@mui/material';
@@ -22,11 +22,13 @@ export default function ProfilePage() {
   const t = useTranslations();
   const searchParams = useSearchParams();
   const emailVerified = Boolean(searchParams.get('emailverified'));
+  const showedRef = useRef(false);
   const { user } = useAuthStore();
 
   useEffect(() => {
-    if (emailVerified) {
+    if (emailVerified && !showedRef.current) {
       showSnackbar(t('profile_settings.email_verified'), 'success');
+      showedRef.current = true;
     }
   }, [emailVerified]);
 

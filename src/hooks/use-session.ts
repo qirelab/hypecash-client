@@ -7,7 +7,7 @@ import { AuthStore, useAuthStore } from './use-auth-store';
 interface UseSessionReturn {
   user: AuthStore['user'];
   status: AuthStore['status'];
-  refresh: () => void;
+  refresh: () => Promise<void>;
   signOut: () => Promise<void>;
 }
 
@@ -54,7 +54,9 @@ export function useSession(): UseSessionReturn {
   return {
     user: authStore.user,
     status: authStore.status,
-    refresh: () => meQuery.refetch(),
+    refresh: async () => {
+      await meQuery.refetch(); 
+    },
     async signOut() {
       await signOutMutation.mutateAsync({
         body: null,
