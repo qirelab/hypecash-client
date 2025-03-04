@@ -27,6 +27,7 @@ const ChangePasswordPopup: React.FC = () => {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [confirmPasswordError, setConfirmPasswordError] = useState(false);
   const [errorConfirmPassword, setErrorConfirmPassword] = useState({ invalid: false, message: '' });
+  const [loading, setLoading] = useState(false);
   const searchParams = useSearchParams();
   const oobCode = searchParams.get('oobCode');
   const {
@@ -51,6 +52,7 @@ const ChangePasswordPopup: React.FC = () => {
   };
 
   const handleChangePassword = async () => {
+    setLoading(true);
     let flag = false;
 
     if (hasAnyInvalidPassword(passwordValidation)) {
@@ -77,10 +79,12 @@ const ChangePasswordPopup: React.FC = () => {
 
     if (flag) {
       setSecondAttempt(true);
+      setLoading(false);
       return;
     }
     if (!oobCode) {
       showSnackbar(tChangePassword('reset_url_expired'), 'error');
+      setLoading(false);
       return;
     }
     try {
@@ -89,6 +93,8 @@ const ChangePasswordPopup: React.FC = () => {
       dispatch(openModal({ content: <PasswordChangedPopup />, id: 'password-changed' }));
     } catch {
       showSnackbar(tChangePassword('invalid_code'), 'error');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -200,6 +206,7 @@ const ChangePasswordPopup: React.FC = () => {
         <StyledButtonPopup
           color="success"
           variant="contained"
+          isLoading={loading}
           onClick={handleChangePassword}
         >
           {tChangePassword('change_password')}
