@@ -308,7 +308,9 @@
     "please_enter_your_new_password": "Please enter your new password.",
     "password_dont_match": "Password don't match",
     "password_is_required": "Password is required",
-    "confirm_new_password": "Confirm new password"
+    "confirm_new_password": "Confirm new password",
+    "reset_url_expired": "The reset url is expired or invalid, code should not be empty, code must be a string",
+    "invalid_code": "Invalid or expired code"
   },
   "popularity_score": "Popularity Score",
   "reward": "Reward",

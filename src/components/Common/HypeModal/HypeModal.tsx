@@ -17,16 +17,24 @@ const HypeModal: React.FC = () => {
 
   return (
     <>
-      {modals.map(({ id, content }) => (
+      {modals.map(({ id, content, isClosable = true }) => (
         <Modal
           key={id}
           open
-          onClose={() => closeModalHandler(id)}
+          onClose={() => {
+            if (isClosable) {
+              closeModalHandler(id);
+            }
+          }}
         >
           <StyledModalWrapper>
             <StyledModalContainer>
               <StyledModalCloseButton
-                onClick={() => closeModalHandler(id)}
+                onClick={() => {
+                  if (isClosable) {
+                    closeModalHandler(id);
+                  }
+                }}
                 variant="contained"
                 width="32px"
                 height="32px"

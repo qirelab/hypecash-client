@@ -4,6 +4,7 @@ import { ReactNode } from 'react';
 export interface Modal {
   id: string;
   content: ReactNode;
+  isClosable?: boolean;
 }
 
 export interface ModalState {

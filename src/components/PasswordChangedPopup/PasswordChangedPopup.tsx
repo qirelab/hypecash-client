@@ -3,20 +3,21 @@
 import { Box, BoxProps, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useDispatch } from 'react-redux';
+import { useRouter } from '@/i18n/routing';
 import { CheckFat } from '@/icons';
-import { closeModal, openModal } from '@/store/slice/modal';
+import { closeAllModals} from '@/store/slice/modal';
 import HypeButton from '../Common/HypeButton/HypeButton';
-import SignInPopup from '../SignInPopup/SignInPopup';
 import HypeBorderIcon from '../Common/HypeBorderIcon/HypeBorderIcon';
 
 const PasswordChangedPopup: React.FC<BoxProps> = () => {
+  const router = useRouter();
   const tPassword = useTranslations('password_changed');
   const tAuth = useTranslations('auth_block');
   const dispatch = useDispatch();
 
   const handleSignIn = async () => {
-    dispatch(closeModal('password-changed'));
-    dispatch(openModal({ content: <SignInPopup />, id: 'signin-popup' }));
+    router.push('/');
+    dispatch(closeAllModals());
   };
 
   return (
