@@ -85,7 +85,7 @@ export default function EarnPage() {
             {t('auth_block.sign_up_now')}
           </HypeButton>
         </Box>
-        <Box component="section" marginTop="60px">
+        <Box component="section" marginTop="60px" width="100%" display="flex" justifyContent="center">
           <FeaturedPartnersSection images={images} />
         </Box>
         <Box
@@ -155,6 +155,27 @@ export default function EarnPage() {
           width="100%"
           margin="75px 0"
           padding="0 40px"
+        >
+          <HeaderTitle variant="h2" lineHeight="55px">
+            {tSiteToMakeMoney('we_are_the_1_site_to_make_money')}{'.'}<br />
+            <span>
+              {tSiteToMakeMoney('here_is_why')}{':'}
+            </span>
+          </HeaderTitle>
+          <StyledSubTitle maxWidth="455px" lineHeight="22px">
+            {tSiteToMakeMoney('where_profitable_opportunity')}
+          </StyledSubTitle>
+          <MakeMoneyBlock cards={MakeMoneyCards} marginTop="40px" />
+        </Box>
+        <Box
+          component="section"
+          display="flex"
+          justifyContent="center"
+          alignItems="center"
+          flexDirection="column"
+          width="100%"
+          marginBottom="75px"
+          padding="0 40px"
           gap="40px"
         >
           <HeaderTitle variant="h2" lineHeight="55px">
@@ -180,30 +201,9 @@ export default function EarnPage() {
               startIcon={<Signature size="20px" />}
               onClick={() => dispatch(openModal({ content: <SignUpPopup />, id: 'signup-popup' }))}
             >
-              {tAuthBlock('sign_up')}
+              {tAuthBlock('sign_up_now')}
             </HypeButton>
           </Box>
-        </Box>
-        <Box
-          component="section"
-          display="flex"
-          justifyContent="center"
-          alignItems="center"
-          flexDirection="column"
-          width="100%"
-          marginBottom="75px"
-          padding="0 40px"
-        >
-          <HeaderTitle variant="h2" lineHeight="55px">
-            {tSiteToMakeMoney('we_are_the_1_site_to_make_money')}{'.'}<br />
-            <span>
-              {tSiteToMakeMoney('here_is_why')}{':'}
-            </span>
-          </HeaderTitle>
-          <StyledSubTitle maxWidth="455px" lineHeight="22px">
-            {tSiteToMakeMoney('where_profitable_opportunity')}
-          </StyledSubTitle>
-          <MakeMoneyBlock cards={MakeMoneyCards} marginTop="40px" />
         </Box>
         <Box
           component="section"

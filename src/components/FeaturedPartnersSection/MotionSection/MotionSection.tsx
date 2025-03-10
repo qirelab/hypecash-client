@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { Box } from '@mui/material';
 import { motion, useAnimation } from 'framer-motion';
-import { MotionSectionProps, StyledImageBgContainer, StyledMotionContainer } from './MotionSection.styles';
+import { MotionSectionProps, StyledContainer, StyledImageBgContainer, StyledMotionContainer } from './MotionSection.styles';
 
 const MotionSection: React.FC<MotionSectionProps> = ({ images }) => {
   const controls = useAnimation();
@@ -32,7 +31,7 @@ const MotionSection: React.FC<MotionSectionProps> = ({ images }) => {
   }, [controls]);
 
   return (
-    <Box overflow="hidden" display="flex" justifyContent="center">
+    <StyledContainer>
       <StyledMotionContainer
         ref={containerRef}
         animate={controls}
@@ -48,7 +47,7 @@ const MotionSection: React.FC<MotionSectionProps> = ({ images }) => {
           </StyledImageBgContainer>
         ))}
       </StyledMotionContainer>
-    </Box>
+    </StyledContainer>
   );
 };
 
