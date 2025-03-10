@@ -111,3 +111,4 @@ export { default as MailLogo } from './MailLogo';
 export { default as XLogo } from './XLogo';
 export { default as DiceFive } from './DiceFive';
 export { default as Receipt } from './Receipt';
+export { default as Question } from './Question';

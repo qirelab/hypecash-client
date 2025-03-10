@@ -16,7 +16,7 @@ import {
 } from './OfferCard.styles';
 
 const OfferCard: React.FC<OfferCardProps> = ({
-  id, name, type, price, rating, image, isDesktop, isAndroid, isIos, withbutton,
+  id, name, type, price, rating, image, isDesktop, isAndroid, isIos, withbutton, ...props
 }) => {
   const t = useTranslations();
   const dispatch = useDispatch();
@@ -44,7 +44,7 @@ const OfferCard: React.FC<OfferCardProps> = ({
     }));
   };
   return (
-    <StyledCardContainer onClick={handleCardClick} withbutton={withbutton}>
+    <StyledCardContainer onClick={handleCardClick} withbutton={withbutton} {...props}>
       <StyledCardMedia backgroundimage={image}>
         {(isAndroid || isIos || isDesktop) && !withbutton && (
           <StyledIconContainer>

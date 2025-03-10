@@ -1,0 +1,46 @@
+[
+  {
+    "section": "offers",
+    "icon": "Meteor",
+    "title": "featured_section.featured_offers",
+    "href": "/offers",
+    "nothingTitle": "featured_section.not_offers_available",
+    "nothingSubtitile": "featured_section.sorry_there_are_no_offers",
+    "blockedTitle": null,
+    "blockedSubtitle": null,
+    "tooltip": null
+  },
+  {
+    "section": "surveys",
+    "icon": "CreditCard",
+    "title": "featured_section.featured_surveys",
+    "href": "/survey",
+    "nothingTitle": "featured_section.not_surveys_available",
+    "nothingSubtitile": "featured_section.sorry_there_are_no_surveys",
+    "blockedTitle": "featured_section.surveys_are_locked",
+    "blockedSubtitle": "featured_section.complete_your_available",
+    "tooltip": null
+  },
+  {
+    "section": "offerPartners",
+    "icon": "Alien",
+    "title": "featured_section.offer_partners",
+    "href": "/offer-partners",
+    "nothingTitle": "featured_section.not_offer_partners_available",
+    "nothingSubtitile": "featured_section.sorry_there_are_no_offer_partners",
+    "blockedTitle": null,
+    "blockedSubtitle": null,
+    "tooltip": "featured_section.offer_partners_contain"
+  },
+  {
+    "section": "surveysPartner",
+    "icon": "Alien",
+    "title": "featured_section.surveys_partner",
+    "href": "/surveys_partner",
+    "nothingTitle": "featured_section.not_surveys_partner_available",
+    "nothingSubtitile": "featured_section.sorry_there_are_no_surveys_partner",
+    "blockedTitle": null,
+    "blockedSubtitle": null,
+    "tooltip": "featured_section.survey_partners_connect"
+  }
+]

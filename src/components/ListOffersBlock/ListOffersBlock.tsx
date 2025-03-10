@@ -1,0 +1,152 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
+import { Box, Typography } from '@mui/material';
+import { CaretLeft, CaretRight, Info, LockLaminated, Question } from '@/icons';
+import HypeTooltip from '@/components/Common/HypeTooltip/HypeTooltip';
+import Icon from '@/components/Common/Icon/Icon';
+import {
+  ListOffersBlockProps, StyledBlockedBoxContainer,
+  StyledBlockedItemsContainer, StyledButton,
+  StyledIconContainer, StyledLink, StyledList,
+  StyledNoItemsContainer,
+} from './ListOffersBlock.styles';
+
+const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
+  children, tooltip, href, countBlocked,
+  title, icon, nothingTitle, nothingSubtitile,
+  blockedTitle, blockedSubtitle, blocked = false, ...props
+}) => {
+  const [disableLeftButton, setDisableLeftButton] = useState(blocked);
+  const [disableRightButton, setDisableRightButton] = useState(blocked);
+  const t = useTranslations();
+  const listRef = useRef<HTMLDivElement>(null);
+
+  const scroll = (direction: 'left' | 'right') => {
+    if (!listRef.current) return;
+
+    const { scrollLeft, scrollWidth, clientWidth } = listRef.current;
+
+    let scrollAmount = 350;
+    const minScroll = direction === 'left' ?
+      scrollLeft - scrollAmount :
+      scrollWidth - scrollLeft - clientWidth - scrollAmount;
+
+    if (minScroll < 200 && minScroll > 0) {
+      scrollAmount = scrollAmount + minScroll;
+    }
+
+    listRef.current.scrollBy({
+      left: direction === 'left' ? -scrollAmount : scrollAmount,
+      behavior: 'smooth',
+    });
+  };
+
+  const handleScroll = () => {
+    if (!listRef.current) return;
+
+    const { scrollLeft, scrollWidth, clientWidth } = listRef.current;
+    const minScrollRight = scrollWidth - scrollLeft - clientWidth;
+
+    setDisableLeftButton(scrollLeft < 5);
+    setDisableRightButton(minScrollRight < 5);
+  };
+
+  useEffect(() => {
+    setDisableLeftButton(blocked);
+    setDisableRightButton(blocked);
+  }, [blocked]);
+
+  useEffect(() => {
+    const currentListRef = listRef.current;
+
+    if (currentListRef) {
+      currentListRef.addEventListener('scroll', handleScroll);
+
+      setTimeout(() => {
+        handleScroll();
+      }, 0);
+    }
+    if (React.Children.toArray(children).length === 0) {
+      setDisableLeftButton(true);
+      setDisableRightButton(true);
+    }
+
+    return () => {
+      if (currentListRef) {
+        currentListRef.removeEventListener('scroll', handleScroll);
+      }
+    };
+  }, [children]);
+
+  return (
+    <Box {...props} minHeight="310px" width="100%" display="flex" flexDirection="column" gap="15px">
+      <Box display="flex" justifyContent="space-between" paddingRight="40px" alignItems="center" width="100%">
+        <Box display="flex" gap="10px" alignItems="center">
+          <Icon name={icon} size={32} fill="#91FF4D" />
+          <Typography fontWeight={700} fontSize="29px">
+            {t(title)}
+          </Typography>
+          {tooltip &&
+            <HypeTooltip variant="light" placement="top" title={t(tooltip)}>
+              <Question size="24px" fill="#A7B1F4" />
+            </HypeTooltip>
+          }
+        </Box>
+        <Box display="flex" alignItems="center" gap="17px">
+          <StyledLink href={href}>
+            {t('view_all')}
+          </StyledLink>
+          <Box display="flex" alignItems="center" gap="7px">
+            <StyledButton
+              variant="contained"
+              startIcon={<CaretLeft fill="#91FF4D" width="6px" height="12px" />}
+              onClick={() => scroll('left')}
+              disabled={disableLeftButton}
+            />
+            <StyledButton
+              variant="contained"
+              startIcon={<CaretRight fill="#91FF4D" width="6px" height="12px" />}
+              onClick={() => scroll('right')}
+              disabled={disableRightButton}
+            />
+          </Box>
+        </Box>
+      </Box>
+      {React.Children.toArray(children).length > 0 ?
+        <Box width="100%" height="100%">
+          <StyledList ref={listRef}>
+            {React.Children.toArray(children)[0]}
+            <StyledBlockedItemsContainer blocked={blocked}>
+              {React.Children.toArray(children).slice(1)}
+              {blocked &&
+                <StyledBlockedBoxContainer>
+                  <StyledIconContainer>
+                    <LockLaminated size="24px" fill="#91FF4D" />
+                  </StyledIconContainer>
+                  <Typography fontWeight={700} fontSize="20px" lineHeight="28px">
+                    {countBlocked}{' '}{t(blockedTitle)}
+                  </Typography>
+                  <Typography fontWeight={500} fontSize="16px" lineHeight="28px" color="#A7B1F4">
+                    {t(blockedSubtitle)}
+                  </Typography>
+                </StyledBlockedBoxContainer>}
+            </StyledBlockedItemsContainer>
+          </StyledList>
+        </Box> :
+        <StyledNoItemsContainer>
+          <StyledIconContainer>
+            <Info size="24px" fill="#91FF4D" />
+          </StyledIconContainer>
+          <Typography fontWeight={700} fontSize="20px" lineHeight="28px">
+            {t(nothingTitle)}
+          </Typography>
+          <Typography fontWeight={500} fontSize="16px" lineHeight="28px" color="#A7B1F4">
+            {t(nothingSubtitile)}
+          </Typography>
+        </StyledNoItemsContainer>
+      }
+    </Box>
+  );
+};
+
+export default ListOffersBlock;

@@ -27,6 +27,11 @@ import HowItWorksData from '@/store/static/HowItWorksEarn.json';
 import StartEarningBlock from '@/components/StartEarningBlock/StartEarningBlock';
 import useStatistics from '@/hooks/use-statistics';
 import { RootState } from '@/store/store';
+import FeaturedOffersSection from '@/components/FeaturedSections/FeaturedOffersSection';
+import FeaturedSurveysSection from '@/components/FeaturedSections/FeaturedSurveysSection';
+import OfferPartnersSection from '@/components/FeaturedSections/OfferPartnersSection';
+import SurveysPartnerSection from '@/components/FeaturedSections/SurveysPartnerSection';
+import { StyledBackgroundContainer } from './page.styles';
 
 export default function EarnPage() {
   const { fetchReviews } = useStatistics();
@@ -44,10 +49,9 @@ export default function EarnPage() {
   useEffect(() => {
     fetchReviews();
   }, []);
-
-  if (status === 'unauthenticated')
-    return (
-      <Box component="main" display="flex" flexDirection="column" width="100%">
+  return (
+    <Box component="main" display="flex" flexDirection="column" width="100%">
+      {status === 'unauthenticated' && <>
         <Box component="section" display="flex" alignItems="center" justifyContent="space-between" gap="10px">
           <HypeLanguageDropdown size="small" langs={languagesData} />
           <HypeLiveAccounts variant="row" />
@@ -223,6 +227,30 @@ export default function EarnPage() {
           </HeaderTitle>
           <FAQSection data={FAQ} />
         </Box>
-      </Box>
-    );
+      </>
+      }
+      {status === 'authenticated' &&
+        <>
+          <StyledBackgroundContainer>
+            <FeaturedOffersSection
+              width="100%"
+              display="flex"
+              alignItems="center" />
+            <FeaturedSurveysSection
+              width="100%"
+              display="flex"
+              alignItems="center" />
+            <OfferPartnersSection
+              width="100%"
+              display="flex"
+              alignItems="center" />
+            <SurveysPartnerSection
+              width="100%"
+              display="flex"
+              alignItems="center" />
+          </StyledBackgroundContainer>
+        </>
+      }
+    </Box>
+  );
 }

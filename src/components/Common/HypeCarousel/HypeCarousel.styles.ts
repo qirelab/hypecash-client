@@ -72,5 +72,8 @@ export interface Review {
 
 export interface HypeCarouselProps extends SwiperProps {
   children: ReactNode[] | ReactNode;
-  slidesPerView?: number;
+  slidesPerView?: number | 'auto';
+  showDefaultPaggination?: boolean;
+  externalActiveIndex?: number;
+  onIndexChange?: (index: number) => void;
 }

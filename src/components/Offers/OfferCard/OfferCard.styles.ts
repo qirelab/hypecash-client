@@ -1,4 +1,4 @@
-import { Box, styled, Typography } from '@mui/material';
+import { Box, BoxProps, styled, Typography } from '@mui/material';
 
 export const StyledCardContainer = styled(Box)<{ withbutton?: boolean }>(({
   withbutton,
@@ -11,7 +11,6 @@ export const StyledCardContainer = styled(Box)<{ withbutton?: boolean }>(({
   flexDirection: 'column',
   gap: '10px',
   boxShadow: '4px 4px 9px rgba(0, 0, 0, 0.09)',
-  width: 'auto',
   borderRadius: '16px',
   padding: '12px',
   transition: 'background-color 0.3s ease',
@@ -118,7 +117,7 @@ export const StyledTypography = styled(Typography)(() => ({
   whiteSpace: 'nowrap',
 }));
 
-export interface OfferCardProps {
+export interface OfferCardProps extends BoxProps{
   id: string;
   name: string;
   type?: 'game' | 'other';

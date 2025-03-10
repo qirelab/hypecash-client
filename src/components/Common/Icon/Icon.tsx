@@ -96,6 +96,7 @@ import {
   MailLogo,
   Receipt,
   DiceFive,
+  Question,
 } from '@/icons';
 
 import CustomSVGProps from '@/types/CustomSVGProps';
@@ -198,6 +199,7 @@ const icons = {
   MailLogo,
   Receipt,
   DiceFive,
+  Question,
 };
 
 interface IconProps extends CustomSVGProps {
