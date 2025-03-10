@@ -1,3 +1,5 @@
+'use client';
+
 import { Box, BoxProps, styled } from '@mui/material';
 import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
 import { StyledSubTitle } from '@/components/HeaderTitle/HeaderTitle.styles';
@@ -16,13 +18,15 @@ export const StyledHeaderTitleAlign = styled(HeaderTitle)(() => ({
   textAlign: 'left',
 }));
 
-export const StyledBackgroundWithdraw = styled(Box)(() => ({
-  backgroundImage: 'url(/images/withdraw/bg/bg-paypal.png)',
+export const StyledBackgroundWithdraw = styled(Box)<{ url: string }>(({
+  url,
+}) => ({
+  backgroundImage: `url(${url})`,
+  backgroundPosition: 'left',
   backgroundSize: 'cover',
   display: 'flex',
   flexDirection: 'column',
   width: '100%',
-  paddingTop: '40px',
 }));
 
 export const StyledBackgroundSection = styled(Box)<BoxProps>(() => ({
@@ -32,6 +36,6 @@ export const StyledBackgroundSection = styled(Box)<BoxProps>(() => ({
   alignItems: 'center',
   flexDirection: 'column',
   width: '100%',
-  margin: '75px 0',
+  marginBottom: '75px',
   padding: '40px',
 }));

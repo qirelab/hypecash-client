@@ -2,6 +2,7 @@ import { configureStore } from '@reduxjs/toolkit';
 import notificationSliceReducer from './slice/notification';
 import modalSliceReducer from './slice/modal';
 import leftNavBarSliceReducer from './slice/leftNavBar';
+import backgroundSliceReducer from './slice/background';
 import cashoutSliceReducer from './slice/cashout';
 import statisticSliceReducer from './slice/statistic';
 
@@ -10,6 +11,7 @@ const store = configureStore({
     leftNavBarSliceMode: leftNavBarSliceReducer,
     notificationSliceMode: notificationSliceReducer,
     modalSliceMode: modalSliceReducer,
+    backgroundSliceMode: backgroundSliceReducer,
     cashouts: cashoutSliceReducer,
     statisticSliceMode: statisticSliceReducer,
   },

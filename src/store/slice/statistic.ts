@@ -3,7 +3,7 @@ import { FeedBack } from '@/components/FeedbacksBlock/FeedbacksBlock.styles';
 import { OfferCardProps } from '@/components/Offers/OfferCard/OfferCard.styles';
 
 export interface Earning {
-  averageTime: number;
+  averageTime: number | string;
   averageEarningYesterday: number;
   cashoutsYesterday: number;
   total: number;

@@ -6,48 +6,56 @@
       {
         "id": "1",
         "title": "PayPal",
+        "url": "/paypal",
         "imagesrc": "/images/withdraw/paypal.png",
         "background": "#5FCDFF"
       },
       {
         "id": "2",
         "title": "Bitcoin",
+        "url": "/bitcoin",
         "imagesrc": "/images/withdraw/bitcoin.png",
         "background": "#F7931A"
       },
       {
         "id": "3",
         "title": "stake",
+        "url": "/stake",
         "imagesrc": "/images/withdraw/stake.png",
         "background": "#000"
       },
       {
         "id": "4",
         "title": "Ethereum",
+        "url": "/ethereum",
         "imagesrc": "/images/withdraw/ethereum.png",
         "background": "#627EEA"
       },
       {
         "id": "5",
         "title": "Dogecoin",
+        "url": "/dogecoin",
         "imagesrc": "/images/withdraw/dogecoin.png",
         "background": "#FCB316"
       },
       {
         "id": "6",
         "title": "Airtm",
+        "url": "/airtm",
         "imagesrc": "/images/withdraw/airtm.png",
         "background": "#4B5BC5"
       },
       {
         "id": "7",
         "title": "Bank Transfer",
+        "url": "/bank-transfer",
         "imagesrc": "/images/withdraw/bank-transfer.png",
         "background": "#077881"
       },
       {
         "id": "8",
         "title": "Litecoin",
+        "url": "/litecoin",
         "imagesrc": "/images/withdraw/litecoin.png",
         "background": "#345D9D"
       }
@@ -60,96 +68,112 @@
       {
         "id": "1",
         "title": "Amazon",
+        "url": "/amazon",
         "imagesrc": "/images/withdraw/amazon.png",
         "background": "#FFF"
       },
       {
         "id": "2",
         "title": "Visa",
+        "url": "/visa",
         "imagesrc": "/images/withdraw/visa.png",
         "background": "#1534CC"
       },
       {
         "id": "3",
         "title": "Google Play",
+        "url": "/google-play",
         "imagesrc": "/images/withdraw/google-play.png",
         "background": "#FFF"
       },
       {
         "id": "4",
         "title": "Apple",
+        "url": "/apple",
         "imagesrc": "/images/withdraw/apple.png",
         "background": "#000"
       },
       {
         "id": "5",
         "title": "Netflix",
+        "url": "/netflix",
         "imagesrc": "/images/withdraw/netflix.png",
         "background": "#FFF"
       },
       {
         "id": "6",
         "title": "Spotify",
+        "url": "/spotify",
         "imagesrc": "/images/withdraw/spotify.png",
         "background": "#000"
       },
       {
         "id": "7",
         "title": "Zalando",
+        "url": "/zalando",
         "imagesrc": "/images/withdraw/zalando.png",
         "background": "#FF6900"
       },
       {
         "id": "8",
         "title": "Steam",
+        "url": "/steam",
         "imagesrc": "/images/withdraw/steam.png",
         "background": "#000"
       },
       {
         "id": "9",
         "title": "Playstation",
+        "url": "/playstation",
         "imagesrc": "/images/withdraw/playstation.png",
         "background": "#003791"
       },
       {
         "id": "10",
         "title": "Xbox",
+        "url": "/xbox",
         "imagesrc": "/images/withdraw/xbox.png",
         "background": "#91C535"
       },
       {
         "id": "11",
         "title": "Nintendo",
+        "url": "/nintendo",
         "imagesrc": "/images/withdraw/nintendo.png",
         "background": "#C80019"
       },
       {
         "id": "12",
         "title": "Blizzard",
+        "url": "/blizzard",
         "imagesrc": "/images/withdraw/blizzard.png",
         "background": "#0566B0"
       },
       {
         "id": "13",
         "title": "Uber Eats",
+        "url": "/uber-eats",
         "imagesrc": "/images/withdraw/uber-eats.png",
         "background": "#152228"
       },
       {
         "id": "14",
         "title": "Doordash",
+        "url": "/doordash",
         "imagesrc": "/images/withdraw/doordash.png",
         "background": "#D83521"
       },
       {
         "id": "15",
         "title": "Justeat",
+        "url": "/just-eat",
         "imagesrc": "/images/withdraw/justeat.png",
         "background": "#F58021"
       },
       {
         "id": "16",
         "title": "Minecraft",
+        "url": "/minecraft",
         "imagesrc": "/images/withdraw/minecraft.png",
         "background": "#FFF"
       }
@@ -162,30 +186,35 @@
       {
         "id": "1",
         "title": "CS 2",
+        "url": "/cs2",
         "imagesrc": "/images/withdraw/cs.png",
         "background": "#FEAC00"
       },
       {
         "id": "2",
         "title": "Fortnite 2",
+        "url": "/fortnite",
         "imagesrc": "/images/withdraw/fortnite.png",
         "background": "#761FA1"
       },
       {
         "id": "3",
         "title": "Roblox",
+        "url": "/roblox",
         "imagesrc": "/images/withdraw/roblox.png",
         "background": "#D01C1F"
       },
       {
         "id": "4",
         "title": "League of Legends",
+        "url": "/league-of-legends",
         "imagesrc": "/images/withdraw/lol.png",
         "background": "#FFF"
       },
       {
         "id": "5",
         "title": "Valorant",
+        "url": "/valorant",
         "imagesrc": "/images/withdraw/valorant.png",
         "background": "#FF4655"
       }

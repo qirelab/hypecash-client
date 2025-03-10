@@ -11,13 +11,13 @@ import WithdrawData from '@/store/static/Withdraw.json';
 import SignUpPopup from '@/components/SignUpPopup/SignUpPopup';
 import { openModal } from '@/store/slice/modal';
 import { StyledSubTitle } from '@/components/HeaderTitle/HeaderTitle.styles';
-import StartEarningBlock from '@/components/StartEarningBlock/StartEarningBlock';
 import HypeLanguageDropdown from '@/components/Common/HypeLanguageDropdown/HypeLanguageDropdown';
 import HypeLiveAccounts from '@/components/Common/HypeLiveAccounts/HypeLiveAccounts';
 import languagesData from '@/store/static/Languages.json';
 import { StyledRaitingContainer } from '@/components/HomePage/IntroBlock/IntroBlock.styles';
 import WithdrawSection from '@/components/WithdrawSection/WithdrawSection';
 import { StyledBackgroundCashout } from '@/components/WithdrawSection/WithdrawBlock/WithdrawCard/WithdrawCard.styles';
+import { StyledStartEarningBlock } from './page.styles';
 
 export default function CashoutPage() {
   const reviewsCount = 82235; //TODO: The data is temporarily mocked
@@ -98,7 +98,7 @@ export default function CashoutPage() {
             <StyledSubTitle marginTop="10px" color="#A7B1F4" maxWidth="840px" lineHeight="22px">
               {tHowItWorks('you_are_just_three_easy_steps')}
             </StyledSubTitle>
-            <StartEarningBlock margin="35px 0" cards={HowItWorksData} />
+            <StyledStartEarningBlock margin="35px 0" cards={HowItWorksData} />
             <Typography fontWeight={700} fontSize={16} color="#A7B1F4" marginBottom="20px">
               {tHowItWorks('to_withdraw_your_earned_coins')}
             </Typography>

@@ -14,7 +14,11 @@ const useStatistics = () => {
   useEffect(() => {
     if (earning) {
       setUpdatedStatisticCards(AvaregeStatisticCards.map((card, index) => {
-        const title = earning[card.title as keyof Earning];
+        let title = earning[card.title as keyof Earning];
+        if (index === 0) {
+          const time = new Date(title);
+          title = `${time.getHours()}h ${time.getMinutes()}m ${time.getSeconds()}s`;
+        }
 
         return {
           ...card,

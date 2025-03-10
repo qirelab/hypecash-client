@@ -1,6 +1,7 @@
 [
   {
     "title": "Bitcoin",
+    "page": "/bitcoin",
     "cards": [
       {
         "id": "1",
@@ -19,6 +20,7 @@
   },
   {
     "title": "Ethereum",
+    "page": "/ethereum",
     "cards": [
       {
         "id": "1",
@@ -36,6 +38,7 @@
   },
   {
     "title": "Litecoin",
+    "page": "/litecoin",
     "cards": [
       {
         "id": "1",
@@ -53,6 +56,7 @@
   },
   {
     "title": "Dogecoin",
+    "page": "/dogecoin",
     "cards": [
       {
         "id": "1",

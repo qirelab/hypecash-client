@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect, useState } from 'react';
 import { ListItemIcon, Typography } from '@mui/material';
 import { CheckError, CheckInfo, CheckSuccess } from '@/icons';

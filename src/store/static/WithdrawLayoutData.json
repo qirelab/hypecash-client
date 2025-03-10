@@ -1,0 +1,1144 @@
+[
+  {
+    "page": "/paypal",
+    "bg": "/images/withdraw/bg/intro/paypal-intro.png",
+    "title": "withdraw_intro_block.how_to_earn_paypal_money_easily",
+    "subtitle": "withdraw_intro_block.PayPal_is_one_of_the_most",
+    "faq": [
+      {
+        "id": 1,
+        "title": "faq.how_to_earn_paypal",
+        "content": "faq.the_easiest_way_to_earn_paypal"
+      },
+      {
+        "id": 2,
+        "title": "faq.is_earning_paypal",
+        "content": "faq.the_easiest_way_to_earn_paypal"
+      },
+      {
+        "id": 3,
+        "title": "faq.how_many_paypal_gift",
+        "content": "faq.the_easiest_way_to_earn_paypal"
+      }
+    ],
+    "waysToEarn": {
+      "title" : "ways_to_earn_block.paypal.title",
+      "cards": [
+        {
+          "title": "ways_to_earn_block.paypal.first.title",
+          "description": "ways_to_earn_block.paypal.first.description",
+          "imagesrc": "/images/logo.svg"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.second.title",
+          "description": "ways_to_earn_block.paypal.second.description",
+          "imagesrc": "/images/rakuten.png"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.third.title",
+          "description": "ways_to_earn_block.paypal.third.description",
+          "imagesrc": "/images/paypal-honey.png"
+        }
+      ]
+    }
+  },
+  {
+    "page": "/bitcoin",
+    "bg": "/images/withdraw/bg/intro/bitcoin-intro.png",
+    "title": "withdraw_intro_block.how_to_earn_bitcoin",
+    "subtitle": "withdraw_intro_block.you_no_longer_need_to_mine",
+    "faq": [
+      {
+        "id": 1,
+        "title": "faq.how_to_earn_bitcoin",
+        "content": "faq.the_best_way_to_earn"
+      },
+      {
+        "id": 2,
+        "title": "faq.is_earning_bitcoin_legit",
+        "content": "faq.the_best_way_to_earn"
+      },
+      {
+        "id": 3,
+        "title": "faq.how_many_bitcoin_can_i_get",
+        "content": "faq.the_best_way_to_earn"
+      }
+    ],
+    "waysToEarn": {
+      "title" : "ways_to_earn_block.bitcoin.title",
+      "cards": [
+        {
+          "title": "ways_to_earn_block.bitcoin.first.title",
+          "description": "ways_to_earn_block.bitcoin.first.description",
+          "imagesrc": "/images/logo.svg"
+        },
+        {
+          "title": "ways_to_earn_block.bitcoin.second.title",
+          "description": "ways_to_earn_block.bitcoin.second.description",
+          "imagesrc": "/images/bitcoin.svg"
+        },
+        {
+          "title": "ways_to_earn_block.bitcoin.third.title",
+          "description": "ways_to_earn_block.bitcoin.third.description",
+          "imagesrc": "/images/coin-leader.svg"
+        }
+      ]
+    }
+  },
+  {
+    "page": "/ethereum",
+    "bg": "/images/withdraw/bg/intro/ethereum-intro.png",
+    "title": "withdraw_intro_block.how_to_earn_ethereum_easily",
+    "subtitle": "withdraw_intro_block.ethereum_mining_is_a_thing_of_the_past",
+    "faq": [
+      {
+        "id": 1,
+        "title": "faq.how_to_earn_ethereum",
+        "content": "faq.the_easiest_way_to_earn_ethereum"
+      },
+      {
+        "id": 2,
+        "title": "faq.is_earning_ethereum_legit",
+        "content": "faq.the_easiest_way_to_earn_ethereum"
+      },
+      {
+        "id": 3,
+        "title": "faq.how_many_Ethereum_can_i_get",
+        "content": "faq.the_easiest_way_to_earn_ethereum"
+      }
+    ],
+    "waysToEarn": {
+      "title" : "ways_to_earn_block.ethereum.title",
+      "cards": [
+        {
+          "title": "ways_to_earn_block.paypal.first.title",
+          "description": "ways_to_earn_block.ethereum.first.description",
+          "imagesrc": "/images/logo.svg"
+        },
+        {
+          "title": "ways_to_earn_block.ethereum.second.title",
+          "description": "ways_to_earn_block.bitcoin.second.description",
+          "imagesrc": "/images/axie.svg"
+        },
+        {
+          "title": "ways_to_earn_block.ethereum.third.title",
+          "description": "ways_to_earn_block.ethereum.third.description",
+          "imagesrc": "/images/coin-leader.svg"
+        }
+      ]
+    }
+  },
+  {
+    "page": "/litecoin",
+    "bg": "/images/withdraw/bg/intro/litecoin-intro.png",
+    "title": "withdraw_intro_block.how_to_earn_litecoin_easily",
+    "subtitle": "withdraw_intro_block.unlike_more_popular_cryptocurrencies",
+    "faq": [
+      {
+        "id": 1,
+        "title": "faq.how_to_earn_litecoin",
+        "content": "faq.in_2023_cryptocurrency"
+      },
+      {
+        "id": 2,
+        "title": "faq.is_earning_Litecoin_legit",
+        "content": "faq.in_2023_cryptocurrency"
+      },
+      {
+        "id": 3,
+        "title": "faq.is_earning_Litecoin_legit",
+        "content": "faq.in_2023_cryptocurrency"
+      }
+    ],
+    "waysToEarn": {
+      "title" : "ways_to_earn_block.litecoin.title",
+      "cards": [
+        {
+          "title": "ways_to_earn_block.litecoin.first.title",
+          "description": "ways_to_earn_block.litecoin.first.description",
+          "imagesrc": "/images/logo.svg"
+        },
+        {
+          "title": "ways_to_earn_block.litecoin.second.title",
+          "description": "ways_to_earn_block.litecoin.second.description",
+          "imagesrc": "/images/axie.svg"
+        },
+        {
+          "title": "ways_to_earn_block.litecoin.third.title",
+          "description": "ways_to_earn_block.litecoin.third.description",
+          "imagesrc": "/images/freeward.png"
+        }
+      ]
+    }
+  },
+  {
+    "page": "/dogecoin",
+    "bg": "/images/withdraw/bg/intro/dogecoin-intro.png",
+    "title": "withdraw_intro_block.how_to_earn_dogecoin_easily",
+    "subtitle": "withdraw_intro_block.compared_to_other_popular_cryptocurrencies",
+    "faq": [
+      {
+        "id": 1,
+        "title": "faq.how_to_earn_dogecoin",
+        "content": "faq.in_2023_cryptocurrency"
+      },
+      {
+        "id": 2,
+        "title": "faq.is_earning_dogecoin_legit",
+        "content": "faq.in_2023_cryptocurrency"
+      },
+      {
+        "id": 3,
+        "title": "faq.how_many_dogecoin_can_i_get",
+        "content": "faq.in_2023_cryptocurrency"
+      }
+    ],
+    "waysToEarn": {
+      "title" : "ways_to_earn_block.dogecoin.title",
+      "cards": [
+        {
+          "title": "ways_to_earn_block.paypal.first.title",
+          "description": "ways_to_earn_block.dogecoin.first.description",
+          "imagesrc": "/images/logo.svg"
+        },
+        {
+          "title": "ways_to_earn_block.dogecoin.second.title",
+          "description": "ways_to_earn_block.dogecoin.second.description",
+          "imagesrc": "/images/axie.svg"
+        },
+        {
+          "title": "ways_to_earn_block.dogecoin.third.title",
+          "description": "ways_to_earn_block.dogecoin.third.description",
+          "imagesrc": "/images/cointiply.png"
+        }
+      ]
+    }
+  },
+  {
+    "page": "/amazon",
+    "bg": "/images/withdraw/bg/intro/amazon-intro.png",
+    "title": "withdraw_intro_block.how_to_get_amazon_gift_cards_easily",
+    "subtitle": "withdraw_intro_block.amazon_gift_cards",
+    "faq": [
+      {
+        "id": 1,
+        "title": "faq.how_to_earn_amazon_gift",
+        "content": "faq.the_easiest_way_to_earn"
+      },
+      {
+        "id": 2,
+        "title": "faq.is_earning_amazon_gift_cards_legit",
+        "content": "faq.the_easiest_way_to_earn"
+      },
+      {
+        "id": 3,
+        "title": "faq.how_many_amazon_gift",
+        "content": "faq.the_easiest_way_to_earn"
+      }
+    ],
+    "waysToEarn": {
+      "title" : "ways_to_earn_block.amazon.title",
+      "cards": [
+        {
+          "title": "ways_to_earn_block.paypal.first.title",
+          "description": "ways_to_earn_block.paypal.first.description",
+          "imagesrc": "/images/logo.svg"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.second.title",
+          "description": "ways_to_earn_block.paypal.second.description",
+          "imagesrc": "/images/rakuten.png"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.third.title",
+          "description": "ways_to_earn_block.paypal.third.description",
+          "imagesrc": "/images/paypal-honey.png"
+        }
+      ]
+    }
+  },
+  {
+    "page": "/visa",
+    "bg": "/images/withdraw/bg/intro/visa-intro.png",
+    "title": "withdraw_intro_block.how_to_get_visa_gift_cards_easily",
+    "subtitle": "withdraw_intro_block.paypal_is_one_of_the_most_convenient",
+    "faq": [
+      {
+        "id": 1,
+        "title": "faq.can_i_use_visa_gift_card",
+        "content": "faq.the_visa_gift_card"
+      },
+      {
+        "id": 2,
+        "title": "faq.how_can_i_check_my_visa",
+        "content": "faq.the_visa_gift_card"
+      },
+      {
+        "id": 3,
+        "title": "faq.can_visa_cards",
+        "content": "faq.the_visa_gift_card"
+      }
+    ],
+    "waysToEarn": {
+      "title" : "ways_to_earn_block.visa.title",
+      "cards": [
+        {
+          "title": "ways_to_earn_block.paypal.first.title",
+          "description": "ways_to_earn_block.paypal.first.description",
+          "imagesrc": "/images/logo.svg"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.second.title",
+          "description": "ways_to_earn_block.paypal.second.description",
+          "imagesrc": "/images/rakuten.png"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.third.title",
+          "description": "ways_to_earn_block.paypal.third.description",
+          "imagesrc": "/images/paypal-honey.png"
+        }
+      ]
+    }
+  },
+  {
+    "page": "/google-play",
+    "bg": "/images/withdraw/bg/intro/google-play-intro.png",
+    "title": "withdraw_intro_block.how_to_earn_google_play_gift_cards_easily",
+    "subtitle": "withdraw_intro_block.google_play_gift_codes",
+    "faq": [
+      {
+        "id": 1,
+        "title": "faq.can_i_use_visa_gift_card",
+        "content": "faq.the_visa_gift_card"
+      },
+      {
+        "id": 2,
+        "title": "faq.how_can_i_check_my_visa",
+        "content": "faq.the_visa_gift_card"
+      },
+      {
+        "id": 3,
+        "title": "faq.can_visa_cards",
+        "content": "faq.the_visa_gift_card"
+      }
+    ],
+    "waysToEarn": {
+      "title" : "ways_to_earn_block.google_play.title",
+      "cards": [
+        {
+          "title": "ways_to_earn_block.paypal.first.title",
+          "description": "ways_to_earn_block.paypal.first.description",
+          "imagesrc": "/images/logo.svg"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.second.title",
+          "description": "ways_to_earn_block.paypal.second.description",
+          "imagesrc": "/images/rakuten.png"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.third.title",
+          "description": "ways_to_earn_block.paypal.third.description",
+          "imagesrc": "/images/paypal-honey.png"
+        }
+      ]
+    }
+  },
+  {
+    "page": "/apple",
+    "bg": "/images/withdraw/bg/intro/apple-intro.png",
+    "title": "withdraw_intro_block.how_to_earn_apple_gift",
+    "subtitle": "withdraw_intro_block.apple_gift_cards",
+    "faq": [
+      {
+        "id": 1,
+        "title": "faq.can_you_really_earn_apple",
+        "content": "faq.yes_earning_apple"
+      },
+      {
+        "id": 2,
+        "title": "faq.how_to_earn_apple",
+        "content": "faq.yes_earning_apple"
+      },
+      {
+        "id": 3,
+        "title": "faq.how_can_you_load",
+        "content": "faq.yes_earning_apple"
+      }
+    ],
+    "waysToEarn": {
+      "title" : "withdraw_intro_block.how_to_earn_apple_gift",
+      "cards": [
+        {
+          "title": "ways_to_earn_block.paypal.first.title",
+          "description": "ways_to_earn_block.paypal.first.description",
+          "imagesrc": "/images/logo.svg"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.second.title",
+          "description": "ways_to_earn_block.paypal.second.description",
+          "imagesrc": "/images/rakuten.png"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.third.title",
+          "description": "ways_to_earn_block.paypal.third.description",
+          "imagesrc": "/images/paypal-honey.png"
+        }
+      ]
+    }
+  },
+  {
+    "page": "/netflix",
+    "bg": "/images/withdraw/bg/intro/netflix-intro.png",
+    "title": "withdraw_intro_block.how_to_earn_netflix_gift",
+    "subtitle": "withdraw_intro_block.one_of_the_ways_to_get_netflix",
+    "faq": [
+      {
+        "id": 1,
+        "title": "faq.how_to_earn_netflix",
+        "content": "faq.the_easiest_way_to_earn_netflix"
+      },
+      {
+        "id": 2,
+        "title": "faq.is_earning_netflix",
+        "content": "faq.the_easiest_way_to_earn_netflix"
+      },
+      {
+        "id": 3,
+        "title": "faq.how_many_netflix",
+        "content": "faq.the_easiest_way_to_earn_netflix"
+      }
+    ],
+    "waysToEarn": {
+      "title" : "withdraw_intro_block.how_to_earn_netflix_gift",
+      "cards": [
+        {
+          "title": "ways_to_earn_block.paypal.first.title",
+          "description": "ways_to_earn_block.paypal.first.description",
+          "imagesrc": "/images/logo.svg"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.second.title",
+          "description": "ways_to_earn_block.paypal.second.description",
+          "imagesrc": "/images/rakuten.png"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.third.title",
+          "description": "ways_to_earn_block.paypal.third.description",
+          "imagesrc": "/images/paypal-honey.png"
+        }
+      ]
+    }
+  },
+  {
+    "page": "/spotify",
+    "bg": "/images/withdraw/bg/intro/spotify-intro.png",
+    "title": "withdraw_intro_block.how_to_get_spotify_premium_easily",
+    "subtitle": "withdraw_intro_block.there_are_no_ways_of_getting_spotify",
+    "faq": [
+      {
+        "id": 1,
+        "title": "faq.how_to_earn_netflix",
+        "content": "faq.the_easiest_way_to_earn_netflix"
+      },
+      {
+        "id": 2,
+        "title": "faq.is_earning_netflix",
+        "content": "faq.the_easiest_way_to_earn_netflix"
+      },
+      {
+        "id": 3,
+        "title": "faq.how_many_netflix",
+        "content": "faq.the_easiest_way_to_earn_netflix"
+      }
+    ],
+    "waysToEarn": {
+      "title" : "withdraw_intro_block.how_to_get_spotify_premium_easily",
+      "cards": [
+        {
+          "title": "ways_to_earn_block.paypal.first.title",
+          "description": "ways_to_earn_block.paypal.first.description",
+          "imagesrc": "/images/logo.svg"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.second.title",
+          "description": "ways_to_earn_block.paypal.second.description",
+          "imagesrc": "/images/rakuten.png"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.third.title",
+          "description": "ways_to_earn_block.paypal.third.description",
+          "imagesrc": "/images/paypal-honey.png"
+        }
+      ]
+    }
+  },
+  {
+    "page": "/zalando",
+    "bg": "/images/withdraw/bg/intro/zalando-intro.png",
+    "title": "withdraw_intro_block.how_to_get_zalando_gift",
+    "subtitle": "withdraw_intro_block.gift_cards_are_a_very_convenient",
+    "faq": [
+      {
+        "id": 1,
+        "title": "faq.how_do_people_earn_zalando",
+        "content": "faq.the_easiest_way_to_earn_zalando"
+      },
+      {
+        "id": 2,
+        "title": "faq.how_to_redeem_zalando",
+        "content": "faq.the_easiest_way_to_earn_zalando"
+      },
+      {
+        "id": 3,
+        "title": "faq.do_zalando_gift_cards",
+        "content": "faq.the_easiest_way_to_earn_zalando"
+      }
+    ],
+    "waysToEarn": {
+      "title" : "withdraw_intro_block.how_to_get_zalando_gift",
+      "cards": [
+        {
+          "title": "ways_to_earn_block.paypal.first.title",
+          "description": "ways_to_earn_block.paypal.first.description",
+          "imagesrc": "/images/logo.svg"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.second.title",
+          "description": "ways_to_earn_block.paypal.second.description",
+          "imagesrc": "/images/rakuten.png"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.third.title",
+          "description": "ways_to_earn_block.paypal.third.description",
+          "imagesrc": "/images/paypal-honey.png"
+        }
+      ]
+    }
+  },
+  {
+    "page": "/steam",
+    "bg": "/images/withdraw/bg/intro/steam-intro.png",
+    "title": "withdraw_intro_block.how_to_earn_steam_gift",
+    "subtitle": "withdraw_intro_block.steam_gift_cards",
+    "faq": [
+      {
+        "id": 1,
+        "title": "faq.how_do_people_earn_zalando",
+        "content": "faq.the_easiest_way_to_earn_zalando"
+      },
+      {
+        "id": 2,
+        "title": "faq.how_to_redeem_zalando",
+        "content": "faq.the_easiest_way_to_earn_zalando"
+      },
+      {
+        "id": 3,
+        "title": "faq.do_zalando_gift_cards",
+        "content": "faq.the_easiest_way_to_earn_zalando"
+      }
+    ],
+    "waysToEarn": {
+      "title" : "withdraw_intro_block.how_to_earn_steam_gift",
+      "cards": [
+        {
+          "title": "ways_to_earn_block.paypal.first.title",
+          "description": "ways_to_earn_block.paypal.first.description",
+          "imagesrc": "/images/logo.svg"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.second.title",
+          "description": "ways_to_earn_block.paypal.second.description",
+          "imagesrc": "/images/rakuten.png"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.third.title",
+          "description": "ways_to_earn_block.paypal.third.description",
+          "imagesrc": "/images/paypal-honey.png"
+        }
+      ]
+    }
+  },
+  {
+    "page": "/playstation",
+    "bg": "/images/withdraw/bg/intro/playstation-intro.png",
+    "title": "withdraw_intro_block.how_to_get_playStation_gift",
+    "subtitle": "withdraw_intro_block.to_earn_PlayStation_gift_cards",
+    "faq": [
+      {
+        "id": 1,
+        "title": "faq.how_to_earn_plastation",
+        "content": "faq.as_explained_above"
+      },
+      {
+        "id": 2,
+        "title": "faq.is_earning_psn",
+        "content": "faq.as_explained_above"
+      },
+      {
+        "id": 3,
+        "title": "faq.how_many_plastation",
+        "content": "faq.as_explained_above"
+      }
+    ],
+    "waysToEarn": {
+      "title" : "withdraw_intro_block.how_to_get_playStation_gift",
+      "cards": [
+        {
+          "title": "ways_to_earn_block.paypal.first.title",
+          "description": "ways_to_earn_block.paypal.first.description",
+          "imagesrc": "/images/logo.svg"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.second.title",
+          "description": "ways_to_earn_block.paypal.second.description",
+          "imagesrc": "/images/rakuten.png"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.third.title",
+          "description": "ways_to_earn_block.paypal.third.description",
+          "imagesrc": "/images/paypal-honey.png"
+        }
+      ]
+    }
+  },
+  {
+    "page": "/xbox",
+    "bg": "/images/withdraw/bg/intro/xbox-intro.png",
+    "title": "withdraw_intro_block.how_to_earn_xbox_gift",
+    "subtitle": "withdraw_intro_block.xbox_gift_cards",
+    "faq": [
+      {
+        "id": 1,
+        "title": "faq.how_to_earn_plastation",
+        "content": "faq.as_explained_above"
+      },
+      {
+        "id": 2,
+        "title": "faq.is_earning_psn",
+        "content": "faq.as_explained_above"
+      },
+      {
+        "id": 3,
+        "title": "faq.how_many_plastation",
+        "content": "faq.as_explained_above"
+      }
+    ],
+    "waysToEarn": {
+      "title" : "ways_to_earn_block.xbox.title",
+      "cards": [
+        {
+          "title": "ways_to_earn_block.paypal.first.title",
+          "description": "ways_to_earn_block.paypal.first.description",
+          "imagesrc": "/images/logo.svg"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.second.title",
+          "description": "ways_to_earn_block.paypal.second.description",
+          "imagesrc": "/images/rakuten.png"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.third.title",
+          "description": "ways_to_earn_block.paypal.third.description",
+          "imagesrc": "/images/paypal-honey.png"
+        }
+      ]
+    }
+  },
+  {
+    "page": "/nintendo",
+    "bg": "/images/withdraw/bg/intro/nintendo-intro.png",
+    "title": "withdraw_intro_block.how_to_earn_nintendo_gift",
+    "subtitle": "withdraw_intro_block.nintendo_eshop_cards",
+    "faq": [
+      {
+        "id": 1,
+        "title": "faq.how_to_earn_plastation",
+        "content": "faq.as_explained_above"
+      },
+      {
+        "id": 2,
+        "title": "faq.is_earning_psn",
+        "content": "faq.as_explained_above"
+      },
+      {
+        "id": 3,
+        "title": "faq.how_many_plastation",
+        "content": "faq.as_explained_above"
+      }
+    ],
+    "waysToEarn": {
+      "title" : "withdraw_intro_block.how_to_earn_nintendo_gift",
+      "cards": [
+        {
+          "title": "ways_to_earn_block.paypal.first.title",
+          "description": "ways_to_earn_block.paypal.first.description",
+          "imagesrc": "/images/logo.svg"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.second.title",
+          "description": "ways_to_earn_block.paypal.second.description",
+          "imagesrc": "/images/rakuten.png"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.third.title",
+          "description": "ways_to_earn_block.paypal.third.description",
+          "imagesrc": "/images/paypal-honey.png"
+        }
+      ]
+    }
+  },
+  {
+    "page": "/blizzard",
+    "bg": "/images/withdraw/bg/intro/blizzard-intro.png",
+    "title": "withdraw_intro_block.how_to_earn_blizzard_gift",
+    "subtitle": "withdraw_intro_block.blizzard_gift_cards",
+    "faq": [
+      {
+        "id": 1,
+        "title": "faq.how_to_earn_plastation",
+        "content": "faq.as_explained_above"
+      },
+      {
+        "id": 2,
+        "title": "faq.is_earning_psn",
+        "content": "faq.as_explained_above"
+      },
+      {
+        "id": 3,
+        "title": "faq.how_many_plastation",
+        "content": "faq.as_explained_above"
+      }
+    ],
+    "waysToEarn": {
+      "title" : "ways_to_earn_block.blizzard.title",
+      "cards": [
+        {
+          "title": "ways_to_earn_block.paypal.first.title",
+          "description": "ways_to_earn_block.paypal.first.description",
+          "imagesrc": "/images/logo.svg"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.second.title",
+          "description": "ways_to_earn_block.paypal.second.description",
+          "imagesrc": "/images/rakuten.png"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.third.title",
+          "description": "ways_to_earn_block.paypal.third.description",
+          "imagesrc": "/images/paypal-honey.png"
+        }
+      ]
+    }
+  },
+  {
+    "page": "/uber-eats",
+    "bg": "/images/withdraw/bg/intro/uber-eats-intro.png",
+    "title": "withdraw_intro_block.how_to_earn_uber_eats_gift",
+    "subtitle": "withdraw_intro_block.uber_eats_has_risen",
+    "faq": [
+      {
+        "id": 1,
+        "title": "faq.how_to_earn_plastation",
+        "content": "faq.as_explained_above"
+      },
+      {
+        "id": 2,
+        "title": "faq.is_earning_psn",
+        "content": "faq.as_explained_above"
+      },
+      {
+        "id": 3,
+        "title": "faq.how_many_plastation",
+        "content": "faq.as_explained_above"
+      }
+    ],
+    "waysToEarn": {
+      "title" : "withdraw_intro_block.how_to_earn_uber_eats_gift",
+      "cards": [
+        {
+          "title": "ways_to_earn_block.paypal.first.title",
+          "description": "ways_to_earn_block.paypal.first.description",
+          "imagesrc": "/images/logo.svg"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.second.title",
+          "description": "ways_to_earn_block.paypal.second.description",
+          "imagesrc": "/images/rakuten.png"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.third.title",
+          "description": "ways_to_earn_block.paypal.third.description",
+          "imagesrc": "/images/paypal-honey.png"
+        }
+      ]
+    }
+  },
+  {
+    "page": "/doordash",
+    "bg": "/images/withdraw/bg/intro/doordash-intro.png",
+    "title": "withdraw_intro_block.how_to_earn_doordash_gift",
+    "subtitle": "withdraw_intro_block.if_you_are_a_foodie_who_loves",
+    "faq": [
+      {
+        "id": 1,
+        "title": "faq.how_to_earn_plastation",
+        "content": "faq.as_explained_above"
+      },
+      {
+        "id": 2,
+        "title": "faq.is_earning_psn",
+        "content": "faq.as_explained_above"
+      },
+      {
+        "id": 3,
+        "title": "faq.how_many_plastation",
+        "content": "faq.as_explained_above"
+      }
+    ],
+    "waysToEarn": {
+      "title" : "ways_to_earn_block.doordash.title",
+      "cards": [
+        {
+          "title": "ways_to_earn_block.paypal.first.title",
+          "description": "ways_to_earn_block.paypal.first.description",
+          "imagesrc": "/images/logo.svg"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.second.title",
+          "description": "ways_to_earn_block.paypal.second.description",
+          "imagesrc": "/images/rakuten.png"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.third.title",
+          "description": "ways_to_earn_block.paypal.third.description",
+          "imagesrc": "/images/paypal-honey.png"
+        }
+      ]
+    }
+  },
+  {
+    "page": "/just-eat",
+    "bg": "/images/withdraw/bg/intro/just-eat-intro.png",
+    "title": "withdraw_intro_block.how_to_earn_just_eat_gift",
+    "subtitle": "withdraw_intro_block.are_you_a_passionate_foodie",
+    "faq": [
+      {
+        "id": 1,
+        "title": "faq.how_to_earn_plastation",
+        "content": "faq.as_explained_above"
+      },
+      {
+        "id": 2,
+        "title": "faq.is_earning_psn",
+        "content": "faq.as_explained_above"
+      },
+      {
+        "id": 3,
+        "title": "faq.how_many_plastation",
+        "content": "faq.as_explained_above"
+      }
+    ],
+    "waysToEarn": {
+      "title" : "ways_to_earn_block.just_eat.title",
+      "cards": [
+        {
+          "title": "ways_to_earn_block.paypal.first.title",
+          "description": "ways_to_earn_block.paypal.first.description",
+          "imagesrc": "/images/logo.svg"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.second.title",
+          "description": "ways_to_earn_block.paypal.second.description",
+          "imagesrc": "/images/rakuten.png"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.third.title",
+          "description": "ways_to_earn_block.paypal.third.description",
+          "imagesrc": "/images/paypal-honey.png"
+        }
+      ]
+    }
+  },
+  {
+    "page": "/minecraft",
+    "bg": "/images/withdraw/bg/intro/minecraft-intro.png",
+    "title": "withdraw_intro_block.how_to_get_minecraft",
+    "subtitle": "withdraw_intro_block.despite_being_relatively",
+    "faq": [
+      {
+        "id": 1,
+        "title": "faq.how_to_earn_plastation",
+        "content": "faq.as_explained_above"
+      },
+      {
+        "id": 2,
+        "title": "faq.is_earning_psn",
+        "content": "faq.as_explained_above"
+      },
+      {
+        "id": 3,
+        "title": "faq.how_many_plastation",
+        "content": "faq.as_explained_above"
+      }
+    ],
+    "waysToEarn": {
+      "title" : "withdraw_intro_block.despite_being_relatively",
+      "cards": [
+        {
+          "title": "ways_to_earn_block.paypal.first.title",
+          "description": "ways_to_earn_block.paypal.first.description",
+          "imagesrc": "/images/logo.svg"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.second.title",
+          "description": "ways_to_earn_block.paypal.second.description",
+          "imagesrc": "/images/rakuten.png"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.third.title",
+          "description": "ways_to_earn_block.paypal.third.description",
+          "imagesrc": "/images/paypal-honey.png"
+        }
+      ]
+    }
+  },
+  {
+    "page": "/cs2",
+    "bg": "/images/withdraw/bg/intro/cs2-intro.png",
+    "title": "withdraw_intro_block.how_to_earn_cs_2_skins",
+    "subtitle": "withdraw_intro_block.even_though_cs_2_skins",
+    "faq": [
+      {
+        "id": 1,
+        "title": "faq.how_to_earn_plastation",
+        "content": "faq.as_explained_above"
+      },
+      {
+        "id": 2,
+        "title": "faq.is_earning_psn",
+        "content": "faq.as_explained_above"
+      },
+      {
+        "id": 3,
+        "title": "faq.how_many_plastation",
+        "content": "faq.as_explained_above"
+      }
+    ],
+    "waysToEarn": {
+      "title" : "ways_to_earn_block.cs2.title",
+      "cards": [
+        {
+          "title": "ways_to_earn_block.paypal.first.title",
+          "description": "ways_to_earn_block.paypal.first.description",
+          "imagesrc": "/images/logo.svg"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.second.title",
+          "description": "ways_to_earn_block.paypal.second.description",
+          "imagesrc": "/images/rakuten.png"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.third.title",
+          "description": "ways_to_earn_block.paypal.third.description",
+          "imagesrc": "/images/paypal-honey.png"
+        }
+      ]
+    }
+  },
+  {
+    "page": "/fortnite",
+    "bg": "/images/withdraw/bg/intro/fortnite-intro.png",
+    "title": "withdraw_intro_block.how_to_earn_fortnite",
+    "subtitle": "withdraw_intro_block.getting_the_newest",
+    "faq": [
+      {
+        "id": 1,
+        "title": "faq.how_to_earn_plastation",
+        "content": "faq.as_explained_above"
+      },
+      {
+        "id": 2,
+        "title": "faq.is_earning_psn",
+        "content": "faq.as_explained_above"
+      },
+      {
+        "id": 3,
+        "title": "faq.how_many_plastation",
+        "content": "faq.as_explained_above"
+      }
+    ],
+    "waysToEarn": {
+      "title" : "ways_to_earn_block.fortnite.title",
+      "cards": [
+        {
+          "title": "ways_to_earn_block.paypal.first.title",
+          "description": "ways_to_earn_block.paypal.first.description",
+          "imagesrc": "/images/logo.svg"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.second.title",
+          "description": "ways_to_earn_block.paypal.second.description",
+          "imagesrc": "/images/rakuten.png"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.third.title",
+          "description": "ways_to_earn_block.paypal.third.description",
+          "imagesrc": "/images/paypal-honey.png"
+        }
+      ]
+    }
+  },
+  {
+    "page": "/roblox",
+    "bg": "/images/withdraw/bg/intro/roblox-intro.png",
+    "title": "withdraw_intro_block.how_to_earn_roblox_gift",
+    "subtitle": "withdraw_intro_block.roblox_gift_cards",
+    "faq": [
+      {
+        "id": 1,
+        "title": "faq.how_to_earn_plastation",
+        "content": "faq.as_explained_above"
+      },
+      {
+        "id": 2,
+        "title": "faq.is_earning_psn",
+        "content": "faq.as_explained_above"
+      },
+      {
+        "id": 3,
+        "title": "faq.how_many_plastation",
+        "content": "faq.as_explained_above"
+      }
+    ],
+    "waysToEarn": {
+      "title" : "ways_to_earn_block.roblox.title",
+      "cards": [
+        {
+          "title": "ways_to_earn_block.paypal.first.title",
+          "description": "ways_to_earn_block.paypal.first.description",
+          "imagesrc": "/images/logo.svg"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.second.title",
+          "description": "ways_to_earn_block.paypal.second.description",
+          "imagesrc": "/images/rakuten.png"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.third.title",
+          "description": "ways_to_earn_block.paypal.third.description",
+          "imagesrc": "/images/paypal-honey.png"
+        }
+      ]
+    }
+  },
+  {
+    "page": "/league-of-legends",
+    "bg": "/images/withdraw/bg/intro/league-of-legends-intro.png",
+    "title": "withdraw_intro_block.how_to_earn_league",
+    "subtitle": "withdraw_intro_block.if_you_want_to_stand_out",
+    "faq": [
+      {
+        "id": 1,
+        "title": "faq.how_to_earn_plastation",
+        "content": "faq.as_explained_above"
+      },
+      {
+        "id": 2,
+        "title": "faq.is_earning_psn",
+        "content": "faq.as_explained_above"
+      },
+      {
+        "id": 3,
+        "title": "faq.how_many_plastation",
+        "content": "faq.as_explained_above"
+      }
+    ],
+    "waysToEarn": {
+      "title" : "ways_to_earn_block.lol.title",
+      "cards": [
+        {
+          "title": "ways_to_earn_block.paypal.first.title",
+          "description": "ways_to_earn_block.paypal.first.description",
+          "imagesrc": "/images/logo.svg"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.second.title",
+          "description": "ways_to_earn_block.paypal.second.description",
+          "imagesrc": "/images/rakuten.png"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.third.title",
+          "description": "ways_to_earn_block.paypal.third.description",
+          "imagesrc": "/images/paypal-honey.png"
+        }
+      ]
+    }
+  },
+  {
+    "page": "/valorant",
+    "bg": "/images/withdraw/bg/intro/valorant-intro.png",
+    "title": "withdraw_intro_block.how_to_earn_valorant_gift",
+    "subtitle": "withdraw_intro_block.how_to_earn_valorant",
+    "faq": [
+      {
+        "id": 1,
+        "title": "faq.how_to_earn_plastation",
+        "content": "faq.as_explained_above"
+      },
+      {
+        "id": 2,
+        "title": "faq.is_earning_psn",
+        "content": "faq.as_explained_above"
+      },
+      {
+        "id": 3,
+        "title": "faq.how_many_plastation",
+        "content": "faq.as_explained_above"
+      }
+    ],
+    "waysToEarn": {
+      "title" : "ways_to_earn_block.valorant.title",
+      "cards": [
+        {
+          "title": "ways_to_earn_block.paypal.first.title",
+          "description": "ways_to_earn_block.paypal.first.description",
+          "imagesrc": "/images/logo.svg"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.second.title",
+          "description": "ways_to_earn_block.paypal.second.description",
+          "imagesrc": "/images/rakuten.png"
+        },
+        {
+          "title": "ways_to_earn_block.paypal.third.title",
+          "description": "ways_to_earn_block.paypal.third.description",
+          "imagesrc": "/images/paypal-honey.png"
+        }
+      ]
+    }
+  },
+  {
+    "page": "/bank-transfer",
+    "bg": "/images/withdraw/bg/intro/bank-transfer-intro.png",
+    "title": "withdraw_intro_block.cashout_with_bank_transfer",
+    "subtitle": "withdraw_intro_block.you_have_the_option_to_withdraw",
+    "waysToEarn": null,
+    "faq": null
+  },
+  {
+    "page": "/stake",
+    "bg": "/images/withdraw/bg/intro/stake-intro.png",
+    "title": "withdraw_intro_block.cashout_with_stake",
+    "subtitle": "withdraw_intro_block.stake_crypto_withdrawals",
+    "waysToEarn": null,
+    "faq": null
+  },
+  {
+    "page": "/airtm",
+    "bg": "/images/withdraw/bg/intro/airtm-intro.png",
+    "title": "withdraw_intro_block.cashout_with_airtm",
+    "subtitle": "withdraw_intro_block.receive_up_to_bonus",
+    "waysToEarn": null,
+    "faq": null
+  }
+]

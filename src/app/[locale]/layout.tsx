@@ -6,6 +6,7 @@ import { routing } from '@/i18n/routing';
 import { ClientProviders } from '@/app/[locale]/ClientProvider';
 import HypeModal from '@/components/Common/HypeModal/HypeModal';
 import HypeSnackbarProvider from '@/app/[locale]/HypeSnackbarProvider';
+import { BackgroundProviders } from './BackgroundProvider';
 import WebSocketInitializer from './WebSocketInitializer';
 
 export interface LocaleLayoutProps {
@@ -42,11 +43,13 @@ export default async function LocaleLayout({
       <body style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
         <NextIntlClientProvider messages={messages}>
           <ClientProviders>
-            <WebSocketInitializer />
-            <HypeModal />
-            <HypeSnackbarProvider>
-              {children}
-            </HypeSnackbarProvider>
+            <BackgroundProviders>
+              <WebSocketInitializer />
+              <HypeModal />
+              <HypeSnackbarProvider>
+                {children}
+              </HypeSnackbarProvider>
+            </BackgroundProviders>
           </ClientProviders>
         </NextIntlClientProvider>
       </body>

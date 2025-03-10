@@ -9,7 +9,13 @@ const WithoutAuth: React.FC<BoxProps> = ({ children }) => {
   const router = useRouter();
   const pathname = usePathname();
   const { status } = useSession();
-  const restrictedPaths = ['/', '/steam'];
+  const restrictedPaths = [
+    '/', '/paypal', '/bitcoin', '/ethereum', '/litecoin', '/dogecoin', '/amazon',
+    '/visa', '/google-play', '/apple', '/netflix', '/spotify', '/zalando',
+    '/steam', '/playstation', '/xbox', '/nintendo', '/blizzard', '/uber-eats',
+    '/doordash', '/just-eat', '/minecraft', '/cs2', '/fortnite', '/roblox',
+    '/league-of-legends', '/valorant', '/bank-transfer', '/stake', '/airtm',
+  ];
 
   useEffect(() => {
     if (restrictedPaths.some(path => pathname.includes(path)) && status !== 'unauthenticated') {

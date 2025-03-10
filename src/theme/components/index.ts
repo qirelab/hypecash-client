@@ -4,7 +4,6 @@ import MuiOutlinedInput from './MuiOutlinedInput';
 import MuiChip from './MuiChip';
 import MuiModal from './MuiModal';
 import MuiRadio from './MuiRadio';
-import MuiCssBaseline from './MuiCssBaseline';
 import MuiListItemButton from './MuiListItemButton';
 import MuiCard from './MuiCard';
 import MuiCardContent from './MuiCardContent';
@@ -29,7 +28,6 @@ const components = {
   MuiModal,
   MuiOutlinedInput,
   MuiRadio,
-  MuiCssBaseline,
   MuiListItemButton,
   MuiCard,
   MuiCardContent,
