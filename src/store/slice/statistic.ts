@@ -1,12 +1,24 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { FeedBack } from '@/components/FeedbacksBlock/FeedbacksBlock.styles';
-import { OfferCardProps } from '@/components/Offers/OfferCard/OfferCard.styles';
 
 export interface Earning {
   averageTime: number | string;
   averageEarningYesterday: number;
   cashoutsYesterday: number;
   total: number;
+}
+
+export interface Offer {
+  id: string;
+  name: string;
+  type?: 'game' | 'other';
+  price: number;
+  rating?: number;
+  image: string;
+  isAndroid?: boolean;
+  isIos?: boolean;
+  isDesktop?: boolean;
+  withbutton?: boolean;
 }
 
 export interface Reviews {
@@ -16,7 +28,7 @@ export interface Reviews {
 
 export interface Offers {
   meta: { total: number; offset: number; limit: number }; 
-  offers: OfferCardProps[];
+  offers: Offer[];
 }
 
 export interface StatisticState {
