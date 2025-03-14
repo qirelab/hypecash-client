@@ -42,7 +42,7 @@ export function useSession(): UseSessionReturn {
           status: 'authenticated',
           user,
         });
-        LocalStorage.init();
+        LocalStorage.init(user.uid);
       } else {
         authStore.set({
           status: 'unauthenticated',
