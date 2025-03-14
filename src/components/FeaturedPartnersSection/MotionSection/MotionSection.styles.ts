@@ -35,7 +35,7 @@ export const StyledContainer = styled(Box)(() => ({
   '&::before': {
     left: 0,
     background:
-      'linear-gradient(90deg, #262B58 0%, rgba(39, 44, 90, 0.8) 30%, rgba(39, 44, 90, 0.6) 70%, rgba(39, 44, 90, 0) 100%)',
+      'linear-gradient(90deg, #272c5a 0%, rgba(39, 44, 90, 0.4) 10%, rgba(39, 44, 90, 0.1) 70%, rgba(39, 44, 90, 0) 100%)',
   },
 
   '&::after': {
