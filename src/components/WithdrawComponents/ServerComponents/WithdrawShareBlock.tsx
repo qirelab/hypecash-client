@@ -38,7 +38,7 @@ const WithdrawShareBlock: React.FC<{ children: React.ReactNode; pathname: string
           <BackHypeButton
             startIcon={<ArrowLeft fill="#91FF4D" />}
           >
-            Back
+            {t('back')}
           </BackHypeButton>
           <Box
             component="section"

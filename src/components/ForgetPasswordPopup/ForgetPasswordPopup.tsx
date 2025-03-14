@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useDispatch } from 'react-redux';
@@ -8,7 +8,6 @@ import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { Lock, Message } from '@/icons';
 import { useAuthLogic } from '@/components/Auth/useAuthLogic';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
-import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import { openModal } from '@/store/slice/modal';
 import EmailInstructionsPopup from '@/components/EmailInstructionsPopup/EmailInstructionsPopup';
 import { StyledIconContainer } from './ForgetPasswordPopup.styles';
@@ -20,12 +19,6 @@ const ForgetPasswordPopup: React.FC = () => {
     error, errorEmail, email, loading,
     handleEmailChange, handleResetPassword,
   } = useAuthLogic();
-
-  useEffect(() => {
-    if (error) {
-      showSnackbar(error, 'error');
-    }
-  }, [error]);
 
   const handleSignUp = async () => {
     await handleResetPassword();

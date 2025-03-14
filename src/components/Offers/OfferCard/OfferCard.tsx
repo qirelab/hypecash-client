@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslations } from 'next-intl';
-import { AxiosResponse } from 'axios';
+import { AxiosError, AxiosResponse } from 'axios';
 import { Typography, Box } from '@mui/material';
 import { useDispatch } from 'react-redux';
 import { AndroidLogo, AppleLogo, ArrowRight, Desktop, Play, Star } from '@/icons';
@@ -8,6 +8,7 @@ import { handleOfferFetch } from '@/api/offer';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import HypeChip from '@/components/Common/HypeChip/HypeChip';
 import { openModal } from '@/store/slice/modal';
+import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import OfferDetailsPopup from '@/components/Offers/OfferDetailsPopup/OfferDetailsPopup';
 import {
   OfferCardProps, OfferWithTasks, StyledCardContainer, StyledCardMedia, StyledHoverContainer,
@@ -21,27 +22,33 @@ const OfferCard: React.FC<OfferCardProps> = ({
   const t = useTranslations();
   const dispatch = useDispatch();
   const handleCardClick = async () => {
-    const { data }: AxiosResponse<OfferWithTasks> = await handleOfferFetch(id);
-    if (!data) {
-      return;
+    try {
+      const { data }: AxiosResponse<OfferWithTasks> = await handleOfferFetch(id);
+      if (!data) {
+        return;
+      }
+      const { name, image, price, popularity, gameUrl, tasks, description, requirements, type, status, partner } = data;
+      dispatch(openModal({
+        content: <OfferDetailsPopup
+          name={name}
+          image={image}
+          price={price}
+          popularity={popularity}
+          gameUrl={gameUrl}
+          tasks={tasks}
+          description={description}
+          requirements={requirements}
+          type={type}
+          status={status}
+          provider={partner}
+        />,
+        id: 'offer-details-popup',
+      }));
+    } catch (error) {
+      if (error instanceof AxiosError) {
+        showSnackbar(error.response?.data?.message || error.message, 'error');
+      }
     }
-    const { name, image, price, popularity, gameUrl, tasks, description, requirements, type, status, partner } = data;
-    dispatch(openModal({
-      content: <OfferDetailsPopup
-        name={name}
-        image={image}
-        price={price}
-        popularity={popularity}
-        gameUrl={gameUrl}
-        tasks={tasks}
-        description={description}
-        requirements={requirements}
-        type={type}
-        status={status}
-        provider={partner}
-      />,
-      id: 'offer-details-popup',
-    }));
   };
   return (
     <StyledCardContainer onClick={handleCardClick} withbutton={withbutton} {...props}>

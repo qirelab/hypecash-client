@@ -10,6 +10,7 @@ import socialButtonsData from '@/store/static/socialButtons.json';
 import Icon from '@/components/Common/Icon/Icon';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import HypeTooltip from '@/components/Common/HypeTooltip/HypeTooltip';
+import { User } from '@/configs/api-contracts';
 import {
   StyledButton, StyledButtonWithBg, StyledButtonWithRadius,
   StyledContainer, StyledSection,
@@ -44,14 +45,15 @@ const ReferralLinkSection: React.FC = () => {
         set({
           user: {
             ...user,
-            ...data,
+            ...data as User,
           },
         });
         setOpenEdit(false);
         showSnackbar(t('success'), 'success');
       } catch (error) {
-        const axiosError = error as AxiosError<{ message: string }>;
-        showSnackbar(axiosError.response!.data.message, 'error');
+        if (error instanceof AxiosError) {
+          showSnackbar(error.response?.data?.message || error.message, 'error');
+        }
       } finally {
         setLoading(false);
       }

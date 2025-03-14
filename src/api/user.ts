@@ -10,7 +10,7 @@ export const handleResetPassword = (email: string) => {
   return protectedFetch.post('/users/reset-password', { email });
 };
 
-export const handleUserUpdate = async (uid: string, data: Partial<User>): Promise<AxiosResponse<User>> => {
+export const handleUserUpdate = async (uid: string, data: Partial<User>): Promise<AxiosResponse<User | string>> => {
   return protectedFetch.patch(`/users/${uid}`, data);
 };
 

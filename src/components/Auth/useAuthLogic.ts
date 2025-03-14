@@ -12,6 +12,7 @@ import { useAuthStore } from '@/hooks/use-auth-store';
 import LocalStorage from '@/store/storage/storage';
 import { handleResetPassword as fetchResetPassword, handleIntervalCheck } from '@/api/user';
 import { closeAllModals } from '@/store/slice/modal';
+import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 
 interface PasswordValidation {
   hasMinimumLength: { valid: boolean; rule: string };
@@ -61,7 +62,7 @@ export function useAuthLogic() {
         status: 'authenticated',
         user: data.body,
       });
-      LocalStorage.init();
+      LocalStorage.init(data.body.uid);
     },
   });
 
@@ -120,6 +121,24 @@ export function useAuthLogic() {
   }
 
   async function handleSignInWithSteam(token: string): Promise<void> {
+    setError('');
+    try {
+      const auth = getAuth();
+      const userCredentials = await signInWithCustomToken(auth, token);
+      const accessToken = await userCredentials.user.getIdToken();
+
+      await loginMutation.mutateAsync({
+        headers: { authorization: `Bearer ${accessToken}` },
+        body: null,
+      });
+      dispatch(closeAllModals());
+    } catch (error: unknown) {
+      setError(error instanceof Error ? error.message : t('error_unknown'));
+      throw error instanceof Error ? error : new Error(t('error_unknown'));
+    }
+  }
+
+  async function handleReauthWithCustomToken(token: string): Promise<void> {
     setError('');
     try {
       const auth = getAuth();
@@ -295,8 +314,11 @@ export function useAuthLogic() {
       }
       await fetchResetPassword(email);
     } catch (error: unknown) {
-      if (error instanceof AxiosError && error.status === 400) {
-        setError(error.response?.data.message);
+      if (error instanceof AxiosError) {
+        if (error.status === 400) {
+          setError(error.response?.data.message);
+        }
+        showSnackbar(error.response?.data?.message || error.message, 'error');
       }
       throw error;
     } finally {
@@ -407,6 +429,7 @@ export function useAuthLogic() {
     setSecondAttempt,
     loginMutation,
     loading,
+    handleReauthWithCustomToken,
     handleResetPassword,
     setEmail,
   };

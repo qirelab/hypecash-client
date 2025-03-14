@@ -5,7 +5,7 @@ interface Storage {
   set: <T>(key: string, value: T) => void;
   remove: (key: string) => void;
   clear: () => void;
-  init: () => void;
+  init: (uid: string) => void;
 }
 
 const userSettings: UserSettings = {
@@ -32,9 +32,9 @@ const LocalStorage: Storage = {
     window.localStorage.clear();
   },
 
-  init: () => {
-    if (!LocalStorage.get('userSettings')) {
-      LocalStorage.set('userSettings', userSettings);
+  init: (uid: string) => {
+    if (!LocalStorage.get<UserSettings>(uid)) {
+      LocalStorage.set(uid, userSettings);
     }
   },
 };

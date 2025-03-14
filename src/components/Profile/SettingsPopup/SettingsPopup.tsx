@@ -2,6 +2,7 @@ import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useDispatch } from 'react-redux';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { AxiosError } from 'axios';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import { ArrowRight, Check, Close, Copy, PencilSimpleLine, SealCheck, Warning } from '@/icons';
 import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
@@ -23,7 +24,6 @@ import {
 } from './SettingsPopup.styles';
 import SettingsSection from './SettingsSection/SettingsSection';
 import { SettingsItem } from './SettingsSection/SettingsSection.styles';
-
 
 const SettingsPopup: React.FC = () => {
   const t = useTranslations();
@@ -51,13 +51,14 @@ const SettingsPopup: React.FC = () => {
     liveStats: false,
   });
   useEffect(() => {
-    const savedSettings = LocalStorageSDK.get('userSettings');
+    LocalStorageSDK.init(uid);
+    const savedSettings = LocalStorageSDK.get(uid);
     if (savedSettings) {
       setSettingsData(savedSettings as UserSettings);
     }
   }, []);
   const saveSettings = (newSettings: UserSettings) => {
-    LocalStorageSDK.set('userSettings', newSettings);
+    LocalStorageSDK.set(uid, newSettings);
     setSettingsData(newSettings);
   };
   const handleShowUSDChange = useCallback(({ target: { checked } }: React.ChangeEvent<HTMLInputElement>) => {
@@ -73,13 +74,20 @@ const SettingsPopup: React.FC = () => {
   }, [uid]);
 
   const handleUpdateUser = async (updateData: Partial<User>) => {
-    const { data } = await handleUserUpdate(uid, updateData);
-    set({
-      user: {
-        ...user,
-        ...data,
-      },
-    });
+    try {
+      const { data } = await handleUserUpdate(uid, updateData);
+      set({
+        user: {
+          ...user,
+          ...data as User,
+        },
+      });
+    }
+    catch (error) {
+      if (error instanceof AxiosError) {
+        showSnackbar(error.response?.data?.message || error.message, 'error');
+      }
+    }
   };
 
   const handleUpdate = async () => {

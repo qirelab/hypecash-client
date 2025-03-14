@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import React, { useCallback, useState } from 'react';
 import { useDispatch } from 'react-redux';
+import { AxiosError } from 'axios';
 import { Box, Typography } from '@mui/material';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
 import { useSession } from '@/hooks/use-session';
@@ -30,12 +31,18 @@ const ActionsAccountPopup: React.FC<ActionsAccountProps> = ({ type }) => {
     await signOut();
   };
   const handleDelete = async () => {
-    setLoading(true);
-    await handleUserDelete(uid);
-    setLoading(false);
-    clear();
-    dispatch(closeAllModals());
-    showSnackbar(t('acount_actions.account_deleted'), 'success');
+    try {
+      setLoading(true);
+      await handleUserDelete(uid);
+      setLoading(false);
+      clear();
+      dispatch(closeAllModals());
+      showSnackbar(t('acount_actions.account_deleted'), 'success');
+    } catch (error) {
+      if (error instanceof AxiosError) {
+        showSnackbar(error.response?.data?.message || error.message, 'error');
+      }
+    }
   };
 
   return (

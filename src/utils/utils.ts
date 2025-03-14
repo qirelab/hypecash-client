@@ -25,7 +25,6 @@ export function useUtils() {
 
   const getCompletionTime = (millisecondsAgo: number): string => {
     const seconds = Math.floor(millisecondsAgo / 1000);
-    console.log(seconds);
     for (const interval of intervals) {
       const count = Math.floor(seconds / interval.seconds);
       const label = ['second', 'minute'].includes(interval.label[0]) ? interval.label[1] : interval.label[0];

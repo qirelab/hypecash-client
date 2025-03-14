@@ -55,22 +55,6 @@ const useStatistics = () => {
     }
   };
 
-  // useEffect(() => {
-  //   const fetchData = async () => {
-  //     try {
-  //       const resEarning = await handleStatistic();
-  //       const resReviews = await handleReview("limit=30&offset=0");
-  //       const resOffers = await handleOffersBasicFetch("sort=popular&limit=3&offset=0");
-
-  //       dispatch(setStatisticState({ earning: resEarning.data, reviews: resReviews.data, offers: resOffers.data.offers }));
-  //     } catch (error) {
-  //       console.error(error);
-  //     }
-  //   };
-
-  //   fetchData();
-  // }, []);
-
   return { fetchOffers, fetchReviews, fetchEarning, updatedStatisticCards };
 };
 

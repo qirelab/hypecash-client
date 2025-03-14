@@ -67,7 +67,7 @@ export default function CashoutPage() {
             startIcon={<Signature size="20px" />}
             onClick={() => dispatch(openModal({ content: <SignUpPopup />, id: 'signup-popup' }))}
           >
-            {t('auth_block.sign_up_now')}
+            {t('auth_block.sign_up')}
           </HypeButton>
         </Box>
         <StyledBackgroundCashout>

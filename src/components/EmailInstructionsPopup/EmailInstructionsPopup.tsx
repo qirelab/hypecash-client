@@ -17,18 +17,12 @@ const EmailInstructionsPopup: React.FC<EmailInstructionsPopupProps> = ({ email }
   const t = useTranslations('email_instructions');
 
   const {
-    error, handleResetPassword, setEmail,
+    handleResetPassword, setEmail,
   } = useAuthLogic();
 
   useEffect(() => {
     setEmail(email);
   }, [email, setEmail]); 
-
-  useEffect(() => {
-    if (error) {
-      showSnackbar(error, 'error');
-    }
-  }, [error]);
 
   const handleResendClick = async () => {
     await handleResetPassword();

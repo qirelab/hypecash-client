@@ -14,6 +14,7 @@ const DescriptionCard: React.FC<DescriptionCardProps> = ({ title, bonus, descrip
         textAlign="center"
         fontWeight={700}
         fontSize={20}
+        lineHeight="20px"
       >
         {t(`${title}`)}
       </Typography>
@@ -22,6 +23,7 @@ const DescriptionCard: React.FC<DescriptionCardProps> = ({ title, bonus, descrip
         fontWeight={500}
         fontSize={16}
         color="#A7B1F4"
+        lineHeight="22px"
       >
         {t(`${description}`)}
       </Typography>

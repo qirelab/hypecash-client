@@ -9,6 +9,7 @@ import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
 import { Check, Close } from '@/icons';
 import { handleUserUpdate, handleVerifyEmail } from '@/api/user';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
+import { useAuthLogic } from '@/components/Auth/useAuthLogic';
 import {
   SettingsProps, StyledBackgroundContainer,
   StyledIconContainer, StyledInfoContainer, StyledRow,
@@ -16,30 +17,39 @@ import {
 } from './SettingsSection.styles';
 
 const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit, setOpenEmailEdit }) => {
-  const t = useTranslations('profile_settings');
-  const { user, set } = useAuthStore();
+  const tProfile = useTranslations('profile_settings');
+  const [loadingEmail, setLoadingEmail] = useState(false);
+  const t = useTranslations('');
+  const { user } = useAuthStore();
   const [token, setToken] = useState<string | null>(null);
   const { uid, emailVerified, email } = user!;
   const [emailEdit, setEmailEdit] = useState(email);
+  const { handleReauthWithCustomToken } = useAuthLogic();
 
   const handleVerify = () => {
     handleVerifyEmail(token).then(({ data: { message } }
     ) => {
       showSnackbar(message, 'success');
     }).catch((error: AxiosError<{ message: string }>) => {
-      if (error.response?.status === 400) {
-        showSnackbar(error.response.data.message, 'error');
-      }
+      showSnackbar(error.response?.data?.message || error.message, 'error');
     });
     setToken(null);
   };
 
-  const handleUpdateUser = () => {
-    if (email !== emailEdit) {
-      handleUserUpdate(uid, { email: emailEdit })
-        .then(async () => {
-          set({ user: null });
-        });
+  const handleUpdateUser = async () => {
+    setLoadingEmail(true);
+    try {
+      if (email !== emailEdit) {
+        const res = await handleUserUpdate(uid, { email: emailEdit });
+        await handleReauthWithCustomToken(res.data as string);
+        setLoadingEmail(false);
+        showSnackbar(t('email_updated'), 'success');
+      }
+    } catch (error) {
+      if (error instanceof AxiosError) {
+        showSnackbar(error.response?.data?.message || error.message, 'error');
+      }
+      setLoadingEmail(false);
     }
   };
 
@@ -69,7 +79,7 @@ const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit,
                     id="resend_button"
                     onClick={() => handleVerify()}
                   >
-                    {t('resend_Verification')}
+                    {tProfile('resend_Verification')}
                   </HypeButton>
                 </Box>
               )}
@@ -86,7 +96,8 @@ const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit,
                       width="48px"
                       height="48px"
                       variant="contained"
-                      startIcon={
+                      loading={loadingEmail}
+                      startIcon={!loadingEmail &&
                         <Check
                           size="24px"
                           onClick={handleUpdateUser}

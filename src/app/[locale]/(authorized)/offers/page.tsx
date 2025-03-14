@@ -1,12 +1,13 @@
 'use client';
 import { Box, CircularProgress } from '@mui/material';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AxiosResponse } from 'axios';
+import { AxiosError, AxiosResponse } from 'axios';
 import FilterSection from '@/components/Offers/FilterSection/FilterSection';
 import OfferList from '@/components/Offers/OfferList/OfferList';
 import { handleOffersFetch } from '@/api/offer';
 import { OfferCardProps } from '@/components/Offers/OfferCard/OfferCard.styles';
 import { StyledLoadingBox } from '@/components/Offers/OfferList/OfferList.styles';
+import { showSnackbar } from '../../HypeSnackbarProvider';
 
 interface OffersResponse {
   meta: {
@@ -82,7 +83,9 @@ export default function OffersPage() {
         setTotalCount(meta.total);
       }
     } catch (error) {
-      console.error(error);
+      if (error instanceof AxiosError) {
+        showSnackbar(error.response?.data?.message || error.message, 'error');
+      }
     }
   }, [filterAttributes, listOffers, offset]);
 
