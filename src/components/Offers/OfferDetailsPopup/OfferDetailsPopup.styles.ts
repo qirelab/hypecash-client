@@ -1,4 +1,5 @@
 import { Box, styled } from '@mui/material';
+import HypeButton from '@/components/Common/HypeButton/HypeButton';
 
 export interface Task {
   id: string;
@@ -39,4 +40,12 @@ export const StyledImageContainer = styled(Box)<{ iconURL: string }>(({ iconURL 
   width: '126px',
   height: '126px',
   borderRadius: '8px',
+}));
+
+export const StyledButton = styled(HypeButton)(() => ({
+  height: '48px',
+  width: '100%',
+  color: 'success',
+  fontSize: '14px',
+  textTransform: 'uppercase',
 }));

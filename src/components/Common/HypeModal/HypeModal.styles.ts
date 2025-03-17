@@ -22,6 +22,7 @@ export const StyledBackgroundContainer = styled(Box)(() => ({
 export const StyledModalContainer = styled(Box)(() => ({
   position: 'relative',
   display: 'flex',
+  flexDirection: 'column',
   alignItems: 'center',
   justifyContent: 'center',
   minHeight: '100px',
@@ -29,9 +30,8 @@ export const StyledModalContainer = styled(Box)(() => ({
 }));
 
 export const StyledModalCloseButton = styled(HypeButton)(() => ({
-  position: 'absolute',
-  zIndex: 1,
-  right: '20px',
+  position: 'sticky',
   top: '20px',
+  zIndex: 1,
   background: 'rgba(77, 84, 146, 0.3)',
 }));
