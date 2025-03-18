@@ -1,6 +1,6 @@
 import * as React from 'react';
-import { Tab } from '@mui/material';
 import TabContext from '@mui/lab/TabContext';
+import { Tab } from '@mui/material';
 import { HypeTabsProps, StyledTabList } from './HypeTabs.styles';
 
 export default function HypeTabs({ tabs, children }: HypeTabsProps) {
