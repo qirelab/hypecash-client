@@ -1,13 +1,13 @@
 import { Box, Typography } from '@mui/material';
-import React, { useMemo } from 'react';
+import React, { useMemo, useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import { useDispatch } from 'react-redux';
 import { RocketLaunch, Star } from '@/icons';
-import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { openModal } from '@/store/slice/modal';
 import QROfferPopup from '@/components/Offers/QROfferPopup/QROfferPopup';
+import { useUtils } from '@/utils/utils';
 import TaskSection from './TaskSection/TaskSection';
-import { OfferDetailsProps, StyledBackgroundContainer, StyledImageContainer } from './OfferDetailsPopup.styles';
+import { OfferDetailsProps, StyledBackgroundContainer, StyledButton, StyledImageContainer } from './OfferDetailsPopup.styles';
 import InfoSection from './InfoSection/InfoSection';
 import MoreInfoSection from './MoreInfoSection/MoreInfoSection';
 
@@ -17,6 +17,10 @@ const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
 }) => {
   const t = useTranslations();
   const dispatch = useDispatch();
+  const { useIsVisible } = useUtils();
+  const buttonRef = useRef(null);
+  const isVisible = useIsVisible(buttonRef);
+
   const items = useMemo(() => [
     {
       label: t('status'),
@@ -44,7 +48,14 @@ const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
   };
 
   return (
-    <Box width="520px" display="flex" padding="20px" flexDirection="column" gap="20px">
+    <Box
+      width="520px"
+      display="flex"
+      flexDirection="column"
+      padding="20px"
+      gap="20px"
+      height="100%"
+    >
       <Typography variant="h6" fontWeight={900} textTransform="uppercase">{name}</Typography>
       <StyledBackgroundContainer>
         <StyledImageContainer iconURL={image} />
@@ -62,18 +73,16 @@ const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
           </Box>
         </Box>
       </Box>
-      <HypeButton
+      <StyledButton
+        ref={buttonRef}
         variant="contained"
         color="success"
-        height="48px"
-        fontSize="14px"
-        texttransform="uppercase"
         startIcon={<RocketLaunch size="20px" />}
         onClick={handleOpenOffer}
       >
         {t('earn')}
-      </HypeButton>
-      <Box display="flex" flexDirection="column" gap="10px">
+      </StyledButton>
+      <Box display="flex" flexDirection="column" gap="10px" flexGrow={1}>
         <Typography variant="h6" fontWeight={700}>{t('reward')}</Typography>
         {tasks.map(({ id, price, description }) => (
           <TaskSection key={id} price={price} description={description} />
@@ -82,6 +91,24 @@ const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
       <InfoSection title={t('description')} description={description} />
       <MoreInfoSection title={t('more_info')} items={items} />
       <InfoSection title={t('steps')} description={requirements} />
+      {!isVisible && (
+        <Box
+          position="sticky"
+          bottom={0}
+          left={0}
+          width="100%"
+          zIndex={1000}
+        >
+          <StyledButton
+            variant="contained"
+            color="success"
+            startIcon={<RocketLaunch size="20px" />}
+            onClick={handleOpenOffer}
+          >
+            {t('earn')}
+          </StyledButton>
+        </Box>
+      )}
     </Box>
   );
 };

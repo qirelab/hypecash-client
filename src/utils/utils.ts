@@ -1,4 +1,5 @@
 'use client';
+import { useEffect, useState, RefObject } from 'react';
 import { useTranslations } from 'next-intl';
 
 export function useUtils() {
@@ -47,10 +48,30 @@ export function useUtils() {
     return basePrice * (1 + bonusPercent);
   };
 
+  const useIsVisible = (ref: RefObject<HTMLElement | null>, threshold = 1.0) => {
+    const [isVisible, setIsVisible] = useState(false);
+
+    useEffect(() => {
+      if (!ref.current) return;
+
+      const observer = new IntersectionObserver(
+        ([entry]) => setIsVisible(entry.isIntersecting),
+        { threshold }
+      );
+
+      observer.observe(ref.current);
+
+      return () => observer.disconnect();
+    }, [ref, threshold]);
+
+    return isVisible;
+  };
+
   return {
     getTimeAgo,
     formatDateToMonthDay,
     calculatePrice,
     getCompletionTime,
+    useIsVisible,
   };
 }

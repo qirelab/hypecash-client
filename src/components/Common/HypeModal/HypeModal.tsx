@@ -1,5 +1,5 @@
 'use client';
-import { Modal } from '@mui/material';
+import { Box, Modal } from '@mui/material';
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/store/store';
@@ -29,17 +29,19 @@ const HypeModal: React.FC = () => {
         >
           <StyledModalWrapper>
             <StyledModalContainer>
-              <StyledModalCloseButton
-                onClick={() => {
-                  if (isClosable) {
-                    closeModalHandler(id);
-                  }
-                }}
-                variant="contained"
-                width="32px"
-                height="32px"
-                startIcon={<Close size="20px" fill="white" />}
-              />
+              <Box position="absolute" right="20px" height="100%">
+                <StyledModalCloseButton
+                  onClick={() => {
+                    if (isClosable) {
+                      closeModalHandler(id);
+                    }
+                  }}
+                  variant="contained"
+                  width="32px"
+                  height="32px"
+                  startIcon={<Close size="20px" fill="white" />}
+                />
+              </Box>
               {content}
             </StyledModalContainer>
           </StyledModalWrapper>
