@@ -124,10 +124,10 @@ const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
                     <LockLaminated size="24px" fill="#91FF4D" />
                   </StyledIconContainer>
                   <Typography fontWeight={700} fontSize="20px" lineHeight="28px">
-                    {countBlocked}{' '}{t(blockedTitle)}
+                    {countBlocked}{' '}{t(blockedTitle as string)}
                   </Typography>
                   <Typography fontWeight={500} fontSize="16px" lineHeight="28px" color="#A7B1F4">
-                    {t(blockedSubtitle)}
+                    {t(blockedSubtitle as string)}
                   </Typography>
                 </StyledBlockedBoxContainer>}
             </StyledBlockedItemsContainer>

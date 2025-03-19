@@ -1,7 +1,7 @@
 /* eslint-disable max-lines */
 'use client';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { JSX, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import {
   Box, CardActions, CardContent, Grid2, List,

@@ -1,3 +1,5 @@
+import { JSX } from 'react';
+
 export interface DataItem {
   id: string;
   name: string;
