@@ -27,7 +27,11 @@ const OfferCard: React.FC<OfferCardProps> = ({
       if (!data) {
         return;
       }
-      const { name, image, price, popularity, gameUrl, tasks, description, requirements, type, status, partner } = data;
+      const {
+        name, image, price, popularity, gameUrl, tasks,
+        description, requirements, type,
+        status, partner, isAndroid, isIos, isDesktop,
+      } = data;
       dispatch(openModal({
         content: <OfferDetailsPopup
           name={name}
@@ -41,6 +45,9 @@ const OfferCard: React.FC<OfferCardProps> = ({
           type={type}
           status={status}
           provider={partner}
+          isAndroid={isAndroid}
+          isDesktop={isDesktop}
+          isIos={isIos}
         />,
         id: 'offer-details-popup',
       }));

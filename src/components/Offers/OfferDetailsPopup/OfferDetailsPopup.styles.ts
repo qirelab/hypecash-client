@@ -17,6 +17,9 @@ export interface OfferDetailsProps {
   type: string;
   provider: string;
   status: string;
+  isAndroid?: boolean;
+  isIos?: boolean;
+  isDesktop?: boolean;
   tasks: Task[];
 }
 

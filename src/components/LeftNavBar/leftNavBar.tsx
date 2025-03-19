@@ -31,7 +31,12 @@ const LeftNavBar: React.FC<DrawerProps> = ({ ...props }) => {
 
   const handleMenuItemClick = (url: string, query?: string) => {
     dispatch(setSelectedNavBarItem([url, query || null]));
-    router.push(query ? `${url}?tab=${query}` : url);
+  
+    if (query === 'my-offers') {
+      router.push(`/${query}`);
+    } else {
+      router.push(query ? `${url}?tab=${query}` : url);
+    }
   };
 
   const toggleMenu = (id: string) => {
@@ -44,8 +49,29 @@ const LeftNavBar: React.FC<DrawerProps> = ({ ...props }) => {
   useEffect(() => {
     const sectionElement = searchParams.get('tab');
     const pathParts = pathname.split('/').filter(Boolean);
-    const section = pathParts[0] || null;
-    dispatch(setSelectedNavBarItem([`/${section}`, sectionElement]));
+    let section = pathParts[0] || null;
+    let resolvedSectionElement = sectionElement;
+  
+    if (pathname.includes('/my-offers')) {
+      section = 'my-offers';
+      resolvedSectionElement = null;
+    }
+  
+    dispatch(setSelectedNavBarItem([`/${section}`, resolvedSectionElement]));
+  
+    const openState: { [key: string]: boolean } = {};
+    LeftNavBarData.forEach(({ id, url, links }) => {
+      if (
+        links?.some(({ query }) =>
+          (section === url.replace('/', '') && sectionElement === query) ||
+          section === 'my-offers'
+        )
+      ) {
+        openState[id] = true;
+      }
+    });
+  
+    setOpenMenus(openState);
   }, [pathname]);
 
   const buttonColors = useMemo(() => {

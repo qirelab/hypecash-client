@@ -14,6 +14,7 @@ import MoreInfoSection from './MoreInfoSection/MoreInfoSection';
 const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
   name, image, price, popularity, tasks, gameUrl,
   description, provider, status, type, requirements,
+  isAndroid, isDesktop, isIos,
 }) => {
   const t = useTranslations();
   const dispatch = useDispatch();
@@ -34,9 +35,9 @@ const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
           price={price}
           image={image}
           gameUrl={gameUrl}
-          isAndroid={false}
-          isDesktop={true}
-          isIos={true}
+          isAndroid={isAndroid}
+          isDesktop={isDesktop}
+          isIos={isIos}
         />
       ),
       id: 'qr-offer',
