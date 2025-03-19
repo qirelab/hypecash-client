@@ -15,17 +15,25 @@ export async function generateMetadata(
   const getPaidText = String(messages['get_paid']);
   return {
     title: 'HypeCash',
+    icons: {
+      icon: '/favicon.ico?v2',
+      shortcut: '/favicon.ico?v2',
+    },
     openGraph: {
       title: 'Earn - Freecash.com',
       description: getPaidText,
       url: 'https://example.com',
       type: 'website',
-      images: ['/images/start_earning1.png'],
+      images: {
+        url: new URL('/images/start_earning1.png'),
+      },
     },
     twitter: {
       title: 'Earn - Freecash.com',
       description: getPaidText,
-      images: ['/images/start_earning1.png'],
+      images: {
+        url: new URL('/images/start_earning1.png'),
+      },
       card: 'summary_large_image',
     },
   };
