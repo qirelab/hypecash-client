@@ -18,7 +18,6 @@ const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
   const t = useTranslations();
   const dispatch = useDispatch();
   const { useIsVisible } = useUtils();
-
   const buttonRef = useRef(null);
   const isVisible = useIsVisible(buttonRef);
 
@@ -89,11 +88,9 @@ const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
           <TaskSection key={id} price={price} description={description} />
         ))}
       </Box>
-
       <InfoSection title={t('description')} description={description} />
       <MoreInfoSection title={t('more_info')} items={items} />
       <InfoSection title={t('steps')} description={requirements} />
-
       {!isVisible && (
         <Box
           position="sticky"
