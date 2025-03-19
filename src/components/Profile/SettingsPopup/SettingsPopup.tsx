@@ -21,6 +21,7 @@ import {
   StyledBackgroundContainer, StyledButton, StyledContainer,
   StyledFlagContainer,
   StyledIconContainer, StyledInfoContainer,
+  StyledTypography,
 } from './SettingsPopup.styles';
 import SettingsSection from './SettingsSection/SettingsSection';
 import { SettingsItem } from './SettingsSection/SettingsSection.styles';
@@ -101,6 +102,11 @@ const SettingsPopup: React.FC = () => {
       showSnackbar(tSettings('username_changed'), 'success');
     }
     setLoading(false);
+    setOpenNameEdit(false);
+  };
+
+  const handleClose = async () => {
+    setNameEdit(name);
     setOpenNameEdit(false);
   };
 
@@ -202,7 +208,7 @@ const SettingsPopup: React.FC = () => {
     <StyledContainer>
       <Box display="flex" gap="20px" alignItems="center">
         <HypeAvatar size="80px" src={avatarUrl} />
-        <Box display="flex" flexDirection="column" gap="10px">
+        <Box display="flex" flexDirection="column" gap="10px" overflow="hidden">
           {openNameEdit ? (
             <Box display="flex" gap="10px" justifyContent="center">
               <HypeInput
@@ -229,12 +235,14 @@ const SettingsPopup: React.FC = () => {
                 backgroundcolor="#FF8D8D33"
                 textcolor="#FF8D8D"
                 startIcon={<Close size="24px" />}
-                onClick={() => setOpenNameEdit(false)}
+                onClick={handleClose}
               />
             </Box>
           ) : (
             <StyledIconContainer>
-              <Typography variant="h5" fontWeight={700}>{name}</Typography>
+              <Box height="48px" display="flex" alignItems="center">
+                <StyledTypography variant="h5" fontWeight={700}>{name}</StyledTypography>
+              </Box>
               <HypeButton
                 startIcon={<PencilSimpleLine size="24px" fill="#91FF4D" onClick={() => setOpenNameEdit(true)} />}
               />
