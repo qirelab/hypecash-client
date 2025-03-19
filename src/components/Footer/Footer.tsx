@@ -26,7 +26,7 @@ const Footer: React.FC<BoxProps> = ({ ...props }) => {
         <Box>
           <StyledBoxLogoContainerFooter>
             <img
-              src="/images/logo.png"
+              src="/images/logo-new.svg"
               alt="logo"
             />
             <Typography
