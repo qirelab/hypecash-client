@@ -13,6 +13,7 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const messages = await getMessages();
   const getPaidText = String(messages['get_paid']);
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
   return {
     title: 'HypeCash',
     icons: {
@@ -25,14 +26,14 @@ export async function generateMetadata(
       url: 'https://example.com',
       type: 'website',
       images: {
-        url: new URL('/images/start_earning1.png'),
+        url: baseUrl + '/images/start_earning1.png',
       },
     },
     twitter: {
       title: 'Earn - Freecash.com',
       description: getPaidText,
       images: {
-        url: new URL('/images/start_earning1.png'),
+        url: baseUrl + '/images/start_earning1.png',
       },
       card: 'summary_large_image',
     },
