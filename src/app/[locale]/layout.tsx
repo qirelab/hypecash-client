@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
-import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
+import type { Metadata, Viewport } from 'next';
 import { getMessages } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { ClientProviders } from '@/app/[locale]/ClientProvider';
@@ -10,16 +10,29 @@ import { BackgroundProviders } from './BackgroundProvider';
 import WebSocketInitializer from './WebSocketInitializer';
 import { ChangeBackgroundProvider } from './ChangeBackgroundProvider';
 
+export const viewport: Viewport = {
+  themeColor: '#15193E',
+};
+
 export async function generateMetadata(
 ): Promise<Metadata> {
   const messages = await getMessages();
   const getPaidText = String(messages['get_paid']);
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
   return {
+    applicationName: 'HypeCash',
     title: 'HypeCash',
     icons: {
       icon: '/favicon.ico?v2',
       shortcut: '/favicon.ico?v2',
+    },
+    appleWebApp: {
+      capable: true,
+      statusBarStyle: 'default',
+      title: 'hypeCash',
+    },
+    formatDetection: {
+      telephone: false,
     },
     openGraph: {
       title: 'Earn - Freecash.com',
