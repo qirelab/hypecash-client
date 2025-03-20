@@ -1,0 +1,232 @@
+[
+  {
+    "path": "/affiliates",
+    "image": "url(/images/bg-page.png)",
+    "color": null
+  },
+  {
+    "path": "/leaderboard",
+    "image": "url(/images/bg-page.png)",
+    "color": null
+  },
+  {
+    "path": "/offers",
+    "image": "url(/images/bg-page.png)",
+    "color": null
+  },
+  {
+    "path": "/profile",
+    "image": "url(/images/bg-page.png)",
+    "color": null
+  },
+  {
+    "path": "/rewards",
+    "image": "url(/images/bg-page.png)",
+    "color": null
+  },
+  {
+    "path": "/surveys",
+    "image": "url(/images/bg-page.png)",
+    "color": null
+  },
+  {
+    "path": "/blog",
+    "image": "url(/images/bg-page.png)",
+    "color": null
+  },
+  {
+    "path": "/business-inquiries",
+    "image": "url(/images/bg-page.png)",
+    "color": null
+  },
+  {
+    "path": "/cashout",
+    "image": "url(/images/bg-page.png)",
+    "color": null
+  },
+  {
+    "path": "/cookie-policy",
+    "image": "url(/images/bg-page.png)",
+    "color": null
+  },
+  {
+    "path": "/earn",
+    "image": "url(/images/bg-page.png)",
+    "color": null
+  },
+  {
+    "path": "/faq",
+    "image": "url(/images/bg-page.png)",
+    "color": null
+  },
+  {
+    "path": "/how-it-works",
+    "image": "url(/images/bg-page.png)",
+    "color": null
+  },
+  {
+    "path": "/privacy-policy",
+    "image": "url(/images/bg-page.png)",
+    "color": null
+  },
+  {
+    "path": "/reset-password",
+    "image": "url(/images/bg-page.png)",
+    "color": null
+  },
+  {
+    "path": "/support",
+    "image": "url(/images/bg-page.png)",
+    "color": null
+  },
+  {
+    "path": "/terms-of-service",
+    "image": "url(/images/bg-page.png)",
+    "color": null
+  },
+  {
+    "path": "/",
+    "image": "url(/images/bg-page.png)",
+    "color": null
+  },
+  {
+    "path": "/airtm",
+    "image": null,
+    "color": "#0E112D"
+  },
+  {
+    "path": "/amazon",
+    "image": null,
+    "color": "#0E112D"
+  },
+  {
+    "path": "/apple",
+    "image": null,
+    "color": "#0E112D"
+  },
+  {
+    "path": "/bank-transfer",
+    "image": null,
+    "color": "#0E112D"
+  },
+  {
+    "path": "/bitcoin",
+    "image": null,
+    "color": "#0E112D"
+  },
+  {
+    "path": "/blizzard",
+    "image": null,
+    "color": "#0E112D"
+  },
+  {
+    "path": "/cs2",
+    "image": null,
+    "color": "#0E112D"
+  },
+  {
+    "path": "/dogecoin",
+    "image": null,
+    "color": "#0E112D"
+  },
+  {
+    "path": "/ethereum",
+    "image": null,
+    "color": "#0E112D"
+  },
+  {
+    "path": "/fortnite",
+    "image": null,
+    "color": "#0E112D"
+  },
+  {
+    "path": "/google-play",
+    "image": null,
+    "color": "#0E112D"
+  },
+  {
+    "path": "/just-eat",
+    "image": null,
+    "color": "#0E112D"
+  },
+  {
+    "path": "/league-of-legends",
+    "image": null,
+    "color": "#0E112D"
+  },
+  {
+    "path": "/litecoin",
+    "image": null,
+    "color": "#0E112D"
+  },
+  {
+    "path": "/minecraft",
+    "image": null,
+    "color": "#0E112D"
+  },
+  {
+    "path": "/netflix",
+    "image": null,
+    "color": "#0E112D"
+  },
+  {
+    "path": "/nintendo",
+    "image": null,
+    "color": "#0E112D"
+  },
+  {
+    "path": "/paypal",
+    "image": null,
+    "color": "#0E112D"
+  },
+  {
+    "path": "/playstation",
+    "image": null,
+    "color": "#0E112D"
+  },
+  {
+    "path": "/roblox",
+    "image": null,
+    "color": "#0E112D"
+  },
+  {
+    "path": "/spotify",
+    "image": null,
+    "color": "#0E112D"
+  },
+  {
+    "path": "/stake",
+    "image": null,
+    "color": "#0E112D"
+  },
+  {
+    "path": "/steam",
+    "image": null,
+    "color": "#0E112D"
+  },
+  {
+    "path": "/uber-eats",
+    "image": null,
+    "color": "#0E112D"
+  },
+  {
+    "path": "/valorant",
+    "image": null,
+    "color": "#0E112D"
+  },
+  {
+    "path": "/visa",
+    "image": null,
+    "color": "#0E112D"
+  },
+  {
+    "path": "/xbox",
+    "image": null,
+    "color": "#0E112D"
+  },
+  {
+    "path": "/zalando",
+    "image": null,
+    "color": "#0E112D"
+  }
+]

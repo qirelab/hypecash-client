@@ -10,7 +10,7 @@ import '@fontsource/nunito-sans/800.css';
 import '@fontsource/nunito-sans/900.css';
 import components from './components/index';
 
-const customTheme = (bgColor: string) =>
+const customTheme = (bgImage: string, bgColor: string) =>
   createTheme({
     typography: {
       fontFamily: 'Nunito Sans',
@@ -67,7 +67,8 @@ const customTheme = (bgColor: string) =>
       MuiCssBaseline: {
         styleOverrides: {
           body: {
-            background: bgColor,
+            backgroundColor: bgColor,
+            backgroundImage: bgImage,
             backgroundSize: 'cover',
             backraundPosition: 'top',
           },

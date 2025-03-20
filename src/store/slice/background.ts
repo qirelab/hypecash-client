@@ -1,7 +1,8 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 const initialState = {
-  background: '#0E112D',
+  color: '#161A3F',
+  image: 'none',
 };
 
 const BackgroundSlice = createSlice(
@@ -9,9 +10,9 @@ const BackgroundSlice = createSlice(
     name: 'Background',
     initialState,
     reducers: {
-      setBackgroundState(state, action: PayloadAction<string>) {
-        if (action.payload)
-          state.background = action.payload;
+      setBackgroundState(state, action: PayloadAction<{ color: string | null, image: string | null }>) {
+        state.color = action.payload?.color || '#161A3F';
+        state.image = action.payload?.image || 'none';
       },
     },
   }

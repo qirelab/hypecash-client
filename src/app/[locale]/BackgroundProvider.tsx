@@ -7,8 +7,8 @@ import { RootState } from '@/store/store';
 import customTheme from '@/theme/theme';
 
 export function BackgroundProviders({ children }: { children: React.ReactNode }) {
-  const background = useSelector((state: RootState) => state.backgroundSliceMode.background);
-  const myTheme = customTheme(background);
+  const { color, image } = useSelector((state: RootState) => state.backgroundSliceMode);
+  const myTheme = customTheme(image, color);
   return (
     <ThemeProvider theme={myTheme}>
       <CssBaseline />

@@ -8,6 +8,7 @@ import HypeModal from '@/components/Common/HypeModal/HypeModal';
 import HypeSnackbarProvider from '@/app/[locale]/HypeSnackbarProvider';
 import { BackgroundProviders } from './BackgroundProvider';
 import WebSocketInitializer from './WebSocketInitializer';
+import { ChangeBackgroundProvider } from './ChangeBackgroundProvider';
 
 export async function generateMetadata(
 ): Promise<Metadata> {
@@ -61,13 +62,15 @@ export default async function LocaleLayout({
       <body style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
         <NextIntlClientProvider messages={messages}>
           <ClientProviders>
-            <BackgroundProviders>
-              <WebSocketInitializer />
-              <HypeModal />
-              <HypeSnackbarProvider>
-                {children}
-              </HypeSnackbarProvider>
-            </BackgroundProviders>
+            <ChangeBackgroundProvider>
+              <BackgroundProviders>
+                <WebSocketInitializer />
+                <HypeModal />
+                <HypeSnackbarProvider>
+                  {children}
+                </HypeSnackbarProvider>
+              </BackgroundProviders>
+            </ChangeBackgroundProvider>
           </ClientProviders>
         </NextIntlClientProvider>
       </body>
