@@ -11,20 +11,22 @@ const HypeModal: React.FC = () => {
   const dispatch = useDispatch();
   const modals = useSelector((state: RootState) => state.modalSliceMode.modals);
 
-  const closeModalHandler = (id: string) => {
+  const closeModalHandler = (id: string, onClose?: () => void) => {
+    if (onClose) {
+      onClose();
+    }
     dispatch(closeModal(id));
   };
 
+
   return (
     <>
-      {modals.map(({ id, content, isClosable = true }) => (
+      {modals.map(({ id, content, onClose }) => (
         <Modal
           key={id}
           open
           onClose={() => {
-            if (isClosable) {
-              closeModalHandler(id);
-            }
+            closeModalHandler(id, onClose);
           }}
         >
           <StyledModalWrapper>
@@ -32,9 +34,7 @@ const HypeModal: React.FC = () => {
               <Box position="absolute" right="20px" height="100%">
                 <StyledModalCloseButton
                   onClick={() => {
-                    if (isClosable) {
-                      closeModalHandler(id);
-                    }
+                    closeModalHandler(id, onClose);
                   }}
                   variant="contained"
                   width="32px"

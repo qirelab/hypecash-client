@@ -139,7 +139,7 @@ const SignInPopup: React.FC = () => {
           />
           <Box display="flex" justifyContent="right">
             <HypeButton
-              textcolor="#91FF4D"
+              color="success"
               fontWeight="600"
               fontSize="14px"
               width="150px"
@@ -166,7 +166,7 @@ const SignInPopup: React.FC = () => {
           <Typography variant="subtitle2" fontWeight={500} color="primary.light" align="center">
             {t('auth_block.no_account')}{' '}
             <HypeButton
-              textcolor="#91FF4D"
+              color="success"
               fontWeight="500"
               fontSize="14px"
               width="50px"

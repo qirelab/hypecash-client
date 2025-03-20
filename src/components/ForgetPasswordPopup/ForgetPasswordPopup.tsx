@@ -20,14 +20,25 @@ const ForgetPasswordPopup: React.FC = () => {
     handleEmailChange, handleResetPassword,
   } = useAuthLogic();
 
-  const handleSignUp = async () => {
+  const handleSend = async () => {
     await handleResetPassword();
     dispatch(openModal(
       { content: <EmailInstructionsPopup email={email} />, id: 'email-instructions' }));
   };
 
   return (
-    <Box width="480px" display="flex" padding="20px 10px" gap="20px" flexDirection="column">
+    <Box
+      width="480px"
+      display="flex"
+      padding="20px 10px"
+      gap="20px"
+      flexDirection="column"
+      onKeyDown={(e) => {
+        if (e.key === 'Enter') {
+          handleSend();
+        }
+      }}
+    >
       <Box display="flex" justifyContent="center">
         <StyledIconContainer>
           <Lock fill="#91FF4D" size="32px" />
@@ -63,7 +74,7 @@ const ForgetPasswordPopup: React.FC = () => {
         height="48px"
         fontSize="14px"
         isLoading={loading}
-        onClick={handleSignUp}
+        onClick={handleSend}
       >
         {t('auth_block.send_instructions')}
       </HypeButton>

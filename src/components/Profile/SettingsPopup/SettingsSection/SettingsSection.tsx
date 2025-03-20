@@ -39,17 +39,30 @@ const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit,
   const handleUpdateUser = async () => {
     setLoadingEmail(true);
     try {
-      if (email !== emailEdit) {
+      if (emailEdit.trim() === '') {
+        setEmailEdit(email);
+      } else if (email !== emailEdit) {
         const res = await handleUserUpdate(uid, { email: emailEdit });
         await handleReauthWithCustomToken(res.data as string);
         setLoadingEmail(false);
         showSnackbar(t('email_updated'), 'success');
       }
+      if (setOpenEmailEdit) {
+        setOpenEmailEdit(false);
+      }
     } catch (error) {
       if (error instanceof AxiosError) {
         showSnackbar(error.response?.data?.message || error.message, 'error');
       }
+    } finally {
       setLoadingEmail(false);
+    }
+  };
+
+  const handleClose = async () => {
+    setEmailEdit(email);
+    if (setOpenEmailEdit) {
+      setOpenEmailEdit(false);
     }
   };
 
@@ -111,7 +124,7 @@ const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit,
                       backgroundcolor="#FF8D8D33"
                       textcolor="#FF8D8D"
                       startIcon={<Close size="24px" />}
-                      onClick={() => setOpenEmailEdit(false)}
+                      onClick={handleClose}
                     />
                   </Box>
                 </StyledRow>
