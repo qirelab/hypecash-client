@@ -1,3 +1,4 @@
+'use client';
 import { MenuItem, Typography, SelectProps } from '@mui/material';
 import React, { useState } from 'react';
 import languagesData from '@/store/static/Languages.json';

@@ -1,3 +1,4 @@
+'use client';
 import { Chip, ChipProps, styled } from '@mui/material';
 
 export interface HypeChipProps extends ChipProps {

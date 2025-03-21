@@ -1,44 +1,30 @@
-import React, { useEffect, useRef } from 'react';
-import { motion, useAnimation } from 'framer-motion';
+'use client';
+import React, { useEffect } from 'react';
+import { useAnimate } from 'framer-motion';
 import { MotionSectionProps, StyledContainer, StyledImageBgContainer, StyledMotionContainer } from './MotionSection.styles';
 
 const MotionSection: React.FC<MotionSectionProps> = ({ images }) => {
-  const controls = useAnimation();
-  const containerRef = useRef<HTMLDivElement>(null);
+  const [scope, animate] = useAnimate();
 
   useEffect(() => {
-    const animate = async () => {
-      if (!containerRef.current) return;
+    const containerWidth = scope.current.offsetWidth;
+    const contentWidth = scope.current.scrollWidth;
+    const distance = contentWidth - containerWidth;
 
-      const containerWidth = containerRef.current.offsetWidth;
-      const contentWidth = containerRef.current.scrollWidth;
-
-      const distance = contentWidth - containerWidth;
-
-      while (true) { // eslint-disable-line no-constant-condition
-        await controls.start({
-          x: -distance,
-          transition: { duration: 5, ease: 'easeInOut' },
-        });
-        await controls.start({
-          x: 0,
-          transition: { duration: 5, ease: 'easeInOut' },
-        });
-      }
-    };
-
-    animate();
-  }, [controls]);
+    animate(scope.current,
+      { x: -distance },
+      { duration: 4, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }
+    );
+  }, []);
 
   return (
     <StyledContainer>
       <StyledMotionContainer
-        ref={containerRef}
-        animate={controls}
+        ref={scope}
       >
         {images.map((src, index) => (
           <StyledImageBgContainer key={index}>
-            <motion.img
+            <img
               src={src}
               alt={`image-${index}`}
               width={80}

@@ -1,3 +1,4 @@
+'use client';
 import React from 'react';
 import { useDispatch } from 'react-redux';
 import { Box, CardActions, CardContent, Typography } from '@mui/material';

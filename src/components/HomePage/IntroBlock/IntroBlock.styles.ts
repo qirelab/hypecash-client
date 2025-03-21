@@ -1,3 +1,4 @@
+'use client';
 import { Box, styled } from '@mui/material';
 import { OfferCardProps } from '@/components/Offers/OfferCard/OfferCard.styles';
 

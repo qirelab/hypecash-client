@@ -1,3 +1,4 @@
+'use client';
 import { Box, Typography } from '@mui/material';
 import React, { useState } from 'react';
 import Icon from '@/components/Common/Icon/Icon';

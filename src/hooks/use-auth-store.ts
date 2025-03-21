@@ -1,3 +1,4 @@
+'use client';
 import { StoreApi, create } from 'zustand';
 import { User } from '@/configs/api-contracts';
 

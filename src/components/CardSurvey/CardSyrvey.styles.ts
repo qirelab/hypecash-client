@@ -1,3 +1,4 @@
+'use client';
 import { Box, BoxProps, styled, Typography } from '@mui/material';
 
 export const StyledBackgroundContainer = styled(Box)(() => ({

@@ -1,3 +1,4 @@
+'use client';
 import { Box, Typography } from '@mui/material';
 import React, { useMemo, useRef } from 'react';
 import { useTranslations } from 'next-intl';
