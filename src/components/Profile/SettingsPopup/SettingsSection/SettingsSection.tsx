@@ -47,7 +47,7 @@ const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit,
       }
     } catch (error) {
       if (error instanceof AxiosError) {
-        showSnackbar(error.response?.data?.message || error.message, 'error');
+        showSnackbar(error.response?.data?.message[0] || error.message, 'error');
       }
       setLoadingEmail(false);
     }
