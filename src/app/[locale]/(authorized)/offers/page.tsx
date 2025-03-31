@@ -1,5 +1,6 @@
 'use client';
 import { Box, CircularProgress } from '@mui/material';
+import { useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AxiosError, AxiosResponse } from 'axios';
 import FilterSection from '@/components/Offers/FilterSection/FilterSection';
@@ -7,7 +8,7 @@ import OfferList from '@/components/Offers/OfferList/OfferList';
 import { handleOffersFetch } from '@/api/offer';
 import { OfferCardProps } from '@/components/Offers/OfferCard/OfferCard.styles';
 import { StyledLoadingBox } from '@/components/Offers/OfferList/OfferList.styles';
-import { showSnackbar } from '../../HypeSnackbarProvider';
+import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 
 interface OffersResponse {
   meta: {
@@ -37,6 +38,8 @@ export default function OffersPage() {
   const [offset, setOffset] = useState(0);
   const [fetching, setFetching] = useState(false);
   const [totalCount, setTotalCount] = useState(0);
+  const searchParams = useSearchParams();
+  const tab = searchParams.get('tab'); 
   const [filterAttributes, setFilterAttributes] = useState({
     search: '',
     platforms: { android: false, ios: false, desktop: false },
@@ -66,7 +69,7 @@ export default function OffersPage() {
 
   const fetchData = useCallback(async () => {
     try {
-      const params = generateQueryString(filterAttributes);
+      const params = generateQueryString(filterAttributes, tab);
       const res: AxiosResponse<OffersResponse> = await handleOffersFetch(params);
       const { meta, offers } = res.data;
       if (meta && offers) {
@@ -87,12 +90,17 @@ export default function OffersPage() {
         showSnackbar(error.response?.data?.message || error.message, 'error');
       }
     }
-  }, [filterAttributes, listOffers, offset]);
+  }, [filterAttributes, listOffers, offset, tab]);
+
+  useEffect(() => {
+    setOffset(0);
+    setFetching(true);
+  }, [tab]);
 
   useEffect(() => {
     if (fetching)
       fetchData();
-  }, [fetching]);
+  }, [fetching, tab]);
 
   const updateFilters = useCallback(
     (filters: Omit<FiltersOffers, 'limit'>) => {
@@ -106,7 +114,7 @@ export default function OffersPage() {
     [setFilterAttributes]
   );
 
-  const generateQueryString = (filters: FiltersOffers): string => {
+  const generateQueryString = (filters: FiltersOffers, tab: string | null): string => {
     const { search, platforms, sort, limit } = filters;
 
     const params = new URLSearchParams();
@@ -118,8 +126,11 @@ export default function OffersPage() {
     if (selectedPlatforms) params.append('platform', selectedPlatforms);
     if (sort) params.append('sort', sort);
     if (limit) params.append('limit', limit.toString());
+    if (offset) params.append('offset', offset.toString());
 
-    params.append('offset', offset.toString());
+    if (tab === 'game' || tab === 'other') {
+      params.append('type', tab);
+    }
 
     return params.toString();
   };
