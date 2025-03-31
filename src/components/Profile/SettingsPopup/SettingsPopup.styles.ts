@@ -1,4 +1,4 @@
-import { Box } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { styled } from '@mui/system';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 
@@ -52,4 +52,10 @@ export const StyledButton = styled(HypeButton)(() => ({
   fontSize: '20px',
   height: '35px',
   width: '30%',
+}));
+
+export const StyledTypography = styled(Typography)(() => ({
+  whiteSpace: 'nowrap',
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
 }));

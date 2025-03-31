@@ -34,16 +34,22 @@ const ChangePasswordPopup: React.FC = () => {
     errorPassword, password,
     passwordValidation, showPasswordValidation,
     getState, handlePasswordChange, setErrorPassword,
-    hasAnyInvalidPassword, setSecondAttempt,
+    hasAnyInvalidPassword, setSecondAttempt, secondAttempt,
   } = useAuthLogic();
 
   const handleConfirmPasswordChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
-      setConfirmPasswordError(false);
-      setErrorConfirmPassword({ invalid: false, message: '' });
-      setConfirmPassword(e.target.value);
+      const newConfirmPassword = e.target.value;
+      setConfirmPassword(newConfirmPassword);
+      if (password !== newConfirmPassword && secondAttempt) {
+        setConfirmPasswordError(true);
+        setErrorConfirmPassword({ invalid: true, message: tChangePassword('password_dont_match') });
+      } else {
+        setConfirmPasswordError(false);
+        setErrorConfirmPassword({ invalid: false, message: '' });
+      }
     },
-    [setConfirmPasswordError, setErrorConfirmPassword, setConfirmPassword]
+    [setConfirmPasswordError, setErrorConfirmPassword, setConfirmPassword, secondAttempt]
   );
 
   const handleClose = async () => {
@@ -108,6 +114,11 @@ const ChangePasswordPopup: React.FC = () => {
       flexDirection="column"
       gap="20px"
       padding="20px 10px"
+      onKeyDown={(e) => {
+        if (e.key === 'Enter') {
+          handleChangePassword();
+        }
+      }}
     >
       <Box display="flex" alignItems="center" justifyContent="center">
         <HypeBorderIcon icon={<Lock fill="#91FF4D" />} />

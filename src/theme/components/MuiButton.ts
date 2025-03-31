@@ -21,6 +21,11 @@ const MuiButton = {
       },
       '&.MuiButton-text': {
         background: 'none',
+        '&.MuiButton-colorSuccess': {
+          ':hover': {
+            color: '#5BEF00',
+          },
+        },
       },
       '&.MuiButton-colorError': {
         'path': {

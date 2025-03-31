@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { Button, ButtonProps, darken } from '@mui/material';
+import { Button, ButtonProps, lighten } from '@mui/material';
 
 export interface HypeButtonProps extends ButtonProps {
   width?: string;
@@ -31,6 +31,6 @@ export const StyledHypeButton = styled(Button)<HypeButtonProps>(({
   },
   ':hover': {
     backgroundColor: hovercolor,
-    color: variant !== 'contained' && variant !== 'outlined' ? darken(textcolor || '#4D5492', 0.3) : undefined,
+    color: variant !== 'contained' && variant !== 'outlined' ? lighten(textcolor || '#4D5492', 0.2) : undefined,
   },
 }));

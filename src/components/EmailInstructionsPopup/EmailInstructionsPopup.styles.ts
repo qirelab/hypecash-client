@@ -12,7 +12,7 @@ export const StyledResendTypographyPopup = styled(Typography)<TypographyProps>((
   color: '#91FF4D',
   cursor: 'pointer',
   '&:hover': {
-    opacity: '0.8',
+    color: '#5BEF00',
   },
 }));
 
