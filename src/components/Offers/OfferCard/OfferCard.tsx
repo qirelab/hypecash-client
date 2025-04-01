@@ -49,6 +49,7 @@ const OfferCard: React.FC<OfferCardProps> = ({
           isAndroid={isAndroid}
           isDesktop={isDesktop}
           isIos={isIos}
+          hiddenDetails={false}
         />,
         id: 'offer-details-popup',
       }));
