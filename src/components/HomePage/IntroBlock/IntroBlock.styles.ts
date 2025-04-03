@@ -1,6 +1,7 @@
 'use client';
 import { Box, styled } from '@mui/material';
 import { OfferCardProps } from '@/components/Offers/OfferCard/OfferCard.styles';
+import { FeedBack } from '@/components/FeedbacksBlock/FeedbacksBlock.styles';
 
 export const StyledRaitingContainer = styled(Box)(() => ({
   backgroundImage: 'url(/images/raiting.png)',
@@ -31,3 +32,31 @@ export const StyledOffersContainer = styled(Box)(() => ({
     height: '260px',
   },
 }));
+
+export interface Reviews {
+  total: number;
+  data: FeedBack[];
+}
+
+export interface Offer {
+  id: string;
+  name: string;
+  type?: 'game' | 'other';
+  price: number;
+  rating?: number;
+  image: string;
+  isAndroid?: boolean;
+  isIos?: boolean;
+  isDesktop?: boolean;
+  withbutton?: boolean;
+}
+
+export interface Offers {
+  meta: { total: number; offset: number; limit: number }; 
+  offers: Offer[];
+}
+
+export interface IntroBlockProps {
+  reviews: Reviews;
+  offers: Offers;
+}

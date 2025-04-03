@@ -29,7 +29,7 @@ export default function ResetPasswordPage() {
     try {
       await applyActionCode(auth, oobCode.toString());
       await refresh();
-      router.push('/profile?emailverified=true');
+      router.push('dashboard/profile?emailverified=true');
     } catch {
       router.push('/');
     }

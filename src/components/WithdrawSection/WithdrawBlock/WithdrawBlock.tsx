@@ -1,3 +1,4 @@
+'use client';
 import React from 'react';
 import { Box, BoxProps } from '@mui/material';
 import { useRouter } from '@/i18n/routing';

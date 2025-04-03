@@ -37,13 +37,6 @@ export function useUtils() {
     return `0 ${t('sec')}`;
   };
 
-  const formatDateToMonthDay = (date: Date | string, locale: string) => {
-    const parsedDate = new Date(date);
-    const month = parsedDate.toLocaleString(locale, { month: 'long' });
-    const day = parsedDate.getDate();
-    return `${month} ${day}`;
-  };
-
   const calculatePrice = (basePrice: number, bonusPercent: number) => {
     return basePrice * (1 + bonusPercent);
   };
@@ -69,7 +62,6 @@ export function useUtils() {
 
   return {
     getTimeAgo,
-    formatDateToMonthDay,
     calculatePrice,
     getCompletionTime,
     useIsVisible,

@@ -1,9 +1,5 @@
-'use client';
-import { useTranslations } from 'next-intl';
-import { useSelector } from 'react-redux';
+import { getTranslations } from 'next-intl/server';
 import { Box, CircularProgress, Typography } from '@mui/material';
-import { useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
 import languagesData from '@/store/static/Languages.json';
 import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
 import AuthBlock from '@/components/Auth/AuthBlock';
@@ -23,52 +19,53 @@ import RecommendedBlock from '@/components/RecommendedBlock/RecommendedBlock';
 import FAQSection from '@/components/FAQSection/FAQSection';
 import HypeLanguageDropdown from '@/components/Common/HypeLanguageDropdown/HypeLanguageDropdown';
 import CashoutsViaBlock from '@/components/CashoutsViaBlock/CashoutsViaBlock';
-import LiveСashoutsBlock from '@/components/LiveСashoutsBlock/LiveСashoutsBlock';
+import LiveCashoutsBlock from '@/components/LiveСashoutsBlock/LiveСashoutsBlock';
 import ReviewBlock from '@/components/ReviewBlock/ReviewBlock';
 import HypeLiveAccounts from '@/components/Common/HypeLiveAccounts/HypeLiveAccounts';
-import { useAuthLogic } from '@/components/Auth/useAuthLogic';
-import { RootState } from '@/store/store';
-import useStatistics from '@/hooks/use-statistics';
-import { showSnackbar } from '../HypeSnackbarProvider';
+import { getFormatedEarnings } from '@/utils/serverUtils';
+import SteamAuth from './HomePageComponents/SteamAuth';
 
-export default function HomePage() {
-  const searchParams = useSearchParams();
-  const { fetchOffers, fetchReviews, fetchEarning, updatedStatisticCards } = useStatistics();
-  const token = searchParams.get('token');
-  const t = useTranslations();
-  const tPaid = useTranslations('get_paid_for_testing_apps_block');
-  const tWaysToEarn = useTranslations('ways_to_earn');
-  const tReviewBlock = useTranslations('ReviewBlock');
-  const tSiteToMakeMoney = useTranslations('site_to_make_money');
-  const tWantToEarn = useTranslations('want_to_earn_free_cash');
-  const tInroBlock = useTranslations('intro_block');
-  const offerEarning = 15; // TODO: The data must be deleted after integration
-  const { offers, reviews } = useSelector((state: RootState) => state.statisticSliceMode);
-  const {
-    handleSignInWithSteam,
-  } = useAuthLogic();
+export interface Earning {
+  averageTime: number | string;
+  averageEarningYesterday: number;
+  cashoutsYesterday: number;
+  total: number;
+}
 
-  const handleToken = async () => {
-    if (!token) return;
-    try {
-      await handleSignInWithSteam(token);
-    } catch {
-      showSnackbar(t('authentication_failed'), 'error');
-    }
-  };
+export const dynamicParams = true;
 
-  useEffect(() => {
-    handleToken();
-  }, [token]);
+const fetchOffers = async () => { //fetch is used because caching on axios does not work
+  const res = await fetch(process.env.NEXT_PUBLIC_SERVER + '/offers?sort=popular&limit=3&offset=0',
+    { next: { revalidate: 3600 } });
+  return res.json();
+};
 
-  useEffect(() => {
-    fetchReviews();
-    fetchOffers();
-    fetchEarning();
-  }, []);
+const fetchReviews = async () => {
+  const res = await fetch(process.env.NEXT_PUBLIC_SERVER + '/reviews?limit=30&offset=0', { next: { revalidate: 3600 } });
+  return res.json();
+};
+
+const fetchEarning = async () => {
+  const res = await fetch(process.env.NEXT_PUBLIC_SERVER + '/earnings', { next: { revalidate: 3600 } });
+  return res.json();
+};
+
+export default async function HomePage() {
+  const reviews = await fetchReviews();
+  const offers = await fetchOffers();
+  const earnings = await fetchEarning();
+  const t = await getTranslations();
+  const tPaid = await getTranslations('get_paid_for_testing_apps_block');
+  const tWaysToEarn = await getTranslations('ways_to_earn');
+  const tReviewBlock = await getTranslations('ReviewBlock');
+  const tSiteToMakeMoney = await getTranslations('site_to_make_money');
+  const tWantToEarn = await getTranslations('want_to_earn_free_cash');
+  const tInroBlock = await getTranslations('intro_block');
+  const offerEarning = 15;
 
   return (
     <Box component="main" display="flex" flexDirection="column" gap="40px" marginBottom="80px">
+      <SteamAuth />
       <Box component="section" display="flex" alignItems="center" justifyContent="space-between" gap="10px" padding="20px 0">
         <HypeLanguageDropdown size="small" langs={languagesData} />
         <HypeLiveAccounts variant="row" />
@@ -103,11 +100,11 @@ export default function HomePage() {
           </Box>
           <Box display="flex" flexDirection="row" justifyContent="center" gap="88px">
             <AuthBlock />
-            <IntroBlock />
+            <IntroBlock offers={offers} reviews={reviews} />
           </Box>
         </Box>
         <Box component="section" display="flex" marginRight="40px">
-          {updatedStatisticCards ? <StatisticsBlock cards={updatedStatisticCards} /> :
+          {earnings ? <StatisticsBlock cards={getFormatedEarnings(earnings)} /> :
             <Box display="flex" alignItems="center" justifyContent="center" width="100%" height="100%">
               <CircularProgress />
             </Box>
@@ -155,7 +152,7 @@ export default function HomePage() {
               {t('hype_cash')}
             </span>
           </HeaderTitle>
-          <ReviewBlock maxWidth="1105px" />
+          <ReviewBlock reviews={reviews} maxWidth="1105px" />
         </Box>
         <Box component="section" display="flex" flexDirection="column" justifyContent="center" gap="38px" marginRight="40px">
           <HeaderTitle variant="h1">
@@ -182,7 +179,7 @@ export default function HomePage() {
       </Box>
       <Box display="flex" flexDirection="column" gap="80px" marginRight="40px" marginTop="40px" alignItems="center">
         <Box component="section">
-          <LiveСashoutsBlock />
+          <LiveCashoutsBlock earning={earnings} />
         </Box>
         <Box component="section">
           <FAQSection data={FAQ} />

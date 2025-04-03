@@ -1,3 +1,4 @@
+'use client';
 import { styled } from '@mui/material';
 import StartEarningBlock from '@/components/StartEarningBlock/StartEarningBlock';
 

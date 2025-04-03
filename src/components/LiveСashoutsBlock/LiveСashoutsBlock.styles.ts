@@ -1,4 +1,6 @@
+'use client';
 import { Box, styled } from '@mui/material';
+import { Earning } from '@/app/[locale]/(unauthorized)/page';
 
 export const StyledImageContainer = styled(Box)(() => ({
   backgroundImage: 'url(/images/live_cashouts.png)',
@@ -42,3 +44,7 @@ export const StyledBackgroundContainer = styled(Box)(() => ({
   maxWidth: '1105px',
   width: 'auto',
 }));
+
+export interface LiveCashoutsBlockProps {
+  earning: Earning;
+}

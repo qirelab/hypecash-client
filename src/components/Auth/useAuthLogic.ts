@@ -13,6 +13,7 @@ import LocalStorage from '@/store/storage/storage';
 import { handleResetPassword as fetchResetPassword, handleIntervalCheck } from '@/api/user';
 import { closeAllModals } from '@/store/slice/modal';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
+import { useRouter } from '@/i18n/routing';
 
 interface PasswordValidation {
   hasMinimumLength: { valid: boolean; rule: string };
@@ -23,6 +24,7 @@ interface PasswordValidation {
 
 export function useAuthLogic() {
   const t = useTranslations('auth_block');
+  const router = useRouter();
   const authStore = useAuthStore();
   const dispatch = useDispatch();
   const [loading, setLoading] = useState(false);
@@ -109,6 +111,7 @@ export function useAuthLogic() {
         body: null,
       });
       dispatch(closeAllModals());
+      router.push('/dashboard/earn');
     } catch (error: unknown) {
       if (
         error instanceof FirebaseError &&
@@ -132,6 +135,7 @@ export function useAuthLogic() {
         body: null,
       });
       dispatch(closeAllModals());
+      router.push('/dashboard/earn');
     } catch (error: unknown) {
       setError(error instanceof Error ? error.message : t('error_unknown'));
       throw error instanceof Error ? error : new Error(t('error_unknown'));
@@ -150,6 +154,7 @@ export function useAuthLogic() {
         body: null,
       });
       dispatch(closeAllModals());
+      router.push('/dashboard/earn');
     } catch (error: unknown) {
       setError(error instanceof Error ? error.message : t('error_unknown'));
       throw error instanceof Error ? error : new Error(t('error_unknown'));
@@ -167,6 +172,7 @@ export function useAuthLogic() {
         body: null,
       });
       dispatch(closeAllModals());
+      router.push('/dashboard/earn');
     } catch (error: unknown) {
       if (
         error instanceof FirebaseError &&
@@ -228,6 +234,7 @@ export function useAuthLogic() {
         headers: { authorization: `Bearer ${accessToken}` },
         body: null,
       });
+      router.push('/dashboard/earn');
 
     } catch (error: unknown) {
       if (error instanceof FirebaseError && error.code === 'auth/email-already-in-use') {
@@ -279,6 +286,8 @@ export function useAuthLogic() {
         headers: { authorization: `Bearer ${accessToken}` },
         body: null,
       });
+
+      router.push('/dashboard/earn');
     } catch (error: unknown) {
       if (error instanceof FirebaseError) {
         setError(t('error_incorrect'));

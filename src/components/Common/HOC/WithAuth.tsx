@@ -9,11 +9,14 @@ const WithAuth: React.FC<BoxProps> = ({ children }) => {
   const router = useRouter();
   const pathname = usePathname();
   const { status } = useSession();
-  const restrictedPaths = ['/offers', '/profile', '/earn', '/leaderboard', '/surveys', '/rewards', '/affiliates'];
 
   useEffect(() => {
-    if (restrictedPaths.some(path => pathname.includes(path)) && status !== 'authenticated') {
+    console.log('сработала проверка');
+    console.log(/\/dashboard/.test(pathname));
+    console.log(status);
+    if (/\/dashboard/.test(pathname) && status !== 'authenticated') {
       if (status === 'unauthenticated') {
+        console.log('////');
         router.push('/');
       } else {
         setLoading(true);

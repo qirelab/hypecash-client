@@ -30,30 +30,18 @@ const useStatistics = () => {
   }, [earning]);
 
   const fetchOffers = async () => {
-    try {
-      const resOffers = await handleOffersBasicFetch('sort=popular&limit=3&offset=0');
-      dispatch(setOffers(resOffers.data));
-    } catch (error) {
-      console.error(error);
-    }
+    const resOffers = await handleOffersBasicFetch('sort=popular&limit=3&offset=0');
+    dispatch(setOffers(resOffers.data));
   };
 
   const fetchReviews = async () => {
-    try {
-      const resReviews = await handleReview('limit=30&offset=0');
-      dispatch(setReviews(resReviews.data));
-    } catch (error) {
-      console.error(error);
-    }
+    const resReviews = await handleReview('limit=30&offset=0');
+    dispatch(setReviews(resReviews.data));
   };
 
   const fetchEarning = async () => {
-    try {
-      const resEarning = await handleStatistic();
-      dispatch(setEarning(resEarning.data));
-    } catch (error) {
-      console.error(error);
-    }
+    const resEarning = await handleStatistic();
+    dispatch(setEarning(resEarning.data));
   };
 
   return { fetchOffers, fetchReviews, fetchEarning, updatedStatisticCards };

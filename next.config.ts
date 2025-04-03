@@ -5,6 +5,9 @@ const withNextIntl = createNextIntlPlugin();
  
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    compiler: {
+        styledComponents: true
+    },
     sassOptions: {
         includePaths: [path.join(__dirname, 'src/styles')],
     },

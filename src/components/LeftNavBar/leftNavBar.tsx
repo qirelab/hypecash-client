@@ -25,15 +25,23 @@ const LeftNavBar: React.FC<DrawerProps> = ({ ...props }) => {
   const [openMenus, setOpenMenus] = useState<{ [key: string]: boolean }>({});
   const { section, sectionElement } = useSelector((state: RootState) => state.leftNavBarSliceMode);
 
-  const getButtonColor = (item: string, subItem?: string): 'success' | 'default' => {
-    return section === item && (!subItem || sectionElement === subItem) ? 'success' : 'default';
+  const getButtonColor = (id: string, item: string, subItem?: string): 'success' | 'default' => {
+    if (section === item) {
+      setOpenMenus((prev) => ({
+        ...prev,
+        [id]: true,
+      }));
+
+      return (!subItem || sectionElement === subItem) ? 'success' : 'default';
+    }
+    return 'default';
   };
 
   const handleMenuItemClick = (url: string, query?: string) => {
     dispatch(setSelectedNavBarItem([url, query || null]));
-  
-    if (query === 'my-offers') {
-      router.push(`/${query}`);
+
+    if (query === '/dashboard/my-offers') {
+      router.push(`${query}`);
     } else {
       router.push(query ? `${url}?tab=${query}` : url);
     }
@@ -47,39 +55,28 @@ const LeftNavBar: React.FC<DrawerProps> = ({ ...props }) => {
   };
 
   useEffect(() => {
-    const sectionElement = searchParams.get('tab');
+    let sectionElement = searchParams.get('tab');
     const pathParts = pathname.split('/').filter(Boolean);
-    let section = pathParts[0] || null;
-    let resolvedSectionElement = sectionElement;
-  
+    const isProtectedRoute = /\/dashboard/.test(pathname);
+    let section;
     if (pathname.includes('/my-offers')) {
-      section = 'my-offers';
-      resolvedSectionElement = null;
+      section = 'dashboard/offers';
+      sectionElement = '/dashboard/my-offers';
+    } else if (isProtectedRoute) {
+      section = 'dashboard/' + pathParts[1];
     }
-  
-    dispatch(setSelectedNavBarItem([`/${section}`, resolvedSectionElement]));
-  
-    const openState: { [key: string]: boolean } = {};
-    LeftNavBarData.forEach(({ id, url, links }) => {
-      if (
-        links?.some(({ query }) =>
-          (section === url.replace('/', '') && sectionElement === query) ||
-          section === 'my-offers'
-        )
-      ) {
-        openState[id] = true;
-      }
-    });
-  
-    setOpenMenus(openState);
+    else
+      section = pathParts[0] || null;
+
+    dispatch(setSelectedNavBarItem([`/${section}`, sectionElement]));
   }, [pathname]);
 
   const buttonColors = useMemo(() => {
-    return LeftNavBarData.reduce((acc, { url, links }) => {
-      acc[url] = getButtonColor(url);
+    return LeftNavBarData.reduce((acc, { url, links, id }) => {
+      acc[url] = getButtonColor(id, url);
       if (links && links.length > 0) {
         links.forEach(({ query }) => {
-          acc[url + query] = getButtonColor(url, query);
+          acc[url + query] = getButtonColor(id, url, query);
         });
       }
 
@@ -90,8 +87,12 @@ const LeftNavBar: React.FC<DrawerProps> = ({ ...props }) => {
   return (
     <StyledDrawer variant="persistent" open {...props}>
       {LeftNavBarData
-        .filter(({ mode }) => mode === 'shared' || mode === status)
-        .map(({ id, title, url, icon, links }) => (
+        .filter(({ mode }) =>
+          mode === 'shared' ||
+          (status === 'authenticated'
+            ? mode === 'authenticated'
+            : mode === 'unauthenticated')
+        ).map(({ id, title, url, icon, links }) => (
           <div key={id}>
             <StyledHypeListButton
               color={buttonColors[url]}

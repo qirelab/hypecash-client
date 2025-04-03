@@ -1,5 +1,3 @@
-'use client';
-
 import {
   Box, CardActions, CardContent,
   CircularProgress, Grid2, Grid2Props,
@@ -7,24 +5,23 @@ import {
   Typography,
 } from '@mui/material';
 import { useLocale } from 'next-intl';
-import { useEffect } from 'react';
-import { useSelector } from 'react-redux';
 import HypeCard from '@/components/Common/HypeCard/HypeCard';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
-import { RootState } from '@/store/store';
-import useStatistics from '@/hooks/use-statistics';
-import { useUtils } from '@/utils/utils';
-import { StyledGridFeedBack } from './FeedbacksBlock.styles';
+import { formatDateToMonthDay } from '@/utils/serverUtils';
+import { FeedBack, StyledGridFeedBack } from './FeedbacksBlock.styles';
 
-const FeedbacksBlock: React.FC<Grid2Props> = ({ maxWidth = '1105px', ...props }) => {
-  const { fetchReviews } = useStatistics();
-  const { formatDateToMonthDay } = useUtils();
-  const { reviews } = useSelector((state: RootState) => state.statisticSliceMode);
+export interface Reviews {
+  total: number;
+  data: FeedBack[];
+}
+
+export interface FeedbacksBlockProps extends Grid2Props {
+  reviews: Reviews;
+}
+
+const FeedbacksBlock: React.FC<FeedbacksBlockProps> = ({ reviews, maxWidth = '1105px', ...props }) => {
   const locale = useLocale();
 
-  useEffect(() => {
-    fetchReviews();
-  }, []);
   return (
     <Grid2 {...props} container spacing="10px" rowSpacing="10px" width="100%" maxWidth={maxWidth}>
       {reviews ? reviews.data.slice(0, 6).map(({ id, title, text, author, date, image }) => (

@@ -1,4 +1,3 @@
-'use client';
 import React from 'react';
 import { HypeCardProps, StyledBackgroundContainer, StyledCard } from './HypeCard.styles';
 

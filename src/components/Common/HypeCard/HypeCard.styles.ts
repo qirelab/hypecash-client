@@ -1,3 +1,4 @@
+'use client';
 import styled from '@emotion/styled';
 import { Box, Card, CardProps, Typography, TypographyProps } from '@mui/material';
 

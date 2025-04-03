@@ -1,23 +1,15 @@
-import React, { useEffect } from 'react';
-import { useSelector } from 'react-redux';
+'use client';
+import React from 'react';
 import { useLocale } from 'next-intl';
-import { Box, BoxProps, CardActions, CardContent, ListItem, ListItemText, Typography, CircularProgress } from '@mui/material';
+import { Box, CardActions, CardContent, ListItem, ListItemText, Typography, CircularProgress } from '@mui/material';
 import { Scrollbar } from 'swiper/modules';
 import HypeCarousel from '@/components/Common/HypeCarousel/HypeCarousel';
 import HypeCard from '@/components/Common/HypeCard/HypeCard';
-import useStatistics from '@/hooks/use-statistics';
-import { RootState } from '@/store/store';
-import { useUtils } from '@/utils/utils';
+import { formatDateToMonthDay } from '@/utils/serverUtils';
+import { ReviewBlockProps } from './ReviewBlock.styles';
 
-const ReviewBlock: React.FC<BoxProps> = ({ width = '100%', ...props }) => {
-  const { fetchReviews } = useStatistics();
-  const { formatDateToMonthDay } = useUtils();
-  const { reviews } = useSelector((state: RootState) => state.statisticSliceMode);
+const ReviewBlock: React.FC<ReviewBlockProps> = ({ width = '100%', reviews, ...props }) => {
   const locale = useLocale();
-
-  useEffect(() => {
-    fetchReviews();
-  }, []);
 
   return (
     <Box {...props} width={width}>

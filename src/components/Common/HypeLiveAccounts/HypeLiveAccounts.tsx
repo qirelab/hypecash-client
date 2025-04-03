@@ -1,7 +1,7 @@
 'use client';
 
 import { Box } from '@mui/material';
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import { useDispatch, useSelector } from 'react-redux';
 import { useUtils } from '@/utils/utils';
@@ -27,15 +27,21 @@ const HypeLiveAccounts: React.FC<HypeLiveAccountsProps> = ({
   const t = useTranslations('');
   const { getTimeAgo } = useUtils();
   const dispatch = useDispatch();
+  const hasRun = useRef(false);
   const cashouts = useSelector((state: RootState) => state.cashouts.cashouts);
+
   useEffect(() => {
-    if (cashouts.length === 0) {
-      handleCashoutsFetch(20)
-        .then(({ data }) => {
-          dispatch(setCashouts(data));
-        });
-    }
+    const fetchCashouts = async () => {
+      hasRun.current = true;
+      const res = await handleCashoutsFetch(20);
+      if (res.data)
+        dispatch(setCashouts(res.data));
+    };
+
+    if (!hasRun.current)
+      fetchCashouts();
   }, []);
+  
   return (
     <StyledLiveAccountList {...props} variant={variant}>
       {cashouts.map(({ avatarUrl, name, completedAt, amount, method }, index) => (

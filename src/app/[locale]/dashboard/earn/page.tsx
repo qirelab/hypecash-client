@@ -4,7 +4,7 @@ import FeaturedOffersSection from '@/components/FeaturedSections/FeaturedOffersS
 import FeaturedSurveysSection from '@/components/FeaturedSections/FeaturedSurveysSection';
 import OfferPartnersSection from '@/components/FeaturedSections/OfferPartnersSection';
 import SurveysPartnerSection from '@/components/FeaturedSections/SurveysPartnerSection';
-import { StyledBackgroundContainer } from '../page.styles';
+import { StyledBackgroundContainer } from './page.styles';
 
 export default function AuthenticatedEarnPage() {
   return (

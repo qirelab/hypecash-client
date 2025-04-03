@@ -1,3 +1,4 @@
+'use client';
 import styled from '@emotion/styled';
 import { Grid2, Grid2Props } from '@mui/material';
 

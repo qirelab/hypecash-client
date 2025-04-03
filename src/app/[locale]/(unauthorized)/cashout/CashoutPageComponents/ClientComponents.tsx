@@ -1,0 +1,23 @@
+'use client';
+import { useDispatch } from 'react-redux';
+import HypeButton from '@/components/Common/HypeButton/HypeButton';
+import SignUpPopup from '@/components/SignUpPopup/SignUpPopup';
+import { Signature } from '@/icons';
+import { openModal } from '@/store/slice/modal';
+
+export const SignUpButton: React.FC<{children: React.ReactNode}> = ({children}) => {
+  const dispatch = useDispatch();
+  return (
+    <HypeButton
+      variant="contained"
+      color="success"
+      height="70px"
+      width="600px"
+      texttransform="uppercase"
+      startIcon={<Signature size="20px" />}
+      onClick={() => dispatch(openModal({ content: <SignUpPopup />, id: 'signup-popup' }))}
+    >
+      {children}
+    </HypeButton>
+  );
+};

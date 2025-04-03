@@ -1,4 +1,3 @@
-'use client';
 import * as React from 'react';
 import HypeAccordion from '../Common/HypeAccordion/HypeAccordion';
 import { FAQsectionProps, StyledBackgroundContainer } from './FAQSection.styles';

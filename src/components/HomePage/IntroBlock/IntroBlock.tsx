@@ -1,21 +1,11 @@
-import React, { useEffect } from 'react';
-import { useSelector } from 'react-redux';
+import React from 'react';
 import { useTranslations } from 'next-intl';
 import { Box, CircularProgress, Typography } from '@mui/material';
 import OfferCard from '@/components/Offers/OfferCard/OfferCard';
-import { RootState } from '@/store/store';
-import useStatistics from '@/hooks/use-statistics';
-import { StyledOffersContainer, StyledRaitingContainer } from './IntroBlock.styles';
+import { IntroBlockProps, StyledOffersContainer, StyledRaitingContainer } from './IntroBlock.styles';
 
-const IntroBlock: React.FC = () => {
+const IntroBlock: React.FC<IntroBlockProps> = ({ reviews, offers }) => {
   const t = useTranslations('intro_block');
-  const { offers, reviews } = useSelector((state: RootState) => state.statisticSliceMode);
-  const { fetchOffers, fetchReviews } = useStatistics();
-
-  useEffect(() => {
-    fetchOffers();
-    fetchReviews();
-  }, []);
 
   return (
     <Box display="flex" gap="40px" flexDirection="column">

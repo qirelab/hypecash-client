@@ -3,21 +3,29 @@
     "id": "0",
     "icon": "PiggyBank",
     "title": "earn",
+    "url": "/dashboard/earn",
+    "mode": "authenticated",
+    "links": []
+  },
+  {
+    "id": "0",
+    "icon": "PiggyBank",
+    "title": "earn",
     "url": "/earn",
-    "mode": "shared",
+    "mode": "unauthenticated",
     "links": []
   },
   {
     "id": "1",
     "icon": "Tag",
     "title": "offers",
-    "url": "/offers",
+    "url": "/dashboard/offers",
     "mode": "authenticated",
     "links": [
       {
         "id": "0",
         "title": "my_offers",
-        "query": "my-offers"
+        "query": "/dashboard/my-offers"
       },
       {
         "id": "1",
@@ -40,7 +48,15 @@
     "id": "2",
     "icon": "Notepad",
     "title": "surveys",
-    "url": "/surveys",
+    "url": "/dashboard/surveys",
+    "mode": "authenticated",
+    "links": []
+  },
+  {
+    "id": "3",
+    "icon": "MoneyWavy",
+    "title": "cashout",
+    "url": "/dashboard/cashout",
     "mode": "authenticated",
     "links": []
   },
@@ -49,14 +65,14 @@
     "icon": "MoneyWavy",
     "title": "cashout",
     "url": "/cashout",
-    "mode": "shared",
+    "mode": "unauthenticated",
     "links": []
   },
   {
     "id": "4",
     "icon": "CrownSimple",
     "title": "leaderboard",
-    "url": "/leaderboard",
+    "url": "/dashboard/leaderboard",
     "mode": "authenticated",
     "links": []
   },
@@ -64,7 +80,7 @@
     "id": "5",
     "icon": "SketchLogo",
     "title": "rewards",
-    "url": "/rewards",
+    "url": "/dashboard/rewards",
     "mode": "authenticated",
     "links": []
   },
@@ -72,7 +88,7 @@
     "id": "6",
     "icon": "UsersThree",
     "title": "affiliates",
-    "url": "/affiliates",
+    "url": "/dashboard/affiliates",
     "mode": "authenticated",
     "links": []
   }

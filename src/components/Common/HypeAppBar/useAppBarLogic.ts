@@ -36,9 +36,9 @@ export function useAppBarLogic() {
   const handleChatClick = () =>
     setActiveButton(activeButton === 'chat' ? null : 'chat');
 
-  const handleProfileClick = () => router.push('/profile');
+  const handleProfileClick = () => router.push('/dashboard/profile');
 
-  const handleCashoutClick = () => router.push('/cashout');
+  const handleCashoutClick = () => router.push('/dashboard/cashout');
 
   return {
     dispatch,

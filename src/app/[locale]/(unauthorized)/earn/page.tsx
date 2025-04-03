@@ -1,7 +1,6 @@
-
-import { Box, Typography } from '@mui/material';
-import { useTranslations } from 'next-intl';
 import React from 'react';
+import { getTranslations } from 'next-intl/server';
+import { Box, CircularProgress, Typography } from '@mui/material';
 import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
 import FeedbacksBlock from '@/components/FeedbacksBlock/FeedbacksBlock';
 import { StyledRaitingContainer } from '@/components/HomePage/IntroBlock/IntroBlock.styles';
@@ -19,14 +18,26 @@ import FAQSection from '@/components/FAQSection/FAQSection';
 import FAQ from '@/store/static/FAQ.json';
 import HowItWorksData from '@/store/static/HowItWorksEarn.json';
 import StartEarningBlock from '@/components/StartEarningBlock/StartEarningBlock';
-import { ReviewText, SignUpButton } from '../EarnComponents/ClientComponents';
+import { FeedBack } from '@/components/FeedbacksBlock/FeedbacksBlock.styles';
+import { SignUpButton } from './EarnComponents/ClientComponents';
 
-export default function UnauthenticatedEarnPage() {
-  const t = useTranslations('');
-  const tFAQ = useTranslations('faq');
-  const tHowItWorks = useTranslations('how_it_works_block');
-  const tReviewBlock = useTranslations('ReviewBlock');
-  const tSiteToMakeMoney = useTranslations('site_to_make_money');
+export interface Reviews {
+  total: number;
+  data: FeedBack[];
+}
+
+const fetchReviews = async () => { //fetch is used because caching on axios does not work
+  const res = await fetch(process.env.NEXT_PUBLIC_SERVER + '/reviews?limit=30&offset=0', { next: { revalidate: 3600 } });
+  return res.json();
+};
+
+export default async function UnauthenticatedEarnPage() {
+  const t = await getTranslations('');
+  const tFAQ = await getTranslations('faq');
+  const tHowItWorks = await getTranslations('how_it_works_block');
+  const tReviewBlock = await getTranslations('ReviewBlock');
+  const tSiteToMakeMoney = await getTranslations('site_to_make_money');
+  const reviews = await fetchReviews();
   return (
     <>
       <Box component="section" display="flex" alignItems="center" justifyContent="space-between" gap="10px">
@@ -49,7 +60,9 @@ export default function UnauthenticatedEarnPage() {
           </span>
         </HeaderTitle>
         <Box>
-          <ReviewText />
+          <Typography variant="subtitle1" color="primary.light" fontWeight={700} textAlign="center">
+            {t('intro_block.see_our')} {reviews ? reviews.total : <CircularProgress size={14} />} {t('intro_block.reviews_on')}
+          </Typography>
           <StyledRaitingContainer />
         </Box>
         <SignUpButton>
@@ -147,10 +160,12 @@ export default function UnauthenticatedEarnPage() {
             {t('hype_cash')}
           </span>
         </HeaderTitle>
-        <FeedbacksBlock />
+        <FeedbacksBlock reviews={reviews} />
         <Box display="flex" alignItems="center" justifyContent="center" flexDirection="column" gap="10px">
           <Box display="flex" alignItems="center" gap="10px">
-            <ReviewText />
+            <Typography variant="subtitle1" color="primary.light" fontWeight={700} textAlign="center">
+              {t('intro_block.see_our')} {reviews ? reviews.total : <CircularProgress size={14} />} {t('intro_block.reviews_on')}
+            </Typography>
             <StyledRaitingContainer />
           </Box>
           <SignUpButton>

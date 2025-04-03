@@ -1,23 +1,16 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useTranslations } from 'next-intl';
-import { useSelector } from 'react-redux';
 import { Box, CircularProgress, Typography } from '@mui/material';
 import { Circle } from '@/icons';
-import { RootState } from '@/store/store';
-import useStatistics from '@/hooks/use-statistics';
 import HypeLiveAccounts from '../Common/HypeLiveAccounts/HypeLiveAccounts';
 import {
+  LiveCashoutsBlockProps,
   StyledBackgroundContainer, StyledContainer,
   StyledImageContainer, StyledMoneyContainer,
 } from './LiveСashoutsBlock.styles';
 
-const LiveCashoutsBlock: React.FC = () => {
+const LiveCashoutsBlock: React.FC<LiveCashoutsBlockProps> = ({ earning }) => {
   const t = useTranslations();
-  const { earning } = useSelector((state: RootState) => state.statisticSliceMode);
-  const { fetchEarning } = useStatistics();
-  useEffect(() => {
-    fetchEarning();
-  }, []);
   return (
     <StyledBackgroundContainer>
       <StyledContainer>
@@ -40,7 +33,7 @@ const LiveCashoutsBlock: React.FC = () => {
             {t('amount_of_the_money')}
           </Typography>
           <StyledMoneyContainer>
-            <Typography fontSize="64px" fontWeight={800} color="success"> 
+            <Typography fontSize="64px" fontWeight={800} color="success">
               {earning ? '$' + earning.cashoutsYesterday.toLocaleString('en-US') : <CircularProgress />}
             </Typography>
           </StyledMoneyContainer>
