@@ -83,11 +83,11 @@ export const StyledList = styled(Box)(() => ({
 }));
 
 export interface ListOffersBlockProps extends BoxProps {
-  href: string,
-  title: string,
-  icon: string,
+  href?: string,
+  title?: string,
+  icon?: string,
   nothingTitle: string,
-  nothingSubtitile: string,
+  nothingSubtitile?: string,
   children?: ReactNode[] | ReactNode;
   blocked?: boolean,
   blockedTitle?: string | null,

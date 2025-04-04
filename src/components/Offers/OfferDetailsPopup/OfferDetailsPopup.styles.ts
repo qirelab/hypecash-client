@@ -22,6 +22,7 @@ export interface OfferDetailsProps {
   isIos?: boolean;
   isDesktop?: boolean;
   tasks: Task[];
+  hiddenDetails?: boolean;
 }
 
 export const StyledBackgroundContainer = styled(Box)(() => ({

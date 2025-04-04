@@ -80,9 +80,14 @@ const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
   }, [children]);
 
   return (
-    <Box {...props} minHeight="310px" width="100%" display="flex" flexDirection="column" gap="15px">
-      <Box display="flex" justifyContent="space-between" paddingRight="40px" alignItems="center" width="100%">
-        <Box display="flex" gap="10px" alignItems="center">
+    <Box {...props} minHeight="250px" width="100%" display="flex" flexDirection="column" gap="15px">
+      <Box
+        display="flex"
+        justifyContent={title && icon ? 'space-between' : 'flex-end'}
+        paddingRight="40px"
+        alignItems="center"
+        width="100%">
+        {title && icon && (<Box display="flex" gap="10px" alignItems="center">
           <Icon name={icon} size={32} fill="#91FF4D" />
           <Typography fontWeight={700} fontSize="29px">
             {t(title)}
@@ -92,11 +97,11 @@ const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
               <Question size="24px" fill="#A7B1F4" />
             </HypeTooltip>
           }
-        </Box>
+        </Box>)}
         <Box display="flex" alignItems="center" gap="17px">
-          <StyledLink href={href}>
+          {href && (<StyledLink href={href}>
             {t('view_all')}
-          </StyledLink>
+          </StyledLink>)}
           <Box display="flex" alignItems="center" gap="7px">
             <StyledButton
               variant="contained"
@@ -141,9 +146,10 @@ const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
           <Typography fontWeight={700} fontSize="20px" lineHeight="28px">
             {t(nothingTitle)}
           </Typography>
-          <Typography fontWeight={500} fontSize="16px" lineHeight="28px" color="#A7B1F4">
-            {t(nothingSubtitile)}
-          </Typography>
+          {nothingSubtitile &&
+            (<Typography fontWeight={500} fontSize="16px" lineHeight="28px" color="#A7B1F4">
+              {t(nothingSubtitile)}
+            </Typography>)}
         </StyledNoItemsContainer>
       }
     </Box>

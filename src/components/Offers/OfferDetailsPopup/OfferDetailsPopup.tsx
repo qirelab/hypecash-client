@@ -15,7 +15,7 @@ import MoreInfoSection from './MoreInfoSection/MoreInfoSection';
 const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
   name, image, price, popularity, tasks, gameUrl,
   description, provider, status, type, requirements,
-  isAndroid, isDesktop, isIos,
+  isAndroid, isDesktop, isIos, hiddenDetails = false,
 }) => {
   const t = useTranslations();
   const dispatch = useDispatch();
@@ -90,27 +90,29 @@ const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
           <TaskSection key={id} price={price} description={description} />
         ))}
       </Box>
-      <InfoSection title={t('description')} description={description} />
-      <MoreInfoSection title={t('more_info')} items={items} />
-      <InfoSection title={t('steps')} description={requirements} />
-      {!isVisible && (
-        <Box
-          position="sticky"
-          bottom={0}
-          left={0}
-          width="100%"
-          zIndex={1000}
-        >
-          <StyledButton
-            variant="contained"
-            color="success"
-            startIcon={<RocketLaunch size="20px" />}
-            onClick={handleOpenOffer}
+      {!hiddenDetails && (<Box>
+        <InfoSection title={t('description')} description={description} />
+        <MoreInfoSection title={t('more_info')} items={items} />
+        <InfoSection title={t('steps')} description={requirements} />
+        {!isVisible && (
+          <Box
+            position="sticky"
+            bottom={0}
+            left={0}
+            width="100%"
+            zIndex={1000}
           >
-            {t('earn')}
-          </StyledButton>
-        </Box>
-      )}
+            <StyledButton
+              variant="contained"
+              color="success"
+              startIcon={<RocketLaunch size="20px" />}
+              onClick={handleOpenOffer}
+            >
+              {t('earn')}
+            </StyledButton>
+          </Box>
+        )}
+      </Box>)}
     </Box>
   );
 };
