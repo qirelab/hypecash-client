@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import MyOffersSection from '@/components/MyOffersSection/MyOffersSection';
 import RewardSection from '@/components/MyOffersSection/RewardSection/RewardSection';
 
-const offers = [
+const offers = [ //TODO: Data shoud be deleed after integration 
   { id: '67ac8d4b765412a6a830fa37', name: 'Offer 1' },
   { id: '67ac8d4b765412a6a830fa38', name: 'Offer 2' },
 ];
