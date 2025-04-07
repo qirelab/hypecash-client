@@ -5,7 +5,7 @@ import ListOffersBlock from '@/components/ListOffersBlock/ListOffersBlock';
 import MyOfferCard from '../Offers/MyOfferCard/MyOfferCard';
 import { MyOffersSectionProps } from './MyOffersSection.style';
 
-const MyOffersSection: React.FC<MyOffersSectionProps> = ({ onSelectOffer, selectedOffer, offers, ...props }) => {
+const MyOffersSection: React.FC<MyOffersSectionProps> = ({ onSelectOffer, selectedOffer, offers, onScrollEnd, ...props }) => {
   const t = useTranslations();
   return (
     <Box
@@ -14,17 +14,18 @@ const MyOffersSection: React.FC<MyOffersSectionProps> = ({ onSelectOffer, select
     >
       <ListOffersBlock
         nothingTitle={t('you_not_started')}
+        onScrollEnd={onScrollEnd}
       >
-        {offers.map((offer) => (
+        {offers.map(({ id, name, image }) => (
           <MyOfferCard
-            key={offer.id}
-            id={offer.id}
+            key={id}
+            id={id}
             width="150px"
             minWidth="150px"
-            title={offer.name}
-            imagesrc="/images/game.png"
-            selected={selectedOffer === offer.id}
-            onClick={() => onSelectOffer(offer.id)}
+            title={name}
+            imagesrc={image}
+            selected={selectedOffer === id}
+            onClick={() => onSelectOffer(id)}
           />
         ))}
       </ListOffersBlock>
