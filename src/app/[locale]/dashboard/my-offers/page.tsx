@@ -42,7 +42,6 @@ export default function MyOffersPage() {
     }
   };
 
-
   const loadMoreOffers = () => {
     if (!isLoading) fetchOffers(true);
   };
@@ -93,7 +92,7 @@ export default function MyOffersPage() {
             onSelectOffer={setSelectedOffer}
             onScrollEnd={loadMoreOffers}
           />
-          {selectedOffer ? (
+          {selectedOffer && (
             isLoadingDetails || !offerDetails ? (
               <Box display="flex" justifyContent="center" padding="40px">
                 <CircularProgress />
@@ -111,7 +110,7 @@ export default function MyOffersPage() {
                 tasks={offerDetails.tasks}
               />
             )
-          ) : null}
+          )}
         </Box>
       )}
     </Box>

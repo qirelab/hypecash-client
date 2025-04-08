@@ -12,7 +12,7 @@ import {
   StyledNoItemsContainer,
 } from './ListOffersBlock.styles';
 
-const ListOffersBlock: React.FC<ListOffersBlockProps & { onScrollEnd?: () => void }> = ({
+const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
   children, tooltip, href, countBlocked,
   title, icon, nothingTitle, nothingSubtitile,
   blockedTitle, blockedSubtitle, blocked = false, onScrollEnd, ...props
