@@ -1,68 +1,118 @@
 'use client';
-import { Box, Typography } from '@mui/material';
+import { Box, CircularProgress, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import MyOffersSection from '@/components/MyOffersSection/MyOffersSection';
 import RewardSection from '@/components/MyOffersSection/RewardSection/RewardSection';
-
-const offers = [ //TODO: Data shoud be deleed after integration 
-  { id: '67ac8d4b765412a6a830fa37', name: 'Offer 1' },
-  { id: '67ac8d4b765412a6a830fa38', name: 'Offer 2' },
-];
+import { OfferShortInfo } from '@/components/MyOffersSection/MyOffersSection.style';
+import { handleGetUserOffers } from '@/api/user';
+import { handleOfferFetch } from '@/api/offer';
+import { OfferDetailsProps } from '@/components/MyOffersSection/RewardSection/RewardSection.style';
 
 export default function MyOffersPage() {
   const t = useTranslations();
   const [selectedOffer, setSelectedOffer] = useState<string | null>(null);
-  useEffect(() => {
-    if (offers.length > 0) {
-      setSelectedOffer(offers[0].id);
+  const [offers, setOffers] = useState<OfferShortInfo[]>([]);
+  const [offerDetails, setOfferDetails] = useState<OfferDetailsProps>();
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [isLoadingDetails, setIsLoadingDetails] = useState<boolean>(true);
+  const [offset, setOffset] = useState(0);
+  const [total, setTotal] = useState(0);
+
+  const fetchOffers = async (append = false) => {
+    if (total === offers.length && total !== 0) return;
+    if (!append) setIsLoading(true);
+    try {
+      const response = await handleGetUserOffers(offset, 15);
+      const newOffers = response.data.data;
+      const totalOffers = response.data.meta.total;
+
+      setTotal(totalOffers);
+      setOffers(prev => {
+        const updatedOffers = append ? [...prev, ...newOffers] : newOffers;
+        if (!append && updatedOffers.length > 0 && !selectedOffer) {
+          setSelectedOffer(updatedOffers[0].id);
+        }
+        return updatedOffers;
+      });
+
+      setOffset(prev => prev + 10);
+    } finally {
+      setIsLoading(false);
     }
-  }, [offers]);
+  };
+
+  const loadMoreOffers = () => {
+    if (!isLoading) fetchOffers(true);
+  };
+
+  useEffect(() => {
+    fetchOffers();
+  }, []);
+
+  useEffect(() => {
+    const fetchOfferDetails = async (id: string) => {
+      if (!selectedOffer) return;
+      try {
+        setIsLoadingDetails(true);
+        const response = await handleOfferFetch(id);
+        setOfferDetails(response.data);
+      } finally {
+        setIsLoadingDetails(false);
+      }
+    };
+    if (selectedOffer) {
+      fetchOfferDetails(selectedOffer);
+    }
+  }, [selectedOffer]);
   return (
     <Box component="main">
       <Typography fontSize="20px" fontWeight={900} textTransform="uppercase" paddingY="40px">
         {t('my_offers')}
       </Typography>
-      <Box
-        bgcolor="#4D54924D"
-        borderRadius="20px 20px 0 0"
-        padding="40px 0 40px 40px"
-        display="flex"
-        flexDirection="column"
-        gap="40px"
-      >
-        <MyOffersSection
-          width="100%"
-          offers={offers}
+      {isLoading ? (
+        <Box display="flex" justifyContent="center" padding="40px">
+          <CircularProgress />
+        </Box>
+      ) : (
+        <Box
+          bgcolor="#4D54924D"
+          borderRadius="20px 20px 0 0"
+          padding="40px 0 40px 40px"
           display="flex"
-          alignItems="center"
-          selectedOffer={selectedOffer}
-          onSelectOffer={setSelectedOffer}
-        />
-        {selectedOffer && (
-          <RewardSection
-            padding="0 40px 0 0"
-            name="name"
-            image="/images/game.png"
-            price={1000}
-            isAndroid
-            tasks={
-              [
-                {
-                  'id': '67ac8d4b765412a6a830fa37',
-                  'price': 550000,
-                  'description': 'Direct Deposit',
-                },
-                {
-                  'id': '67ac8d4b765412a6a830fa38',
-                  'price': 0,
-                  'description': 'Enrollment',
-                },
-              ]
-            }
+          flexDirection="column"
+          gap="40px"
+        >
+          <MyOffersSection
+            width="100%"
+            offers={offers}
+            display="flex"
+            alignItems="center"
+            selectedOffer={selectedOffer}
+            onSelectOffer={setSelectedOffer}
+            onScrollEnd={loadMoreOffers}
           />
-        )}
-      </Box>
+          {selectedOffer && (
+            isLoadingDetails || !offerDetails ? (
+              <Box display="flex" justifyContent="center" padding="40px">
+                <CircularProgress />
+              </Box>
+            ) : (
+              <RewardSection
+                padding="0 40px 0 0"
+                id={offerDetails.id}
+                name={offerDetails.name}
+                image={offerDetails.image}
+                price={offerDetails.price}
+                isAndroid={offerDetails.isAndroid}
+                isDesktop={offerDetails.isDesktop}
+                isIos={offerDetails.isIos}
+                tasks={offerDetails.tasks}
+              />
+            )
+          )}
+        </Box>
+      )}
     </Box>
   );
 }

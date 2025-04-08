@@ -1,5 +1,6 @@
 import { AxiosResponse } from 'axios';
 import { User } from '@/configs/api-contracts';
+import { OfferShortInfo } from '@/components/MyOffersSection/MyOffersSection.style';
 import { basicFetch, protectedFetch } from './base';
 
 export const handleVerifyEmail = async (token: string | null): Promise<AxiosResponse<{ message: string }>> => {
@@ -20,4 +21,11 @@ export const handleUserDelete = (uid: string) => {
 
 export const handleIntervalCheck = () => {
   return basicFetch.get(`/auth/sign-up`);
+};
+
+export const handleGetUserOffers = (offset = 0, limit = 10): Promise<AxiosResponse<{
+  meta: { total: number; offset: number; limit: number };
+  data: OfferShortInfo[];
+}>> => {
+  return protectedFetch.get(`/users/offers?offset=${offset}&limit=${limit}`);
 };

@@ -15,7 +15,7 @@ import {
 const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
   children, tooltip, href, countBlocked,
   title, icon, nothingTitle, nothingSubtitile,
-  blockedTitle, blockedSubtitle, blocked = false, ...props
+  blockedTitle, blockedSubtitle, blocked = false, onScrollEnd, ...props
 }) => {
   const [disableLeftButton, setDisableLeftButton] = useState(blocked);
   const [disableRightButton, setDisableRightButton] = useState(blocked);
@@ -47,7 +47,9 @@ const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
 
     const { scrollLeft, scrollWidth, clientWidth } = listRef.current;
     const minScrollRight = scrollWidth - scrollLeft - clientWidth;
-
+    if (minScrollRight < 5 && onScrollEnd) {
+      onScrollEnd();
+    }
     setDisableLeftButton(scrollLeft < 5);
     setDisableRightButton(minScrollRight < 5);
   };

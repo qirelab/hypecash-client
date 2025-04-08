@@ -1,13 +1,15 @@
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useDispatch } from 'react-redux';
-import { AxiosError } from 'axios';
+import { AxiosError, AxiosResponse } from 'axios';
 import { AndroidLogo, AppleLogo, Desktop, Play } from '@/icons';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import TaskSection from '@/components/Offers/OfferDetailsPopup/TaskSection/TaskSection';
 import { openModal } from '@/store/slice/modal';
 import OfferDetailsPopup from '@/components/Offers/OfferDetailsPopup/OfferDetailsPopup';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
+import { handleOfferFetch } from '@/api/offer';
+import { OfferWithTasks } from '@/components/Offers/OfferCard/OfferCard.styles';
 import {
   OfferDetailsProps, StyledBackgroundContainer,
   StyledOfferCardBoxImage, StyledTypeContainer,
@@ -15,25 +17,34 @@ import {
 
 
 const RewardSection: React.FC<OfferDetailsProps> = ({
-  name, image, price, isAndroid, isDesktop, isIos, tasks, ...props
+  id, name, image, price, isAndroid, isDesktop, isIos, tasks, ...props
 }) => {
   const t = useTranslations();
   const dispatch = useDispatch();
   const handleClick = async () => {
     try {
+      const { data }: AxiosResponse<OfferWithTasks> = await handleOfferFetch(id);
+      if (!data) {
+        return;
+      }
+      const {
+        name, image, price, popularity, gameUrl, tasks,
+        description, requirements, type,
+        status, partner, isAndroid, isIos, isDesktop,
+      } = data;
       dispatch(openModal({
         content: <OfferDetailsPopup
-          name={'name'}
-          image={'/images/game.png'}
-          price={1000}
-          popularity={4}
-          gameUrl={'gameUrl'}
+          name={name}
+          image={image}
+          price={price}
+          popularity={popularity}
+          gameUrl={gameUrl}
           tasks={tasks}
-          description={'description'}
-          requirements={'requirements'}
-          type={'type'}
+          description={description}
+          requirements={requirements}
+          type={type}
           status={status}
-          provider={'partner'}
+          provider={partner}
           isAndroid={isAndroid}
           isDesktop={isDesktop}
           isIos={isIos}
@@ -58,7 +69,9 @@ const RewardSection: React.FC<OfferDetailsProps> = ({
         display="flex"
         flexDirection="column"
         gap="10px"
-        boxShadow="4px 4px 9px 0px #00000017">
+        boxShadow="4px 4px 9px 0px #00000017"
+        height="215px"
+      >
         <StyledBackgroundContainer position="relative">
           <StyledTypeContainer>
             {isAndroid && <AndroidLogo size="20px" fill="white" />}
@@ -77,8 +90,18 @@ const RewardSection: React.FC<OfferDetailsProps> = ({
             alignItems="center"
             justifyContent="center"
             borderRadius="4px"
+            overflow="hidden"
+            padding="5px"
           >
-            <Typography fontWeight={900} color="success">${price}</Typography>
+            <Typography
+              fontWeight={900}
+              color="success"
+              whiteSpace="nowrap"
+              overflow="hidden"
+              textOverflow="ellipsis"
+            >
+              ${price / 1000}
+            </Typography>
           </Box>
           <Box
             display="flex"

@@ -92,6 +92,7 @@ export interface ListOffersBlockProps extends BoxProps {
   blocked?: boolean,
   blockedTitle?: string | null,
   blockedSubtitle?: string | null,
-  countBlocked?: number | null, 
+  countBlocked?: number | null,
   tooltip?: string | null,
+  onScrollEnd?: () => void,
 }

@@ -4,6 +4,7 @@ import { styled } from '@mui/system';
 import { Task } from '@/components/Offers/OfferDetailsPopup/OfferDetailsPopup.styles';
 
 export interface OfferDetailsProps extends BoxProps {
+  id: string;
   name: string;
   image: string;
   price: number;
