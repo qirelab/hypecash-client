@@ -1,5 +1,4 @@
-import { Typography } from '@mui/material';
-import { Box, styled } from '@mui/system';
+import { Box, styled, Typography } from '@mui/material';
 
 export const StyledFilterSectionContainer = styled(Box)(() => ({
   height: '110px',

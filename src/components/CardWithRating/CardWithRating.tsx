@@ -1,7 +1,11 @@
 import React from 'react';
-import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import { useDispatch } from 'react-redux';
+import { Box, Typography } from '@mui/material';
 import { Play, Star } from '@/icons';
+import { openModal } from '@/store/slice/modal';
+import { useSession } from '@/hooks/use-session';
+import OfferPartnerPopup from '../OfferPartnerPopup/OfferPartnerPopup';
 import {
   CardWithRatingProps,
   StyledBackgroundContainer,
@@ -17,13 +21,31 @@ const CardWithRating: React.FC<CardWithRatingProps> = (
     href,
     rating = 4.2,
     bonus,
+    linkHref,
+    partnerUrl,
     ...props
   }) => {
   const t = useTranslations('');
+  const dispatch = useDispatch();
+  const { user } = useSession();
+
+  const handleCardClick = () => {
+    if (!user) {
+      return;
+    }
+    dispatch(openModal({
+      content: <OfferPartnerPopup
+        title={title}
+        linkHref={linkHref}
+        partnerUrl={partnerUrl.replace('[userID]', user.uid)} />,
+      id: 'offer-partner',
+    }));
+  };
+
   return (
-    <StyledBackgroundContainer {...props}>
+    <StyledBackgroundContainer onClick={handleCardClick} {...props}>
       <StyledImageContainer>
-        {bonus &&
+        {bonus != null && bonus !== 0 &&
           <StyledBonusContainer>
             <Typography fontSize="16px" fontWeight={900} color="#91FF4D">
               {bonus > 0 ? `+${bonus * 100}` : `${bonus * 100}`}%
