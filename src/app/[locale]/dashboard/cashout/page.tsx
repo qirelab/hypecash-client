@@ -1,12 +1,14 @@
 'use client';
 import { useTranslations } from 'next-intl';
 import { Box, Typography } from '@mui/material';
+import { useRouter } from '@/i18n/routing';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import cashouts from '@/store/static/Cashout.json';
 import CashoutBlock from '@/components/Cashout/CashoutBlock/CashoutBlock';
 
 export default async function CashoutPage() {
   const t = useTranslations();
+  const router = useRouter();
   return (
     <Box
       component="main"
@@ -28,6 +30,7 @@ export default async function CashoutPage() {
             color="success"
             fontWeight="700"
             width="120px"
+            onClick={() => router.push('/dashboard/profile#withdrawals')}
           >
             {t('my_withdrawals')}
           </HypeButton>
