@@ -2,8 +2,11 @@
 import React, { useMemo } from 'react';
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import { useDispatch } from 'react-redux';
 import HypeLinearProgress from '@/components/Common/HypeLinearProgress/HypeLinearProgress';
 import { useAuthStore } from '@/hooks/use-auth-store';
+import { openModal } from '@/store/slice/modal';
+import CashoutErrorPopup from '@/components/Cashout/CashoutErrorPopup/CashoutErrorPopup';
 import { CashoutCardProps, StyledCardContainer, StyledImageContainer } from './CashoutCard.styles';
 
 const CashoutCard: React.FC<CashoutCardProps> = ({
@@ -11,14 +14,19 @@ const CashoutCard: React.FC<CashoutCardProps> = ({
 }) => {
   const t = useTranslations();
   const { user } = useAuthStore();
+  const dispatch = useDispatch();
   const currentAmount = user!.statistic.earnings.earning;
 
   const progress = useMemo(() => {
     return Math.min((currentAmount / minAmount) * 100, 100);
   }, [currentAmount, minAmount]);
 
+  const handleClick = async () => {
+    dispatch(openModal({ content: <CashoutErrorPopup />, id: 'cashout-error' }));
+  };
+
   return (
-    <StyledCardContainer>
+    <StyledCardContainer onClick={handleClick}>
       <Typography fontWeight={700} textAlign="center">{name}</Typography>
       <StyledImageContainer imagesrc={image} />
       <HypeLinearProgress variant="determinate" value={progress} />
