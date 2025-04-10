@@ -90,29 +90,35 @@ const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
           <TaskSection key={id} price={price} description={description} />
         ))}
       </Box>
-      {!hiddenDetails && (<Box>
-        <InfoSection title={t('description')} description={description} />
-        <MoreInfoSection title={t('more_info')} items={items} />
-        <InfoSection title={t('steps')} description={requirements} />
-        {!isVisible && (
-          <Box
-            position="sticky"
-            bottom={0}
-            left={0}
-            width="100%"
-            zIndex={1000}
-          >
-            <StyledButton
-              variant="contained"
-              color="success"
-              startIcon={<RocketLaunch size="20px" />}
-              onClick={handleOpenOffer}
+      {!hiddenDetails && (
+        <Box
+          display="flex"
+          flexDirection="column"
+          gap="20px"
+        >
+          <InfoSection title={t('description')} description={description} />
+          <MoreInfoSection title={t('more_info')} items={items} />
+          <InfoSection title={t('steps')} description={requirements} />
+          {!isVisible && (
+            <Box
+              position="sticky"
+              bottom={0}
+              left={0}
+              width="100%"
+              zIndex={1000}
             >
-              {t('earn')}
-            </StyledButton>
-          </Box>
-        )}
-      </Box>)}
+              <StyledButton
+                variant="contained"
+                color="success"
+                startIcon={<RocketLaunch size="20px" />}
+                onClick={handleOpenOffer}
+              >
+                {t('earn')}
+              </StyledButton>
+            </Box>
+          )}
+        </Box>
+      )}
     </Box>
   );
 };
