@@ -1,0 +1,12 @@
+[
+  {
+    "title": "most_popular",
+    "cashouts": [
+      {
+        "name": "PayPal",
+        "image": "/images/cashouts/paypal.png",
+        "minAmount": 5
+      }
+    ]
+  }
+]
