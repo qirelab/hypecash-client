@@ -65,6 +65,7 @@
     }
   },
   "filter_offer": {
+    "earn": "EARN",
     "all_offers": "All offers",
     "on": "on",
     "sort_by": "Sort by",

@@ -1,6 +1,7 @@
 'use client';
-import { Box, CircularProgress } from '@mui/material';
 import { useSearchParams } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { Box, CircularProgress } from '@mui/material';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AxiosError, AxiosResponse } from 'axios';
 import FilterSection from '@/components/Offers/FilterSection/FilterSection';
@@ -10,7 +11,7 @@ import { OfferCardProps } from '@/components/Offers/OfferCard/OfferCard.styles';
 import { StyledLoadingBox } from '@/components/Offers/OfferList/OfferList.styles';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 
-interface OffersResponse {
+export interface OffersResponse {
   meta: {
     total: number;
     offset: number;
@@ -19,7 +20,7 @@ interface OffersResponse {
   offers: OfferCardProps[];
 }
 
-interface Platforms {
+export interface Platforms {
   android: boolean;
   ios: boolean;
   desktop: boolean;
@@ -33,13 +34,14 @@ export interface FiltersOffers {
 }
 
 export default function OffersPage() {
+  const t = useTranslations('');
   const [displayloading, setDisplayLoading] = useState(false);
   const [listOffers, setListOffers] = useState<OfferCardProps[]>([]);
   const [offset, setOffset] = useState(0);
   const [fetching, setFetching] = useState(false);
   const [totalCount, setTotalCount] = useState(0);
   const searchParams = useSearchParams();
-  const tab = searchParams.get('tab'); 
+  const tab = searchParams.get('tab');
   const [filterAttributes, setFilterAttributes] = useState({
     search: '',
     platforms: { android: false, ios: false, desktop: false },
@@ -149,7 +151,7 @@ export default function OffersPage() {
 
   return (
     <Box height="100%">
-      <FilterSection updateFilters={updateFilters} />
+      <FilterSection updateFilters={updateFilters} titleText={t('filter_offer.all_offers')} />
       <Box>
         <OfferList ListCard={listOffers} />
         <StyledLoadingBox displayloading={displayloading}>

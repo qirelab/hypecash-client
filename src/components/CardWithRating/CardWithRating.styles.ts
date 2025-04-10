@@ -86,6 +86,8 @@ export interface CardWithRatingProps extends BoxProps {
   title: string,
   rating: number,
   bonus?: number,
+  linkHref: string,
+  partnerUrl: string,
   href: string,
   hoverTitle?: string,
 }

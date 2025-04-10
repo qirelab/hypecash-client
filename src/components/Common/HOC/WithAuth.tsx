@@ -11,9 +11,6 @@ const WithAuth: React.FC<BoxProps> = ({ children }) => {
   const { status } = useSession();
 
   useEffect(() => {
-    console.log('сработала проверка');
-    console.log(/\/dashboard/.test(pathname));
-    console.log(status);
     if (/\/dashboard/.test(pathname) && status !== 'authenticated') {
       if (status === 'unauthenticated') {
         console.log('////');

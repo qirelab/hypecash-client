@@ -1,5 +1,7 @@
 'use client';
 import { Box, styled } from '@mui/material';
+import FilterSection from '@/components/Offers/FilterSection/FilterSection';
+import { Platforms } from '../offers/page';
 
 export const StyledBackgroundContainer = styled(Box)(() => ({
   display: 'flex',
@@ -11,3 +13,14 @@ export const StyledBackgroundContainer = styled(Box)(() => ({
   gap: '20px',
   padding: '40px 0 30px 40px',
 }));
+
+export const StyledFilterSection = styled(FilterSection)(() => ({
+  '& h5': {
+    fontSize: '20px',
+  },
+}));
+
+export interface FiltersOffers {
+  platforms: Platforms;
+  limit: number;
+}

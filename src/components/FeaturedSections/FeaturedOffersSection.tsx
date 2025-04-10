@@ -3,8 +3,13 @@ import * as React from 'react';
 import ListOffersBlock from '@/components/ListOffersBlock/ListOffersBlock';
 import OfferCard from '@/components/Offers/OfferCard/OfferCard';
 import featuedSection from '@/store/static/FeaturedSectionData.json';
+import { OfferCardProps } from '../Offers/OfferCard/OfferCard.styles';
 
-const FeaturedOffersSection: React.FC<BoxProps> = ({ ...props }) => {
+export interface OfferListProps extends BoxProps {
+  offers: OfferCardProps[];
+}
+
+const FeaturedOffersSection: React.FC<OfferListProps> = ({ offers, ...props }) => {
   const {
     icon, tooltip, title,
     href, nothingTitle, nothingSubtitile,
@@ -24,18 +29,27 @@ const FeaturedOffersSection: React.FC<BoxProps> = ({ ...props }) => {
         tooltip={tooltip}
       >
         {
-          ([1, 2, 3, 4, 5, 6, 7, 8, 9].map((index) => (
+          (offers.map(({
+            id,
+            name,
+            price,
+            image,
+            isAndroid,
+            isIos,
+            isDesktop,
+            type,
+          }, index) => (
             <OfferCard
               key={index}
               minWidth="160px"
-              id={'1'}
-              name={'name'}
-              price={123}
-              image={'/images/game.png'}
-              isAndroid={true}
-              isIos={true}
-              isDesktop={true}
-              type={'game'}
+              id={id}
+              name={name}
+              price={price}
+              image={image}
+              isAndroid={isAndroid}
+              isIos={isIos}
+              isDesktop={isDesktop}
+              type={type}
             />
           )))
         }
