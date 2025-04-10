@@ -632,5 +632,7 @@
   "withdrawal_now": "Withdrawal now!",
   "most_popular": "Most Popular",
   "my_withdrawals": "My withdrawals",
-  "redeem_your_earnings": "Redeem your Hypecash earnings directly to PayPal, Amazon, Bitcoin and more! Withdraw to your crypto wallet starting at just $0.50, and to Stake starting at $0.25!"
+  "redeem_your_earnings": "Redeem your Hypecash earnings directly to PayPal, Amazon, Bitcoin and more! Withdraw to your crypto wallet starting at just $0.50, and to Stake starting at $0.25!",
+  "something_went_wrong": " Something went wrong",
+  "you_not_have_enough": "You don't have enough balance!"
 }
