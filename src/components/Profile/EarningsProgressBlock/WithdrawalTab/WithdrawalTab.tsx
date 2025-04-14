@@ -46,7 +46,7 @@ const WithdrawalTab: React.FC<WithdrawalTabProps> = ({ data }) => {
         </Typography>
       </Box>
       <HypeTable
-        name="withdrawals"
+        name={t('withdrawals')}
         columns={withdrawalColumns}
         rows={earningsInProgressRows}
         cellwidth="220px"
