@@ -1,13 +1,14 @@
 'use client';
 import { Box, BoxProps, styled } from '@mui/material';
 
-export const StyledWithdrawCardContainer = styled(Box)<{ hashover?: boolean }>(({
+export const StyledWithdrawCardContainer = styled(Box)<{ hashover?: boolean, selected: boolean}>(({
   hashover = false,
+  selected,
 }) => ({
   willChange: 'transform', //removes text shaking during transform
   background: '#3E4479',
   borderRadius: '16px',
-  border: '2px solid transparent',
+  border: selected ? '2px solid #91FF4D' : '2px solid transparent',
   minWidth: '120px',
   display: 'flex',
   flexDirection: 'column',
@@ -54,5 +55,6 @@ export interface WithdrawCardProps extends BoxProps {
   title: string;
   imagesrc: string;
   background: string;
+  selected?: boolean;
   onClick?: () => void;
 }

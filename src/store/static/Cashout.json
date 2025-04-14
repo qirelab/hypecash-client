@@ -5,7 +5,48 @@
       {
         "name": "PayPal",
         "image": "/images/cashouts/paypal.png",
-        "minAmount": 5
+        "minAmount": 5,
+        "withdrawalFee": 0.1,
+        "backgroundImageMethod": "#5fcdff",
+        "note": "cashout_popup.this_item_is_only_available",
+        "cards": [
+          {
+            "title": "5$",
+            "amount": 5,
+            "background": "#5fcdff",
+            "imagesrc": "/images/withdraw/paypal.png"
+          },
+          {
+            "title": "10$",
+            "amount": 10,
+            "background": "#5fcdff",
+            "imagesrc": "/images/withdraw/paypal.png"
+          },
+          {
+            "title": "20$",
+            "amount": 20,
+            "background": "#5fcdff",
+            "imagesrc": "/images/withdraw/paypal.png"
+          },
+          {
+            "title": "50$",
+            "amount": 50,
+            "background": "#5fcdff",
+            "imagesrc": "/images/withdraw/paypal.png"
+          },
+          {
+            "title": "80$",
+            "amount": 80,
+            "background": "#5fcdff",
+            "imagesrc": "/images/withdraw/paypal.png"
+          },
+          {
+            "title": "100$",
+            "amount": 100,
+            "background": "#5fcdff",
+            "imagesrc": "/images/withdraw/paypal.png"
+          }
+        ]
       }
     ]
   }
