@@ -25,7 +25,13 @@ const SurveysPartnerSection: React.FC<BoxProps> = ({ ...props }) => {
       >
         {
           ([].map((index) => (
-            <CardWithRating title="torox" key={index} minWidth="160px" rating={5} bonus={0.5} href="/images/lootably.png" />
+            <CardWithRating
+              key={index}
+              title="torox"
+              minWidth="160px"
+              rating={5}
+              bonus={0.5}
+              href="/images/lootably.png" />
           )))
         }
       </ListOffersBlock>
