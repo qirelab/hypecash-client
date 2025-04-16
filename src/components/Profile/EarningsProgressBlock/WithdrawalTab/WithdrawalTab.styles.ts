@@ -1,9 +1,5 @@
 import { JSX } from 'react';
 
-export interface WithdrawalTabProps {
-  data: DataItem[];
-}
-
 export interface Row {
   type: JSX.Element;
   reward: string;
@@ -13,12 +9,12 @@ export interface Row {
   status: JSX.Element;
 }
 
-export interface DataItem {
+export interface Cashout {
   id: string;
   method: string;
   amount: number;
   email: string;
   transactionId: string;
-  date: string;
+  completedAt: Date;
   status: string;
 }
