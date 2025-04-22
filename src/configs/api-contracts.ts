@@ -29,6 +29,7 @@ export interface User {
   statistic: UserStatistic;
   emailVerified: boolean;
   promoEmailsOn: boolean;
+  balance: number;
 }
 
 const c = initContract();
