@@ -7,9 +7,9 @@ import { useAuthStore } from '@/hooks/use-auth-store';
 
 const WebSocketInitializer = () => {
   const dispatch = useDispatch();
-  const { set, user } = useAuthStore();
+  const { set } = useAuthStore();
   useEffect(() => {
-    socketService.connect(set, user);
+    socketService.connect(set);
     const socket = socketService.getSocket();
 
     if (socket) {
