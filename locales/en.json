@@ -610,7 +610,7 @@
   "sec": "sec",
   "second": "second",
   "ago": "ago",
-  "offers": "offers",
+  "offers": "Offers",
   "cashout": "Cashout",
   "leaderboard": "leaderboard",
   "rewards": "Rewards",
@@ -657,5 +657,10 @@
   "date": "Date",
   "all_your_withdrawls": "All your withdrawals, including pending ones, will be displayed here",
   "paid": "Paid",
-  "pending": "Pending"
+  "pending": "Pending",
+  "offer_name": "Offer Name",
+  "offer_partner": "Offer Partner",
+  "reward_status": "Reward Status",
+  "withdrawals": "Withdrawals",
+  "offers_have_been_completed": "No offers have been completed yet"
 }
