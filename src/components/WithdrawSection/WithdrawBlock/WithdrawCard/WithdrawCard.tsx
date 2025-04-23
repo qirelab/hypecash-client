@@ -9,10 +9,13 @@ const WithdrawCard: React.FC<WithdrawCardProps> = ({
   background,
   title,
   imagesrc,
+  selected = false,
   ...props
 }) => {
   return (
-    <StyledWithdrawCardContainer hashover={!!onClick} width={width} maxWidth={maxWidth} {...props} onClick={onClick}>
+    <StyledWithdrawCardContainer
+      selected={selected} hashover={!!onClick}
+      width={width} maxWidth={maxWidth} onClick={onClick} {...props}>
       <StyledWithdrawCardBoxImage background={background}>
         <img src={imagesrc} alt="brand icon" title="brand icon" />
       </StyledWithdrawCardBoxImage>

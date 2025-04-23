@@ -30,7 +30,7 @@ const CardWithRating: React.FC<CardWithRatingProps> = (
   const { user } = useSession();
 
   const handleCardClick = () => {
-    if (!user) {
+    if (!user || !linkHref || !partnerUrl) {
       return;
     }
     dispatch(openModal({

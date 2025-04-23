@@ -1,0 +1,91 @@
+import { Box, BoxProps, styled, Typography } from '@mui/material';
+import HypeInput from '../Common/HypeTextField/HypeTextField';
+import HypeButton from '../Common/HypeButton/HypeButton';
+import { WithdrawCardProps } from '../WithdrawSection/WithdrawBlock/WithdrawCard/WithdrawCard.styles';
+
+export const StyledTypographyHead = styled(Typography)(() => ({
+  fontSize: '14px',
+  fontWeight: 500,
+  color: '#A7B1F4',
+  '& span': {
+    color: '#FFF',
+  },
+}));
+
+export const StyledTypographyTable = styled(Typography)(() => ({
+  fontSize: '16px',
+  fontWeight: 700,
+}));
+
+export const StyledImageMethodCashout = styled(Box)<{ background: string }>(({ background }) => ({
+  borderRadius: '10px',
+  display: 'flex',
+  justifyContent: 'center',
+  alignItems: 'center',
+  width: '120px',
+  height: '86px',
+  overflow: 'hidden',
+  backgroundColor: background,
+  '& > img': {
+    height: '100%',
+  },
+}));
+
+export const StyledTypography = styled(Typography)(() => ({
+  fontSize: '16px',
+  fontWeight: 700,
+}));
+
+export const StyledTypographyCheckBox = styled(Typography)(() => ({
+  fontSize: '14px',
+  fontWeight: 500,
+  color: '#A7B1F4',
+}));
+
+export const StyledTypographyPolicy = styled(Typography)(() => ({
+  marginTop: '20px',
+  fontSize: '14px',
+  fontWeight: 500,
+  color: '#A7B1F4',
+  '& span': {
+    display: 'block',
+  },
+}));
+
+export const StyledSeparator = styled(Box)(() => ({
+  width: '100%',
+  background: 'rgba(62, 68, 121, 0.5)',
+  height: '1px',
+}));
+
+export const StyledHypeButton = styled(HypeButton)(() => ({
+  width: '100%',
+  height: '70px',
+  borderRadius: '8px',
+  marginTop: '20px',
+  transition: 'opacity 0.3s ease, background-color 0.3s ease',
+}));
+
+export const StyledHypeButtonInput = styled(HypeButton)(() => ({
+  fontWeight: 700,
+  fontSize: '16px',
+}));
+
+export const StyledHypeInputAccount = styled(HypeInput)(() => ({
+  marginTop: '10px',
+}));
+
+export interface WithdrawCardWithAmount extends WithdrawCardProps {
+  amount: number;
+}
+
+export interface CashoutPopupProps extends BoxProps {
+  title: string;
+  withdrawalFee: number;
+  note: string;
+  imageMethod: string;
+  backgroundImageMethod: string;
+  cards: WithdrawCardWithAmount[];
+  currency?: string;
+  hideInput?: boolean;
+}

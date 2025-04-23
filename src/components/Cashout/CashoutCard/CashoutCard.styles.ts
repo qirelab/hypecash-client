@@ -1,7 +1,7 @@
 'use client';
-import { Box, styled } from '@mui/material';
+import { Box, BoxProps, styled } from '@mui/material';
 
-export interface CashoutCardProps {
+export interface CashoutCardProps extends BoxProps{
   name: string;
   image: string;
   minAmount: number;
