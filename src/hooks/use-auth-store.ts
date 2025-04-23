@@ -1,6 +1,7 @@
 'use client';
 import { StoreApi, create } from 'zustand';
 import { User } from '@/configs/api-contracts';
+import { socketService } from '@/configs/socket';
 
 
 export type AuthStore = {
@@ -10,9 +11,21 @@ export type AuthStore = {
   set: StoreApi<AuthStore>['setState'];
 };
 
-export const useAuthStore = create<AuthStore>((set) => ({
+export const useAuthStore = create<AuthStore>((set, get) => ({
   user: null,
   status: 'loading',
-  clear: () => set({ user: null, status: 'unauthenticated' }),
-  set: (newData) => { set(newData); },
+  clear: () => {
+    const { user } = get();
+    if (user) socketService.leaveRoom(user.uid);
+    set({ user: null, status: 'unauthenticated' });
+  },
+  set: (newData) => {
+    const { user: prevUser } = get();
+    const newUser = (typeof newData === 'function' ? newData(get()) : newData).user;
+    console.log(newUser);
+    if (!prevUser && newUser) {
+      socketService.createRoom(newUser.uid);
+    }
+    set(newData);
+  },
 }));
