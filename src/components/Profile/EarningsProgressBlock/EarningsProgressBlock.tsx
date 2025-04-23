@@ -3,10 +3,12 @@ import { Box } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import HypeTabs from '@/components/Common/HypeTabs/HypeTabs';
 import { StyledTabPanel } from '@/components/Common/HypeTabs/HypeTabs.styles';
+import EarningsProgress from '@/store/mocks/EarningsProgress.json'; // TODO: The data must be deleted after integration
+import Withdrawal from '@/store/mocks/WithdrawalList.json'; // TODO: The data must be deleted after integration
 import EarningsInProgressTab from './EarningsInProgressTab/EarningsInProgressTab';
-import { EarningsProgressBlockProps } from './EarningsProgressBlock.styles';
+import WithdrawalTab from './WithdrawalTab/WithdrawalTab';
 
-const EarningsProgressBlock: React.FC<EarningsProgressBlockProps> = ({ data }) => {
+const EarningsProgressBlock: React.FC = () => {
   const t = useTranslations('earnings_progress');
   const [isCardView, setCardView] = useState(false);
 
@@ -21,10 +23,12 @@ const EarningsProgressBlock: React.FC<EarningsProgressBlockProps> = ({ data }) =
         ]}
       >
         <StyledTabPanel value="1">
-          <EarningsInProgressTab data={data} isCardView={isCardView} setCardView={setCardView} />
+          <EarningsInProgressTab data={EarningsProgress.data} isCardView={isCardView} setCardView={setCardView} />
         </StyledTabPanel>
         <StyledTabPanel value="2"></StyledTabPanel>
-        <StyledTabPanel value="3"></StyledTabPanel>
+        <StyledTabPanel value="3">
+          <WithdrawalTab data={Withdrawal.data} />
+        </StyledTabPanel>
         <StyledTabPanel value="4"></StyledTabPanel>
       </HypeTabs>
     </Box>

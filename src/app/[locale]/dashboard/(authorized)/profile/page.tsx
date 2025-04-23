@@ -12,7 +12,6 @@ import ProfileStatisticData from '@/store/static/ProfileStatisticSection.json';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import SettingsPopup from '@/components/Profile/SettingsPopup/SettingsPopup';
 import EarningsProgressBlock from '@/components/Profile/EarningsProgressBlock/EarningsProgressBlock';
-import EarningsProgress from '@/store/mocks/EarningsProgress.json'; // TODO: The data must be deleted after integration
 import { closeAllModals, openModal } from '@/store/slice/modal';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import { Earnings, StyledProfileContainer } from './page.styles';
@@ -120,7 +119,7 @@ export default function ProfilePage() {
         <RightSection data={profileStatisticDataWithTitle} />
       </Box>
       <Box marginTop="40px">
-        <EarningsProgressBlock data={EarningsProgress.data} />
+        <EarningsProgressBlock />
       </Box>
     </StyledProfileContainer>
   );
