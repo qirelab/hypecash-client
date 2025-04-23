@@ -4,7 +4,6 @@ import { useTranslations } from 'next-intl';
 import HypeTabs from '@/components/Common/HypeTabs/HypeTabs';
 import { StyledTabPanel } from '@/components/Common/HypeTabs/HypeTabs.styles';
 import EarningsProgress from '@/store/mocks/EarningsProgress.json'; // TODO: The data must be deleted after integration
-import Withdrawal from '@/store/mocks/WithdrawalList.json'; // TODO: The data must be deleted after integration
 import Earnings from '@/store/mocks/EarningsList.json'; // TODO: The data must be deleted after integration
 import EarningsInProgressTab from './EarningsInProgressTab/EarningsInProgressTab';
 import WithdrawalTab from './WithdrawalTab/WithdrawalTab';
@@ -31,7 +30,7 @@ const EarningsProgressBlock: React.FC = () => {
           <EarningsTab data={Earnings.data} />
         </StyledTabPanel>
         <StyledTabPanel value="3">
-          <WithdrawalTab data={Withdrawal.data} />
+          <WithdrawalTab />
         </StyledTabPanel>
         <StyledTabPanel value="4"></StyledTabPanel>
       </HypeTabs>

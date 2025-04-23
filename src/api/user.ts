@@ -29,3 +29,7 @@ export const handleGetUserOffers = (offset = 0, limit = 10): Promise<AxiosRespon
 }>> => {
   return protectedFetch.get(`/users/offers?offset=${offset}&limit=${limit}`);
 };
+
+export const handleGetUserCashouts = () => {
+  return protectedFetch.get('/users/cashouts');
+};
