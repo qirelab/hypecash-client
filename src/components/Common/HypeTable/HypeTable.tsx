@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
   TableBody,
   TableCell,
@@ -20,43 +20,44 @@ const HypeTable = <T,>({
   onLoadMore,
   isLoading = false,
   hasMore = false,
-  maxHeight = '600px',
   ...props
 }: HypeTableProps<T> & {
   onLoadMore?: () => void;
   isLoading?: boolean;
   hasMore?: boolean;
-  maxHeight?: string | number;
 }) => {
-  const tableContainerRef = useRef<HTMLDivElement>(null);
-  const [isInitialLoad, setIsInitialLoad] = useState(true);
   const isInfiniteScroll = !!onLoadMore;
 
+  const hasMoreRef = useRef(hasMore);
+  const isLoadingRef = useRef(isLoading);
+
   useEffect(() => {
-    if (!isInfiniteScroll) return;
+    hasMoreRef.current = hasMore;
+    isLoadingRef.current = isLoading;
+  }, [hasMore, isLoading]);
 
-    const container = tableContainerRef.current;
-    if (!container) return;
-
+  useEffect(() => {
     const handleScroll = () => {
-      const { scrollTop, scrollHeight, clientHeight } = container;
-      if (scrollTop + clientHeight >= scrollHeight - 20 && !isLoading && hasMore) {
-        onLoadMore();
+      if (!isInfiniteScroll) return;
+
+      const scrollTop = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const fullHeight = document.documentElement.scrollHeight;
+
+      if (
+        scrollTop + windowHeight >= fullHeight - 400 &&
+        hasMoreRef.current && !isLoadingRef.current
+      ) {
+        onLoadMore?.();
       }
     };
 
-    container.addEventListener('scroll', handleScroll);
-    return () => container.removeEventListener('scroll', handleScroll);
-  }, [isLoading, hasMore, onLoadMore, isInfiniteScroll]);
-
-  useEffect(() => {
-    if (rows.length > 0) {
-      setIsInitialLoad(false);
-    }
-  }, [rows]);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [onLoadMore, isInfiniteScroll]);
 
   return (
-    <TableContainer ref={tableContainerRef} style={{ maxHeight, overflow: 'auto' }}>
+    <TableContainer>
       <StyledHypeTable {...props}>
         <TableHead>
           <TableRow>
@@ -82,7 +83,7 @@ const HypeTable = <T,>({
                   })}
                 </TableRow>
               ))}
-              {isInfiniteScroll && isLoading && (
+              {isLoading && (
                 <TableRow>
                   <TableCell colSpan={columns.length} align="center">
                     <CircularProgress size={24} />
@@ -100,9 +101,7 @@ const HypeTable = <T,>({
                   alignItems="center"
                   width="100%"
                 >
-                  <Typography variant="body1">
-                    {isInitialLoad && isLoading ? 'Loading...' : `No ${name} yet`}
-                  </Typography>
+                  <Typography variant="body1">No {name} yet</Typography>
                 </Box>
               </TableCell>
             </TableRow>
