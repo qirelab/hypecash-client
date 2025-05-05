@@ -1,17 +1,28 @@
 import { JSX } from 'react';
 
-export interface DataItem {
+export interface UserOffer {
   id: string;
-  name: string;
-  price: number;
-  image: string;
-  isAndroid: boolean;
-  isIos: boolean;
-  isDesktop: boolean;
-  partner: string;
-  type: string;
+  status: string;
+  offer: {
+    id: string;
+    name: string;
+    price: number;
+    image: string;
+    isAndroid: boolean;
+    isIos: boolean;
+    isDesktop: boolean;
+    partner: string;
+    type: string;
+  };
+  tasks: UserTask[];
+}
+
+export interface UserTask {
+  completionDate: Date;
+  rewardReceived: boolean;
   status: string;
 }
+
 
 export interface Row {
   name: JSX.Element;
@@ -19,8 +30,4 @@ export interface Row {
   device: JSX.Element;
   partner: JSX.Element;
   support: JSX.Element;
-}
-
-export interface EarningsProgressBlockProps {
-  data: DataItem[];
 }

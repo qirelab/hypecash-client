@@ -1,56 +1,61 @@
-import React from 'react';
-import { Box, Typography } from '@mui/material';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Box, CircularProgress, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import { AxiosResponse } from 'axios';
+import { handleGetUserEarnings } from '@/api/user';
+import { PaginatedResponse } from '@/configs/api-contracts';
 import HypeTable from '@/components/Common/HypeTable/HypeTable';
 import OfferCard from '@/components/Offers/OfferCard/OfferCard';
 import { ColumnDefinition } from '@/components/Common/HypeTable/HypeTable.styles';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { AndroidLogo, AppleLogo, ArrowSquareOut, CardDisplay, Desktop, ListDisplay, Offer, Ticket } from '@/icons';
 import { Link } from '@/i18n/routing';
-import { DataItem, Row } from '../EarningsProgressBlock.styles';
+import { Row, UserOffer } from '../EarningsProgressBlock.styles';
 import { EarningsInProgressTabProps } from './EarningsInProgressTab.styles';
 
-const transformDataToRows = (data: DataItem[]): Row[] =>
-  data.filter(({ status }) => status == 'inProgress')
-    .map(({ name, price, isAndroid, isIos, isDesktop, partner, type }) => ({
+const PAGE_SIZE = 50;
+
+const transformDataToRows = (data: UserOffer[]): Row[] =>
+  data
+    .map(({ offer }) => ({
       name: (
         <Box display="flex" alignItems="center" gap={1}>
           <Offer />
-          <Typography fontWeight={700}>{name}</Typography>
+          <Typography fontWeight={700}>{offer.name}</Typography>
         </Box>
       ),
-      reward: `$${(price / 1000).toFixed(2)}`,
+      reward: `$${(offer.price / 1000).toFixed(2)}`,
       device: (
         <Box display="flex" alignItems="center" gap={1}>
-          {isAndroid &&
+          {offer.isAndroid && (
             <>
               <AndroidLogo size="20px" fill="white" />
               <Typography fontWeight={700}>Android</Typography>
             </>
-          }
-          {isIos &&
+          )}
+          {offer.isIos && (
             <>
               <AppleLogo size="20px" fill="white" />
               <Typography fontWeight={700}>iOS</Typography>
             </>
-          }
-          {isDesktop &&
+          )}
+          {offer.isDesktop && (
             <>
               <Desktop size="20px" fill="white" />
               <Typography fontWeight={700}>Desktop</Typography>
             </>
-          }
+          )}
         </Box>
       ),
       partner: (
         <Box display="flex" alignItems="center" gap={1}>
           <Offer />
-          <Typography fontWeight={700}>{partner}</Typography>
+          <Typography fontWeight={700}>{offer.partner}</Typography>
         </Box>
       ),
       support: (
         <Box display="flex" alignItems="center" gap={1} justifyContent="flex-end">
-          {type === 'offer' ? (
+          {offer.type === 'offer' ? (
             <Link href="">
               <ArrowSquareOut fill="#91FF4D" />
             </Link>
@@ -63,9 +68,67 @@ const transformDataToRows = (data: DataItem[]): Row[] =>
       ),
     }));
 
-const EarningsInProgressTab: React.FC<EarningsInProgressTabProps> = ({ data, isCardView, setCardView }) => {
+const EarningsInProgressTab: React.FC<EarningsInProgressTabProps> = ({ isCardView, setCardView }) => {
   const t = useTranslations('earnings_progress');
-  const earningsInProgressRows = transformDataToRows(data);
+  const [earnings, setEarnings] = useState<UserOffer[]>([]);
+  const [hasMore, setHasMore] = useState(true);
+  const [page, setPage] = useState(1);
+  const [isFetching, setIsFetching] = useState(false);
+
+  const hasMoreRef = useRef(hasMore);
+  const fetchingRef = useRef(isFetching);
+
+  useEffect(() => {
+    hasMoreRef.current = hasMore;
+    fetchingRef.current = isFetching;
+  }, [hasMore, isFetching]);
+
+
+  const fetchData = useCallback(async () => {
+    try {
+      const offset = (page - 1) * PAGE_SIZE;
+      const { data: { data, meta } }: AxiosResponse<PaginatedResponse<UserOffer>> = await handleGetUserEarnings(
+        `status=in-progress&type=offer&offset=${offset}&limit=${PAGE_SIZE}`
+      );
+      if (data && meta) {
+        setEarnings(prev => (page === 1 ? data : [...prev, ...data]));
+        setHasMore(data.length === PAGE_SIZE && data.length + offset < meta.total);
+        setPage(prev => prev + 1);
+      }
+    } finally {
+      setIsFetching(false);
+    }
+  }, [page]);
+
+  useEffect(() => {
+    if (isFetching) {
+      fetchData();
+    }
+  }, [isFetching]);
+
+  useEffect(() => {
+    setIsFetching(true);
+  }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const fullHeight = document.documentElement.scrollHeight;
+
+      if (
+        scrollTop + windowHeight >= fullHeight - 400 &&
+        hasMoreRef.current && !fetchingRef.current
+      ) {
+        setIsFetching(true);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const earningsInProgressRows = transformDataToRows(earnings);
   const earningsInProgressColumns: ColumnDefinition<Row>[] = [
     { key: 'name', label: t('offer_name'), align: 'left' },
     { key: 'reward', label: t('reward'), align: 'left' },
@@ -94,24 +157,29 @@ const EarningsInProgressTab: React.FC<EarningsInProgressTabProps> = ({ data, isC
           name="earnings"
           columns={earningsInProgressColumns}
           rows={earningsInProgressRows}
-          cellwidth="220px"
+          isLoading={isFetching}
         />
       ) : (
         <Box display="flex" flexWrap="wrap" gap="20px">
-          {data.map(({ id, name, image, price, isAndroid, isDesktop, isIos }) => (
-            <Box width="160px" key={id}>
+          {earnings.map(({ offer }) => (
+            <Box width="160px" key={offer.id}>
               <OfferCard
-                id={id}
-                name={name}
-                image={image}
-                price={price / 1000}
-                isAndroid={isAndroid}
-                isDesktop={isDesktop}
-                isIos={isIos}
+                id={offer.id}
+                name={offer.name}
+                image={offer.image}
+                price={offer.price / 1000}
+                isAndroid={offer.isAndroid}
+                isDesktop={offer.isDesktop}
+                isIos={offer.isIos}
                 withbutton
               />
             </Box>
           ))}
+          {isFetching && (
+            <Box width="100%" display="flex" justifyContent="center">
+              <CircularProgress />
+            </Box>
+          )}
         </Box>
       )}
     </Box>

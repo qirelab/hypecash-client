@@ -32,6 +32,15 @@ export interface User {
   balance: number;
 }
 
+export interface PaginatedResponse<T> {
+  data: T[];
+  meta: {
+    total: number;
+    limit: number;
+    offset: number;
+  };
+}
+
 const c = initContract();
 
 export const authContract = c.router({
