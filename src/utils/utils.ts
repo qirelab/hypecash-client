@@ -60,10 +60,39 @@ export function useUtils() {
     return isVisible;
   };
 
+  type StatusKey = 'in-progress' | 'completed' | 'reconciled' | 'expired' | 'not-started';
+
+  const statusMap: Record<StatusKey, { icon: string | null, text: string | null }> = {
+    'in-progress': { icon: 'Pending', text: 'the_task_is_completed_awaiting_reward' },
+    'completed': { icon: 'Completed', text: 'the_task_was_successfully_completed' },
+    'reconciled': { icon: 'Reconciled', text: 'the_task_is_completed_but_fraud_was_detected' },
+    'expired': { icon: null, text: 'expired' },
+    'not-started': { icon: null, text: null },
+  };
+
+  const isTaskExpired = (offerStatus: string, taskStatus: string): boolean => {
+    const normalizedTaskStatus = taskStatus.toLowerCase();
+    return (
+      offerStatus.toLowerCase() === 'expired' &&
+      normalizedTaskStatus !== 'reconciled' &&
+      normalizedTaskStatus !== 'completed'
+    );
+  };
+
+  const mapStatusToStatusToolTip = (status: string): {
+    icon: string | null, text: string | null
+  } => {
+    const key = status.toLowerCase() as StatusKey;
+    return statusMap[key] || { icon: 'Pending', text: 'the_task_is_completed_awaiting_reward' };
+  };
+
+
   return {
     getTimeAgo,
     calculatePrice,
     getCompletionTime,
     useIsVisible,
+    mapStatusToStatusToolTip,
+    isTaskExpired,
   };
 }

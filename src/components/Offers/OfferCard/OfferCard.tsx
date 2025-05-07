@@ -31,10 +31,11 @@ const OfferCard: React.FC<OfferCardProps> = ({
       const {
         name, image, price, popularity, gameUrl, tasks,
         description, requirements, type,
-        status, partner, isAndroid, isIos, isDesktop,
+        status, partner, isAndroid, isIos, isDesktop, id: offerId,
       } = data;
       dispatch(openModal({
         content: <OfferDetailsPopup
+          id={offerId}
           name={name}
           image={image}
           price={price}

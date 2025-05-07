@@ -97,6 +97,9 @@ import {
   Receipt,
   DiceFive,
   Question,
+  Completed,
+  Reconciled,
+  Pending,
 } from '@/icons';
 
 import CustomSVGProps from '@/types/CustomSVGProps';
@@ -200,6 +203,9 @@ const icons = {
   Receipt,
   DiceFive,
   Question,
+  Completed,
+  Reconciled,
+  Pending,
 };
 
 interface IconProps extends CustomSVGProps {

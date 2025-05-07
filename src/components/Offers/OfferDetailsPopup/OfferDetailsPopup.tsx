@@ -13,7 +13,7 @@ import InfoSection from './InfoSection/InfoSection';
 import MoreInfoSection from './MoreInfoSection/MoreInfoSection';
 
 const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
-  name, image, price, popularity, tasks, gameUrl,
+  name, image, price, popularity, tasks, gameUrl, id,
   description, provider, status, type, requirements,
   isAndroid, isDesktop, isIos, hiddenDetails = false,
 }) => {
@@ -35,6 +35,7 @@ const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
     dispatch(openModal({
       content: (
         <QROfferPopup
+          id={id}
           name={name}
           description={description}
           price={price}
@@ -86,8 +87,8 @@ const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
       </StyledButton>
       <Box display="flex" flexDirection="column" gap="10px" flexGrow={1}>
         <Typography variant="h6" fontWeight={700}>{t('reward')}</Typography>
-        {tasks.map(({ id, price, description }) => (
-          <TaskSection key={id} price={price} description={description} />
+        {tasks.map(({ id, price, description, status: taskStatus }) => (
+          <TaskSection key={id} offerStatus={status} price={price} description={description} status={taskStatus} />
         ))}
       </Box>
       {!hiddenDetails && (

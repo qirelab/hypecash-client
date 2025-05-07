@@ -7,26 +7,26 @@ import { useTranslations } from 'next-intl';
 import { CaretLeft, MoneyFlat } from '@/icons';
 import Icon from '@/components/Common/Icon/Icon';
 import { closeModal } from '@/store/slice/modal';
-import { 
-  QROfferPopupProps, 
-  StyledBackButtonPopup, 
-  StyledBackgroundContainerPopup, 
-  StyledDeviceBoxPopup, 
-  StyledMoneyContainerPopup, 
-  StyledOfferImagePopup, 
-  StyledQRContainerPopup, 
+import { useSession } from '@/hooks/use-session';
+import {
+  QROfferPopupProps,
+  StyledBackButtonPopup,
+  StyledBackgroundContainerPopup,
+  StyledDeviceBoxPopup,
+  StyledMoneyContainerPopup,
+  StyledOfferImagePopup,
+  StyledQRContainerPopup,
 } from './QROfferPopup.styles';
 
-//TODO: Add the correct URI with the user ID
-const QROfferPopup: React.FC<QROfferPopupProps> = ({ 
-  isDesktop = false, 
-  isAndroid = false, 
-  isIos = false, 
-  gameUrl, 
-  name, 
-  image, 
-  price, 
-  description, 
+const QROfferPopup: React.FC<QROfferPopupProps> = ({
+  isDesktop = false,
+  isAndroid = false,
+  isIos = false,
+  id,
+  name,
+  image,
+  price,
+  description,
 }) => {
   const availableDevices = [
     { available: isAndroid, icon: 'AndroidLogo' },
@@ -35,6 +35,8 @@ const QROfferPopup: React.FC<QROfferPopupProps> = ({
   ].filter(device => device.available);
   const dispatch = useDispatch();
   const t = useTranslations();
+  const { user } = useSession();
+  const apiUrl = `${process.env.NEXT_PUBLIC_SERVER}/offers`;
 
   const handleCloseModal = async () => {
     dispatch(closeModal('qr-offer'));
@@ -76,9 +78,11 @@ const QROfferPopup: React.FC<QROfferPopupProps> = ({
         >
           {t('qr_offer.scan_the_qr_code')}
         </Typography>
-        <StyledQRContainerPopup>
-          <QRCodeCanvas value={gameUrl} size={105} />
-        </StyledQRContainerPopup>
+        {user &&
+          <StyledQRContainerPopup>
+            <QRCodeCanvas value={`${apiUrl}/${id}/redirect/users/${user.uid}`} size={105} />
+          </StyledQRContainerPopup>
+        }
         <Typography
           component="p"
           fontWeight={700}

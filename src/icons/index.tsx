@@ -113,6 +113,7 @@ export { default as DiceFive } from './DiceFive';
 export { default as Receipt } from './Receipt';
 export { default as ArrowLeft } from './ArrowLeft';
 export { default as Question } from './Question';
+export { default as Completed } from './Completed';
 export { default as Pending } from './Pending';
 export { default as Reconciled } from './Reconciled';
 export { default as Paid } from './Paid';

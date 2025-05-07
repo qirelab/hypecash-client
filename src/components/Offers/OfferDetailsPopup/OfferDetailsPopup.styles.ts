@@ -5,9 +5,11 @@ export interface Task {
   id: string;
   price: number;
   description: string;
+  status: string;
 }
 
 export interface OfferDetailsProps {
+  id: string;
   name: string;
   image: string;
   price: number;

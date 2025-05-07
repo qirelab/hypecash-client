@@ -12,6 +12,7 @@ export interface OfferDetailsProps extends BoxProps {
   isIos?: boolean;
   isDesktop?: boolean;
   tasks: Task[];
+  status: string;
 }
 
 export const StyledOfferCardBoxImage = styled(Box)<{ imagesrc: string }>(({ imagesrc }) => ({

@@ -8,7 +8,7 @@ const tooltipStyles = {
   dark: {
     tooltip: {
       backgroundColor: '#070C16',
-      maxWidth: '166px',
+      maxWidth: '200px',
       borderRadius: '4px',
     },
     popper: {

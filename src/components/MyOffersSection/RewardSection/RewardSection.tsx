@@ -17,7 +17,7 @@ import {
 
 
 const RewardSection: React.FC<OfferDetailsProps> = ({
-  id, name, image, price, isAndroid, isDesktop, isIos, tasks, ...props
+  id, name, status, image, price, isAndroid, isDesktop, isIos, tasks, ...props
 }) => {
   const t = useTranslations();
   const dispatch = useDispatch();
@@ -34,6 +34,7 @@ const RewardSection: React.FC<OfferDetailsProps> = ({
       } = data;
       dispatch(openModal({
         content: <OfferDetailsPopup
+          id={id}
           name={name}
           image={image}
           price={price}
@@ -131,8 +132,8 @@ const RewardSection: React.FC<OfferDetailsProps> = ({
       <Box display="flex" flexDirection="column" gap="20px" width="100%">
         <Typography fontSize="20px" fontWeight={900}>{t('rewards')}</Typography>
         <Box display="flex" flexDirection="column" gap="10px">
-          {tasks.map(({ id, price, description }) => (
-            <TaskSection key={id} price={price} description={description} />
+          {tasks.map(({ price, description, status: taskStatus }) => (
+            <TaskSection key={id} price={price} offerStatus={status} description={description} status={taskStatus} />
           ))}
         </Box>
       </Box>

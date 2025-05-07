@@ -68,6 +68,7 @@ export const StyledMoneyContainerPopup = styled(Box)(() => ({
 }));
 
 export interface QROfferPopupProps {
+  id: string;
   isAndroid?: boolean;
   isIos?: boolean;
   isDesktop?: boolean;

@@ -101,6 +101,7 @@ export default function MyOffersPage() {
               <RewardSection
                 padding="0 40px 0 0"
                 id={offerDetails.id}
+                status={offerDetails.status}
                 name={offerDetails.name}
                 image={offerDetails.image}
                 price={offerDetails.price}

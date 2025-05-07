@@ -131,7 +131,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
                 <Box display="flex" alignItems="center" gap="10px" justifyContent="center">
                   <MoneyFlat fill="#91FF4D" size="32px" />
                   <StyledBoxSeparator background="#A7B1F4" width="1px" height="16px" borderRadius="10px" />
-                  <p>${user.balance}</p>
+                  <p>${user.balance / 1000}</p>
                 </Box>
               </StyledHypeButtonWithPadding>
               <StyledBoxSeparator width="1px" height="32px" borderRadius="10px" />
