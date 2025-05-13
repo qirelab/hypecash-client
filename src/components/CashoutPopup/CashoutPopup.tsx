@@ -3,6 +3,7 @@ import { useTranslations } from 'next-intl';
 import { Box, Typography } from '@mui/material';
 import WithdrawCard from '@/components/WithdrawSection/WithdrawBlock/WithdrawCard/WithdrawCard';
 import HypeCheckbox from '@/components/Common/HypeCheckbox/HypeCheckbox';
+import { validateEmail } from '@/utils/serverUtils';
 import {
   CashoutPopupProps,
   StyledHypeButton, StyledHypeButtonInput,
@@ -21,7 +22,7 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
     imageMethod,
     note,
     cards,
-    hideInput = true,
+    isGiftCardPopup = false,
     ...props
   }) => {
   const t = useTranslations('');
@@ -31,24 +32,37 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
   const [selectedIndexCard, setSelectedIndexCard] = useState<number | null>(null);
   const [isWithdrawEnabled, setIsWithdrawEnabled] = useState(false);
   const [canReceivePayments, setCanReceivePayments] = useState(false);
-  const [draftAccountCashout, setDraftAccountCashout] = useState('');
-  const [accountCashoutEdit, setAccountCashoutEdit] = useState(true);
-  const [accountCashout, setAccountCashout] = useState('');
-
-  const handleAccountCashoutChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setDraftAccountCashout(e.target.value);
-  };
+  const [emailCashoutEdit, setEmailCashoutEdit] = useState(true);
+  const [emailCashout, setEmailCashout] = useState('');
+  const [attemptCount, setAttemptCount] = useState(0);
+  const [emailCashoutError, setEmailCashoutError] = useState<string | null>(null);
 
   const handleSaveOrEditClick = () => {
-    if (accountCashoutEdit) {
-      setAccountCashout(draftAccountCashout);
+    if (emailCashoutEdit) {
+      setAttemptCount(prev => ++prev);
+      const error = validateEmail(emailCashout);
+      if (error) {
+        setEmailCashoutError(error);
+        return;
+      };
+    } else {
+      setAttemptCount(0);
     }
-    setAccountCashoutEdit(prev => !prev);
+    setEmailCashoutEdit(prev => !prev);
+  };
+
+  const handleEmailCashoutChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    if (attemptCount > 0) setEmailCashoutError(validateEmail(value));
+    setEmailCashout(value);
   };
 
   useEffect(() => {
-    setIsWithdrawEnabled(isNonRefundable && netAmountCashout > 0);
-  }, [isNonRefundable, netAmountCashout]);
+    const withdrawEnabled = isNonRefundable && netAmountCashout > 0 &&
+      (isGiftCardPopup || (canReceivePayments && !emailCashoutEdit));
+      
+    setIsWithdrawEnabled(withdrawEnabled);
+  }, [isNonRefundable, netAmountCashout, isGiftCardPopup, canReceivePayments, emailCashoutEdit]);  
 
   return (
     <Box {...props} width="720px" display="flex" flexDirection="column" padding="20px">
@@ -91,23 +105,30 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
         </Box>
       </Box>
       {
-        !hideInput &&
+        !isGiftCardPopup &&
         <Box display="flex" flexDirection="column" marginTop="20px">
           <Typography fontSize="20px" fontWeight={700}>
             {t('cashout_popup.paypal_account')}
           </Typography>
           <StyledHypeInputAccount
-            disabled={!accountCashoutEdit}
-            value={draftAccountCashout}
+            disabled={!emailCashoutEdit}
+            value={emailCashout}
             inputType="text"
+            placeholder="example@gmail.com"
             righticon={
               <StyledHypeButtonInput disableRipple color="success"
                 onClick={handleSaveOrEditClick}>
-                {accountCashoutEdit ? 'Save' : 'Edit'}
+                {emailCashoutEdit ? 'Save' : 'Edit'}
               </StyledHypeButtonInput>}
             backgroundcolor="#1C2147"
-            onChange={handleAccountCashoutChange}
+            onChange={handleEmailCashoutChange}
+            error={!!emailCashoutError}
           />
+          {emailCashoutError && (
+            <Typography color="error" marginTop="10px" variant="body2" textAlign="left">
+              {t(emailCashoutError)}
+            </Typography>
+          )}
           <Box
             bgcolor="rgba(145, 255, 77, 0.2)"
             border="1px solid #91FF4D"
@@ -140,7 +161,7 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
       </Box>
       <Box display="flex" flexDirection="column" marginTop="20px" gap="10px" paddingLeft="11px">
         {
-          !hideInput &&
+          !isGiftCardPopup &&
           <HypeCheckbox
             checked={canReceivePayments}
             onChange={() => setCanReceivePayments(prev => !prev)}
@@ -166,7 +187,6 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
         variant="contained"
         color="success"
         disabled={!isWithdrawEnabled}
-        onClick={() => console.log(accountCashout)}
       >
         {t('cashout_popup.withdrawal')}
       </StyledHypeButton>

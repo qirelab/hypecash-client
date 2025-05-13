@@ -8,6 +8,18 @@ export const formatDateToMonthDay = (date: Date | string, locale: string) => {
   return `${month} ${day}`;
 };
 
+export const invalidEmail = (value: string): boolean => {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return !emailRegex.test(value);
+};
+
+export const validateEmail = (email: string): string | null => {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!email) return 'auth_block.email_validation.required';
+  if (!emailRegex.test(email)) return 'auth_block.email_validation.invalid';
+  return null;
+};
+
 export const getFormatedEarnings = (earnings: Earning) => {
   return AvaregeStatisticCards.map((card, index) => {
     let title = earnings[card.title as keyof Earning];

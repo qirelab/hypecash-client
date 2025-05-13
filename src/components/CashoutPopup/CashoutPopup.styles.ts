@@ -87,5 +87,5 @@ export interface CashoutPopupProps extends BoxProps {
   backgroundImageMethod: string;
   cards: WithdrawCardWithAmount[];
   currency?: string;
-  hideInput?: boolean;
+  isGiftCardPopup?: boolean;
 }

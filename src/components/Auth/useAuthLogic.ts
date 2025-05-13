@@ -14,6 +14,7 @@ import { handleResetPassword as fetchResetPassword, handleIntervalCheck } from '
 import { closeAllModals } from '@/store/slice/modal';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import { useRouter } from '@/i18n/routing';
+import { invalidEmail } from '@/utils/serverUtils';
 
 interface PasswordValidation {
   hasMinimumLength: { valid: boolean; rule: string };
@@ -70,11 +71,6 @@ export function useAuthLogic() {
 
   const hasAnyInvalidPassword = (test: PasswordValidation): boolean => {
     return Object.values(test).some((item) => !item.valid);
-  };
-
-  const invalidEmail = (value: string): boolean => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return !emailRegex.test(value);
   };
 
   const handleEmailChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
