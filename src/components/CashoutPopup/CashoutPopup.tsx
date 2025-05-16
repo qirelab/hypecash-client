@@ -1,9 +1,13 @@
 import React, { ChangeEvent, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { useDispatch } from 'react-redux';
 import { Box, Typography } from '@mui/material';
 import WithdrawCard from '@/components/WithdrawSection/WithdrawBlock/WithdrawCard/WithdrawCard';
 import HypeCheckbox from '@/components/Common/HypeCheckbox/HypeCheckbox';
 import { validateEmail } from '@/utils/serverUtils';
+import { handleWithdrawPayPal } from '@/api/cashout';
+import { closeModal, openModal } from '@/store/slice/modal';
+import CashoutErrorPopup from '../Cashout/CashoutErrorPopup/CashoutErrorPopup';
 import {
   CashoutPopupProps,
   StyledHypeButton, StyledHypeButtonInput,
@@ -26,7 +30,9 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
     ...props
   }) => {
   const t = useTranslations('');
+  const dispatch = useDispatch();
   const [isNonRefundable, setIsNonRefundable] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [amountCashout, setAmountCashout] = useState(0);
   const [netAmountCashout, setNetAmountCashout] = useState(0);
   const [selectedIndexCard, setSelectedIndexCard] = useState<number | null>(null);
@@ -60,9 +66,29 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
   useEffect(() => {
     const withdrawEnabled = isNonRefundable && netAmountCashout > 0 &&
       (isGiftCardPopup || (canReceivePayments && !emailCashoutEdit));
-      
+
     setIsWithdrawEnabled(withdrawEnabled);
-  }, [isNonRefundable, netAmountCashout, isGiftCardPopup, canReceivePayments, emailCashoutEdit]);  
+  }, [isNonRefundable, netAmountCashout, isGiftCardPopup, canReceivePayments, emailCashoutEdit]);
+
+  const handleWithdraw = async () => {
+    try {
+      setIsLoading(true);
+      await handleWithdrawPayPal(emailCashout, amountCashout * 1000);
+      dispatch(closeModal('cashout-popup'));
+    } catch {
+      dispatch(closeModal('cashout-popup'));
+      dispatch(
+        openModal({
+          id: 'cashout-error-popup',
+          content: (
+            <CashoutErrorPopup />
+          ),
+        })
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <Box {...props} width="720px" display="flex" flexDirection="column" padding="20px">
@@ -187,6 +213,8 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
         variant="contained"
         color="success"
         disabled={!isWithdrawEnabled}
+        onClick={handleWithdraw}
+        isLoading={isLoading}
       >
         {t('cashout_popup.withdrawal')}
       </StyledHypeButton>

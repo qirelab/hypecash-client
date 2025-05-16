@@ -11,7 +11,7 @@ const CashoutCard: React.FC<CashoutCardProps> = ({
 }) => {
   const t = useTranslations();
   const { user } = useAuthStore();
-  const currentAmount = user!.statistic.earnings.earning;
+  const currentAmount = user!.balance;
 
   const progress = useMemo(() => {
     return Math.min((currentAmount / minAmount) * 100, 100);
