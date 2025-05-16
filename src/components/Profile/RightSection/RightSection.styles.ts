@@ -1,9 +1,9 @@
 import { Box } from '@mui/material';
 import { styled } from '@mui/system';
-import { StatisticBlockProps } from '../StatisticBlock/StatisticBlock.styles';
+import { Statistic } from '@/app/[locale]/dashboard/(authorized)/profile/page.styles';
 
 export interface RightSectionProps {
-  data: StatisticBlockProps[];
+  statistic: Statistic;
 }
 
 export const StyledContainer = styled(Box)(() => ({

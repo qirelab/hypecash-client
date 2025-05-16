@@ -132,7 +132,7 @@ const RewardSection: React.FC<OfferDetailsProps> = ({
       <Box display="flex" flexDirection="column" gap="20px" width="100%">
         <Typography fontSize="20px" fontWeight={900}>{t('rewards')}</Typography>
         <Box display="flex" flexDirection="column" gap="10px">
-          {tasks.map(({ price, description, status: taskStatus }) => (
+          {tasks.map(({ id, price, description, status: taskStatus }) => (
             <TaskSection key={id} price={price} offerStatus={status} description={description} status={taskStatus} />
           ))}
         </Box>

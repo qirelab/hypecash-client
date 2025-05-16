@@ -62,12 +62,34 @@ export function useUtils() {
 
   type StatusKey = 'in-progress' | 'completed' | 'reconciled' | 'expired' | 'not-started';
 
-  const statusMap: Record<StatusKey, { icon: string | null, text: string | null }> = {
-    'in-progress': { icon: 'Pending', text: 'the_task_is_completed_awaiting_reward' },
-    'completed': { icon: 'Completed', text: 'the_task_was_successfully_completed' },
-    'reconciled': { icon: 'Reconciled', text: 'the_task_is_completed_but_fraud_was_detected' },
-    'expired': { icon: null, text: 'expired' },
-    'not-started': { icon: null, text: null },
+  const statusMap: Record<StatusKey,
+    {
+      icon: string | null,
+      text: string | null,
+      name: string | null,
+      colorText: string | null
+    }> =
+  {
+    'in-progress': {
+      icon: 'Pending', text: 'the_task_is_completed_awaiting_reward',
+      name: 'pending', colorText: '#EFC045',
+    },
+    'completed': {
+      icon: 'Completed', text: 'the_task_was_successfully_completed',
+      name: 'paid', colorText: '#91FF4D',
+    },
+    'reconciled': {
+      icon: 'Reconciled', text: 'the_task_is_completed_but_fraud_was_detected',
+      name: 'reconciled', colorText: '#FF8D8D',
+    },
+    'expired': {
+      icon: null, text: 'expired',
+      name: 'expired', colorText: null,
+    },
+    'not-started': {
+      icon: null, text: null,
+      name: null, colorText: null,
+    },
   };
 
   const isTaskExpired = (offerStatus: string, taskStatus: string): boolean => {
@@ -86,6 +108,12 @@ export function useUtils() {
     return statusMap[key] || { icon: 'Pending', text: 'the_task_is_completed_awaiting_reward' };
   };
 
+  const mapStatusToStatusTable = (status: string): {
+    icon: string | null, colorText: string | null, name: string | null
+  } => {
+    const key = status.toLowerCase() as StatusKey;
+    return statusMap[key] || { icon: 'Pending', name: 'Pending', colorText: '#EFC045' };
+  };
 
   return {
     getTimeAgo,
@@ -94,5 +122,6 @@ export function useUtils() {
     useIsVisible,
     mapStatusToStatusToolTip,
     isTaskExpired,
+    mapStatusToStatusTable,
   };
 }

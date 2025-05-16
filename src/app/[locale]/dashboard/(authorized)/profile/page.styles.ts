@@ -1,8 +1,20 @@
 import { Box, styled } from '@mui/material';
 
-export interface Earnings {
+export interface Statistic {
   earning: number;
   last30days: number;
+  countUserReffer: number;
+  countCompletedOffers: number;
+}
+
+export interface ProfileData {
+  name: string;
+  avatarUrl?: string;
+  createdAt: Date;
+  level: number;
+  progress: number;
+  coinsToLevelUp: number;
+  statistic: Statistic;
 }
 
 export const StyledProfileContainer = styled(Box)(() => ({

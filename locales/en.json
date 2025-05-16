@@ -661,6 +661,7 @@
   "date": "Date",
   "all_your_withdrawls": "All your withdrawals, including pending ones, will be displayed here",
   "paid": "Paid",
+  "reconciled": "Reconciled",
   "pending": "Pending",
   "offer_name": "Offer Name",
   "offer_partner": "Offer Partner",
