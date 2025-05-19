@@ -1,21 +1,16 @@
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useDispatch } from 'react-redux';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { AxiosError } from 'axios';
+import React, { useMemo } from 'react';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import { ArrowRight, Check, Close, Copy, PencilSimpleLine, SealCheck, Warning } from '@/icons';
 import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
 import HypeSwitch from '@/components/Common/HypeSwitch/HypeSwitch';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
-import { useAuthStore } from '@/hooks/use-auth-store';
-import { handleUserUpdate } from '@/api/user';
 import countries from '@/store/static/countries.json';
-import { User, UserSettings } from '@/configs/api-contracts';
-import LocalStorageSDK from '@/store/storage/storage';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
 import { openModal } from '@/store/slice/modal';
-import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
+import { useSettingsLogic } from '@/components/Profile/SettingsPopup/useSettingsLogic';
 import ActionsAccountPopup from '../ActionsAccountPopup/ActionsAccountPopup';
 import {
   StyledBackgroundContainer, StyledButton, StyledContainer,
@@ -28,99 +23,22 @@ import { SettingsItem } from './SettingsSection/SettingsSection.styles';
 
 const SettingsPopup: React.FC = () => {
   const t = useTranslations();
-  const tSettings = useTranslations('profile_settings');
-  const { user, set } = useAuthStore();
   const dispatch = useDispatch();
-  const [openEmailEdit, setOpenEmailEdit] = useState(false);
-  const [openNameEdit, setOpenNameEdit] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const tSettings = useTranslations('profile_settings');
   const {
-    name, email, uid, private: privateAccount, promoEmailsOn,
-    signUpCountryCode, avatarUrl, createdAt, emailVerified,
-    statistic: {
-      earnings: {
-        referral,
-      },
-    },
+    openEmailEdit, setOpenEmailEdit,
+    openNameEdit, setOpenNameEdit,
+    loading, nameEdit, setNameEdit,
+    isPrivate, isPromoEmailsOn, referral, settingsData,
+    handleUpdate, handleClose, handleCopy,
+    handleToggle, handlePromoOffersChange,
+    handleShowUSDChange, handleLiveStatsChange, user,
+  } = useSettingsLogic();
+
+  const {
+    name, email, uid, signUpCountryCode, 
+    avatarUrl, createdAt, emailVerified,
   } = user!;
-
-  const [nameEdit, setNameEdit] = useState(name);
-  const [isPrivate, setIsPrivate] = useState(privateAccount);
-  const [isPromoEmailsOn, setIsPromoEmailsOn] = useState(promoEmailsOn);
-  const [settingsData, setSettingsData] = useState<UserSettings>({
-    showUSD: false,
-    liveStats: false,
-  });
-  useEffect(() => {
-    LocalStorageSDK.init(uid);
-    const savedSettings = LocalStorageSDK.get(uid);
-    if (savedSettings) {
-      setSettingsData(savedSettings as UserSettings);
-    }
-  }, []);
-  const saveSettings = (newSettings: UserSettings) => {
-    LocalStorageSDK.set(uid, newSettings);
-    setSettingsData(newSettings);
-  };
-  const handleShowUSDChange = useCallback(({ target: { checked } }: React.ChangeEvent<HTMLInputElement>) => {
-    const updatedSettings = { ...settingsData, showUSD: checked };
-    saveSettings(updatedSettings);
-  }, [settingsData, saveSettings]);
-  const handleliveStatsChange = useCallback(({ target: { checked } }: React.ChangeEvent<HTMLInputElement>) => {
-    const updatedSettings = { ...settingsData, liveStats: checked };
-    saveSettings(updatedSettings);
-  }, [settingsData, saveSettings]);
-  const handleCopy = useCallback(() => {
-    navigator.clipboard.writeText(uid);
-  }, [uid]);
-
-  const handleUpdateUser = async (updateData: Partial<User>) => {
-    try {
-      const { data } = await handleUserUpdate(uid, updateData);
-      set({
-        user: {
-          ...user,
-          ...data as User,
-        },
-      });
-    }
-    catch (error) {
-      if (error instanceof AxiosError) {
-        showSnackbar(error.response?.data?.message || error.message, 'error');
-      }
-    }
-  };
-
-  const handleUpdate = async () => {
-    setLoading(true);
-    if (nameEdit.trim() === '') {
-      setNameEdit(name);
-    } else {
-      if (name !== nameEdit) {
-        await handleUpdateUser({ name: nameEdit });
-      }
-      showSnackbar(tSettings('username_changed'), 'success');
-    }
-    setLoading(false);
-    setOpenNameEdit(false);
-  };
-
-  const handleClose = async () => {
-    setNameEdit(name);
-    setOpenNameEdit(false);
-  };
-
-  const handleToggle = async (value: boolean) => {
-    setIsPrivate(value);
-    await handleUpdateUser({ private: value });
-    showSnackbar(`${tSettings('your_profile_visibility')} ${tSettings(value ? 'public' : 'private')}`, 'success');
-  };
-
-  const handlepromoOffersChange = async (value: boolean) => {
-    setIsPromoEmailsOn(value);
-    await handleUpdateUser({ promoEmailsOn: value });
-    showSnackbar(`${tSettings('promotional_emails')} ${tSettings(value ? 'enabled' : 'disabled')}`, 'success');
-  };
 
   const settingsItems: SettingsItem[] = useMemo(() => [
     {
@@ -150,7 +68,7 @@ const SettingsPopup: React.FC = () => {
     },
     {
       label: tSettings('live_stats'),
-      content: <HypeSwitch checked={settingsData.liveStats} onChange={handleliveStatsChange} />,
+      content: <HypeSwitch checked={settingsData.liveStats} onChange={handleLiveStatsChange} />,
     },
     {
       label: 'Email',
@@ -173,9 +91,10 @@ const SettingsPopup: React.FC = () => {
     },
     {
       label: tSettings('receive_promotional_offers'),
-      content: <HypeSwitch checked={isPromoEmailsOn} onChange={(event) => handlepromoOffersChange(event.target.checked)} />,
+      content: <HypeSwitch checked={isPromoEmailsOn} onChange={(event) => handlePromoOffersChange(event.target.checked)} />,
     },
   ], [isPrivate, email, emailVerified, settingsData, openEmailEdit, handleToggle]);
+
   const informationItems: SettingsItem[] = useMemo(() => [
     {
       label: 'Hypecash ID',

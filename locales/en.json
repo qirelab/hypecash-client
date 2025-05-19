@@ -667,5 +667,13 @@
   "offer_partner": "Offer Partner",
   "reward_status": "Reward Status",
   "withdrawals": "Withdrawals",
+  "unclaimed": "Unclaimed",
+  "onhold": "On Hold",
+  "failed": "Failed",
+  "returned": "Returned",
+  "blocked": "Blocked",
+  "refunded": "Refunded",
+  "denied": "Denied",
+  "canceled": "Canceled",
   "offers_have_been_completed": "offers have been completed"
 }

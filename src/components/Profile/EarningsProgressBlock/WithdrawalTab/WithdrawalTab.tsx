@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { JSX, useEffect, useState } from 'react';
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import HypeTable from '@/components/Common/HypeTable/HypeTable';
@@ -12,6 +12,7 @@ const WithdrawalTab: React.FC = () => {
   const t = useTranslations();
   const { getTimeAgo } = useUtils();
   const [cashouts, setCashouts] = useState<Cashout[]>([]);
+  const { mapWithdrawlsStatusToStatusTable } = useUtils();
 
   useEffect(() => {
     const fetchCashouts = async () => {
@@ -21,6 +22,17 @@ const WithdrawalTab: React.FC = () => {
 
     fetchCashouts();
   }, []);
+
+  const getWithdrawlStatusLabel = (status: string): JSX.Element => {
+    const { icon, colorText, name } = mapWithdrawlsStatusToStatusTable(status);
+
+    return (
+      <Box display="flex" alignItems="center" gap="10px">
+        <Typography color={colorText} fontWeight={700}>{t(name)}</Typography>
+        <Icon name={icon} size="24px" />
+      </Box>
+    );
+  };
 
   const withdrawalColumns: ColumnDefinition<Row>[] = [
     { key: 'type', label: t('type'), align: 'left' },
@@ -42,11 +54,7 @@ const WithdrawalTab: React.FC = () => {
       email: email,
       transactionId: transactionId,
       date: getTimeAgo(new Date(completedAt).getTime()),
-      status: (
-        status == 'paid' ?
-          <Typography color="success" fontWeight={700}>{t('paid')}</Typography>
-          : <Typography color="#EFC045" fontWeight={700}>{t('pending')}</Typography>
-      ),
+      status: getWithdrawlStatusLabel(status),
     }));
   const withdrawalRows = transformDataToRows(cashouts);
 

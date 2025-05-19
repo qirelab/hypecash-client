@@ -92,6 +92,36 @@ export function useUtils() {
     },
   };
 
+  type WithdrawlsStatusKey =
+    | 'success' | 'unclaimed' | 'onhold'
+    | 'failed' | 'returned' | 'blocked'
+    | 'refunded' | 'denied' | 'canceled'
+    | 'pending';
+
+  const WithdrawlsStatusMap: Record<WithdrawlsStatusKey,
+    {
+      icon: string, name: string, colorText: string
+    }> =
+  {
+    'success': { icon: 'Completed', name: 'paid', colorText: '#91FF4D' },
+    'unclaimed': { icon: 'Reconciled', name: 'unclaimed', colorText: '#FF8D8D' },
+    'onhold': { icon: 'Pending', name: 'onhold', colorText: '#EFC045' },
+    'failed': { icon: 'Reconciled', name: 'failed', colorText: '#FF8D8D' },
+    'returned': { icon: 'Reconciled', name: 'returned', colorText: '#FF8D8D' },
+    'blocked': { icon: 'Reconciled', name: 'blocked', colorText: '#FF8D8D' },
+    'refunded': { icon: 'Reconciled', name: 'refunded', colorText: '#FF8D8D' },
+    'denied': { icon: 'Reconciled', name: 'denied', colorText: '#FF8D8D' },
+    'canceled': { icon: 'Reconciled', name: 'canceled', colorText: '#FF8D8D' },
+    'pending': { icon: 'Pending', name: 'pending', colorText: '#EFC045' },
+  };
+
+  const mapWithdrawlsStatusToStatusTable = (status: string): {
+    icon: string, colorText: string, name: string
+  } => {
+    const key = status.toLowerCase() as WithdrawlsStatusKey;
+    return WithdrawlsStatusMap[key] || { icon: 'Pending', name: 'onhold', colorText: '#EFC045' };
+  };
+
   const isTaskExpired = (offerStatus: string, taskStatus: string): boolean => {
     const normalizedTaskStatus = taskStatus.toLowerCase();
     return (
@@ -123,5 +153,6 @@ export function useUtils() {
     mapStatusToStatusToolTip,
     isTaskExpired,
     mapStatusToStatusTable,
+    mapWithdrawlsStatusToStatusTable,
   };
 }

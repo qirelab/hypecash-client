@@ -3,15 +3,12 @@ import React, { useMemo } from 'react';
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import HypeLinearProgress from '@/components/Common/HypeLinearProgress/HypeLinearProgress';
-import { useAuthStore } from '@/hooks/use-auth-store';
 import { CashoutCardProps, StyledCardContainer, StyledImageContainer } from './CashoutCard.styles';
 
 const CashoutCard: React.FC<CashoutCardProps> = ({
-  name, image, minAmount, ...props
+  name, image, minAmount, currentAmount, ...props
 }) => {
   const t = useTranslations();
-  const { user } = useAuthStore();
-  const currentAmount = user!.statistic.earnings.earning;
 
   const progress = useMemo(() => {
     return Math.min((currentAmount / minAmount) * 100, 100);
@@ -27,7 +24,7 @@ const CashoutCard: React.FC<CashoutCardProps> = ({
       ) : (
         <Box display="flex" justifyContent="space-between" alignItems="center">
           <Typography fontSize="14px" fontWeight={500} color="primary.light">{t('minimum')}$</Typography>
-          <Typography fontWeight={700}>${user?.statistic.earnings.earning}/${minAmount}</Typography>
+          <Typography fontWeight={700}>${currentAmount}/${minAmount}</Typography>
         </Box>
       )}
     </StyledCardContainer>
