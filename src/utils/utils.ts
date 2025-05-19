@@ -62,12 +62,64 @@ export function useUtils() {
 
   type StatusKey = 'in-progress' | 'completed' | 'reconciled' | 'expired' | 'not-started';
 
-  const statusMap: Record<StatusKey, { icon: string | null, text: string | null }> = {
-    'in-progress': { icon: 'Pending', text: 'the_task_is_completed_awaiting_reward' },
-    'completed': { icon: 'Completed', text: 'the_task_was_successfully_completed' },
-    'reconciled': { icon: 'Reconciled', text: 'the_task_is_completed_but_fraud_was_detected' },
-    'expired': { icon: null, text: 'expired' },
-    'not-started': { icon: null, text: null },
+  const statusMap: Record<StatusKey,
+    {
+      icon: string | null,
+      text: string | null,
+      name: string | null,
+      colorText: string | null
+    }> =
+  {
+    'in-progress': {
+      icon: 'Pending', text: 'the_task_is_completed_awaiting_reward',
+      name: 'pending', colorText: '#EFC045',
+    },
+    'completed': {
+      icon: 'Completed', text: 'the_task_was_successfully_completed',
+      name: 'paid', colorText: '#91FF4D',
+    },
+    'reconciled': {
+      icon: 'Reconciled', text: 'the_task_is_completed_but_fraud_was_detected',
+      name: 'reconciled', colorText: '#FF8D8D',
+    },
+    'expired': {
+      icon: null, text: 'expired',
+      name: 'expired', colorText: null,
+    },
+    'not-started': {
+      icon: null, text: null,
+      name: null, colorText: null,
+    },
+  };
+
+  type WithdrawlsStatusKey =
+    | 'success' | 'unclaimed' | 'onhold'
+    | 'failed' | 'returned' | 'blocked'
+    | 'refunded' | 'denied' | 'canceled'
+    | 'pending';
+
+  const WithdrawlsStatusMap: Record<WithdrawlsStatusKey,
+    {
+      icon: string, name: string, colorText: string
+    }> =
+  {
+    'success': { icon: 'Completed', name: 'paid', colorText: '#91FF4D' },
+    'unclaimed': { icon: 'Reconciled', name: 'unclaimed', colorText: '#FF8D8D' },
+    'onhold': { icon: 'Pending', name: 'onhold', colorText: '#EFC045' },
+    'failed': { icon: 'Reconciled', name: 'failed', colorText: '#FF8D8D' },
+    'returned': { icon: 'Reconciled', name: 'returned', colorText: '#FF8D8D' },
+    'blocked': { icon: 'Reconciled', name: 'blocked', colorText: '#FF8D8D' },
+    'refunded': { icon: 'Reconciled', name: 'refunded', colorText: '#FF8D8D' },
+    'denied': { icon: 'Reconciled', name: 'denied', colorText: '#FF8D8D' },
+    'canceled': { icon: 'Reconciled', name: 'canceled', colorText: '#FF8D8D' },
+    'pending': { icon: 'Pending', name: 'pending', colorText: '#EFC045' },
+  };
+
+  const mapWithdrawlsStatusToStatusTable = (status: string): {
+    icon: string, colorText: string, name: string
+  } => {
+    const key = status.toLowerCase() as WithdrawlsStatusKey;
+    return WithdrawlsStatusMap[key] || { icon: 'Pending', name: 'onhold', colorText: '#EFC045' };
   };
 
   const isTaskExpired = (offerStatus: string, taskStatus: string): boolean => {
@@ -86,6 +138,12 @@ export function useUtils() {
     return statusMap[key] || { icon: 'Pending', text: 'the_task_is_completed_awaiting_reward' };
   };
 
+  const mapStatusToStatusTable = (status: string): {
+    icon: string | null, colorText: string | null, name: string | null
+  } => {
+    const key = status.toLowerCase() as StatusKey;
+    return statusMap[key] || { icon: 'Pending', name: 'Pending', colorText: '#EFC045' };
+  };
 
   return {
     getTimeAgo,
@@ -94,5 +152,7 @@ export function useUtils() {
     useIsVisible,
     mapStatusToStatusToolTip,
     isTaskExpired,
+    mapStatusToStatusTable,
+    mapWithdrawlsStatusToStatusTable,
   };
 }

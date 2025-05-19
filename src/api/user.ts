@@ -1,5 +1,5 @@
 import { AxiosResponse } from 'axios';
-import { User } from '@/configs/api-contracts';
+import { User, UserStatistic } from '@/configs/api-contracts';
 import { OfferShortInfo } from '@/components/MyOffersSection/MyOffersSection.style';
 import { basicFetch, protectedFetch } from './base';
 
@@ -36,4 +36,8 @@ export const handleGetUserCashouts = () => {
 
 export const handleGetUserEarnings = (params: string) => {
   return protectedFetch.get(`/users/earnings?${params}`);
+};
+
+export const handleGetUserStats = (): Promise<AxiosResponse<UserStatistic>> => {
+  return protectedFetch.get(`/users/stats`);
 };

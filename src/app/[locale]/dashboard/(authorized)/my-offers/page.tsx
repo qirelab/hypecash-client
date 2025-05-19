@@ -8,6 +8,7 @@ import { OfferShortInfo } from '@/components/MyOffersSection/MyOffersSection.sty
 import { handleGetUserOffers } from '@/api/user';
 import { handleOfferFetch } from '@/api/offer';
 import { OfferDetailsProps } from '@/components/MyOffersSection/RewardSection/RewardSection.style';
+import { socketEvents } from '@/utils/socketEvents';
 
 export default function MyOffersPage() {
   const t = useTranslations();
@@ -61,10 +62,23 @@ export default function MyOffersPage() {
         setIsLoadingDetails(false);
       }
     };
+
+    const handleOfferUpdated = (offerId: string) => {
+      if (selectedOffer && selectedOffer === offerId) {
+        fetchOfferDetails(selectedOffer);
+      }
+    };
+
+    socketEvents.on('offer:updated', handleOfferUpdated);
+
     if (selectedOffer) {
       fetchOfferDetails(selectedOffer);
     }
+    return () => {
+      socketEvents.off('offer:updated', handleOfferUpdated);
+    };
   }, [selectedOffer]);
+
   return (
     <Box component="main">
       <Typography fontSize="20px" fontWeight={900} textTransform="uppercase" paddingY="40px">

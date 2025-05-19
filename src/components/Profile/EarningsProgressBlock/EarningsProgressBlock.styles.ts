@@ -17,12 +17,18 @@ export interface UserOffer {
   tasks: UserTask[];
 }
 
-export interface UserTask {
+export interface UserTask extends Task {
   completionDate: Date;
   rewardReceived: boolean;
   status: string;
 }
 
+export interface Task {
+  id: string;
+  offerId: number;
+  price: number;
+  description: string;
+}
 
 export interface Row {
   name: JSX.Element;

@@ -1,7 +1,7 @@
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
 
-interface UserStatistic {
+export interface UserStatistic {
   earnings: {
     earning: number;
     referral: number;
@@ -26,7 +26,6 @@ export interface User {
   private: boolean;
   signUpCountryCode: string;
   referralLink: string;
-  statistic: UserStatistic;
   emailVerified: boolean;
   promoEmailsOn: boolean;
   balance: number;

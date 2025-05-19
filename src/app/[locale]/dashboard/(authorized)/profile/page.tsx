@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useSearchParams } from 'next/navigation';
 import { Box, Typography, CircularProgress } from '@mui/material';
@@ -8,13 +8,13 @@ import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { Gear } from '@/icons';
 import LeftSection from '@/components/Profile/LeftSection/LeftSection';
 import RightSection from '@/components/Profile/RightSection/RightSection';
-import ProfileStatisticData from '@/store/static/ProfileStatisticSection.json';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import SettingsPopup from '@/components/Profile/SettingsPopup/SettingsPopup';
 import EarningsProgressBlock from '@/components/Profile/EarningsProgressBlock/EarningsProgressBlock';
 import { closeAllModals, openModal } from '@/store/slice/modal';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
-import { Earnings, StyledProfileContainer } from './page.styles';
+import { handleGetUserStats } from '@/api/user';
+import { ProfileData, StyledProfileContainer } from './page.styles';
 
 export default function ProfilePage() {
   const dispatch = useDispatch();
@@ -23,6 +23,16 @@ export default function ProfilePage() {
   const emailVerified = Boolean(searchParams.get('emailverified'));
   const showedRef = useRef(false);
   const { user } = useAuthStore();
+  const [profileData, setProfileData] = useState<ProfileData | null>(null);
+
+  const calculateLevelData = (earning: number, threshold: number) => {
+    const level = Math.floor(earning / threshold);
+    const progress = earning % threshold;
+    const percentage = Math.floor((progress / threshold) * 100);
+    const coinsToLevelUp = threshold - progress;
+
+    return { level, progress: percentage, coinsToLevelUp };
+  };
 
   useEffect(() => {
     if (emailVerified && !showedRef.current) {
@@ -31,50 +41,27 @@ export default function ProfilePage() {
     }
   }, [emailVerified]);
 
-  const profileData = useMemo(() => {
-    if (!user) return null;
+  useEffect(() => {
+    const fetchData = async () => {
+      if (!user) return;
 
-    const {
-      name,
-      avatarUrl,
-      createdAt,
-      statistic: { earnings, countUserReffer, countCompletedOffers },
-    } = user;
+      const responseStats = await handleGetUserStats();
+      const { earnings: { earning, last30days }, countUserReffer, countCompletedOffers } = responseStats.data;
+      const { name, avatarUrl, createdAt } = user;
+      const nextLevelThreshold = Number(process.env.NEXT_PUBLIC_LEVEL_THRESHOLD);
+      const { level, progress, coinsToLevelUp } = calculateLevelData(earning, nextLevelThreshold);
 
-    const profileStatisticDataWithTitle = ProfileStatisticData.map(({ key, subtitle, icon }) => {
-      const value =
-        key === 'earning' || key === 'last30days'
-          ? `$${earnings[key as keyof Earnings]}`
-          : key === 'countUserReffer'
-            ? countUserReffer
-            : countCompletedOffers;
-
-      return {
-        title: value.toString(),
-        subtitle: subtitle,
-        icon: icon,
-      };
-    });
-
-    const nextLevelThreshold = Number(process.env.NEXT_PUBLIC_LEVEL_THRESHOLD);
-    const { earning } = earnings;
-    const level = Math.floor(earning / nextLevelThreshold);
-    const progress = earning % nextLevelThreshold;
-    const progressPercentage = (progress / nextLevelThreshold) * 100;
-    const coinsToLevelUp = nextLevelThreshold - progress;
-
-    return {
-      name,
-      avatarUrl,
-      createdAt,
-      profileStatisticDataWithTitle,
-      level,
-      progress: Math.floor(progressPercentage),
-      coinsToLevelUp,
+      setProfileData({
+        name, avatarUrl, createdAt,
+        level, progress, coinsToLevelUp,
+        statistic: { earning, last30days, countUserReffer, countCompletedOffers },
+      });
     };
+
+    fetchData();
   }, [user]);
 
-  if (!user) {
+  if (!user || !profileData) {
     dispatch(closeAllModals());
 
     return (
@@ -84,8 +71,10 @@ export default function ProfilePage() {
     );
   }
 
-  const { name, avatarUrl, createdAt, profileStatisticDataWithTitle, level, progress, coinsToLevelUp } =
-    profileData!;
+  const {
+    name, avatarUrl, createdAt, level,
+    progress, coinsToLevelUp, statistic,
+  } = profileData;
 
   return (
     <StyledProfileContainer>
@@ -116,7 +105,7 @@ export default function ProfilePage() {
           coinsToLevelUp={coinsToLevelUp}
           progress={progress}
         />
-        <RightSection data={profileStatisticDataWithTitle} />
+        <RightSection statistic={statistic} />
       </Box>
       <Box marginTop="40px">
         <EarningsProgressBlock />

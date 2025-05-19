@@ -1,0 +1,147 @@
+import { useTranslations } from 'next-intl';
+import React, { useCallback, useEffect, useState } from 'react';
+import { AxiosError } from 'axios';
+import { useAuthStore } from '@/hooks/use-auth-store';
+import { User, UserSettings } from '@/configs/api-contracts';
+import LocalStorageSDK from '@/store/storage/storage';
+import { handleGetUserStats, handleUserUpdate } from '@/api/user';
+import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
+
+export const useSettingsLogic = () => {
+  const tSettings = useTranslations('profile_settings');
+  const { user, set } = useAuthStore();
+  const [openEmailEdit, setOpenEmailEdit] = useState(false);
+  const [openNameEdit, setOpenNameEdit] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const {
+    name, uid, private: privateAccount, promoEmailsOn,
+  } = user!;
+
+  const [nameEdit, setNameEdit] = useState(name);
+  const [isPrivate, setIsPrivate] = useState(privateAccount);
+  const [isPromoEmailsOn, setIsPromoEmailsOn] = useState(promoEmailsOn);
+  const [referral, setReferral] = useState(0);
+  const [settingsData, setSettingsData] = useState<UserSettings>({
+    showUSD: false,
+    liveStats: false,
+  });
+
+  const saveSettings = (newSettings: UserSettings) => {
+    LocalStorageSDK.set(uid, newSettings);
+    setSettingsData(newSettings);
+  };
+
+  const handleShowUSDChange = useCallback(({ target: { checked } }: React.ChangeEvent<HTMLInputElement>) => {
+    const updatedSettings = { ...settingsData, showUSD: checked };
+    saveSettings(updatedSettings);
+  }, [settingsData, saveSettings]);
+
+  const handleLiveStatsChange = useCallback(({ target: { checked } }: React.ChangeEvent<HTMLInputElement>) => {
+    const updatedSettings = { ...settingsData, liveStats: checked };
+    saveSettings(updatedSettings);
+  }, [settingsData, saveSettings]);
+
+  const handleCopy = useCallback(() => {
+    navigator.clipboard.writeText(uid);
+  }, [uid]);
+
+  const handleUpdateUser = async (updateData: Partial<User>) => {
+    try {
+      const { data } = await handleUserUpdate(uid, updateData);
+      set({
+        user: {
+          ...user,
+          ...data as User,
+        },
+      });
+    }
+    catch (error) {
+      if (error instanceof AxiosError) {
+        showSnackbar(error.response?.data?.message || error.message, 'error');
+      }
+    }
+  };
+
+  const handleUpdate = async () => {
+    setLoading(true);
+    if (nameEdit.trim() === '') {
+      setNameEdit(name);
+    } else {
+      if (name !== nameEdit) {
+        await handleUpdateUser({ name: nameEdit });
+      }
+      showSnackbar(tSettings('username_changed'), 'success');
+    }
+    setLoading(false);
+    setOpenNameEdit(false);
+  };
+
+  const handleClose = async () => {
+    setNameEdit(name);
+    setOpenNameEdit(false);
+  };
+
+  const handleToggle = async (value: boolean) => {
+    setIsPrivate(value);
+    await handleUpdateUser({ private: value });
+    showSnackbar(`${tSettings('your_profile_visibility')} ${tSettings(value ? 'public' : 'private')}`, 'success');
+  };
+
+  const handlePromoOffersChange = async (value: boolean) => {
+    setIsPromoEmailsOn(value);
+    await handleUpdateUser({ promoEmailsOn: value });
+    showSnackbar(`${tSettings('promotional_emails')} ${tSettings(value ? 'enabled' : 'disabled')}`, 'success');
+  };
+
+  useEffect(() => {
+    if (!uid) return;
+
+    LocalStorageSDK.init(uid);
+    const savedSettings = LocalStorageSDK.get(uid);
+    if (savedSettings) {
+      setSettingsData(savedSettings as UserSettings);
+    }
+  }, []);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const fetchData = async () => {
+      try {
+        const responseStats = await handleGetUserStats();
+        const { referral } = responseStats.data.earnings;
+        if (isMounted) setReferral(referral);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    if (user) fetchData();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [user]);
+
+  return {
+    openEmailEdit,
+    setOpenEmailEdit,
+    openNameEdit,
+    setOpenNameEdit,
+    loading,
+    nameEdit,
+    setNameEdit,
+    isPrivate,
+    isPromoEmailsOn,
+    referral,
+    settingsData,
+    user,
+    handleUpdate,
+    handleClose,
+    handleCopy,
+    handleToggle,
+    handleShowUSDChange,
+    handlePromoOffersChange,
+    handleLiveStatsChange,
+  };
+};

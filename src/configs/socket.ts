@@ -1,6 +1,7 @@
 import { io, Socket } from 'socket.io-client';
 import { StoreApi } from 'zustand';
 import { AuthStore } from '@/hooks/use-auth-store';
+import { socketEvents } from '@/utils/socketEvents';
 
 const SOCKET_SERVER_URL = process.env.NEXT_PUBLIC_SERVER || 'http://localhost:4000';
 class SocketService {
@@ -24,6 +25,9 @@ class SocketService {
             },
           };
         });
+      });
+      this.socket.on('updateOffer', (offerId) => {
+        socketEvents.emit('offer:updated', offerId);
       });
     }
   }
