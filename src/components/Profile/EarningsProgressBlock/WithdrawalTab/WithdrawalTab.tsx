@@ -27,7 +27,7 @@ const WithdrawalTab: React.FC = () => {
     const { icon, colorText, name } = mapWithdrawlsStatusToStatusTable(status);
 
     return (
-      <Box display="flex" alignItems="center" gap="10px">
+      <Box display="flex" alignItems="center" gap="10px" justifyContent="flex-end">
         <Typography color={colorText} fontWeight={700}>{t(name)}</Typography>
         <Icon name={icon} size="24px" />
       </Box>
