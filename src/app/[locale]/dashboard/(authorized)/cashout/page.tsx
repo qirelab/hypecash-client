@@ -6,7 +6,7 @@ import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import cashouts from '@/store/static/Cashout.json';
 import CashoutBlock from '@/components/Cashout/CashoutBlock/CashoutBlock';
 
-export default async function CashoutPage() {
+export default function CashoutPage() {
   const t = useTranslations();
   const router = useRouter();
   return (

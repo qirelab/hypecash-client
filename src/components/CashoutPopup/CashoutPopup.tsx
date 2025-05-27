@@ -7,6 +7,7 @@ import HypeCheckbox from '@/components/Common/HypeCheckbox/HypeCheckbox';
 import { validateEmail } from '@/utils/serverUtils';
 import { handleWithdrawPayPal } from '@/api/cashout';
 import { closeModal, openModal } from '@/store/slice/modal';
+import { useAuthStore } from '@/hooks/use-auth-store';
 import CashoutErrorPopup from '../Cashout/CashoutErrorPopup/CashoutErrorPopup';
 import {
   CashoutPopupProps,
@@ -42,6 +43,7 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
   const [emailCashout, setEmailCashout] = useState('');
   const [attemptCount, setAttemptCount] = useState(0);
   const [emailCashoutError, setEmailCashoutError] = useState<string | null>(null);
+  const { user } = useAuthStore();
 
   const handleSaveOrEditClick = () => {
     if (emailCashoutEdit) {
@@ -64,7 +66,9 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
   };
 
   useEffect(() => {
-    const withdrawEnabled = isNonRefundable && netAmountCashout > 0 &&
+    if (!user) return setIsWithdrawEnabled(false);
+
+    const withdrawEnabled = isNonRefundable && netAmountCashout > 0 && user.balance / 1000 >= amountCashout &&
       (isGiftCardPopup || (canReceivePayments && !emailCashoutEdit));
 
     setIsWithdrawEnabled(withdrawEnabled);
