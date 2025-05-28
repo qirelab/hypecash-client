@@ -88,7 +88,11 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
         <Link href="/" passHref>
           <StyledBoxLogo display="flex" alignItems="center" gap="24px">
             <img src="/images/logo-new.svg" alt="logo" />
-            <Typography fontWeight={900} fontSize={64}>{appBarT('brand.hype')}<span>{appBarT('brand.cash')}</span></Typography>
+            <Typography
+              fontWeight={900}
+              fontSize={64} color="#FFF">
+              {appBarT('brand.hype')}<span>{appBarT('brand.cash')}</span>
+            </Typography>
           </StyledBoxLogo>
         </Link>
         {!user ? (
