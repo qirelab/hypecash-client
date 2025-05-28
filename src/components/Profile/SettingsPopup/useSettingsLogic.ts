@@ -9,6 +9,7 @@ import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 
 export const useSettingsLogic = () => {
   const tSettings = useTranslations('profile_settings');
+  const t = useTranslations('');
   const { user, set } = useAuthStore();
   const [openEmailEdit, setOpenEmailEdit] = useState(false);
   const [openNameEdit, setOpenNameEdit] = useState(false);
@@ -43,6 +44,7 @@ export const useSettingsLogic = () => {
 
   const handleCopy = useCallback(() => {
     navigator.clipboard.writeText(uid);
+    showSnackbar(`${t('copied')}`, 'success');
   }, [uid]);
 
   const handleUpdateUser = async (updateData: Partial<User>) => {

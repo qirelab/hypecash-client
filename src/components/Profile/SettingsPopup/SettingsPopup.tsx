@@ -36,7 +36,7 @@ const SettingsPopup: React.FC = () => {
   } = useSettingsLogic();
 
   const {
-    name, email, uid, signUpCountryCode, 
+    name, email, uid, signUpCountryCode,
     avatarUrl, createdAt, emailVerified,
   } = user!;
 
