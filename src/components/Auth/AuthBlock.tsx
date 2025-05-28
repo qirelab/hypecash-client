@@ -1,13 +1,13 @@
 'use client';
-
 import { Box, Typography } from '@mui/material';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { Facebook, Google, Lock, Message, RocketLaunch } from '@/icons';
 import ValidationItem from '@/components/Common/HypeValidationItem/HypeValidationItem';
 import HypeCheckbox from '@/components/Common/HypeCheckbox/HypeCheckbox';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
+import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import {
   StyledAuthAnimatedBox, StyledAuthAnimatedInput,
   StyledAuthButton, StyledAuthBoxContainer, StyledAuthForm,
@@ -34,8 +34,14 @@ const AuthBlock: React.FC = () => {
     handleSignInWithGoogle,
     handleSignInWithFacebook,
     handleSignUp,
-    loading,
+    loading, error,
   } = useAuthLogic();
+
+  useEffect(() => {
+    if (error) {
+      showSnackbar(error, 'error');
+    }
+  }, [error]);
 
   return (
     <StyledAuthBoxContainer
