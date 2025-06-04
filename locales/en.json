@@ -675,5 +675,6 @@
   "refunded": "Refunded",
   "denied": "Denied",
   "canceled": "Canceled",
-  "offers_have_been_completed": "offers have been completed"
+  "offers_have_been_completed": "offers have been completed",
+  "successfully": "Successfully"
 }

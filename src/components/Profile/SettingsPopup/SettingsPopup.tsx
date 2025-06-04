@@ -133,7 +133,9 @@ const SettingsPopup: React.FC = () => {
               <HypeInput
                 backgroundcolor="#1C2147"
                 value={nameEdit}
-                onChange={(e) => setNameEdit(e.target.value)}
+                onChange={(e) => {
+                  if (e.target.value.length <= 30) setNameEdit(e.target.value);
+                }}
               />
               <HypeButton
                 color="success"
@@ -159,7 +161,7 @@ const SettingsPopup: React.FC = () => {
             </Box>
           ) : (
             <StyledIconContainer>
-              <Box height="48px" display="flex" alignItems="center">
+              <Box height="48px" maxWidth="400px" display="flex" alignItems="center">
                 <StyledTypography variant="h5" fontWeight={700}>{name}</StyledTypography>
               </Box>
               <HypeButton

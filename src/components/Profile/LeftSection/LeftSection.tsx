@@ -1,8 +1,7 @@
 import { Box, Typography } from '@mui/material';
 import React, { useCallback, useMemo } from 'react';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
-import HypeLinearProgress from '@/components/Common/HypeLinearProgress/HypeLinearProgress';
-import { LeftSectionProps, StyledContainer } from './LeftSection.styles';
+import { LeftSectionProps, StyledContainer, StyledHypeLinearProgress, StyledNameTypography } from './LeftSection.styles';
 
 const LeftSection: React.FC<LeftSectionProps> = ({
   name,
@@ -30,9 +29,9 @@ const LeftSection: React.FC<LeftSectionProps> = ({
   return (
     <StyledContainer>
       <HypeAvatar src={avatarUrl} size="140px" />
-      <Box display="flex" flexDirection="column" justifyContent="flex-end" gap="40px">
+      <Box display="flex" flex="1" flexDirection="column" justifyContent="flex-end" gap="40px" overflow="hidden">
         <Box>
-          <Typography variant="h6" fontWeight={600} lineHeight="27px">{`${name}`}</Typography>
+          <StyledNameTypography variant="h6">{`${name}`}</StyledNameTypography>
           <Typography color="primary.light" fontWeight={500} marginTop="10px">{`Joined ${joinedTime}`}</Typography>
         </Box>
         <Box>
@@ -42,7 +41,7 @@ const LeftSection: React.FC<LeftSectionProps> = ({
               {`${coinsToLevelUp} coins to level up`}
             </Typography>
           </Box>
-          <HypeLinearProgress variant="determinate" value={progress} />
+          <StyledHypeLinearProgress variant="determinate" value={progress} />
         </Box>
       </Box>
     </StyledContainer>

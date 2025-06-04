@@ -39,7 +39,7 @@ const ChangePasswordPopup: React.FC = () => {
 
   const handleConfirmPasswordChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
-      const newConfirmPassword = e.target.value;
+      const newConfirmPassword = e.target.value.trim();
       setConfirmPassword(newConfirmPassword);
       if (password !== newConfirmPassword && secondAttempt) {
         setConfirmPasswordError(true);

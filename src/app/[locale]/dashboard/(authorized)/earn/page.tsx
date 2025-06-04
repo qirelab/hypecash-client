@@ -74,7 +74,6 @@ export default function AuthenticatedEarnPage() {
         includeSearch={false}
         includeSort={false}
         titleText={t('filter_offer.earn')}
-        atLeastOnePlatform={true}
       />
       <StyledBackgroundContainer>
         <FeaturedOffersSection

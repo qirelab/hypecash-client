@@ -76,7 +76,7 @@ export function useAuthLogic() {
   const handleEmailChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
     flag: 'reset' | 'sign' = 'sign'
   ): void => {
-    const newEmail = e.target.value;
+    const newEmail = e.target.value.trim();
     setEmail(newEmail);
 
     if (secondAttempt) {
@@ -340,7 +340,7 @@ export function useAuthLogic() {
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
     flag: 'signin' | 'signup' | 'change-password' = 'signup'
   ): void => {
-    const newPassword = e.target.value;
+    const newPassword = e.target.value.trim();
     setPassword(newPassword);
 
     if (flag === 'signup') {

@@ -86,7 +86,7 @@ export const useSettingsLogic = () => {
   const handleToggle = async (value: boolean) => {
     setIsPrivate(value);
     await handleUpdateUser({ private: value });
-    showSnackbar(`${tSettings('your_profile_visibility')} ${tSettings(value ? 'public' : 'private')}`, 'success');
+    showSnackbar(`${tSettings('your_profile_visibility')} ${tSettings(value ? 'private' : 'public')}`, 'success');
   };
 
   const handlePromoOffersChange = async (value: boolean) => {

@@ -1,5 +1,6 @@
-import { Box } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { styled } from '@mui/system';
+import HypeLinearProgress from '@/components/Common/HypeLinearProgress/HypeLinearProgress';
 
 export interface LeftSectionProps {
   name: string; 
@@ -13,9 +14,21 @@ export interface LeftSectionProps {
 export const StyledContainer = styled(Box)(() => ({
   display: 'flex',
   gap: '20px',
-  justifyContent: 'center',
   backgroundColor: '#3E4479',
   padding: '20px',
   borderRadius: '16px',
   alignItems: 'center',
+  overflow: 'hidden',
+}));
+
+export const StyledNameTypography = styled(Typography)(() => ({
+  fontWeigh: 600,
+  lineHeight: '27px',
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  whiteSpace: 'nowrap',
+}));
+
+export const StyledHypeLinearProgress = styled(HypeLinearProgress)(() => ({
+  width: '100%',
 }));

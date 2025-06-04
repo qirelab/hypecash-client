@@ -8,6 +8,7 @@ import { validateEmail } from '@/utils/serverUtils';
 import { handleWithdrawPayPal } from '@/api/cashout';
 import { closeModal, openModal } from '@/store/slice/modal';
 import { useAuthStore } from '@/hooks/use-auth-store';
+import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import CashoutErrorPopup from '../Cashout/CashoutErrorPopup/CashoutErrorPopup';
 import {
   CashoutPopupProps,
@@ -78,6 +79,7 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
     try {
       setIsLoading(true);
       await handleWithdrawPayPal(emailCashout, amountCashout * 1000);
+      showSnackbar(t('successfully'), 'success');
       dispatch(closeModal('cashout-popup'));
     } catch {
       dispatch(closeModal('cashout-popup'));
