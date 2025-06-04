@@ -69,8 +69,8 @@ const customTheme = (bgImage: string, bgColor: string) =>
           body: {
             backgroundColor: bgColor,
             backgroundImage: bgImage,
-            backgroundSize: 'cover',
-            backraundPosition: 'top',
+            backgroundSize: '100vw',
+            backgroundRepeat: 'no-repeat',
           },
           a: {
             textDecoration: 'none',
