@@ -5,6 +5,10 @@ import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
 
 export const StyledAuthBoxContainer = styled(Box)({
   backgroundColor: 'rgba(77, 84, 146, 0.3)',
+  maxWidth: '480px',
+  '@media (width <= 1024px)': {
+    maxWidth: '100%',
+  },
 });
 
 export const StyledAuthSpan = styled('span')<{ color?: string }>(({ color }) => ({

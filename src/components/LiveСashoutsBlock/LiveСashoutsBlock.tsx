@@ -6,7 +6,7 @@ import HypeLiveAccounts from '../Common/HypeLiveAccounts/HypeLiveAccounts';
 import {
   LiveCashoutsBlockProps,
   StyledBackgroundContainer, StyledContainer,
-  StyledImageContainer, StyledMoneyContainer,
+  StyledImageContainer, StyledLiveCashoutBox, StyledMoneyContainer,
 } from './LiveСashoutsBlock.styles';
 
 const LiveCashoutsBlock: React.FC<LiveCashoutsBlockProps> = ({ earning }) => {
@@ -14,12 +14,7 @@ const LiveCashoutsBlock: React.FC<LiveCashoutsBlockProps> = ({ earning }) => {
   return (
     <StyledBackgroundContainer>
       <StyledContainer>
-        <Box
-          display="flex"
-          flexDirection="column"
-          gap="20px"
-          width="502px"
-        >
+        <StyledLiveCashoutBox>
           <Box display="flex" gap="10px" alignItems="center">
             <Circle size="12px" fill="#91FF4D" />
             <Typography variant="h5" fontWeight={700}>
@@ -27,7 +22,7 @@ const LiveCashoutsBlock: React.FC<LiveCashoutsBlockProps> = ({ earning }) => {
             </Typography>
           </Box>
           <HypeLiveAccounts />
-        </Box>
+        </StyledLiveCashoutBox>
         <StyledImageContainer>
           <Typography variant="h6" fontWeight={700}>
             {t('amount_of_the_money')}

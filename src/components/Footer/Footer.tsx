@@ -11,6 +11,9 @@ import {
   StyledBoxLogoContainerFooter,
   StyledLinkContainerFooter,
   StyledLinkItemFooter,
+  StyledLinksContainer,
+  StyledLinkTitle,
+  StyledTextLogo,
 } from './Footer.styles';
 
 const Footer: React.FC<BoxProps> = ({ ...props }) => {
@@ -29,30 +32,22 @@ const Footer: React.FC<BoxProps> = ({ ...props }) => {
               src="/images/logo-new.svg"
               alt="logo"
             />
-            <Typography
-              fontWeight={900}
-              fontSize={40}
-            >
+            <StyledTextLogo>
               {tAppBar('brand.hype')}<span>{tAppBar('brand.cash')}</span>
-            </Typography>
+            </StyledTextLogo>
           </StyledBoxLogoContainerFooter>
         </Box>
-        <Box
-          display="flex"
-          gap="40px"
-          flexWrap="nowrap"
-        >
+        <StyledLinksContainer>
           <StyledLinkContainerFooter alignItems="center">
             <Typography component="h4" marginBottom="8px">{tFooter('language')}</Typography>
             <HypeLanguageDropdown size="medium" langs={languagesData} />
           </StyledLinkContainerFooter>
           <StyledLinkContainerFooter alignItems="start">
-            <Typography
+            <StyledLinkTitle
               component="h4"
-              marginBottom="8px"
             >
               {tFooter('about.title')}
-            </Typography>
+            </StyledLinkTitle>
             <ul>
               {linksData.about.map(({ href, tFooterKey, useTAuth }) => (
                 <li key={href}>
@@ -64,12 +59,11 @@ const Footer: React.FC<BoxProps> = ({ ...props }) => {
             </ul>
           </StyledLinkContainerFooter>
           <StyledLinkContainerFooter alignItems="start">
-            <Typography
+            <StyledLinkTitle
               component="h4"
-              marginBottom="8px"
             >
               {tFooter('support.title')}
-            </Typography>
+            </StyledLinkTitle>
             <ul>
               {linksData.support.map(({ href, tFooterKey }) => (
                 <li key={href}>
@@ -80,7 +74,7 @@ const Footer: React.FC<BoxProps> = ({ ...props }) => {
               ))}
             </ul>
           </StyledLinkContainerFooter>
-        </Box>
+        </StyledLinksContainer>
       </StyledBoxContainerFooter>
     </footer>
   );

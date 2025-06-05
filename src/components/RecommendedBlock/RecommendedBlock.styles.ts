@@ -9,18 +9,22 @@ interface BackgroundBoxProps extends BoxProps {
 export const StyledContainer = styled(Box)(() => ({
   display: 'flex',
   gap: '10px',
-  flexDirection: 'row',
   justifyContent: 'center',
   alignItems: 'center',
   padding: '20px 40px',
   backgroundColor: '#4D54924D',
+  '@media (width <= 1024px)': {
+    flexDirection: 'column',
+  },
 }));
 
 export const StyledBackgroundBox = styled(Box)<BackgroundBoxProps>(({ logosrc }) => ({
-  width: '225px',
-  height: '90px',
+  width: '100%',
+  maxWidth: '225px',
+  height: '100%',
+  aspectRatio: '225/90',
   backgroundImage: `url(${logosrc})`,
-  backgroundSize: 'cover',
+  backgroundSize: 'contain',
   backgroundPosition: 'center',
   backgroundRepeat: 'no-repeat',
 }));

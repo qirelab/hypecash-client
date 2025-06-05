@@ -1,17 +1,22 @@
 'use client';
-import styled from '@emotion/styled';
-import { Box, BoxProps, CardContent } from '@mui/material';
+import { Box, BoxProps, CardContent, styled } from '@mui/material';
 
 export const StyledStatisticBox = styled(Box)(() => ({
   width: '100%',
   display: 'flex',
   justifyContent: 'center',
-  alignItems: 'center',
+  alignItems: 'stretch',
   gap: '8px',
   '& > div': {
-    height: '100%',
     flex: 1,
     maxWidth: '360px',
+  },
+  '@media (width <= 1024px)': {
+    flexDirection: 'column',
+    '& > div': {
+      width: '100%',
+      maxWidth: '100%',
+    },
   },
 }));
 

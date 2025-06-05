@@ -1,8 +1,8 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import HypeCard from '@/components/Common/HypeCard/HypeCard';
 import Icon from '@/components/Common/Icon/Icon';
+import HypeCard from '@/components/Common/HypeCard/HypeCard';
 import { StatisticCardsSection, StyledCardContent, StyledStatisticBox } from './StatisticsBlock.styles';
 
 const StatisticsBlock: React.FC<StatisticCardsSection> = ({
@@ -15,7 +15,7 @@ const StatisticsBlock: React.FC<StatisticCardsSection> = ({
   return (
     <StyledStatisticBox minHeight={minHeight} {...props}>
       {cards.map((card, index) => (
-        <HypeCard key={index} width="100%" align="center" height="100%">
+        <HypeCard key={index} width="100%" align="center">
           <StyledCardContent>
             <Box>
               {card.icon && <Icon name={card.icon} />}

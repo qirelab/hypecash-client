@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { Pagination } from '@mui/material';
+import { Box, Pagination } from '@mui/material';
 import { ReactNode } from 'react';
 import { SwiperProps, SwiperSlide } from 'swiper/react';
 
@@ -60,6 +60,15 @@ export const StyledPaginationCarousel = styled(Pagination)(() => ({
 export const StyledSwiperSlide = styled(SwiperSlide)(() => ({
   display: 'flex',
   height: 'auto',
+}));
+
+export const StyledPagginationContauner = styled(Box)(() => ({
+  display: 'flex',
+  justifyContent: 'center',
+  marginTop: '40px',
+  '@media (width <= 1024px)': {
+    marginTop: '20px',
+  },
 }));
 
 export interface Review {

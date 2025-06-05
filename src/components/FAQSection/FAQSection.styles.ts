@@ -8,7 +8,7 @@ export interface FAQItem {
   content: string;
 }
 
-export interface FAQsectionProps extends BoxProps{
+export interface FAQsectionProps extends BoxProps {
   data: FAQItem[];
 }
 
@@ -17,4 +17,43 @@ export const StyledBackgroundContainer = styled(Box)(() => ({
   borderRadius: '20px',
   background: 'linear-gradient(180deg, #292f5b, #242954)',
   maxWidth: '1105px',
+  '@media (width <= 1024px)': {
+    borderRadius: 'unset',
+    padding: '0px',
+    '& .MuiAccordionSummary-content': {
+      margin: '15px 0',
+    },
+    '& .MuiAccordion-root:first-of-type .MuiAccordionSummary-root': {
+      borderTopLeftRadius: '0px',
+      borderTopRightRadius: '0px',
+    },
+    '& .MuiAccordion-root:last-of-type': {
+      borderBottomLeftRadius: '8px',
+      borderBottomRightRadius: '8px',
+      backgroundColor: '#242954',
+      '& .MuiAccordionDetails-root': {
+        borderBottomLeftRadius: '8px',
+        borderBottomRightRadius: '8px',
+      },
+    },
+    '& .MuiAccordionSummary-root:first-child': {
+      borderTopLeftRadius: '0px',
+      borderTopRightRadius: '0px',
+      borderBottomLeftRadius: '0px',
+      borderBottomRightRadius: '0px',
+    },
+    '& .MuiAccordion-region': {
+      background: '#242954',
+      paddingBottom: '8px',
+    },
+    '& .MuiAccordionDetails-root': {
+      margin: '0 15px',
+      borderRadius: '8px',
+      paddingLeft: '5px',
+      '@media (width <= 375px)': {
+        margin: '0',
+        paddingLeft: '15px',
+      },
+    },
+  },
 }));

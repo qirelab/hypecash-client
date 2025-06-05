@@ -18,18 +18,35 @@ export const StyledOffersContainer = styled(Box)(() => ({
   display: 'flex',
   flexDirection: 'row',
   alignItems: 'center',
+  justifyContent: 'center',
   gap: '20px',
+  width: '100%',
   '& > div:nth-of-type(1)': {
-    width: '160px',
-    height: '260px',
+    width: '32%',
   },
   '& > div:nth-of-type(2)': {
-    width: '175px',
-    height: '285px',
+    width: '36%',
   },
   '& > div:nth-of-type(3)': {
-    width: '160px',
-    height: '260px',
+    width: '32%',
+  },
+}));
+
+export const StyledContainer = styled(Box)(() => ({
+  display: 'flex',
+  gap: '40px',
+  width: '100%',
+  flexDirection: 'column',
+  '@media (width <= 1024px)': {
+    gap: '20px',
+  },
+}));
+
+export const StyledRaiting = styled(Box)(() => ({
+  '@media (width <= 1024px)': {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
   },
 }));
 
@@ -52,7 +69,7 @@ export interface Offer {
 }
 
 export interface Offers {
-  meta: { total: number; offset: number; limit: number }; 
+  meta: { total: number; offset: number; limit: number };
   offers: Offer[];
 }
 

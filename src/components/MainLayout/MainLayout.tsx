@@ -1,18 +1,19 @@
 'use client';
-import { Box, BoxProps } from '@mui/material';
+import { BoxProps } from '@mui/material';
 import React from 'react';
 import LeftNavBar from '../LeftNavBar/leftNavBar';
 import HypeAppBar from '../Common/HypeAppBar/HypeAppBar';
 import Footer from '../Footer/Footer';
+import { StyledContainer } from './MainLayout.styles';
 
 const MainLayout: React.FC<BoxProps> = ({ children, ...props }) => {
   return (
     <>
       <HypeAppBar />
-      <Box {...props} position="relative" marginLeft="256px" flexGrow={1}>
+      <StyledContainer {...props}>
         <LeftNavBar />
         {children}
-      </Box>
+      </StyledContainer>
       <Footer />
     </>
   );

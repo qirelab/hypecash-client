@@ -24,6 +24,11 @@ import ReviewBlock from '@/components/ReviewBlock/ReviewBlock';
 import HypeLiveAccounts from '@/components/Common/HypeLiveAccounts/HypeLiveAccounts';
 import { getFormatedEarnings } from '@/utils/serverUtils';
 import SteamAuth from './HomePageComponents/SteamAuth';
+import {
+  AboutHypecashSection, BestWaysEarnSection,
+  FAQHelpSection, LiveCashoutSection, MainSubtitleBox, MakeMoneySection,
+  StatisticBlockSection, StyledAuthContainer, StyledHeaderTitle, StyledWrapper, WantToEarnSection,
+} from './page.styles';
 
 export interface Earning {
   averageTime: number | string;
@@ -64,22 +69,30 @@ export default async function HomePage() {
   const offerEarning = 15;
 
   return (
-    <Box component="main" display="flex" flexDirection="column" gap="40px" marginBottom="80px">
+    <Box component="main" display="flex" flexDirection="column" width="100%">
       <SteamAuth />
       <Box component="section" display="flex" alignItems="center" justifyContent="space-between" gap="10px" padding="20px 0">
         <HypeLanguageDropdown size="small" langs={languagesData} />
         <HypeLiveAccounts variant="row" />
       </Box>
-      <Box display="flex" gap="80px" flexDirection="column">
-        <Box component="section" display="flex" flexDirection="column" gap="91px" marginRight="40px">
+      <Box
+        component="section"
+        marginTop="40px"
+        display="flex"
+        flexDirection="column"
+        alignItems="center"
+        width="100%"
+        padding="0 40px"
+      >
+        <StyledWrapper gap="91px">
           <Box>
-            <HeaderTitle variant="h1">
+            <StyledHeaderTitle variant="h1">
               <span>
                 {tPaid('title.get_paid')}
               </span>{' '}
               {tPaid('title.for_testing')}
-            </HeaderTitle>
-            <Box display="flex" gap="20px" justifyContent="center" alignItems="center" marginTop="20px">
+            </StyledHeaderTitle>
+            <MainSubtitleBox>
               <StyledSubTitle>
                 {tPaid('title.earn_up_to')}{' '}
                 <Typography component="span" variant="inherit" color="white">
@@ -96,21 +109,25 @@ export default async function HomePage() {
                   {tPaid('title.available_offers_now')}
                 </StyledSubTitle>
               </Box>
-            </Box>
+            </MainSubtitleBox>
           </Box>
-          <Box display="flex" flexDirection="row" justifyContent="center" gap="88px">
+          <StyledAuthContainer>
             <AuthBlock />
             <IntroBlock offers={offers} reviews={reviews} />
-          </Box>
-        </Box>
-        <Box component="section" display="flex" marginRight="40px">
+          </StyledAuthContainer>
+        </StyledWrapper>
+      </Box>
+      <StatisticBlockSection component="section">
+        <StyledWrapper>
           {earnings ? <StatisticsBlock cards={getFormatedEarnings(earnings)} /> :
             <Box display="flex" alignItems="center" justifyContent="center" width="100%" height="100%">
               <CircularProgress />
             </Box>
           }
-        </Box>
-        <Box component="section" display="flex" flexDirection="column" gap="40px" alignItems="center" marginRight="40px">
+        </StyledWrapper>
+      </StatisticBlockSection>
+      <WantToEarnSection component="section">
+        <StyledWrapper>
           <HeaderTitle variant="h2">
             {tWantToEarn('want_to_earn')}<br />
             <span>
@@ -134,27 +151,13 @@ export default async function HomePage() {
             </Typography>
             <StyledRaitingContainer />
           </Box>
-        </Box>
-        <Box component="section">
-          <RecommendedBlock />
-        </Box>
-        <Box
-          paddingRight="40px"
-          component="section"
-          display="flex"
-          flexDirection="column"
-          justifyContent="center"
-          alignItems="center"
-          gap="38px">
-          <HeaderTitle variant="h1">
-            {tReviewBlock('everyones_talking_about')}{' '}
-            <span>
-              {t('hype_cash')}
-            </span>
-          </HeaderTitle>
-          <ReviewBlock reviews={reviews} maxWidth="1105px" />
-        </Box>
-        <Box component="section" display="flex" flexDirection="column" justifyContent="center" gap="38px" marginRight="40px">
+        </StyledWrapper>
+      </WantToEarnSection>
+      <Box component="section" width="100%" marginTop="80px">
+        <RecommendedBlock />
+      </Box>
+      <BestWaysEarnSection component="section">
+        <StyledWrapper gap="38px">
           <HeaderTitle variant="h1">
             {tWaysToEarn('best')}
             <span>{' '}
@@ -162,8 +165,10 @@ export default async function HomePage() {
             </span>
           </HeaderTitle>
           <StatisticsBlock typographyWidth="300px" cards={WaysToEarn} />
-        </Box>
-        <Box component="section" display="flex" flexDirection="column" justifyContent="center" gap="38px" marginRight="40px">
+        </StyledWrapper>
+      </BestWaysEarnSection>
+      <MakeMoneySection component="section">
+        <StyledWrapper gap="38px">
           <HeaderTitle variant="h1">
             {tSiteToMakeMoney('we_are_the_1_site_to_make_money')}
             <span>
@@ -172,19 +177,32 @@ export default async function HomePage() {
             </span>
           </HeaderTitle>
           <StatisticsBlock typographyWidth="300px" cards={ReasonsToMakeMoney} />
-        </Box>
-        <Box component="section">
-          <CashoutsViaBlock icons={CashoutsVia} />
-        </Box>
+        </StyledWrapper>
+      </MakeMoneySection>
+      <Box component="section" marginTop="80px" width="100%">
+        <CashoutsViaBlock icons={CashoutsVia} />
       </Box>
-      <Box display="flex" flexDirection="column" gap="80px" marginRight="40px" marginTop="40px" alignItems="center">
-        <Box component="section">
+      <AboutHypecashSection component="section">
+        <StyledWrapper gap="38px">
+          <HeaderTitle variant="h1">
+            {tReviewBlock('everyones_talking_about')}{' '}
+            <span>
+              {t('hype_cash')}
+            </span>
+          </HeaderTitle>
+          <ReviewBlock reviews={reviews} maxWidth="1105px" />
+        </StyledWrapper>
+      </AboutHypecashSection>
+      <LiveCashoutSection component="section">
+        <StyledWrapper>
           <LiveCashoutsBlock earning={earnings} />
-        </Box>
-        <Box component="section">
+        </StyledWrapper>
+      </LiveCashoutSection>
+      <FAQHelpSection component="section">
+        <StyledWrapper>
           <FAQSection data={FAQ} />
-        </Box>
-      </Box>
+        </StyledWrapper>
+      </FAQHelpSection>
     </Box>
   );
 }

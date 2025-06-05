@@ -26,6 +26,11 @@ export const StyledBoxLogo = styled(Box)<BoxProps>(() => ({
   '& span': {
     color: '#91FF4D',
   },
+  '@media (max-width: 1024px)': {
+    '& p': {
+      display: 'none',
+    },
+  },
 }));
 
 export const StyledHypeButtonBackground = styled(HypeButton)<HypeButtonProps>(() => ({

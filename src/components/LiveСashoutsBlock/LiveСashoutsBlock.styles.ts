@@ -14,6 +14,23 @@ export const StyledImageContainer = styled(Box)(() => ({
   gap: '10px',
   width: '552px',
   paddingLeft: '30px',
+  '@media (width <= 1230px)': {
+    width: '100%',
+    height: '320px',
+    '& > h6': {
+      textAlign: 'center',
+    },
+  },
+  '@media (width <= 1024px)': {
+    backgroundSize: 'cover',
+    paddingLeft: '0px',
+    '& > div': {
+      height: '75px',
+      '& > p': {
+        fontSize: '40px',
+      },
+    },
+  },
 }));
 
 export const StyledContainer = styled(Box)(() => ({
@@ -25,6 +42,26 @@ export const StyledContainer = styled(Box)(() => ({
   justifyContent: 'center',
   height: '412px',
   width: 'auto',
+  '@media (width <= 1230px)': {
+    flexWrap: 'wrap-reverse',
+    height: '768px',
+    padding: '15px',
+  },
+  '@media (width <= 460px)': {
+    borderRadius: '0px',
+  },
+}));
+
+export const StyledLiveCashoutBox = styled(Box)(() => ({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '20px',
+  width: '502px',
+  '@media (width <= 1230px)': {
+    height: '100%',
+    maxHeight: '372px',
+    width: '100%',
+  },
 }));
 
 export const StyledMoneyContainer = styled(Box)(() => ({
@@ -41,8 +78,11 @@ export const StyledBackgroundContainer = styled(Box)(() => ({
   padding: '3px',
   borderRadius: '20px',
   background: 'linear-gradient(180deg, #2e3462, #242954)',
-  maxWidth: '1105px',
-  width: 'auto',
+  width: '100%',
+  '@media (width <= 460px)': {
+    borderRadius: '0',
+    padding: '0',
+  },
 }));
 
 export interface LiveCashoutsBlockProps {

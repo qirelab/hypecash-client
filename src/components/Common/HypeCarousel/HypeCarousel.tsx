@@ -4,7 +4,12 @@ import { Swiper } from 'swiper/react';
 import type SwiperCore from 'swiper';
 import { Box } from '@mui/material';
 import 'swiper/css';
-import { HypeCarouselProps, StyledPaginationCarousel, StyledSwiperSlide } from './HypeCarousel.styles';
+import { 
+  HypeCarouselProps, 
+  StyledPaginationCarousel,
+  StyledPagginationContauner,
+  StyledSwiperSlide,
+} from './HypeCarousel.styles';
 
 const HypeCarousel: React.FC<HypeCarouselProps> = ({
   children,
@@ -52,13 +57,13 @@ const HypeCarousel: React.FC<HypeCarouselProps> = ({
         ))}
       </Swiper>
       {showDefaultPaggination &&
-        <Box display="flex" justifyContent="center" marginTop="40px">
+        <StyledPagginationContauner>
           <StyledPaginationCarousel
             count={paginationCount}
             page={activeIndex + 1}
             onChange={handlePaginationChange}
           />
-        </Box>
+        </StyledPagginationContauner>
       }
     </Box>
   );

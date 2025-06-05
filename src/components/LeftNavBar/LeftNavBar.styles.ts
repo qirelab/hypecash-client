@@ -1,5 +1,4 @@
-import styled from '@emotion/styled';
-import { Drawer } from '@mui/material';
+import { Drawer, styled } from '@mui/material';
 import HypeListButton from '../Common/HypeList/HypeList';
 
 export const StyledDrawer = styled(Drawer)(() => ({
@@ -10,9 +9,43 @@ export const StyledDrawer = styled(Drawer)(() => ({
     border: 'none',
     top: 'auto',
   },
+  '@media (width <= 1024px)': {
+    '& .MuiDrawer-paper': {
+      background: '#3E4479',
+      borderTop: 'solid 1px #4E548A',
+      height: 'auto',
+      width: '100%',
+      bottom: 0,
+      left: 0,
+      right: 0,
+      flexDirection: 'row',
+      '& > div': {
+        flex: 1,
+        position: 'relative',
+        '&:not(:last-child)::after': {
+          content: '""',
+          right: 0,
+          top: '50%',
+          transform: 'translateY(-50%)',
+          width: '1px',
+          height: '24px',
+          position: 'absolute',
+          background: '#4E548A',
+        },
+      },
+    },
+  },
 }));
 
 export const StyledHypeListButton = styled(HypeListButton)(() => ({
   flexGrow: 0,
   height: '60px',
+  '@media (width <= 1024px)': {
+    width: '100%',
+    height: '48px',
+    justifyContent: 'center',
+    '& > .MuiListItemText-root': {
+      flex: 'unset',
+    },
+  },
 }));

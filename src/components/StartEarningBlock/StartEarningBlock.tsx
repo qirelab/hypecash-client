@@ -1,7 +1,8 @@
 import React from 'react';
-import { Box, BoxProps } from '@mui/material';
+import { BoxProps } from '@mui/material';
 import StartEarningCard from './StartEarningCard/StartEarningCard';
 import { StartEarningCardProps } from './StartEarningCard/StartEarningCard.styles';
+import { StyledStatisticBox } from './StartEarningBlock.styles';
 
 interface StartEarningBlockProps extends BoxProps {
   cards: StartEarningCardProps[];
@@ -9,7 +10,7 @@ interface StartEarningBlockProps extends BoxProps {
 
 const StartEarningBlock: React.FC<StartEarningBlockProps> = ({ cards, ...props }) => {
   return (
-    <Box {...props} display="flex" width="100%" gap="20px" justifyContent="center">
+    <StyledStatisticBox {...props}>
       {cards.map((card) => (
         <StartEarningCard
           key={card.id}
@@ -19,7 +20,7 @@ const StartEarningBlock: React.FC<StartEarningBlockProps> = ({ cards, ...props }
           imagesrc={card.imagesrc}
         />
       ))}
-    </Box>
+    </StyledStatisticBox>
   );
 };
 
