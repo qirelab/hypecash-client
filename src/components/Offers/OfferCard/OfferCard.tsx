@@ -11,6 +11,8 @@ import HypeChip from '@/components/Common/HypeChip/HypeChip';
 import { openModal } from '@/store/slice/modal';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import OfferDetailsPopup from '@/components/Offers/OfferDetailsPopup/OfferDetailsPopup';
+import { useAuthStore } from '@/hooks/use-auth-store';
+import SignUpPopup from '@/components/SignUpPopup/SignUpPopup';
 import {
   OfferCardProps, OfferWithTasks, StyledCardContainer, StyledCardMedia, StyledHoverContainer,
   StyledIconContainer, StyledPlayButton,
@@ -22,8 +24,13 @@ const OfferCard: React.FC<OfferCardProps> = ({
 }) => {
   const t = useTranslations();
   const dispatch = useDispatch();
+  const {user} = useAuthStore();
   const handleCardClick = async () => {
     try {
+      if (!user) {
+        dispatch(openModal({ content: <SignUpPopup />, id: 'signup-popup' }));
+        return;
+      }
       const { data }: AxiosResponse<OfferWithTasks> = await handleOfferFetch(id);
       if (!data) {
         return;

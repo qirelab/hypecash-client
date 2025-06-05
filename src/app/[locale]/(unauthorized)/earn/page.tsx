@@ -40,7 +40,9 @@ export default async function UnauthenticatedEarnPage() {
   const reviews = await fetchReviews();
   return (
     <>
-      <Box component="section" display="flex" alignItems="center" justifyContent="space-between" gap="10px">
+      <Box component="section"
+        display="flex" alignItems="center"
+        justifyContent="space-between" gap="10px" padding="20px 0 0 40px">
         <HypeLanguageDropdown size="small" langs={languagesData} />
         <HypeLiveAccounts variant="row" />
       </Box>
@@ -50,7 +52,7 @@ export default async function UnauthenticatedEarnPage() {
         flexDirection="column"
         gap="40px"
         alignItems="center"
-        marginTop="40px"
+        marginTop="60px"
         padding="0 40px"
       >
         <HeaderTitle variant="h2" subtitle={t('earn_money.we_have_got')} subtitlePadding="10px">

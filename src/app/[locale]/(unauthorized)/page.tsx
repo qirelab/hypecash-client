@@ -71,13 +71,15 @@ export default async function HomePage() {
   return (
     <Box component="main" display="flex" flexDirection="column" width="100%">
       <SteamAuth />
-      <Box component="section" display="flex" alignItems="center" justifyContent="space-between" gap="10px" padding="20px 0">
+      <Box component="section"
+        display="flex" alignItems="center"
+        justifyContent="space-between" gap="10px" padding="20px 0 0 40px">
         <HypeLanguageDropdown size="small" langs={languagesData} />
         <HypeLiveAccounts variant="row" />
       </Box>
       <Box
         component="section"
-        marginTop="40px"
+        marginTop="60px"
         display="flex"
         flexDirection="column"
         alignItems="center"
