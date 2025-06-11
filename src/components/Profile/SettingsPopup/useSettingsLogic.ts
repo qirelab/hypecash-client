@@ -66,16 +66,23 @@ export const useSettingsLogic = () => {
 
   const handleUpdate = async () => {
     setLoading(true);
-    if (nameEdit.trim() === '') {
-      setNameEdit(name);
-    } else {
-      if (name !== nameEdit) {
-        await handleUpdateUser({ name: nameEdit });
+    try {
+      if (nameEdit.trim() === '') {
+        setNameEdit(name);
+      } else {
+        if (name !== nameEdit) {
+          await handleUpdateUser({ name: nameEdit });
+        }
+        showSnackbar(tSettings('username_changed'), 'success');
       }
-      showSnackbar(tSettings('username_changed'), 'success');
+    } catch (error) {
+      if (error instanceof AxiosError) {
+        showSnackbar(error.response?.data?.message || error.message, 'error');
+      }
+    } finally {
+      setLoading(false);
+      setOpenNameEdit(false);
     }
-    setLoading(false);
-    setOpenNameEdit(false);
   };
 
   const handleClose = async () => {
