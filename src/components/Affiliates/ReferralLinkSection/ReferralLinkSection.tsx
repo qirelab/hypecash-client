@@ -155,7 +155,7 @@ const ReferralLinkSection: React.FC = () => {
               fontSize="16px"
               fontWeight="500"
             >
-              {isMobile && 'Copy'}
+              {isMobile && t('copy')}
             </StyledButtonWithBg>
           </StyledEditButtonContainer>
         </StyledEditContainer>
