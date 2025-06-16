@@ -3,7 +3,10 @@ import { Box, CircularProgress, Typography } from '@mui/material';
 import ReferralLinkSection from '@/components/Affiliates/ReferralLinkSection/ReferralLinkSection';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
-import { HeaderSection, LeftSide, RightSide, StyledAffiliatesContainer, StyledWrapper } from './page.styles';
+import {
+  HeaderSection, LeftSide, RightSide, StyledAffiliatesContainer,
+  StyledReferralContainer, StyledWrapper,
+} from './page.styles';
 
 export default function AffiliatesPage() {
   const { user } = useAuthStore();
@@ -16,7 +19,7 @@ export default function AffiliatesPage() {
   }
   return (
     <StyledAffiliatesContainer component="main">
-      <HeaderSection component="section" marginBottom="40px">
+      <HeaderSection component="section">
         <StyledWrapper>
           <Box display="flex" justifyContent="space-between" width="100%">
             <Typography color="#FFF" fontSize="29px" fontWeight="700">
@@ -36,11 +39,11 @@ export default function AffiliatesPage() {
           </Box>
         </StyledWrapper>
       </HeaderSection>
-      <Box component="section" display="flex" justifyContent="center" padding="0 40px">
+      <StyledReferralContainer component="section">
         <StyledWrapper>
           <ReferralLinkSection />
-        </StyledWrapper>  
-      </Box>
+        </StyledWrapper>
+      </StyledReferralContainer>
     </StyledAffiliatesContainer>
   );
 }

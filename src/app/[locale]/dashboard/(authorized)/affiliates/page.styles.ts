@@ -20,6 +20,18 @@ export const StyledWrapper = styled(Box)(() => ({
   },
 }));
 
+export const StyledReferralContainer = styled(Box)<BoxProps>(() => ({
+  display: 'flex',
+  justifyContent: 'center',
+  padding: '0 40px',
+  marginTop: '40px',
+  '@media (width <= 1024px)': {
+    marginTop: '20px',
+  },
+}));
+
+
+
 export const HeaderSection = styled(Box)<BoxProps>(() => ({
   display: 'flex',
   marginTop: '80px',
