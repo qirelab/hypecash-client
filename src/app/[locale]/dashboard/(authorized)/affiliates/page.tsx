@@ -36,8 +36,10 @@ export default function AffiliatesPage() {
           </Box>
         </StyledWrapper>
       </HeaderSection>
-      <Box component="section" display="flex" justifyContent="center">
-        <ReferralLinkSection />
+      <Box component="section" display="flex" justifyContent="center" padding="0 40px">
+        <StyledWrapper>
+          <ReferralLinkSection />
+        </StyledWrapper>  
       </Box>
     </StyledAffiliatesContainer>
   );
