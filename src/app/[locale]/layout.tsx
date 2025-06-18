@@ -23,8 +23,8 @@ export async function generateMetadata(
     applicationName: 'HypeCash',
     title: 'HypeCash',
     icons: {
-      icon: '/favicon.ico?v2',
-      shortcut: '/favicon.ico?v2',
+      icon: '/favicon.ico?v3',
+      shortcut: '/favicon.ico?v3',
     },
     appleWebApp: {
       capable: true,
