@@ -3,13 +3,13 @@ import { useTranslations } from 'next-intl';
 import { Box, CircularProgress } from '@mui/material';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import AffiliatesProfileBlock from '@/components/Affiliates/ProfileBlock/AffiliatesProfileBlock';
+import ReferralLinkBlock from '@/components/Affiliates/ReferralLinkSection/ReferralLinkSection';
 import {
   HeaderSection, StyledAffiliatesContainer,
   StyledHeaderTitle, StyledHowItWorksButton,
   StyledReferralSection,
   StyledWrapper,
 } from './page.styles';
-import ReferralLinkBlock from '@/components/Affiliates/ReferralLinkSection/ReferralLinkSection';
 
 export default function AffiliatesPage() {
   const { user } = useAuthStore();
