@@ -1,0 +1,17 @@
+[
+  {
+    "subtitle": "profile_statistic.total_earnings",
+    "icon": "Dollar",
+    "key": "earning"
+  },
+  {
+    "subtitle": "profile_statistic.users_referred",
+    "icon": "UsersThree",
+    "key": "countUserReffer"
+  },
+  {
+    "subtitle": "profile_statistic.earnings_last_30_days",
+    "icon": "Clock",
+    "key": "last30days"
+  }
+]

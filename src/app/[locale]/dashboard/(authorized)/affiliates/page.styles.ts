@@ -1,8 +1,45 @@
-import { Box, BoxProps, styled } from '@mui/material';
+import { Box, BoxProps, styled, Typography } from '@mui/material';
+import HypeButton from '@/components/Common/HypeButton/HypeButton';
 
 export const StyledAffiliatesContainer = styled(Box)<BoxProps>(() => ({
-  padding: '40px',
   backgroundColor: '#4D54924D',
-  height: '100%',
   borderRadius: '20px 20px 0 0',
+  display: 'flex',
+  flexDirection: 'column',
+  width: '100%',
+}));
+
+export const StyledWrapper = styled(Box)(() => ({
+  maxWidth: '1104px',
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  width: '100%',
+}));
+
+export const HeaderSection = styled(Box)<BoxProps>(() => ({
+  display: 'flex',
+  width: '100%',
+  padding: '40px 40px 0 40px',
+  justifyContent: 'center',
+  alignItems: 'center',
+  '@media (width <= 1024px)': {
+    padding: '20px 16px',
+  },
+}));
+
+export const StyledHeaderTitle = styled(Typography)(() => ({
+  color: '#FFF',
+  fontSize: '29px',
+  fontWeight: '700',
+  '@media (width <= 1024px)': {
+    fontSize: '20px',
+  },
+}));
+
+export const StyledHowItWorksButton = styled(HypeButton)(() => ({
+  height:'42px',
+  fontWeight: '700',
+  fontSize: '16px',
+  width: '127px',
 }));
