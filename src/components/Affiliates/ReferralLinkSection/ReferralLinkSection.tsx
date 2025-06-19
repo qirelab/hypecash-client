@@ -16,10 +16,10 @@ import {
   StyledContainer, StyledEditButtonContainer, StyledEditContainer, StyledSection,
 } from './ReferralLinkSection.styles';
 
-const ReferralLinkSection: React.FC = () => {
+const ReferralLinkBlock: React.FC = () => {
   const t = useTranslations();
   const { user, set } = useAuthStore();
-  const isMobile = useMediaQuery('(max-width:1024px)');
+  const isMobile = useMediaQuery('(width <= 1024px)');
   const { uid, referralLink } = user!;
   const [openEdit, setOpenEdit] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -178,4 +178,4 @@ const ReferralLinkSection: React.FC = () => {
   );
 };
 
-export default ReferralLinkSection;
+export default ReferralLinkBlock;

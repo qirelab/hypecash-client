@@ -117,3 +117,6 @@ export { default as Completed } from './Completed';
 export { default as Pending } from './Pending';
 export { default as Reconciled } from './Reconciled';
 export { default as Paid } from './Paid';
+export { default as SealPercent } from './SealPercent';
+export { default as CurrencyCircleDollar } from './CurrencyCircleDollar';
+export { default as ChartBar } from './ChartBar';

@@ -8,7 +8,6 @@ export const StyledContainer = styled(Box)(() => ({
   borderRadius: '16px',
   padding: '20px',
   gap: '20px',
-  maxWidth: '1104px',
   width: '100%',
   '@media (width <= 1024px)': {
     flexDirection: 'column',

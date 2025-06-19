@@ -100,6 +100,9 @@ import {
   Completed,
   Reconciled,
   Pending,
+  SealPercent,
+  CurrencyCircleDollar,
+  ChartBar,
 } from '@/icons';
 
 import CustomSVGProps from '@/types/CustomSVGProps';
@@ -206,6 +209,9 @@ const icons = {
   Completed,
   Reconciled,
   Pending,
+  SealPercent,
+  CurrencyCircleDollar,
+  ChartBar,
 };
 
 interface IconProps extends CustomSVGProps {

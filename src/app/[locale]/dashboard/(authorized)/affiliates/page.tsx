@@ -1,15 +1,19 @@
 'use client';
-import { Box, CircularProgress, Typography } from '@mui/material';
-import ReferralLinkSection from '@/components/Affiliates/ReferralLinkSection/ReferralLinkSection';
+import { useTranslations } from 'next-intl';
+import { Box, CircularProgress } from '@mui/material';
 import { useAuthStore } from '@/hooks/use-auth-store';
-import HypeButton from '@/components/Common/HypeButton/HypeButton';
+import AffiliatesProfileBlock from '@/components/Affiliates/ProfileBlock/AffiliatesProfileBlock';
 import {
-  HeaderSection, LeftSide, RightSide, StyledAffiliatesContainer,
-  StyledReferralContainer, StyledWrapper,
+  HeaderSection, StyledAffiliatesContainer,
+  StyledHeaderTitle, StyledHowItWorksButton,
+  StyledReferralSection,
+  StyledWrapper,
 } from './page.styles';
+import ReferralLinkBlock from '@/components/Affiliates/ReferralLinkSection/ReferralLinkSection';
 
 export default function AffiliatesPage() {
   const { user } = useAuthStore();
+  const t = useTranslations();
   if (!user) {
     return (
       <Box display="flex" alignItems="center" justifyContent="center" height="50vh">
@@ -21,29 +25,22 @@ export default function AffiliatesPage() {
     <StyledAffiliatesContainer component="main">
       <HeaderSection component="section">
         <StyledWrapper>
-          <Box display="flex" justifyContent="space-between" width="100%">
-            <Typography color="#FFF" fontSize="29px" fontWeight="700">
-              Affiliates
-            </Typography>
-            <HypeButton variant="contained" height="42px" fontWeight="700" fontSize="16px" width="127px">
-              How it works?
-            </HypeButton>
+          <Box display="flex" justifyContent="space-between" alignItems="center" width="100%">
+            <StyledHeaderTitle>
+              {t('affiliates_title')}
+            </StyledHeaderTitle>
+            <StyledHowItWorksButton variant="contained">
+              {t('how_it_works_block.how_it_works')}?
+            </StyledHowItWorksButton>
           </Box>
-          <Box display="flex" width="100%" gap="20px" marginTop="20px">
-            <LeftSide>
-
-            </LeftSide>
-            <RightSide flex="1" height="217px">
-
-            </RightSide>
-          </Box>
+          <AffiliatesProfileBlock />
         </StyledWrapper>
       </HeaderSection>
-      <StyledReferralContainer component="section">
+      <StyledReferralSection component="section">
         <StyledWrapper>
-          <ReferralLinkSection />
+          <ReferralLinkBlock />
         </StyledWrapper>
-      </StyledReferralContainer>
+      </StyledReferralSection>
     </StyledAffiliatesContainer>
   );
 }
