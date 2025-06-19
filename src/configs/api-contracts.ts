@@ -29,6 +29,7 @@ export interface User {
   emailVerified: boolean;
   promoEmailsOn: boolean;
   balance: number;
+  tier: number;
 }
 
 export interface PaginatedResponse<T> {
