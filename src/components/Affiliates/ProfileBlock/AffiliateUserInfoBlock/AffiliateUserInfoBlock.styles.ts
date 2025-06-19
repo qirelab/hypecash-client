@@ -35,8 +35,13 @@ export const StyledAvatarContainerTablet = styled(Box)(() => ({
 export const StyledAvatar = styled(HypeAvatar)(() => ({
   width: '100%',
   height: 'auto',
+  '& svg': {
+    height: '100%',
+    width: '100%',
+  },
   '@media (width <= 1200px)': {
     width: '60px',
+    height: '60px',
   },
 }));
 
