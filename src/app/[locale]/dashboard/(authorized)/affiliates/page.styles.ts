@@ -17,6 +17,17 @@ export const StyledWrapper = styled(Box)(() => ({
   width: '100%',
 }));
 
+export const StyledReferralSection = styled(Box)<BoxProps>(() => ({
+  display: 'flex',
+  justifyContent: 'center',
+  padding: '0 40px',
+  marginTop: '40px',
+  '@media (width <= 1024px)': {
+    marginTop: '20px',
+    padding: '0 16px',
+  },
+}));
+
 export const HeaderSection = styled(Box)<BoxProps>(() => ({
   display: 'flex',
   width: '100%',
@@ -38,7 +49,7 @@ export const StyledHeaderTitle = styled(Typography)(() => ({
 }));
 
 export const StyledHowItWorksButton = styled(HypeButton)(() => ({
-  height:'42px',
+  height: '42px',
   fontWeight: '700',
   fontSize: '16px',
   width: '127px',

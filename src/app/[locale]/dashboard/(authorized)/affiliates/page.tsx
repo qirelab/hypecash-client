@@ -1,12 +1,13 @@
 'use client';
 import { useTranslations } from 'next-intl';
 import { Box, CircularProgress } from '@mui/material';
-import ReferralLinkSection from '@/components/Affiliates/ReferralLinkSection/ReferralLinkSection';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import AffiliatesProfileBlock from '@/components/Affiliates/ProfileBlock/AffiliatesProfileBlock';
+import ReferralLinkBlock from '@/components/Affiliates/ReferralLinkSection/ReferralLinkSection';
 import {
   HeaderSection, StyledAffiliatesContainer,
   StyledHeaderTitle, StyledHowItWorksButton,
+  StyledReferralSection,
   StyledWrapper,
 } from './page.styles';
 
@@ -35,9 +36,11 @@ export default function AffiliatesPage() {
           <AffiliatesProfileBlock />
         </StyledWrapper>
       </HeaderSection>
-      <Box component="section" display="flex" justifyContent="center">
-        <ReferralLinkSection />
-      </Box>
+      <StyledReferralSection component="section">
+        <StyledWrapper>
+          <ReferralLinkBlock />
+        </StyledWrapper>
+      </StyledReferralSection>
     </StyledAffiliatesContainer>
   );
 }

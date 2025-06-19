@@ -1,4 +1,4 @@
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
 import { AxiosError } from 'axios';
@@ -12,13 +12,14 @@ import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import HypeTooltip from '@/components/Common/HypeTooltip/HypeTooltip';
 import { User } from '@/configs/api-contracts';
 import {
-  StyledButton, StyledButtonWithBg, StyledButtonWithRadius,
-  StyledContainer, StyledSection,
+  StyledButton, StyledButtonContainer, StyledButtonWithBg, StyledButtonWithRadius,
+  StyledContainer, StyledEditButtonContainer, StyledEditContainer, StyledSection,
 } from './ReferralLinkSection.styles';
 
-const ReferralLinkSection: React.FC = () => {
+const ReferralLinkBlock: React.FC = () => {
   const t = useTranslations();
   const { user, set } = useAuthStore();
+  const isMobile = useMediaQuery('(width <= 1024px)');
   const { uid, referralLink } = user!;
   const [openEdit, setOpenEdit] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -98,29 +99,29 @@ const ReferralLinkSection: React.FC = () => {
     <StyledContainer>
       <StyledSection>
         <Typography variant="h6" fontWeight={700}>{t('your_referral_link')}</Typography>
-        <Box display="flex" gap="10px" alignItems="center">
-          {openEdit &&
-            <HypeTooltip variant="light" title={`${baseUrl}/r/`}>
-              <Typography
-                fontWeight={500}
-                maxWidth="150px"
-                overflow="hidden"
-                whiteSpace="nowrap"
-                textOverflow="ellipsis"
-              >
-                {`${baseUrl}/r/`}
-              </Typography>
-            </HypeTooltip>
-          }
-          <HypeInput
-            value={openEdit ? newReferralLink : referralLink}
-            backgroundcolor="#1C2147"
-            fullWidth
-            disabled={!openEdit}
-            onChange={(e) => setNewReferralLink(e.target.value)}
-          />
-          {openEdit ?
-            (
+        <StyledEditContainer>
+          <Box display="flex" gap="10px" alignItems="center" width="100%">
+            {openEdit &&
+              <HypeTooltip variant="light" title={`${baseUrl}/r/`}>
+                <Typography
+                  fontWeight={500}
+                  maxWidth="150px"
+                  overflow="hidden"
+                  whiteSpace="nowrap"
+                  textOverflow="ellipsis"
+                >
+                  {`${baseUrl}/r/`}
+                </Typography>
+              </HypeTooltip>
+            }
+            <HypeInput
+              value={openEdit ? newReferralLink : referralLink}
+              backgroundcolor="#1C2147"
+              fullWidth
+              disabled={!openEdit}
+              onChange={(e) => setNewReferralLink(e.target.value)}
+            />
+            {openEdit && (
               <>
                 <StyledButton
                   variant="contained"
@@ -137,23 +138,31 @@ const ReferralLinkSection: React.FC = () => {
                   onClick={handleClose}
                 />
               </>
-            )
-            : (<StyledButtonWithBg
+            )}
+          </Box>
+          <StyledEditButtonContainer>
+            {(!openEdit || isMobile) && (
+              <StyledButtonWithBg
+                variant="contained"
+                startIcon={<ContainedEdit />}
+                onClick={() => setOpenEdit(true)}
+              />
+            )}
+            <StyledButtonWithBg
               variant="contained"
-              startIcon={<ContainedEdit />}
-              onClick={() => setOpenEdit(true)}
-            />)
-          }
-          <StyledButtonWithBg
-            variant="contained"
-            startIcon={<ContainedCopy />}
-            onClick={handleCopy}
-          />
-        </Box>
+              startIcon={<ContainedCopy />}
+              onClick={handleCopy}
+              fontSize="16px"
+              fontWeight="500"
+            >
+              {isMobile && t('copy')}
+            </StyledButtonWithBg>
+          </StyledEditButtonContainer>
+        </StyledEditContainer>
       </StyledSection>
       <StyledSection alignItems="self-end">
         <Typography variant="h6" fontWeight={700}>{t('share_your_referral_link')}</Typography>
-        <Box display="flex" gap="10px">
+        <StyledButtonContainer>
           {socialButtonsData.map(({ platform, hoverColor, icon }) => (
             <StyledButtonWithRadius
               key={platform}
@@ -163,10 +172,10 @@ const ReferralLinkSection: React.FC = () => {
               onClick={() => openSocialMediaShare(platform)}
             />
           ))}
-        </Box>
+        </StyledButtonContainer>
       </StyledSection>
     </StyledContainer>
   );
 };
 
-export default ReferralLinkSection;
+export default ReferralLinkBlock;
