@@ -92,7 +92,13 @@ const LeftNavBar: React.FC<DrawerProps> = ({ ...props }) => {
           (status === 'authenticated'
             ? mode === 'authenticated'
             : mode === 'unauthenticated')
-        ).map(({ id, title, url, icon, links }) => (
+        )
+        .filter(({ title }) => {
+          const hidden = ['surveys', 'leaderboard', 'rewards', 'affiliates'];
+          const isFeatureEnabled = process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true';
+          return isFeatureEnabled || !hidden.includes(title);
+        })
+        .map(({ id, title, url, icon, links }) => (
           <div key={id}>
             <StyledHypeListButton
               color={buttonColors[url]}

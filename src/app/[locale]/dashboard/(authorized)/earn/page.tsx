@@ -81,18 +81,24 @@ export default function AuthenticatedEarnPage() {
           width="100%"
           display="flex"
           alignItems="center" />
-        <FeaturedSurveysSection
-          width="100%"
-          display="flex"
-          alignItems="center" />
+        {
+          process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true' &&
+          <FeaturedSurveysSection
+            width="100%"
+            display="flex"
+            alignItems="center" />
+        }
         <OfferPartnersSection
           width="100%"
           display="flex"
           alignItems="center" />
-        <SurveysPartnerSection
-          width="100%"
-          display="flex"
-          alignItems="center" />
+        {
+          process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true' &&
+          <SurveysPartnerSection
+            width="100%"
+            display="flex"
+            alignItems="center" />
+        }
       </StyledBackgroundContainer>
     </>
   );
