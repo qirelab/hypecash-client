@@ -24,6 +24,8 @@ export function useUtils() {
     return `0 ${t('second')} ${t('ago')}`;
   };
 
+  const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
   const getCompletionTime = (millisecondsAgo: number): string => {
     const seconds = Math.floor(millisecondsAgo / 1000);
     for (const interval of intervals) {
@@ -154,5 +156,6 @@ export function useUtils() {
     isTaskExpired,
     mapStatusToStatusTable,
     mapWithdrawlsStatusToStatusTable,
+    capitalize,
   };
 }

@@ -5,10 +5,12 @@ import { useRouter } from '@/i18n/routing';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import AffiliatesProfileBlock from '@/components/Affiliates/ProfileBlock/AffiliatesProfileBlock';
 import ReferralLinkBlock from '@/components/Affiliates/ReferralLinkSection/ReferralLinkSection';
+import AffiliatesTabs from '@/components/Affiliates/AffiliatesTabs/AffiliatesTabs';
 import {
   HeaderSection, StyledAffiliatesContainer,
   StyledHeaderTitle, StyledHowItWorksButton,
   StyledReferralSection,
+  StyledTabsContainer,
   StyledWrapper,
 } from './page.styles';
 
@@ -48,6 +50,11 @@ export default function AffiliatesPage() {
           <ReferralLinkBlock />
         </StyledWrapper>
       </StyledReferralSection>
+      <StyledTabsContainer component="section" marginTop="40px" padding="0 40px">
+        <StyledWrapper>
+          <AffiliatesTabs />
+        </StyledWrapper>
+      </StyledTabsContainer>
     </StyledAffiliatesContainer>
   );
 }

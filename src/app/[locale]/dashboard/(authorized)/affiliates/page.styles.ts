@@ -54,3 +54,13 @@ export const StyledHowItWorksButton = styled(HypeButton)(() => ({
   fontSize: '16px',
   width: '127px',
 }));
+
+export const StyledTabsContainer = styled(Box)<BoxProps>(() => ({
+  display: 'flex',
+  padding: '0 40px',
+  marginTop: '40px',
+  justifyContent: 'center',
+  '@media (width <= 1024px)': {
+    padding: '0 16px',
+  },
+}));

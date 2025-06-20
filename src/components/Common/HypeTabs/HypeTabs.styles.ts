@@ -1,8 +1,8 @@
 import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
-import { styled } from '@mui/material';
+import { BoxProps, styled } from '@mui/material';
 
-export interface HypeTabsProps {
+export interface HypeTabsProps extends BoxProps {
   tabs: { label: string; value: string }[];
   children: React.ReactNode;
 }
