@@ -683,9 +683,11 @@
   "commission": "commission",
   "active": "Active",
   "affiliate_earnings": "affiliate earnings",
+  "affiliate_earnings_last_30": "affiliate earnings last 30 days",
   "tiers": "Tiers",
   "affiliates_title": "Affiliates",
   "available": "Available",
   "claim": "Claim",
-  "statistics": "Statistics"
+  "statistics": "Statistics",
+  "reach_the_next_tier": "Reach the next Tier to earn a higher commission from your affiliates."
 }

@@ -1,0 +1,56 @@
+[
+  {
+    "tierNumber": 1,
+    "commissionPercent": 5,
+    "earningsRequirement": 0
+  },
+  {
+    "tierNumber": 2,
+    "commissionPercent": 6,
+    "earningsRequirement": 10
+  },
+  {
+    "tierNumber": 3,
+    "commissionPercent": 7,
+    "earningsRequirement": 25
+  },
+  {
+    "tierNumber": 4,
+    "commissionPercent": 8,
+    "earningsRequirement": 50
+  },
+  {
+    "tierNumber": 5,
+    "commissionPercent": 9,
+    "earningsRequirement": 100
+  },
+  {
+    "tierNumber": 6,
+    "commissionPercent": 10,
+    "earningsRequirement": 500
+  },
+  {
+    "tierNumber": 7,
+    "commissionPercent": 15,
+    "earningsRequirement": 2500,
+    "earningsRequirement30d": 300
+  },
+  {
+    "tierNumber": 8,
+    "commissionPercent": 20,
+    "earningsRequirement": 10000,
+    "earningsRequirement30d": 1200
+  },
+  {
+    "tierNumber": 9,
+    "commissionPercent": 25,
+    "earningsRequirement": 50000,
+    "earningsRequirement30d": 6000
+  },
+  {
+    "tierNumber": 10,
+    "commissionPercent": 30,
+    "earningsRequirement": 100000,
+    "earningsRequirement30d": 12000
+  }
+]

@@ -10,13 +10,13 @@ const TierCard: React.FC<TierCardProps> = ({
   tierNumber,
   commissionPercent,
   earningsRequirement,
+  earningsRequirement30d,
   isActive = false,
 }) => {
   const t = useTranslations();
   return (
     <Box
       bgcolor="#3E4479"
-      maxWidth="355px"
       borderRadius="16px"
       padding="10px"
       display="flex"
@@ -73,9 +73,21 @@ const TierCard: React.FC<TierCardProps> = ({
             </Typography>
           </Box>)}
         </Box>
-        <Box display="flex" gap="10px" alignItems="center">
-          <HypeRadio withcheck={isActive} checked={isActive} disabled />
-          <Typography fontWeight={500}>${earningsRequirement.toFixed(2)} {t('affiliate_earnings')}</Typography>
+        <Box display="flex" flexDirection="column" gap="10px">
+          <Box display="flex" gap="10px" alignItems="center">
+            <HypeRadio withcheck checked={isActive} disabled />
+            <Typography fontWeight={500}>
+              ${earningsRequirement.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              {' '}{t('affiliate_earnings')}
+            </Typography>
+          </Box>
+          {earningsRequirement30d && <Box display="flex" gap="10px" alignItems="center">
+            <HypeRadio withcheck checked={isActive} disabled />
+            <Typography fontWeight={500}>
+              ${earningsRequirement30d.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              {' '}{t('affiliate_earnings_last_30')}
+            </Typography>
+          </Box>}
         </Box>
       </Box>
     </Box>

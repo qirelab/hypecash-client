@@ -1,15 +1,16 @@
 import React from 'react';
 import { useTranslations } from 'next-intl';
-import { Box } from '@mui/material';
 import HypeTabs from '@/components/Common/HypeTabs/HypeTabs';
 import { StyledTabPanel } from '@/components/Common/HypeTabs/HypeTabs.styles';
 import { useUtils } from '@/utils/utils';
+import TierTab from './TierTab/TierTab';
+import { StyledTabsContainer } from './AffiliatesTabs.styles';
 
 const AffiliatesTabs: React.FC = () => {
   const t = useTranslations();
   const { capitalize } = useUtils();
   return (
-    <Box width="100%">
+    <StyledTabsContainer>
       <HypeTabs
         tabs={[
           { label: capitalize(t('tiers')), value: '1' },
@@ -18,12 +19,14 @@ const AffiliatesTabs: React.FC = () => {
           { label: capitalize(t('earnings')), value: '4' },
         ]}
       >
-        <StyledTabPanel value="1"></StyledTabPanel>
+        <StyledTabPanel value="1">
+          <TierTab />
+        </StyledTabPanel>
         <StyledTabPanel value="2"></StyledTabPanel>
         <StyledTabPanel value="3"></StyledTabPanel>
         <StyledTabPanel value="4"></StyledTabPanel>
       </HypeTabs>
-    </Box>
+    </StyledTabsContainer>
   );
 };
 
