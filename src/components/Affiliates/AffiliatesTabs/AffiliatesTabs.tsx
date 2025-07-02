@@ -5,6 +5,7 @@ import { StyledTabPanel } from '@/components/Common/HypeTabs/HypeTabs.styles';
 import { useUtils } from '@/utils/utils';
 import TierTab from './TierTab/TierTab';
 import { StyledTabsContainer } from './AffiliatesTabs.styles';
+import AffiliatesTable from './AffiliatesTable/AffiliatesTable';
 
 const AffiliatesTabs: React.FC = () => {
   const t = useTranslations();
@@ -22,7 +23,9 @@ const AffiliatesTabs: React.FC = () => {
         <StyledTabPanel value="1">
           <TierTab />
         </StyledTabPanel>
-        <StyledTabPanel value="2"></StyledTabPanel>
+        <StyledTabPanel value="2">
+          <AffiliatesTable />
+        </StyledTabPanel>
         <StyledTabPanel value="3"></StyledTabPanel>
         <StyledTabPanel value="4"></StyledTabPanel>
       </HypeTabs>

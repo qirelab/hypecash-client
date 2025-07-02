@@ -689,5 +689,10 @@
   "available": "Available",
   "claim": "Claim",
   "statistics": "Statistics",
-  "reach_the_next_tier": "Reach the next Tier to earn a higher commission from your affiliates."
+  "reach_the_next_tier": "Reach the next Tier to earn a higher commission from your affiliates.",
+  "referrals": "referrals",
+  "earned": "earned",
+  "your_commission": "Your Commission",
+  "completed_offers": "Completed Offers",
+  "people_that_used_your_referral_code":"People that used your referral code to sign up are listed here. You earn a cut every time they complete an offer."
 }

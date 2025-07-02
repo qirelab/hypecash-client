@@ -1,0 +1,62 @@
+[
+  {
+    "id": "1",
+    "referredUserUid": "1",
+    "user": {
+      "email": "test@test.com",
+      "avatarUrl": "https://via.placeholder.com/150",
+      "earnings": 25,
+      "countCompletedOffers": 5
+    }
+  },
+  {
+    "id": "2",
+    "referredUserUid": "2",
+    "user": {
+      "email": "test2@test.com",
+      "avatarUrl": "https://via.placeholder.com/150",
+      "earnings": 60,
+      "countCompletedOffers": 12
+    }
+  },
+  {
+    "id": "3",
+    "referredUserUid": "3",
+    "user": {
+      "email": "test3@test.com",
+      "avatarUrl": "https://via.placeholder.com/150",
+      "earnings": 125,
+      "countCompletedOffers": 25
+    }
+  },
+  {
+    "id": "4",
+    "referredUserUid": "4",
+    "user": {
+      "email": "test4@test.com",
+      "avatarUrl": "https://via.placeholder.com/150",
+      "earnings": 250,
+      "countCompletedOffers": 50
+    }
+  },
+  {
+    "id": "5",
+    "referredUserUid": "5",
+    "user": {
+      "email": "test5@test.com",
+      "avatarUrl": "https://via.placeholder.com/150",
+      "earnings": 500,
+      "countCompletedOffers": 100
+    }
+  },
+  {
+    "id": "6",
+    "referredUserUid": "6",
+    "user": {
+      "email": "test6@test.com",
+      "avatarUrl": "https://via.placeholder.com/150",
+      "earnings": 1000,
+      "countCompletedOffers": 200
+    }
+  }
+]
