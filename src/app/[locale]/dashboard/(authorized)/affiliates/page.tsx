@@ -50,7 +50,7 @@ export default function AffiliatesPage() {
           <ReferralLinkBlock />
         </StyledWrapper>
       </StyledReferralSection>
-      <StyledTabsContainer component="section" marginTop="40px" padding="0 40px">
+      <StyledTabsContainer component="section" marginTop="40px" marginBottom="40px" padding="0 40px">
         <StyledWrapper>
           <AffiliatesTabs />
         </StyledWrapper>
