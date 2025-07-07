@@ -96,7 +96,7 @@ export function useAuthLogic() {
     setShowCheckBoxError(!event.target.checked);
   };
 
-  async function handleSignInWithGoogle(): Promise<void> {
+  async function handleSignInWithGoogle(referral: string | null = null): Promise<void> {
     try {
       setError('');
       const userCredentials = await signInWithGoogle();
@@ -104,7 +104,7 @@ export function useAuthLogic() {
 
       await loginMutation.mutateAsync({
         headers: { authorization: `Bearer ${accessToken}` },
-        body: null,
+        body: { referral },
       });
       dispatch(closeAllModals());
       router.push('/dashboard/earn');
@@ -119,7 +119,7 @@ export function useAuthLogic() {
     }
   }
 
-  async function handleSignInWithSteam(token: string): Promise<void> {
+  async function handleSignInWithSteam(token: string, referral: string | null = null): Promise<void> {
     setError('');
     try {
       const auth = getAuth();
@@ -128,7 +128,7 @@ export function useAuthLogic() {
 
       await loginMutation.mutateAsync({
         headers: { authorization: `Bearer ${accessToken}` },
-        body: null,
+        body: { referral },
       });
       dispatch(closeAllModals());
       router.push('/dashboard/earn');
@@ -147,7 +147,7 @@ export function useAuthLogic() {
 
       await loginMutation.mutateAsync({
         headers: { authorization: `Bearer ${accessToken}` },
-        body: null,
+        body: { referral: null },
       });
       dispatch(closeAllModals());
       router.push('/dashboard/earn');
@@ -157,7 +157,7 @@ export function useAuthLogic() {
     }
   }
 
-  async function handleSignInWithFacebook(): Promise<void> {
+  async function handleSignInWithFacebook(referral: string | null = null): Promise<void> {
     try {
       setError('');
       const userCredentials = await signInWithFacebook();
@@ -165,7 +165,7 @@ export function useAuthLogic() {
 
       await loginMutation.mutateAsync({
         headers: { authorization: `Bearer ${accessToken}` },
-        body: null,
+        body: { referral },
       });
       dispatch(closeAllModals());
       router.push('/dashboard/earn');
@@ -180,7 +180,7 @@ export function useAuthLogic() {
     }
   }
 
-  async function handleSignUp(): Promise<void> {
+  async function handleSignUp(referral: string | null = null): Promise<void> {
     setLoading(true);
     try {
       setError('');
@@ -228,7 +228,7 @@ export function useAuthLogic() {
 
       await loginMutation.mutateAsync({
         headers: { authorization: `Bearer ${accessToken}` },
-        body: null,
+        body: { referral },
       });
       router.push('/dashboard/earn');
 
@@ -280,7 +280,7 @@ export function useAuthLogic() {
 
       await loginMutation.mutateAsync({
         headers: { authorization: `Bearer ${accessToken}` },
-        body: null,
+        body: { referral: null },
       });
 
       router.push('/dashboard/earn');

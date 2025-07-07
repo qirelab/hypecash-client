@@ -71,7 +71,7 @@ export const StyledName = styled(Typography)<TypographyProps>(() => ({
   whiteSpace: 'nowrap',
   overflow: 'hidden',
   textOverflow: 'ellipsis',
-  width: '100%',
+  width: '90%',
   textAlign: 'center',
 }));
 
@@ -84,3 +84,14 @@ export const StyledMoney = styled(Typography)<TypographyProps>(() => ({
   width: '100%',
   textAlign: 'center',
 }));
+
+export interface LeaderboardUser {
+  name: string;
+  avatarUrl: string;
+  totalEarned: number;
+  position: number;
+}
+
+export interface LeaderboardSpotsBlockProps extends BoxProps {
+  topUsers: LeaderboardUser[];
+}

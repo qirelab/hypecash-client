@@ -3,6 +3,7 @@
 import React, { useEffect } from 'react';
 import { Box, CircularProgress, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import { useSearchParams } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
@@ -23,6 +24,8 @@ import { StyledContainerCheckBoxSignUpPopup, StyledImageContainer, StyledMoneyCo
 
 const SignUpPopup: React.FC = () => {
   const steamRedirectUrl = process.env.NEXT_PUBLIC_SERVER + '/auth/steam/redirect';
+  const searchParams = useSearchParams();
+  const referral = searchParams.get('r');
   const t = useTranslations();
   const dispatch = useDispatch();
   const { earning } = useSelector((state: RootState) => state.statisticSliceMode);
@@ -43,7 +46,7 @@ const SignUpPopup: React.FC = () => {
   }, [error]);
 
   const handleSign = async () => {
-    await handleSignUp();
+    await handleSignUp(referral);
     dispatch(closeModal('signup-popup'));
   };
 
@@ -79,7 +82,7 @@ const SignUpPopup: React.FC = () => {
             fontcolor="#070C16"
             variant="contained"
             startIcon={<Google size="28px" />}
-            onClick={() => handleSignInWithGoogle()}
+            onClick={() => handleSignInWithGoogle(referral)}
           >
             {t('auth_block.sign_up_with_google')}
           </StyledOAuthButton>
@@ -89,7 +92,7 @@ const SignUpPopup: React.FC = () => {
             color="success"
             variant="contained"
             startIcon={<Facebook size="28px" />}
-            onClick={() => handleSignInWithFacebook()}
+            onClick={() => handleSignInWithFacebook(referral)}
           >
             {t('auth_block.sign_up_with_facebook')}
           </StyledOAuthButton>

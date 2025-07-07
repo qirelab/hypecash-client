@@ -9,12 +9,12 @@ export interface Row {
 }
 
 export interface UserAffiliate {
-  id: string;
+  referrerUserUid: string;
   referredUserUid: string;
   user: {
     email: string;
     avatarUrl: string;
-    earnings: number;
+    totalEarned: number;
     countCompletedOffers: number;
   };
 }

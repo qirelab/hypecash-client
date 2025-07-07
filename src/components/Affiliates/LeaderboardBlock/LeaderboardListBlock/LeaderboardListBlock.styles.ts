@@ -1,4 +1,5 @@
 import { Box, BoxProps, styled } from '@mui/material';
+import { LeaderboardUser } from '../LeaderboardSpotsBlock/LeaderboardSpotsBlock.styles';
 
 export const StyledNumberContainer = styled(Box)<BoxProps>(() => ({
   width: '32px',
@@ -28,3 +29,7 @@ export const StyledListContainer = styled(Box)<BoxProps>(() => ({
     display: 'none',
   },
 }));
+
+export interface LeaderboardListBlockProps extends BoxProps {
+  users: LeaderboardUser[];
+}

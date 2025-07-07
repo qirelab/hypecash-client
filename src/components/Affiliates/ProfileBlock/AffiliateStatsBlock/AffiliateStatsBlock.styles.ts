@@ -42,3 +42,9 @@ export const StyledBackgroundStatistic = styled(Box)(() => ({
     height: '48px',
   },
 }));
+
+export interface AffiliateStatsBlockProps {
+  total: number;
+  last30days: number;
+  countUserReffer: number;
+}

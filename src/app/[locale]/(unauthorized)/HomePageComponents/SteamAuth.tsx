@@ -8,6 +8,7 @@ import { showSnackbar } from '../../HypeSnackbarProvider';
 export default function SteamAuth() {
   const searchParams = useSearchParams();
   const token = searchParams.get('token');
+  const referral = searchParams.get('r');
   const t = useTranslations();
   const { handleSignInWithSteam } = useAuthLogic();
   const hasRun = useRef(false);
@@ -17,7 +18,7 @@ export default function SteamAuth() {
       if (!token || hasRun.current) return;
       hasRun.current = true;
       try {
-        await handleSignInWithSteam(token);
+        await handleSignInWithSteam(token, referral);
       } catch {
         showSnackbar(t('authentication_failed'), 'error');
       }

@@ -1,21 +1,30 @@
 'use client';
+import { useState } from 'react';
+import { AxiosError } from 'axios';
 import { useTranslations } from 'next-intl';
 import { Box, CircularProgress, Typography } from '@mui/material';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import { CurrencyCircleDollar } from '@/icons';
-import { 
-  StyledAvatar, StyledAvatarContainer, 
-  StyledAvatarContainerTablet, StyledBackgroundCommission, 
-  StyledBackgroundIcon, StyledBackgroundTier, 
-  StyledButtonClaim, StyledFlagContainer, StyledName, 
-  StyledSealIcon, StyledTierContainer, StyledTierImg, 
-  StyledTypographyAvailable, StyledTypographyCommission, 
+import { useUtils } from '@/utils/utils';
+import { handleAffiliatesClaimMoney } from '@/api/affiliates';
+import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
+import {
+  AffiliateUserInfoBlockProps,
+  StyledAvatar, StyledAvatarContainer,
+  StyledAvatarContainerTablet, StyledBackgroundCommission,
+  StyledBackgroundIcon, StyledBackgroundTier,
+  StyledButtonClaim, StyledFlagContainer, StyledName,
+  StyledSealIcon, StyledTierContainer, StyledTierImg,
+  StyledTypographyAvailable, StyledTypographyCommission,
   StyledTypographyTier, StyledUserInfoContainer,
 } from './AffiliateUserInfoBlock.styles';
 
-export default function AffiliateUserInfoBlock() {
+const AffiliateUserInfoBlock: React.FC<AffiliateUserInfoBlockProps> = ({ commission,  setRefresh}) => {
   const { user } = useAuthStore();
+  const { getInfoByTier } = useUtils();
   const t = useTranslations();
+  const [isClaiming, setIsClaiming] = useState(false);
+
   if (!user) {
     return (
       <Box display="flex" alignItems="center" justifyContent="center" height="50vh">
@@ -23,6 +32,25 @@ export default function AffiliateUserInfoBlock() {
       </Box>
     );
   }
+
+  const { commissionPercent, tierNumber } = getInfoByTier(user.tier);
+  const claimedAmount = (commission * commissionPercent) / 100;
+
+  const handleClaimClick = async () => {
+    if (isClaiming) return;
+    setIsClaiming(true);
+    try {
+      await handleAffiliatesClaimMoney();
+      setRefresh(true);
+    } catch (error) {
+      if (error instanceof AxiosError) {
+        showSnackbar(error.response?.data?.message || error.message, 'error');
+      }
+    } finally {
+      setIsClaiming(false);
+    }
+  };
+
   return (
     <StyledUserInfoContainer>
       <StyledAvatarContainer display="flex" alignItems="center" justifyContent="center">
@@ -43,7 +71,7 @@ export default function AffiliateUserInfoBlock() {
             <StyledTierContainer>
               <Box display="flex" alignItems="center" gap="10px">
                 <StyledBackgroundTier>
-                  <StyledTierImg src="/images/tier/tier-1.svg" alt="tier" />
+                  <StyledTierImg src={`/images/tiers/tier${tierNumber}.png`} alt="tier" />
                 </StyledBackgroundTier>
                 <StyledTypographyTier>
                   {t('tier')}
@@ -51,7 +79,7 @@ export default function AffiliateUserInfoBlock() {
               </Box>
               <StyledBackgroundCommission>
                 <StyledSealIcon size="24px" fill="#91FF4D" />
-                <StyledTypographyCommission>5% {t('commission')}</StyledTypographyCommission>
+                <StyledTypographyCommission>{commissionPercent}% {t('commission')}</StyledTypographyCommission>
               </StyledBackgroundCommission>
             </StyledTierContainer>
           </Box>
@@ -62,18 +90,24 @@ export default function AffiliateUserInfoBlock() {
               <CurrencyCircleDollar size="24px" fill="#91FF4D" />
             </StyledBackgroundIcon>
             <Box display="flex" flexDirection="column" justifyContent="center">
-              <Typography fontWeight="900" fontSize="20px">$0.00</Typography>
+              <Typography fontWeight="900" fontSize="20px">${(claimedAmount / 1000).toFixed(2)}</Typography>
               <StyledTypographyAvailable>{t('available')}</StyledTypographyAvailable>
             </Box>
           </Box>
           <StyledButtonClaim
             texttransform="uppercase"
             variant="contained"
-            color="success">
+            color="success"
+            onClick={handleClaimClick}
+            loading={isClaiming}
+            disabled={claimedAmount / 1000 <= 0}
+          >
             {t('claim')}
           </StyledButtonClaim>
         </Box>
       </Box>
     </StyledUserInfoContainer>
   );
-}
+};
+
+export default AffiliateUserInfoBlock;

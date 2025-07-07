@@ -1,29 +1,35 @@
 'use client';
-import React from 'react';
-import { Box, Typography } from '@mui/material';
+import React, { useEffect, useState } from 'react';
+import { AxiosError } from 'axios';
+import { Box, CircularProgress, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import { ColumnDefinition } from '@/components/Common/HypeTable/HypeTable.styles';
 import HypeTable from '@/components/Common/HypeTable/HypeTable';
-import affiliatesData from '@/store/static/Affiliates/affiliatesData.json';
 import tiers from '@/store/static/Affiliates/TiersList.json';
 import { useUtils } from '@/utils/utils';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
+import { handleUserAffiliates } from '@/api/affiliates';
+import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import { Row, StyledTabContainer, UserAffiliate } from './AffiliatesTable.styles';
 
 const AffiliatesTable: React.FC = () => {
   const t = useTranslations();
   const { capitalize } = useUtils();
   const { user } = useAuthStore();
+  const [referredUsers, setReferredUsers] = useState<UserAffiliate[] | null>(null);
+  const [loading, setLoading] = useState(true);
   const tier = tiers.find(tier => tier.tierNumber === user!.tier);
+
   const affiliatesColumns: ColumnDefinition<Row>[] = [
     { key: 'referrals', label: capitalize(t('referrals')), align: 'left' },
     { key: 'completed', label: capitalize(t('completed_offers')), align: 'left' },
     { key: 'earned', label: capitalize(t('earned')), align: 'left' },
     { key: 'commission', label: capitalize(t('your_commission')), align: 'left' },
   ];
+
   const transformDataToRows = (data: UserAffiliate[]): Row[] =>
-    data.map(({ user: { email, avatarUrl, earnings, countCompletedOffers } }) => ({
+    data.map(({ user: { email, avatarUrl, totalEarned, countCompletedOffers } }) => ({
       referrals: (
         <Box display="flex" alignItems="center" gap={1}>
           <HypeAvatar src={avatarUrl} size="24px" />
@@ -33,19 +39,47 @@ const AffiliatesTable: React.FC = () => {
         </Box>
       ),
       completed: countCompletedOffers,
-      earned: `$${earnings}`,
-      commission: `$${earnings * (tier!.commissionPercent / 100)}`,
+      earned: `$${totalEarned / 1000}`,
+      commission: `$${(totalEarned / 1000) * (tier!.commissionPercent / 100)}`,
     }));
+
+  useEffect(() => {
+    const fetchUserAffiliates = async () => {
+      try {
+        const response = await handleUserAffiliates();
+        setReferredUsers(response.data);
+      } catch (error) {
+        if (error instanceof AxiosError) {
+          showSnackbar(error.response?.data?.message || error.message, 'error');
+        }
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchUserAffiliates();
+  }, []);
+
+  if (loading) {
+    return (
+      <Box display="flex" justifyContent="center" alignItems="center" minHeight="300px">
+        <CircularProgress />
+      </Box>
+    );
+  }
   return (
     <StyledTabContainer>
       <Typography fontWeight={500} color="primary.light">
         {t('people_that_used_your_referral_code')}
       </Typography>
-      <HypeTable
-        name="affiliates"
-        columns={affiliatesColumns}
-        rows={transformDataToRows(affiliatesData)}
-      />
+      {
+        referredUsers &&
+        <HypeTable
+          name="affiliates"
+          columns={affiliatesColumns}
+          rows={transformDataToRows(referredUsers)}
+        />
+      }
     </StyledTabContainer>
   );
 };

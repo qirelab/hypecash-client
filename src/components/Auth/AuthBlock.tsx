@@ -1,6 +1,7 @@
 'use client';
 import { Box, Typography } from '@mui/material';
 import React, { useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { Facebook, Google, Lock, Message, RocketLaunch } from '@/icons';
@@ -18,6 +19,8 @@ import { useAuthLogic } from './useAuthLogic';
 
 const AuthBlock: React.FC = () => {
   const t = useTranslations('auth_block');
+  const searchParams = useSearchParams();
+  const referral = searchParams.get('r');
   const {
     errorEmail,
     errorPassword,
@@ -157,7 +160,7 @@ const AuthBlock: React.FC = () => {
           fontSize="14px"
           texttransform="uppercase"
           isLoading={loading}
-          onClick={() => handleSignUp()}
+          onClick={() => { handleSignUp(referral); }}
         >
           {t('start_button')}
         </StyledAuthButton>

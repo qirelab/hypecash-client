@@ -23,15 +23,16 @@ const ReferralLinkBlock: React.FC = () => {
   const { uid, referralLink } = user!;
   const [openEdit, setOpenEdit] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [baseUrl, referralCode] = referralLink.split('/r/');
-  const [newReferralLink, setNewReferralLink] = useState(referralCode);
+  const baseUrl = process.env.NEXT_PUBLIC_CLIENT;
+  const [newReferralLink, setNewReferralLink] = useState(referralLink);
   const handleCopy = async () => {
-    await navigator.clipboard.writeText(referralLink);
-    showSnackbar(`${t('copied')} ${referralLink}`, 'success');
+    const AllReferralLink = `${baseUrl}?r=${referralLink}`;
+    await navigator.clipboard.writeText(AllReferralLink);
+    showSnackbar(`${t('copied')} ${AllReferralLink}`, 'success');
   };
   const handleClose = async () => {
     setOpenEdit(false);
-    setNewReferralLink(referralCode);
+    setNewReferralLink(referralLink);
   };
 
   const handleEdit = async () => {
@@ -39,10 +40,10 @@ const ReferralLinkBlock: React.FC = () => {
       showSnackbar(t('incorrect_value'), 'error');
       return;
     }
-    if (referralCode !== newReferralLink) {
+    if (referralLink !== newReferralLink) {
       try {
         setLoading(true);
-        const { data } = await handleUserUpdate(uid, { referralLink: `${baseUrl}/r/${newReferralLink}` });
+        const { data } = await handleUserUpdate(uid, { referralLink: `${baseUrl}?r=${newReferralLink}` });
         set({
           user: {
             ...user,
@@ -102,7 +103,7 @@ const ReferralLinkBlock: React.FC = () => {
         <StyledEditContainer>
           <Box display="flex" gap="10px" alignItems="center" width="100%">
             {openEdit &&
-              <HypeTooltip variant="light" title={`${baseUrl}/r/`}>
+              <HypeTooltip variant="light" title={`${baseUrl}?r=`}>
                 <Typography
                   fontWeight={500}
                   maxWidth="150px"
@@ -110,12 +111,12 @@ const ReferralLinkBlock: React.FC = () => {
                   whiteSpace="nowrap"
                   textOverflow="ellipsis"
                 >
-                  {`${baseUrl}/r/`}
+                  {`${baseUrl}?r=`}
                 </Typography>
               </HypeTooltip>
             }
             <HypeInput
-              value={openEdit ? newReferralLink : referralLink}
+              value={openEdit ? newReferralLink : `${baseUrl}?r=${referralLink}`}
               backgroundcolor="#1C2147"
               fullWidth
               disabled={!openEdit}

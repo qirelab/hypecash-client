@@ -1,15 +1,15 @@
 'use client';
-import { Box, BoxProps, Typography } from '@mui/material';
-import { StyledListContainer, StyledNumberContainer, StyledSeparator } from './LeaderboardListBlock.styles';
+import { Box, Typography } from '@mui/material';
+import { 
+  LeaderboardListBlockProps, StyledListContainer, 
+  StyledNumberContainer, StyledSeparator, 
+} from './LeaderboardListBlock.styles';
 
-const LeaderboardListBlock: React.FC<BoxProps> = ({ ...props }) => {
+const LeaderboardListBlock: React.FC<LeaderboardListBlockProps> = ({ users, ...props }) => {
   return (
     <StyledListContainer {...props}>
       {
-        [
-          { color: 'red' }, { color: 'red' }, { color: 'red' },
-          { color: 'red' }, { color: 'red' }, { color: 'red' },
-        ].map((_, index) => (
+        users.map(({ name, totalEarned }, index) => (
           <Box key={index} display="flex" width="100%" flexDirection="column">
             <Box display="flex" justifyContent="space-between" gap="10px" alignItems="center" width="100%" padding="10px">
               <Box display="flex" gap="10px" alignItems="center">
@@ -17,11 +17,11 @@ const LeaderboardListBlock: React.FC<BoxProps> = ({ ...props }) => {
                   {4 + index}
                 </StyledNumberContainer>
                 <Typography fontWeight="700" fontSize="16px">
-                  Anonymous
+                  {name}
                 </Typography>
               </Box>
               <Typography fontWeight="700" fontSize="16px">
-                $67,944.65
+                ${(totalEarned / 1000).toFixed(2)}
               </Typography>
             </Box>
             <StyledSeparator />

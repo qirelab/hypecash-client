@@ -9,9 +9,9 @@ const HypeRadio: React.FC<RadioProps & { withcheck?: boolean }> = ({
 }) => {
   return (
     <Radio {...props}
-      icon={<RadioOff size="auto" />}
-      checkedIcon={withcheck ? <RadioOnCheck size="auto" />
-        : <RadioOn size="auto" />}
+      icon={<RadioOff size={20} />}
+      checkedIcon={withcheck ? <RadioOnCheck size={20} />
+        : <RadioOn size={20} />}
     />
   );
 };

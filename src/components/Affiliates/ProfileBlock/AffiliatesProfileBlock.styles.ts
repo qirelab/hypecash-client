@@ -10,3 +10,16 @@ export const StyleddAffiliatesProfile = styled(Box)<BoxProps>(() => ({
     gridTemplateColumns: '1fr',
   },
 }));
+
+export interface UserAffiliatesStats {
+  earnings: {
+    total: number;
+    commission: number;
+    last30days: number;
+  };
+  countUserReffer: number;
+}
+
+export interface ClaimReferral {
+  claimedAmount: number;
+}

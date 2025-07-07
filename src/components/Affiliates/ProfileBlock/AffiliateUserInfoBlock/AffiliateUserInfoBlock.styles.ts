@@ -172,3 +172,8 @@ export const StyledTierContainer = styled(Box)(() => ({
     justifyContent: 'unset',
   },
 }));
+
+export interface AffiliateUserInfoBlockProps {
+  commission: number;
+  setRefresh: React.Dispatch<React.SetStateAction<boolean>>;
+}

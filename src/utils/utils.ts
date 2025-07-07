@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState, RefObject } from 'react';
 import { useTranslations } from 'next-intl';
+import tiers from '@/store/static/Affiliates/TiersList.json';
 
 export function useUtils() {
   const t = useTranslations();
@@ -147,6 +148,11 @@ export function useUtils() {
     return statusMap[key] || { icon: 'Pending', name: 'Pending', colorText: '#EFC045' };
   };
 
+  const getInfoByTier = (tierNumber: number): { tierNumber: number; commissionPercent: number; earningsRequirement: number; } => {
+    const tier = tiers.find(t => t.tierNumber === tierNumber);
+    return tier || tiers[0];
+  };
+
   return {
     getTimeAgo,
     calculatePrice,
@@ -157,5 +163,6 @@ export function useUtils() {
     mapStatusToStatusTable,
     mapWithdrawlsStatusToStatusTable,
     capitalize,
+    getInfoByTier,
   };
 }

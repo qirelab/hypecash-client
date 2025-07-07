@@ -1,16 +1,41 @@
 'use client';
 import { useTranslations } from 'next-intl';
-import { Box, Typography } from '@mui/material';
+import { Box, CircularProgress, Typography } from '@mui/material';
 import { ChartBar } from '@/icons';
 import Icon from '@/components/Common/Icon/Icon';
 import Statistic from '@/store/static/Affiliates/Statistic.json';
+import { useUtils } from '@/utils/utils';
+import { useAuthStore } from '@/hooks/use-auth-store';
 import {
+  AffiliateStatsBlockProps,
   StyledBackgroundStatistic, StyledStatisticCard,
   StyledStatsContainer, StyledTypographySubtitle,
 } from './AffiliateStatsBlock.styles';
 
-export default function AffiliateStatsBlock() {
+const AffiliateStatsBlock: React.FC<AffiliateStatsBlockProps> = ({ ...props }) => {
   const t = useTranslations();
+  const { getInfoByTier } = useUtils();
+  const { user } = useAuthStore();
+
+  const formatStatsValue = (
+    key: string,
+    value: number,
+    commissionPercent: number
+  ): string | number => {
+    if (key === 'countUserReffer') return value;
+    const commission = (value * commissionPercent) / 100 / 1000;
+    return `$${commission.toFixed(2)}`;
+  };
+
+  if (!user) {
+    return (
+      <Box display="flex" alignItems="center" justifyContent="center" height="50vh">
+        <CircularProgress />
+      </Box>
+    );
+  }
+
+  const { commissionPercent } = getInfoByTier(user.tier);
   return (
     <StyledStatsContainer>
       <Box display="flex" alignItems="center" gap="10px">
@@ -19,13 +44,15 @@ export default function AffiliateStatsBlock() {
       </Box>
       <Box display="flex" flexWrap="wrap" rowGap="10px">
         {
-          Statistic.map(({ subtitle, icon }, index) => (
+          Statistic.map(({ subtitle, icon, key }, index) => (
             <StyledStatisticCard order={index === 1 ? Statistic.length : index} key={index}>
               <StyledBackgroundStatistic>
                 <Icon name={icon} size="24px" fill="#91FF4D" />
               </StyledBackgroundStatistic>
               <Box>
-                <Typography fontWeight="900" fontSize="20px">$0.00</Typography>
+                <Typography fontWeight="900" fontSize="20px">
+                  {formatStatsValue(key, props[key as keyof AffiliateStatsBlockProps] as number ?? 0, commissionPercent)}
+                </Typography>
                 <StyledTypographySubtitle>{t(subtitle)}</StyledTypographySubtitle>
               </Box>
             </StyledStatisticCard>
@@ -34,4 +61,6 @@ export default function AffiliateStatsBlock() {
       </Box>
     </StyledStatsContainer>
   );
-}
+};
+
+export default AffiliateStatsBlock;

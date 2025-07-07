@@ -1,0 +1,21 @@
+import { AxiosResponse } from 'axios';
+import { ClaimReferral, UserAffiliatesStats } from '@/components/Affiliates/ProfileBlock/AffiliatesProfileBlock.styles';
+import { LeaderboardUser } from '@/components/Affiliates/LeaderboardBlock/LeaderboardSpotsBlock/LeaderboardSpotsBlock.styles';
+import { UserAffiliate } from '@/components/Affiliates/AffiliatesTabs/AffiliatesTable/AffiliatesTable.styles';
+import { basicFetch, protectedFetch } from './base';
+
+export const handleUserAffiliatesStats = (): Promise<AxiosResponse<UserAffiliatesStats>> => {
+  return protectedFetch.get('/affiliates/stats');
+};
+
+export const handleAffiliatesClaimMoney = (): Promise<AxiosResponse<ClaimReferral>> => {
+  return protectedFetch.post('/affiliates');
+};
+
+export const handleAffiliatesLeaderboardData = (): Promise<AxiosResponse<LeaderboardUser[]>> => {
+  return basicFetch.get('/affiliates/leaderboard');
+};
+
+export const handleUserAffiliates = (): Promise<AxiosResponse<UserAffiliate[]>> => {
+  return protectedFetch.get('/affiliates');
+};
