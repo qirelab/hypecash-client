@@ -23,7 +23,7 @@ const ReferralLinkBlock: React.FC = () => {
   const { uid, referralLink } = user!;
   const [openEdit, setOpenEdit] = useState(false);
   const [loading, setLoading] = useState(false);
-  const baseUrl = process.env.NEXT_PUBLIC_CLIENT;
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
   const [newReferralLink, setNewReferralLink] = useState(referralLink);
   const handleCopy = async () => {
     const AllReferralLink = `${baseUrl}?r=${referralLink}`;
