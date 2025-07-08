@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
 import { AxiosError } from 'axios';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
-import { Check, Close, ContainedCopy, ContainedEdit } from '@/icons';
+import { Check, Close, ContainedCopy, ContainedEdit, ShareNetwork } from '@/icons';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import { handleUserUpdate } from '@/api/user';
 import socialButtonsData from '@/store/static/socialButtons.json';
@@ -14,6 +14,7 @@ import { User } from '@/configs/api-contracts';
 import {
   StyledButton, StyledButtonContainer, StyledButtonWithBg, StyledButtonWithRadius,
   StyledContainer, StyledEditButtonContainer, StyledEditContainer, StyledSection,
+  StyledShareButton,
 } from './ReferralLinkSection.styles';
 
 const ReferralLinkBlock: React.FC = () => {
@@ -96,6 +97,20 @@ const ReferralLinkBlock: React.FC = () => {
     window.open(url, '_blank');
   };
 
+  const handleMobileShare = async () => {
+    const title = 'HypeCash';
+    const text = `${t('referral.i_earning_money')} ${referralLink}. ${t('referral.if_you_sign')}`;
+    if (navigator.share) {
+      await navigator.share({
+        title,
+        text,
+        url: referralLink,
+      });
+    } else {
+      await handleCopy();
+    }
+  };
+
   return (
     <StyledContainer>
       <StyledSection>
@@ -163,17 +178,26 @@ const ReferralLinkBlock: React.FC = () => {
       </StyledSection>
       <StyledSection alignItems="self-end">
         <Typography variant="h6" fontWeight={700}>{t('share_your_referral_link')}</Typography>
-        <StyledButtonContainer>
-          {socialButtonsData.map(({ platform, hoverColor, icon }) => (
-            <StyledButtonWithRadius
-              key={platform}
-              variant="contained"
-              hovercolor={hoverColor}
-              startIcon={<Icon name={icon} size="24px" />}
-              onClick={() => openSocialMediaShare(platform)}
-            />
-          ))}
-        </StyledButtonContainer>
+        {isMobile ?
+          <StyledShareButton
+            variant="contained"
+            startIcon={<ShareNetwork />}
+            fontSize="16px"
+            fontWeight="500"
+            onClick={handleMobileShare}>
+            {t('share_referral_link')}
+          </StyledShareButton> :
+          <StyledButtonContainer>
+            {socialButtonsData.map(({ platform, hoverColor, icon }) => (
+              <StyledButtonWithRadius
+                key={platform}
+                variant="contained"
+                hovercolor={hoverColor}
+                startIcon={<Icon name={icon} size="24px" />}
+                onClick={() => openSocialMediaShare(platform)}
+              />
+            ))}
+          </StyledButtonContainer>}
       </StyledSection>
     </StyledContainer>
   );

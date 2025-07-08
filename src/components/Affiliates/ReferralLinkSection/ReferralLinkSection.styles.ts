@@ -80,6 +80,20 @@ export const StyledButtonWithBg = styled(StyledButton)(() => ({
   },
 }));
 
+export const StyledShareButton = styled(StyledButton)(() => ({
+  backgroundColor: '#A7B1F433',
+  width: '100%',
+  'path': {
+    fill: '#A7B1F4',
+  },
+  '&:hover': {
+    'path': {
+      fill: 'white',
+    },
+    backgroundColor: '#A7B1F41A',
+  },
+}));
+
 export const StyledButtonWithRadius = styled(StyledButton)(() => ({
   borderRadius: '40px',
   'path': {
