@@ -26,6 +26,7 @@ export function useUtils() {
   };
 
   const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+  const capitalizeEachWord = (s: string) => s.split(' ').map(word => capitalize(word)).join(' ');
 
   const getCompletionTime = (millisecondsAgo: number): string => {
     const seconds = Math.floor(millisecondsAgo / 1000);
@@ -163,6 +164,7 @@ export function useUtils() {
     mapStatusToStatusTable,
     mapWithdrawlsStatusToStatusTable,
     capitalize,
+    capitalizeEachWord,
     getInfoByTier,
   };
 }

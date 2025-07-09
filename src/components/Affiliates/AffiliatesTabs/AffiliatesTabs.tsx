@@ -5,12 +5,14 @@ import { StyledTabPanel } from '@/components/Common/HypeTabs/HypeTabs.styles';
 import { useUtils } from '@/utils/utils';
 import LeaderboardBlock from '../LeaderboardBlock/LeaderboardBlock';
 import TierTab from './TierTab/TierTab';
+import EarningsChart from './EarningsСhart/EarningsChart';
 import { StyledTabsContainer } from './AffiliatesTabs.styles';
 import AffiliatesTable from './AffiliatesTable/AffiliatesTable';
 
 const AffiliatesTabs: React.FC = () => {
   const t = useTranslations();
   const { capitalize } = useUtils();
+
   return (
     <StyledTabsContainer>
       <HypeTabs
@@ -30,7 +32,9 @@ const AffiliatesTabs: React.FC = () => {
         <StyledTabPanel value="3">
           <LeaderboardBlock />
         </StyledTabPanel>
-        <StyledTabPanel value="4"></StyledTabPanel>
+        <StyledTabPanel value="4">
+          <EarningsChart />
+        </StyledTabPanel>
       </HypeTabs>
     </StyledTabsContainer>
   );
