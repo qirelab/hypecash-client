@@ -73,6 +73,7 @@ export const StyledName = styled(Typography)<TypographyProps>(() => ({
   textOverflow: 'ellipsis',
   width: '90%',
   textAlign: 'center',
+  cursor: 'pointer',
 }));
 
 export const StyledMoney = styled(Typography)<TypographyProps>(() => ({
@@ -86,6 +87,7 @@ export const StyledMoney = styled(Typography)<TypographyProps>(() => ({
 }));
 
 export interface LeaderboardUser {
+  uid: string;
   name: string;
   avatarUrl: string;
   totalEarned: number;

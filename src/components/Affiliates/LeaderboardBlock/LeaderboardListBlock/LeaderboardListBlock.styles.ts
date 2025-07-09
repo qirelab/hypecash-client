@@ -1,4 +1,4 @@
-import { Box, BoxProps, styled } from '@mui/material';
+import { Box, BoxProps, styled, Typography } from '@mui/material';
 import { LeaderboardUser } from '../LeaderboardSpotsBlock/LeaderboardSpotsBlock.styles';
 
 export const StyledNumberContainer = styled(Box)<BoxProps>(() => ({
@@ -28,6 +28,12 @@ export const StyledListContainer = styled(Box)<BoxProps>(() => ({
   '& > div:last-of-type > div:last-child': {
     display: 'none',
   },
+}));
+
+export const StyledName = styled(Typography)(() => ({
+  fontWeight: 700,
+  fontSize: '16px',
+  cursor: 'pointer',
 }));
 
 export interface LeaderboardListBlockProps extends BoxProps {

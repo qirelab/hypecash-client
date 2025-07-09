@@ -1,0 +1,15 @@
+[
+  {
+    "type": "referral",
+    "label": "referral_user"
+  },
+  {
+    "type": "countCompletedOffers",
+    "label": "completed_offers"
+  },
+  {
+    "type": "totalEarned",
+    "label": "earned",
+    "prefix": "$"
+  }
+]

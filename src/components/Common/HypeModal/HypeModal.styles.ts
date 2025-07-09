@@ -1,9 +1,16 @@
-import { Box, ModalProps, styled } from '@mui/material';
+import { Box, Modal, ModalProps, styled } from '@mui/material';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 
 export interface HypeModalProps extends Omit<ModalProps, 'children' | 'open'> {
   onClose?: () => void;
 }
+
+export const StyledModal = styled(Modal)(() => ({
+  padding: '20px',
+  '@media (width <= 480px)': {
+    padding: '0',
+  },
+}));
 
 export const StyledModalWrapper = styled(Box)(() => ({
   backgroundColor: '#252A55',
@@ -11,6 +18,10 @@ export const StyledModalWrapper = styled(Box)(() => ({
   maxHeight: '95%',
   overflowY: 'auto',
   overflowX: 'hidden',
+  '@media (width <= 480px)': {
+    borderRadius: '0px',
+    minWidth: '100%',
+  },
 }));
 
 export const StyledBackgroundContainer = styled(Box)(() => ({

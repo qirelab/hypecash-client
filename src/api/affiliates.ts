@@ -2,6 +2,9 @@ import { AxiosResponse } from 'axios';
 import { ClaimReferral, UserAffiliatesStats } from '@/components/Affiliates/ProfileBlock/AffiliatesProfileBlock.styles';
 import { LeaderboardUser } from '@/components/Affiliates/LeaderboardBlock/LeaderboardSpotsBlock/LeaderboardSpotsBlock.styles';
 import { UserAffiliate } from '@/components/Affiliates/AffiliatesTabs/AffiliatesTable/AffiliatesTable.styles';
+import {
+  LeaderboardEntryResponse,
+} from '@/components/Affiliates/LeaderboardBlock/LeaderboardStatsPopup/LeaderboardStatsPopup.styles';
 import { basicFetch, protectedFetch } from './base';
 
 export const handleUserAffiliatesStats = (): Promise<AxiosResponse<UserAffiliatesStats>> => {
@@ -18,4 +21,8 @@ export const handleAffiliatesLeaderboardData = (): Promise<AxiosResponse<Leaderb
 
 export const handleUserAffiliates = (): Promise<AxiosResponse<UserAffiliate[]>> => {
   return protectedFetch.get('/affiliates');
+};
+
+export const handleAffiliatesLeaderboardUserData = (uid: string): Promise<AxiosResponse<LeaderboardEntryResponse>> => {
+  return protectedFetch.get('/affiliates/leaderboard/' + uid);
 };

@@ -1,11 +1,11 @@
 'use client';
-import { Box, Modal } from '@mui/material';
+import { Box } from '@mui/material';
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/store/store';
 import { closeModal } from '@/store/slice/modal';
 import { Close } from '@/icons';
-import { StyledModalCloseButton, StyledModalContainer, StyledModalWrapper } from './HypeModal.styles';
+import { StyledModal, StyledModalCloseButton, StyledModalContainer, StyledModalWrapper } from './HypeModal.styles';
 
 const HypeModal: React.FC = () => {
   const dispatch = useDispatch();
@@ -22,7 +22,7 @@ const HypeModal: React.FC = () => {
   return (
     <>
       {modals.map(({ id, content, onClose }) => (
-        <Modal
+        <StyledModal
           key={id}
           open
           onClose={() => {
@@ -45,7 +45,7 @@ const HypeModal: React.FC = () => {
               {content}
             </StyledModalContainer>
           </StyledModalWrapper>
-        </Modal>
+        </StyledModal>
       ))}
     </>
   );
