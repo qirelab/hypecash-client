@@ -1,5 +1,5 @@
 'use client';
-import React, { useRef, useMemo } from 'react';
+import React, { useRef, useMemo, useState, useEffect } from 'react';
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import {
@@ -13,16 +13,17 @@ import {
   Legend,
 } from 'chart.js';
 import { Line } from 'react-chartjs-2';
-import earningsTestData from '@/store/mocks/EarningsChartData.json';
+import { handleAffiliatesChart } from '@/api/affiliates';
 import { useUtils } from '@/utils/utils';
+import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
 import {
+  EarningsData,
   options,
   StyledChartContainer,
   StyledHeaderContainer,
   StyledPeriodContainer,
   StyledTabContainer,
 } from './EarningsChart.styles';
-
 
 ChartJS.register(
   CategoryScale,
@@ -39,8 +40,25 @@ const EarningsChart: React.FC = () => {
   const chartRef = useRef(null);
   const { capitalizeEachWord } = useUtils();
 
+  const [earningsData, setEarningsData] = useState<EarningsData[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  const fetchEarningsData = async () => {
+    try {
+      setIsLoading(true);
+      const result = await handleAffiliatesChart(30);
+      setEarningsData(result.data);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchEarningsData();
+  }, []);
+
   const chartData = useMemo(() => {
-    const earningsMap = earningsTestData.reduce((acc, item) => {
+    const earningsMap = earningsData.reduce((acc, item) => {
       acc[new Date(item.createAt).toISOString().split('T')[0]] = item.amount;
       return acc;
     }, {} as Record<string, number>);
@@ -72,11 +90,19 @@ const EarningsChart: React.FC = () => {
         fill: false,
       }],
     };
-  }, [earningsTestData]);
+  }, [earningsData]);
 
   const totalEarnings = useMemo(() => {
-    return earningsTestData.reduce((sum, item) => sum + item.amount, 0);
-  }, [earningsTestData]);
+    return earningsData.reduce((sum, item) => sum + item.amount, 0);
+  }, [earningsData]);
+
+  if (isLoading) {
+    return (
+      <Box display="flex" justifyContent="center" alignItems="center" minHeight="300px">
+        <HypeCircularProgress />
+      </Box>
+    );
+  }
 
   return (
     <StyledTabContainer>
