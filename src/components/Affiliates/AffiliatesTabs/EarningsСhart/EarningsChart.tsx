@@ -99,7 +99,7 @@ const EarningsChart: React.FC = () => {
   if (isLoading) {
     return (
       <Box display="flex" justifyContent="center" alignItems="center" minHeight="300px">
-        <HypeCircularProgress />
+        <HypeCircularProgress width="50px" height="50px" />
       </Box>
     );
   }
