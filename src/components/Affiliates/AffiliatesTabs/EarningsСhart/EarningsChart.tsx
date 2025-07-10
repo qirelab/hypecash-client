@@ -16,6 +16,8 @@ import { Line } from 'react-chartjs-2';
 import { handleAffiliatesChart } from '@/api/affiliates';
 import { useUtils } from '@/utils/utils';
 import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
+import tiers from '@/store/static/Affiliates/TiersList.json';
+import { useAuthStore } from '@/hooks/use-auth-store';
 import {
   EarningsData,
   options,
@@ -39,6 +41,9 @@ const EarningsChart: React.FC = () => {
   const t = useTranslations();
   const chartRef = useRef(null);
   const { capitalizeEachWord } = useUtils();
+  const { user } = useAuthStore();
+  const tier = tiers.find(tier => tier.tierNumber === user!.tier);
+
 
   const [earningsData, setEarningsData] = useState<EarningsData[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -59,7 +64,7 @@ const EarningsChart: React.FC = () => {
 
   const chartData = useMemo(() => {
     const earningsMap = earningsData.reduce((acc, item) => {
-      acc[new Date(item.createAt).toISOString().split('T')[0]] = item.amount;
+      acc[new Date(item.createAt).toISOString().split('T')[0]] = (item.amount / 1000) * (tier!.commissionPercent / 100);
       return acc;
     }, {} as Record<string, number>);
 
@@ -117,7 +122,7 @@ const EarningsChart: React.FC = () => {
               {capitalizeEachWord(t('affiliate_earnings'))}
             </Typography>
             <Typography fontSize="24px" fontWeight={900}>
-              ${totalEarnings.toFixed(2)}
+              ${((totalEarnings / 1000) * (tier!.commissionPercent / 100)).toFixed(2)}
             </Typography>
           </Box>
           <StyledPeriodContainer>
