@@ -26,6 +26,20 @@ class SocketService {
           };
         });
       });
+      this.socket.on('updateTier', (newTier) => {
+        if (!set) return;
+        set((prev) => {
+          if (!prev.user) return prev;
+
+          return {
+            ...prev,
+            user: {
+              ...prev.user,
+              tier: newTier,
+            },
+          };
+        });
+      });
       this.socket.on('updateOffer', (offerId) => {
         socketEvents.emit('offer:updated', offerId);
       });
