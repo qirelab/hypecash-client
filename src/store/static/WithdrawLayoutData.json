@@ -1126,14 +1126,6 @@
     "faq": null
   },
   {
-    "page": "/stake",
-    "bg": "/images/withdraw/bg/intro/stake-intro.png",
-    "title": "withdraw_intro_block.cashout_with_stake",
-    "subtitle": "withdraw_intro_block.stake_crypto_withdrawals",
-    "waysToEarn": null,
-    "faq": null
-  },
-  {
     "page": "/airtm",
     "bg": "/images/withdraw/bg/intro/airtm-intro.png",
     "title": "withdraw_intro_block.cashout_with_airtm",

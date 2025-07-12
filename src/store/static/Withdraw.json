@@ -18,13 +18,6 @@
         "background": "#F7931A"
       },
       {
-        "id": "3",
-        "title": "stake",
-        "url": "/stake",
-        "imagesrc": "/images/withdraw/stake.png",
-        "background": "#000"
-      },
-      {
         "id": "4",
         "title": "Ethereum",
         "url": "/ethereum",

@@ -128,16 +128,16 @@
     "explore_our_earn_page": "Explore our <a href='/earn'>Earn page</a> and choose from our wide variety of offers that you can complete.",
     "explore_our": "Explore our earn page and choose from our wide variety of offers to complete.",
     "watch_entertaining_videos": "Watch entertaining videos, play games, fill out surveys, or simply download apps.",
-    "for_every_completed_task": "For every completed task, we'll award you with Free cash coins.",
+    "for_every_completed_task": "For every completed task, we'll award you with Hype cash coins.",
     "once_you_reach": "Once you reach the withdrawal threshold, choose your reward on the Cashout page."
   },
   "faq": {
     "frequently": "Frequently",
     "asked_questions": "Asked Questions",
     "how_to_make": "How to make money on HypeCash?",
-    "how_much_money": "How much money can you really earn on HepeCash?",
+    "how_much_money": "How much money can you really earn on HypeCash?",
     "how_long": "How long does it take to cash out your money?",
-    "hypecashcom_works": "HupeCash.com works together with companies that want to advertise their apps, surveys and products. A task could be: Download an app and reach level 5 within 2 days to earn 4000 coins. To get started choose an offer or survey. We can recommend the featured offers at the top of the Earn page. These tasks are very simple and many people have already successfully completed them in the past. After you have completed a task you will get coins. 1000 coins equal $1.00. You can cashout the coins for PayPal, VISA cards, Bitcoin, CS:GO Skins, Amazon gift cards and multiple other types of gift cards.",
+    "hypecashcom_works": "HypeCash.com works together with companies that want to advertise their apps, surveys and products. A task could be: Download an app and reach level 5 within 2 days to earn 4000 coins. To get started choose an offer or survey. We can recommend the featured offers at the top of the Earn page. These tasks are very simple and many people have already successfully completed them in the past. After you have completed a task you will get coins. 1000 coins equal $1.00. You can cashout the coins for PayPal, VISA cards, Bitcoin, CS:GO Skins, Amazon gift cards and multiple other types of gift cards.",
     "how_to_earn_paypal": "How to earn PayPal gift cards?",
     "the_easiest_way_to_earn_paypal": "The easiest way to earn PayPal gift cards is right here on HypeCash by simply registering on our platform and completing a few simple tasks. Tasks can include watching entertaining videos, playing games, filling out surveys, or simply downloading apps. You're completely free to choose how you'll earn HypeCash coins and once you've earned at least 10,000 HypeCash coins, you'll be able to withdraw your PayPal gift cards directly on our platform.",
     "is_earning_paypal": "Is earning PayPal gift cards legit?",
@@ -250,7 +250,7 @@
     }
   },
   "earn_money": {
-    "earn_money": "Earn money with Hypecash",
+    "earn_money": "Earn money with HypeCash",
     "in_the_next": "in the next",
     "we_have_got": "We've got an incredible range of money-making opportunities in the form of tasks waiting for you."
   },
@@ -413,13 +413,13 @@
   "cashout_earnings": {
     "sign_up_and_cashout": "Sign up and cashout",
     "your_earnings": "your earnings",
-    "use_your_earned_coins": "Use your earned coins on HypeCash.com to withdraw PayPal, Bitcoin, VISA, Amazon & much more! Crypto withdrawals start from $0.50, Stake withdrawals at $0.25"
+    "use_your_earned_coins": "Use your earned coins on HypeCash.com to withdraw PayPal, Bitcoin, VISA, Amazon & much more! Crypto withdrawals start from $0.50"
   },
   "ways_to_earn_block": {
     "paypal": {
       "title": "Methods of Earning <span>PayPal Money</span>",
       "first": {
-        "title": "Using Hypecash",
+        "title": "Using HypeCash",
         "description": "The quickest and the most straightforward way of earning PayPal money is by using HypeCash, as we offer PayPal money denominations starting from as low as $5! You are only three steps away from earning PayPal money here at HypeCash because you'll only need to create a new account, complete any tasks of your choice (we have various tasks for everyone's preference), and use HypeCash coins which you've earned to get PayPal gift card. It's as easy as ABC!"
       },
       "second": {
@@ -462,7 +462,7 @@
     "litecoin": {
       "title": "Ways to Earn <span>Litecoin</span> Easily",
       "first": {
-        "title": "Earn Litecoin Using Hypecash",
+        "title": "Earn Litecoin Using HypeCash",
         "description": "HypeCash is the ultimate online platform that lets you earn Litecoin by doing simple, quick tasks. Litecoin is amongst the most profitable cryptocurrencies that are being traded on the market today, so sign up with HypeCash to start collecting those valuable Litecoins right away! With HypeCash, earning your first Litecoin is quite straightforward; all you need to do is register, complete online tasks to earn HypeCash coins, and exchange them directly on our website for Litecoin! You can basically earn Litecoin in just three easy steps, so if this sounds intriguing, don’t hesitate to register on HypeCash now!"
       },
       "second": {
@@ -700,5 +700,5 @@
   "completed_offers": "Completed Offers",
   "this_is_a_private": "This is a private profile",
   "referral_user": "Referral",
-  "people_that_used_your_referral_code":"People that used your referral code to sign up are listed here. You earn a cut every time they complete an offer."
+  "people_that_used_your_referral_code": "People that used your referral code to sign up are listed here. You earn a cut every time they complete an offer."
 }

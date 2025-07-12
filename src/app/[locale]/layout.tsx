@@ -29,13 +29,13 @@ export async function generateMetadata(
     appleWebApp: {
       capable: true,
       statusBarStyle: 'default',
-      title: 'hypeCash',
+      title: 'HypeCash',
     },
     formatDetection: {
       telephone: false,
     },
     openGraph: {
-      title: 'Earn - Freecash.com',
+      title: 'Earn - HypeCash.com',
       description: getPaidText,
       url: 'https://example.com',
       type: 'website',
@@ -44,7 +44,7 @@ export async function generateMetadata(
       },
     },
     twitter: {
-      title: 'Earn - Freecash.com',
+      title: 'Earn - HypeCash.com',
       description: getPaidText,
       images: {
         url: baseUrl + '/images/start_earning1.png',

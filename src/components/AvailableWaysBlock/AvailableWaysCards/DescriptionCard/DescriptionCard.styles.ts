@@ -10,6 +10,7 @@ export interface DescriptionCardProps extends BoxProps {
 
 export const StyledContainer = styled(Box)(() => ({
   flex: 1,
+  maxWidth: '542px',
   background: '#3E4479',
   display: 'flex',
   flexDirection: 'column',

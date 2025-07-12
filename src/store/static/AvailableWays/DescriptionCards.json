@@ -9,12 +9,6 @@
         "description": "available_ways.crypto_withdrawals",
         "imagesrc": "/images/withdraw/bitcoin-logo.png",
         "bonus": "15% Bonus"
-      },
-      {
-        "id": "2",
-        "title": "available_ways.stake_account",
-        "description": "available_ways.stake_crypto_withdrawals",
-        "imagesrc": "/images/withdraw/stake-logo.png"
       }
     ]
   },
@@ -26,13 +20,8 @@
         "id": "1",
         "title": "available_ways.ether_address",
         "description": "available_ways.crypto_withdrawals",
-        "imagesrc": "/images/withdraw/ethereum-logo.png"
-      },
-      {
-        "id": "2",
-        "title": "available_ways.stake_account",
-        "description": "available_ways.stake_crypto_withdrawals",
-        "imagesrc": "/images/withdraw/stake-logo.png"
+        "imagesrc": "/images/withdraw/ethereum-logo.png",
+        "bonus": null
       }
     ]
   },
@@ -44,13 +33,8 @@
         "id": "1",
         "title": "available_ways.litecoin_address",
         "description": "available_ways.crypto_withdrawals",
-        "imagesrc": "/images/withdraw/ethereum-logo.png"
-      },
-      {
-        "id": "2",
-        "title": "available_ways.stake_account",
-        "description": "available_ways.stake_crypto_withdrawals",
-        "imagesrc": "/images/withdraw/stake-logo.png"
+        "imagesrc": "/images/withdraw/ethereum-logo.png",
+        "bonus": null
       }
     ]
   },
@@ -62,13 +46,8 @@
         "id": "1",
         "title": "available_ways.dogecoin_address",
         "description": "available_ways.crypto_withdrawals",
-        "imagesrc": "/images/withdraw/dogecoin-logo.png"
-      },
-      {
-        "id": "2",
-        "title": "available_ways.stake_account",
-        "description": "available_ways.stake_crypto_withdrawals",
-        "imagesrc": "/images/withdraw/stake-logo.png"
+        "imagesrc": "/images/withdraw/dogecoin-logo.png",
+        "bonus": null
       }
     ]
   }

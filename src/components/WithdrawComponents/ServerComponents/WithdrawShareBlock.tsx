@@ -81,7 +81,7 @@ const WithdrawShareBlock: React.FC<{ children: React.ReactNode; pathname: string
               <WithdrawCard width="260px" key={id} title={title} background={background} imagesrc={imagesrc} />
             )))}
             {(descriptionCards?.cards.map(({ id, title, bonus, description, imagesrc }) => (
-              <DescriptionCard key={id} title={title} bonus={bonus} description={description} imagesrc={imagesrc} />
+              <DescriptionCard key={id} title={title} bonus={bonus ?? undefined} description={description} imagesrc={imagesrc} />
             )))}
             {(skinsCards?.cards.map(({ id, imagesrc }) => (
               <SkinCard key={id} imagesrc={imagesrc} />

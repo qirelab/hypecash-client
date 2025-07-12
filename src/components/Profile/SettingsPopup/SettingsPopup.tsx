@@ -97,7 +97,7 @@ const SettingsPopup: React.FC = () => {
 
   const informationItems: SettingsItem[] = useMemo(() => [
     {
-      label: 'Hypecash ID',
+      label: 'HypeCash ID',
       content: (
         <StyledIconContainer>
           <Typography fontWeight={700}>{uid}</Typography>
