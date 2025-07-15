@@ -30,14 +30,6 @@ const ForgetPasswordPopup: React.FC = () => {
     dispatch(closeModal('forget-password-popup'));
   };
 
-  const handleCancel = () => {
-    dispatch(closeModal('forget-password-popup'));
-  };
-
-  const handleCancel = () => {
-    dispatch(closeModal('forget-password-popup'));
-  };
-
   return (
     <Box
       width="480px"
