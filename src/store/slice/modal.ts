@@ -5,6 +5,7 @@ export interface Modal {
   id: string;
   content: ReactNode;
   onClose?: () => void;
+  fullScreenOnMobile?: boolean;
 }
 
 export interface ModalState {

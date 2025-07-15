@@ -1,4 +1,5 @@
-import { Box, styled } from '@mui/material';
+import { Box, styled, Typography } from '@mui/material';
+import HypeButton from '../Common/HypeButton/HypeButton';
 
 export const StyledIconContainer = styled(Box)(() => ({
   width: '48px',
@@ -10,3 +11,24 @@ export const StyledIconContainer = styled(Box)(() => ({
   backgroundColor: '#91FF4D33',
   borderRadius: '8px',
 }));
+
+export const StyledButtonContainer = styled(Box)(() => ({
+  display: 'none',
+  '@media (width <= 1024px)': {
+    display: 'flex',
+    gap: '10px',
+  },
+}));
+
+export const StyledButton = styled(HypeButton)(() => ({
+  '@media (width <= 1024px)': {
+    display: 'none',
+  },
+}));
+
+export const StyledTypography = styled(Typography)(() => ({
+  '@media (width <= 1024px)': {
+    fontSize: '20px',
+  },
+}));
+

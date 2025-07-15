@@ -144,7 +144,7 @@ const SignInPopup: React.FC = () => {
               fontSize="14px"
               width="150px"
               onClick={() => {
-                dispatch(openModal({ content: <ForgetPasswordPopup />, id: 'forget-password-popup' }));
+                dispatch(openModal({ content: <ForgetPasswordPopup />, id: 'forget-password-popup', fullScreenOnMobile: true }));
               }}
             >
               {t('auth_block.forgot_your_password')}

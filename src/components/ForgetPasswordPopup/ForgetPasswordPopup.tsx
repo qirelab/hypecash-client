@@ -8,9 +8,9 @@ import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { Lock, Message } from '@/icons';
 import { useAuthLogic } from '@/components/Auth/useAuthLogic';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
-import { openModal } from '@/store/slice/modal';
+import { closeModal, openModal } from '@/store/slice/modal';
 import EmailInstructionsPopup from '@/components/EmailInstructionsPopup/EmailInstructionsPopup';
-import { StyledIconContainer } from './ForgetPasswordPopup.styles';
+import { StyledButton, StyledButtonContainer, StyledIconContainer, StyledTypography } from './ForgetPasswordPopup.styles';
 
 const ForgetPasswordPopup: React.FC = () => {
   const t = useTranslations();
@@ -26,11 +26,16 @@ const ForgetPasswordPopup: React.FC = () => {
       { content: <EmailInstructionsPopup email={email} />, id: 'email-instructions' }));
   };
 
+  const handleCancel = () => {
+    dispatch(closeModal('forget-password-popup'));
+  };
+
   return (
     <Box
       width="480px"
+      maxWidth="100%"
       display="flex"
-      padding="20px 10px"
+      padding="20px 16px"
       gap="20px"
       flexDirection="column"
       onKeyDown={(e) => {
@@ -45,9 +50,9 @@ const ForgetPasswordPopup: React.FC = () => {
         </StyledIconContainer>
       </Box>
       <Box display="flex" flexDirection="column" gap="10px">
-        <Typography variant="h5" fontWeight={900} textTransform="uppercase" textAlign="center">
+        <StyledTypography variant="h5" fontWeight={900} textTransform="uppercase" textAlign="center">
           {t('auth_block.forgot_your_password')}
-        </Typography>
+        </StyledTypography>
         <Typography fontWeight={500} color="primary.light" textAlign="center">{t('auth_block.enter_your_email')}</Typography>
       </Box>
       <Box display="flex" flexDirection="column" gap="5px">
@@ -67,7 +72,7 @@ const ForgetPasswordPopup: React.FC = () => {
           </Typography>
         )}
       </Box>
-      <HypeButton
+      <StyledButton
         variant="contained"
         texttransform="uppercase"
         color="success"
@@ -77,7 +82,33 @@ const ForgetPasswordPopup: React.FC = () => {
         onClick={handleSend}
       >
         {t('auth_block.send_instructions')}
-      </HypeButton>
+      </StyledButton>
+      <StyledButtonContainer>
+        <HypeButton
+          variant="contained"
+          texttransform="uppercase"
+          backgroundcolor="#3E4479"
+          height="48px"
+          fontSize="14px"
+          isLoading={loading}
+          onClick={handleCancel}
+          width="50%"
+        >
+          {t('cancel')}
+        </HypeButton>
+        <HypeButton
+          variant="contained"
+          texttransform="uppercase"
+          color="success"
+          height="48px"
+          fontSize="14px"
+          isLoading={loading}
+          onClick={handleSend}
+          width="50%"
+        >
+          {t('send')}
+        </HypeButton>
+      </StyledButtonContainer>
     </Box>
   );
 };

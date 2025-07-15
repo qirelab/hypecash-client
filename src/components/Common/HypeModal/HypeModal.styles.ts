@@ -3,6 +3,7 @@ import HypeButton from '@/components/Common/HypeButton/HypeButton';
 
 export interface HypeModalProps extends Omit<ModalProps, 'children' | 'open'> {
   onClose?: () => void;
+  fullScreenOnMobile?: boolean;
 }
 
 export const StyledModal = styled(Modal)(() => ({
@@ -12,15 +13,18 @@ export const StyledModal = styled(Modal)(() => ({
   },
 }));
 
-export const StyledModalWrapper = styled(Box)(() => ({
+export const StyledModalWrapper = styled(Box)<{ fullScreenOnMobile?: boolean }>(({ fullScreenOnMobile }) => ({
   backgroundColor: '#252A55',
   borderRadius: '16px',
   maxHeight: '95%',
   overflowY: 'auto',
   overflowX: 'hidden',
+  display: 'flex',
   '@media (width <= 480px)': {
     borderRadius: '0px',
     minWidth: '100%',
+    minHeight: fullScreenOnMobile ? '100vh' : 'auto',
+    maxHeight: fullScreenOnMobile ? '100vh' : '95%',
   },
 }));
 
@@ -40,9 +44,39 @@ export const StyledModalContainer = styled(Box)(() => ({
   minWidth: '100px',
 }));
 
-export const StyledModalCloseButton = styled(HypeButton)(() => ({
+export const StyledModalCloseButton = styled(HypeButton)<{ fullScreenOnMobile?: boolean }>(({ fullScreenOnMobile }) => ({
+  '@media (width <= 480px)': {
+    display: fullScreenOnMobile ? 'none' : 'inline-flex',
+  },
   position: 'sticky',
   top: '20px',
   zIndex: 1,
   background: 'rgba(77, 84, 146, 0.3)',
 }));
+
+export const StyledModalCloseButtonMobile = styled(HypeButton)<{ fullScreenOnMobile?: boolean }>(({ fullScreenOnMobile }) => ({
+  display: 'none',
+  '@media (width <= 480px)': {
+    display: fullScreenOnMobile ? 'inline-flex' : 'none',
+  },
+  position: 'sticky',
+  top: '15%',
+  zIndex: 1,
+  '&:hover': {
+    color: '#91FF4D',
+  },
+  '& path': {
+    fill: '#91FF4D',
+  },
+}));
+
+export const StyledButtonContainer = styled(Box)<{ fullScreenOnMobile?: boolean }>(({ fullScreenOnMobile }) => ({
+  position: 'absolute',
+  right: '20px',
+  '@media (width <= 480px)': {
+    left: fullScreenOnMobile ? '20px' : 'unset',
+  },
+  height: '100%',
+}));
+
+

@@ -24,7 +24,7 @@ const OfferCard: React.FC<OfferCardProps> = ({
 }) => {
   const t = useTranslations();
   const dispatch = useDispatch();
-  const {user} = useAuthStore();
+  const { user } = useAuthStore();
   const handleCardClick = async () => {
     try {
       if (!user) {
