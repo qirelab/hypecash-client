@@ -5,9 +5,10 @@ import { useTranslations } from 'next-intl';
 import { useDispatch } from 'react-redux';
 import { useRouter } from '@/i18n/routing';
 import { CheckFat } from '@/icons';
-import { closeAllModals} from '@/store/slice/modal';
+import { closeAllModals } from '@/store/slice/modal';
 import HypeButton from '../Common/HypeButton/HypeButton';
 import HypeBorderIcon from '../Common/HypeBorderIcon/HypeBorderIcon';
+import { StyledTypographyPopupTitle } from './PasswordChangedPopup.styles';
 
 const PasswordChangedPopup: React.FC<BoxProps> = () => {
   const router = useRouter();
@@ -23,13 +24,13 @@ const PasswordChangedPopup: React.FC<BoxProps> = () => {
   return (
     <Box
       width="480px"
-      height="240px"
+      maxWidth="100%"
       display="flex"
       alignItems="center"
       justifyContent="center"
       flexDirection="column"
       gap="15px"
-      padding="0 40px"
+      padding="20px 10px"
     >
       <Box display="flex" alignItems="center" justifyContent="center">
         <HypeBorderIcon icon={<CheckFat fill="#91FF4D" />} />
@@ -41,13 +42,9 @@ const PasswordChangedPopup: React.FC<BoxProps> = () => {
         flexDirection="column"
         gap="5px"
       >
-        <Typography
-          component="h1"
-          textTransform="uppercase"
-          fontWeight={900}
-          fontSize={24}>
+        <StyledTypographyPopupTitle>
           {tPassword('password_changed')}
-        </Typography>
+        </StyledTypographyPopupTitle>
         <Typography
           textAlign="center"
           fontWeight={500}
@@ -57,7 +54,7 @@ const PasswordChangedPopup: React.FC<BoxProps> = () => {
         </Typography>
       </Box>
       <HypeButton
-        width="460px"
+        width="100%"
         color="success"
         variant="contained"
         height="48px"

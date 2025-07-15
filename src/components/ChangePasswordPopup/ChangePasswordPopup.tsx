@@ -17,7 +17,7 @@ import { auth } from '@/configs/firebase-config';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import { useRouter } from '@/i18n/routing';
 import PasswordChangedPopup from '@/components/PasswordChangedPopup/PasswordChangedPopup';
-import { StyledBoxInputPopup, StyledButtonPopup } from './ChangePasswordPopup.styles';
+import { StyledBoxInputPopup, StyledButtonPopup, StyledTypographyPopupTitle } from './ChangePasswordPopup.styles';
 
 const ChangePasswordPopup: React.FC = () => {
   const tChangePassword = useTranslations('change_password');
@@ -96,7 +96,7 @@ const ChangePasswordPopup: React.FC = () => {
     try {
       await verifyPasswordResetCode(auth, oobCode);
       await confirmPasswordReset(auth, oobCode, password);
-      dispatch(openModal({ content: <PasswordChangedPopup />, id: 'password-changed' }));
+      dispatch(openModal({ content: <PasswordChangedPopup />, id: 'password-changed', fullScreenOnMobile: true }));
     } catch {
       showSnackbar(tChangePassword('invalid_code'), 'error');
     } finally {
@@ -107,7 +107,7 @@ const ChangePasswordPopup: React.FC = () => {
   return (
     <Box
       width="480px"
-      minHeight="429px"
+      maxWidth="100%"
       display="flex"
       alignItems="center"
       justifyContent="center"
@@ -130,14 +130,9 @@ const ChangePasswordPopup: React.FC = () => {
         flexDirection="column"
         gap="5px"
       >
-        <Typography
-          component="h1"
-          textTransform="uppercase"
-          fontWeight={900}
-          fontSize={24}
-        >
+        <StyledTypographyPopupTitle>
           {tChangePassword('change_password')}
-        </Typography>
+        </StyledTypographyPopupTitle>
         <Typography
           textAlign="center"
           fontWeight={500}
@@ -206,6 +201,7 @@ const ChangePasswordPopup: React.FC = () => {
         alignItems="center"
         justifyContent="space-between"
         width="100%"
+        gap="10px"
       >
         <StyledButtonPopup
           color="secondary"

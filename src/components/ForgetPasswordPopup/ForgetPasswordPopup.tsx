@@ -23,7 +23,11 @@ const ForgetPasswordPopup: React.FC = () => {
   const handleSend = async () => {
     await handleResetPassword();
     dispatch(openModal(
-      { content: <EmailInstructionsPopup email={email} />, id: 'email-instructions' }));
+      { content: <EmailInstructionsPopup email={email} />, id: 'email-instructions', fullScreenOnMobile: true }));
+  };
+
+  const handleCancel = () => {
+    dispatch(closeModal('forget-password-popup'));
   };
 
   const handleCancel = () => {

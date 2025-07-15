@@ -11,6 +11,7 @@ import {
   EmailInstructionsPopupProps,
   StyledResendTypographyPopup,
   StyledTypographyPopup,
+  StyledTypographyPopupTitle,
 } from './EmailInstructionsPopup.styles';
 
 const EmailInstructionsPopup: React.FC<EmailInstructionsPopupProps> = ({ email }) => {
@@ -22,7 +23,7 @@ const EmailInstructionsPopup: React.FC<EmailInstructionsPopupProps> = ({ email }
 
   useEffect(() => {
     setEmail(email);
-  }, [email, setEmail]); 
+  }, [email, setEmail]);
 
   const handleResendClick = async () => {
     await handleResetPassword();
@@ -32,13 +33,13 @@ const EmailInstructionsPopup: React.FC<EmailInstructionsPopupProps> = ({ email }
   return (
     <Box
       width="480px"
-      height="285px"
+      maxWidth="100%"
       display="flex"
       alignItems="center"
       justifyContent="center"
       flexDirection="column"
       gap="15px"
-      padding="0 40px"
+      padding="20px 10px"
     >
       <Box display="flex" alignItems="center" justifyContent="center">
         <HypeBorderIcon icon={<Message fill="#91FF4D" />} />
@@ -50,14 +51,9 @@ const EmailInstructionsPopup: React.FC<EmailInstructionsPopupProps> = ({ email }
         flexDirection="column"
         gap="5px"
       >
-        <Typography
-          component="h1"
-          textTransform="uppercase"
-          fontWeight={900}
-          fontSize={24}
-        >
+        <StyledTypographyPopupTitle>
           {t('email_instruction_sent')}
-        </Typography>
+        </StyledTypographyPopupTitle>
         <Box
           display="flex"
           alignItems="center"
@@ -76,7 +72,7 @@ const EmailInstructionsPopup: React.FC<EmailInstructionsPopupProps> = ({ email }
           <StyledTypographyPopup>
             {email}
           </StyledTypographyPopup>
-          <StyledTypographyPopup>
+          <StyledTypographyPopup textAlign="center">
             {t('didnt_receive_an_email')} {' '}
             <StyledResendTypographyPopup
               component="span"

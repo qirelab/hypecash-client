@@ -6,6 +6,16 @@ export const StyledTypographyPopup = styled(Typography)(() => ({
   fontSize: 16,
 }));
 
+export const StyledTypographyPopupTitle = styled(Typography)(() => ({
+  fontWeight: 900,
+  fontSize: 24,
+  textAlign: 'center' as const,
+  textTransform: 'uppercase' as const,
+  '@media (width <= 1024px)': {
+    fontSize: 20,
+  },
+}));
+
 export const StyledResendTypographyPopup = styled(Typography)<TypographyProps>(() => ({
   fontWeight: 700,
   fontSize: 16,

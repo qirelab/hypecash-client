@@ -125,7 +125,7 @@ export default function UiPage() {
             <Box>
               <HypeButton
                 onClick={() => dispatch(openModal(
-                  { content: <ChangePasswordPopup />, id: 'change-password' }
+                  { content: <ChangePasswordPopup />, id: 'change-password', fullScreenOnMobile: true }
                 ))}
                 texttransform="uppercase"
                 variant="contained"
@@ -144,7 +144,7 @@ export default function UiPage() {
             <Box>
               <HypeButton
                 onClick={() => dispatch(openModal(
-                  { content: <PasswordChangedPopup />, id: 'password-changed' }
+                  { content: <PasswordChangedPopup />, id: 'password-changed', fullScreenOnMobile: true }
                 ))}
                 texttransform="uppercase"
                 variant="contained"
@@ -163,7 +163,11 @@ export default function UiPage() {
             <Box>
               <HypeButton
                 onClick={() => dispatch(openModal(
-                  { content: <EmailInstructionsPopup email="nikita@gmail.com" />, id: 'email-instructions' }
+                  {
+                    content: <EmailInstructionsPopup email="nikita@gmail.com" />,
+                    id: 'email-instructions',
+                    fullScreenOnMobile: true,
+                  }
                 ))}
                 texttransform="uppercase"
                 variant="contained"

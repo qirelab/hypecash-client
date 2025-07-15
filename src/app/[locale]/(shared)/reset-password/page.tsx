@@ -21,7 +21,12 @@ export default function ResetPasswordPage() {
     if (mode === 'verifyEmail' && oobCode) {
       verifyEmail(oobCode);
     } else {
-      dispatch(openModal({ content: <ChangePasswordPopup />, id: 'change-password', onClose: () => router.push('/') }));
+      dispatch(openModal({
+        content: <ChangePasswordPopup />,
+        id: 'change-password',
+        onClose: () => router.push('/'),
+        fullScreenOnMobile: true,
+      }));
     }
   }, [mode, oobCode]);
 
