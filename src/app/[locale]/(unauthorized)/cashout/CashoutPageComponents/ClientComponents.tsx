@@ -5,7 +5,7 @@ import SignUpPopup from '@/components/SignUpPopup/SignUpPopup';
 import { Signature } from '@/icons';
 import { openModal } from '@/store/slice/modal';
 
-export const SignUpButton: React.FC<{children: React.ReactNode}> = ({children}) => {
+export const SignUpButton: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const dispatch = useDispatch();
   return (
     <HypeButton
@@ -15,7 +15,12 @@ export const SignUpButton: React.FC<{children: React.ReactNode}> = ({children}) 
       width="600px"
       texttransform="uppercase"
       startIcon={<Signature size="20px" />}
-      onClick={() => dispatch(openModal({ content: <SignUpPopup />, id: 'signup-popup' }))}
+      onClick={() => dispatch(openModal({
+        content: <SignUpPopup />,
+        id: 'signup-popup',
+        withoutBackButton: true,
+        fullScreenOnMobile: true,
+      }))}
     >
       {children}
     </HypeButton>

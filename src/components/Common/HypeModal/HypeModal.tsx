@@ -30,7 +30,7 @@ const HypeModal: React.FC = () => {
 
   return (
     <>
-      {modals.map(({ id, content, onClose, fullScreenOnMobile = false }) => (
+      {modals.map(({ id, content, onClose, fullScreenOnMobile = false, withoutBackButton = false }) => (
         <StyledModal
           key={id}
           open
@@ -39,30 +39,32 @@ const HypeModal: React.FC = () => {
           }}
         >
           <StyledModalWrapper fullScreenOnMobile={fullScreenOnMobile}>
+            <StyledButtonContainer fullScreenOnMobile={fullScreenOnMobile} withoutBackButton={withoutBackButton}>
+              <StyledModalCloseButton
+                withoutBackButton={withoutBackButton}
+                fullScreenOnMobile={fullScreenOnMobile}
+                onClick={() => {
+                  closeModalHandler(id, onClose);
+                }}
+                variant="contained"
+                width="32px"
+                height="32px"
+                startIcon={<Close size="20px" fill="white" />}
+              />
+              <StyledModalCloseButtonMobile
+                withoutBackButton={withoutBackButton}
+                fullScreenOnMobile={fullScreenOnMobile}
+                textcolor="#FFF"
+                fontWeight="500"
+                onClick={() => {
+                  closeModalHandler(id, onClose);
+                }}
+                startIcon={<ArrowLeft size="28px" />}
+              >
+                {t('back')}
+              </StyledModalCloseButtonMobile>
+            </StyledButtonContainer>
             <StyledModalContainer>
-              <StyledButtonContainer fullScreenOnMobile={fullScreenOnMobile}>
-                <StyledModalCloseButton
-                  fullScreenOnMobile={fullScreenOnMobile}
-                  onClick={() => {
-                    closeModalHandler(id, onClose);
-                  }}
-                  variant="contained"
-                  width="32px"
-                  height="32px"
-                  startIcon={<Close size="20px" fill="white" />}
-                />
-                <StyledModalCloseButtonMobile
-                  fullScreenOnMobile={fullScreenOnMobile}
-                  textcolor="#FFF"
-                  fontWeight="500"
-                  onClick={() => {
-                    closeModalHandler(id, onClose);
-                  }}
-                  startIcon={<ArrowLeft size="28px" />}
-                >
-                  {t('back')}
-                </StyledModalCloseButtonMobile>
-              </StyledButtonContainer>
               {content}
             </StyledModalContainer>
           </StyledModalWrapper>

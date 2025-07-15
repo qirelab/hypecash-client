@@ -28,7 +28,7 @@ const OfferCard: React.FC<OfferCardProps> = ({
   const handleCardClick = async () => {
     try {
       if (!user) {
-        dispatch(openModal({ content: <SignUpPopup />, id: 'signup-popup' }));
+        dispatch(openModal({ content: <SignUpPopup />, id: 'signup-popup', withoutBackButton: true, fullScreenOnMobile: true }));
         return;
       }
       const { data }: AxiosResponse<OfferWithTasks> = await handleOfferFetch(id);

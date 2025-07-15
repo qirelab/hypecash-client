@@ -104,7 +104,12 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
               color="secondary"
               variant="contained"
               borderradius="10px"
-              onClick={() => dispatch(openModal({ content: <SignInPopup />, id: 'signin-popup' }))}
+              onClick={() => dispatch(openModal({ 
+                content: <SignInPopup />, 
+                id: 'signin-popup', 
+                withoutBackButton: true, 
+                fullScreenOnMobile: true,
+              }))}
             >
               {authT('sign_in')}
             </StyledHypeButtonBackground>
@@ -115,7 +120,12 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
               color="success"
               variant="contained"
               borderradius="10px"
-              onClick={() => dispatch(openModal({ content: <SignUpPopup />, id: 'signup-popup' }))}
+              onClick={() => dispatch(openModal({ 
+                content: <SignUpPopup />, 
+                id: 'signup-popup', 
+                withoutBackButton: true, 
+                fullScreenOnMobile: true,
+              }))}
             >
               {authT('sign_up')}
             </HypeButton>

@@ -37,7 +37,12 @@ const CategoriesStatisticsBlock: React.FC<CategoriesStatisticsBlockProps> = ({ c
               color="success"
               endIcon={<ArrowRight size="20px" fill="#91FF4D" />}
               disableRipple
-              onClick={() => dispatch(openModal({ content: <SignUpPopup />, id: 'signup-popup' }))}
+              onClick={() => dispatch(openModal({
+                content: <SignUpPopup />,
+                id: 'signup-popup',
+                withoutBackButton: true,
+                fullScreenOnMobile: true,
+              }))}
             >
               {t(buttonText)}
             </HypeButton>

@@ -5,7 +5,6 @@ import { Box, CircularProgress, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
-import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { Facebook, Google, Lock, Message, RocketLaunch, Steam } from '@/icons';
 import { StyledAuthAnimatedBox, StyledAuthList } from '@/components/Auth/AuthBlock.styles';
@@ -20,7 +19,14 @@ import { closeModal, openModal } from '@/store/slice/modal';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import SignInPopup from '../SignInPopup/SignInPopup';
 import { StyledOAuthButton } from '../SignInPopup/SignInPopup.styles';
-import { StyledContainerCheckBoxSignUpPopup, StyledImageContainer, StyledMoneyContainer } from './SignUpPopup.styles';
+import {
+  StyledContainerCheckBoxSignUpPopup,
+  StyledImageContainer,
+  StyledLeftContainer,
+  StyledMainContainer,
+  StyledMainTitle,
+  StyledMoneyContainer,
+} from './SignUpPopup.styles';
 
 const SignUpPopup: React.FC = () => {
   const steamRedirectUrl = process.env.NEXT_PUBLIC_SERVER + '/auth/steam/redirect';
@@ -52,7 +58,7 @@ const SignUpPopup: React.FC = () => {
 
   const handleSignIn = async () => {
     dispatch(closeModal('signup-popup'));
-    dispatch(openModal({ content: <SignInPopup />, id: 'signin-popup' }));
+    dispatch(openModal({ content: <SignInPopup />, id: 'signin-popup', withoutBackButton: true, fullScreenOnMobile: true }));
   };
 
   const { fetchEarning } = useStatistics();
@@ -62,8 +68,9 @@ const SignUpPopup: React.FC = () => {
   }, []);
 
   return (
-    <Box
+    <StyledMainContainer
       width="965px"
+      maxWidth="100%"
       display="flex"
       onKeyDown={(e) => {
         if (e.key === 'Enter') {
@@ -71,11 +78,11 @@ const SignUpPopup: React.FC = () => {
         }
       }}
     >
-      <Box width="50%" display="flex" flexDirection="column" gap="20px" padding="30px 10px">
-        <HeaderTitle variant="h5" fontWeight={900} textTransform="uppercase">
+      <StyledLeftContainer width="50%" display="flex" flexDirection="column" gap="20px" padding="30px 10px">
+        <StyledMainTitle variant="h5" fontWeight={900} textTransform="uppercase">
           {t('auth_block.sign')}{' '}
           <span>{t('auth_block.up')}</span>
-        </HeaderTitle>
+        </StyledMainTitle>
         <Box display="flex" flexDirection="column" gap="10px">
           <StyledOAuthButton
             backgroundcolor="white"
@@ -225,7 +232,7 @@ const SignUpPopup: React.FC = () => {
             {t('auth_block.users_are_prohibited')}
           </Typography>
         </Box>
-      </Box>
+      </StyledLeftContainer>
       <StyledImageContainer showpasswordvalidation={showPasswordValidation}>
         <Typography variant="h6" fontWeight={700}>{t('yesterday_users_cashed_out')}</Typography>
         <StyledMoneyContainer>
@@ -234,7 +241,7 @@ const SignUpPopup: React.FC = () => {
           </Typography>
         </StyledMoneyContainer>
       </StyledImageContainer>
-    </Box>
+    </StyledMainContainer>
   );
 };
 

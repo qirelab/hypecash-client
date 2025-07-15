@@ -19,12 +19,13 @@ export const StyledModalWrapper = styled(Box)<{ fullScreenOnMobile?: boolean }>(
   maxHeight: '95%',
   overflowY: 'auto',
   overflowX: 'hidden',
-  display: 'flex',
+  position: 'relative',
   '@media (width <= 480px)': {
     borderRadius: '0px',
     minWidth: '100%',
-    minHeight: fullScreenOnMobile ? '100vh' : 'auto',
-    maxHeight: fullScreenOnMobile ? '100vh' : '95%',
+    height: fullScreenOnMobile ? '100vh' : 'auto',
+    maxHeight: fullScreenOnMobile ? '100%' : '95%',
+    display: fullScreenOnMobile ? 'flex' : 'block',
   },
 }));
 
@@ -42,11 +43,16 @@ export const StyledModalContainer = styled(Box)(() => ({
   justifyContent: 'center',
   minHeight: '100px',
   minWidth: '100px',
+  width: '100%',
+  margin: 'auto 0',
 }));
 
-export const StyledModalCloseButton = styled(HypeButton)<{ fullScreenOnMobile?: boolean }>(({ fullScreenOnMobile }) => ({
+export const StyledModalCloseButton = styled(HypeButton)<{ fullScreenOnMobile?: boolean, withoutBackButton?: boolean }>(({
+  fullScreenOnMobile,
+  withoutBackButton,
+}) => ({
   '@media (width <= 480px)': {
-    display: fullScreenOnMobile ? 'none' : 'inline-flex',
+    display: fullScreenOnMobile && !withoutBackButton ? 'none' : 'inline-flex',
   },
   position: 'sticky',
   top: '20px',
@@ -54,10 +60,13 @@ export const StyledModalCloseButton = styled(HypeButton)<{ fullScreenOnMobile?: 
   background: 'rgba(77, 84, 146, 0.3)',
 }));
 
-export const StyledModalCloseButtonMobile = styled(HypeButton)<{ fullScreenOnMobile?: boolean }>(({ fullScreenOnMobile }) => ({
+export const StyledModalCloseButtonMobile = styled(HypeButton)<{ fullScreenOnMobile?: boolean, withoutBackButton?: boolean }>(({
+  fullScreenOnMobile,
+  withoutBackButton,
+}) => ({
   display: 'none',
   '@media (width <= 480px)': {
-    display: fullScreenOnMobile ? 'inline-flex' : 'none',
+    display: fullScreenOnMobile && !withoutBackButton ? 'inline-flex' : 'none',
   },
   position: 'sticky',
   top: '15%',
@@ -70,11 +79,14 @@ export const StyledModalCloseButtonMobile = styled(HypeButton)<{ fullScreenOnMob
   },
 }));
 
-export const StyledButtonContainer = styled(Box)<{ fullScreenOnMobile?: boolean }>(({ fullScreenOnMobile }) => ({
+export const StyledButtonContainer = styled(Box)<{ fullScreenOnMobile?: boolean, withoutBackButton?: boolean }>(({
+  fullScreenOnMobile,
+  withoutBackButton,
+}) => ({
   position: 'absolute',
   right: '20px',
   '@media (width <= 480px)': {
-    left: fullScreenOnMobile ? '20px' : 'unset',
+    left: fullScreenOnMobile && !withoutBackButton ? '20px' : 'unset',
   },
   height: '100%',
 }));

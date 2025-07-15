@@ -10,7 +10,12 @@ const WithdrawHypeButtonIntro: React.FC<HypeButtonProps> = ({ children, ...props
   const dispatch = useDispatch();
   return (
     <HypeButton {...props}
-      onClick={() => dispatch(openModal({ content: <SignUpPopup />, id: 'signup-popup' }))}
+      onClick={() => dispatch(openModal({
+        content: <SignUpPopup />,
+        id: 'signup-popup',
+        withoutBackButton: true,
+        fullScreenOnMobile: true,
+      }))}
     >
       {children}
     </HypeButton>
