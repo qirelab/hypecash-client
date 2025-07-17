@@ -1,7 +1,7 @@
 'use client';
 import { Box, BoxProps, styled } from '@mui/material';
 
-export const StyledWithdrawCardContainer = styled(Box)<{ hashover?: boolean, selected: boolean}>(({
+export const StyledWithdrawCardContainer = styled(Box)<{ hashover?: boolean, selected: boolean }>(({
   hashover = false,
   selected,
 }) => ({
@@ -32,9 +32,13 @@ export const StyledBackgroundCashout = styled(Box)(() => ({
   flexDirection: 'column',
   width: '100%',
   borderRadius: '20px 20px 0 0',
-  paddingTop: '40px',
+  padding: '40px 0 80px 0',
+  marginTop: '80px',
+  '@media (width <= 1024px)': {
+    marginTop: '40px',
+    padding: '20px 0',
+  },
 }));
-
 
 export const StyledWithdrawCardBoxImage = styled(Box)<{ background: string }>(({ background }) => ({
   borderRadius: '15px',

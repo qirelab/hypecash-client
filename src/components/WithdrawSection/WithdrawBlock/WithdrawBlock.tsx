@@ -20,7 +20,7 @@ const WithdrawBlock: React.FC<WithdrawBlockProps> = ({ cards, ...props }) => {
       {cards.map(({ url, title, imagesrc, id, background }) => (
         <WithdrawCard
           onClick={() => router.push(url)}
-          width="160px"
+          width="100%"
           height="190px"
           background={background}
           title={title}

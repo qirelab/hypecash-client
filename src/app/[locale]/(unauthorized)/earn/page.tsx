@@ -20,6 +20,7 @@ import HowItWorksData from '@/store/static/HowItWorksEarn.json';
 import StartEarningBlock from '@/components/StartEarningBlock/StartEarningBlock';
 import { FeedBack } from '@/components/FeedbacksBlock/FeedbacksBlock.styles';
 import { SignUpButton } from './EarnComponents/ClientComponents';
+import { StyledLiveAccountsSection } from './page.styles';
 
 export interface Reviews {
   total: number;
@@ -40,12 +41,10 @@ export default async function UnauthenticatedEarnPage() {
   const reviews = await fetchReviews();
   return (
     <>
-      <Box component="section"
-        display="flex" alignItems="center"
-        justifyContent="space-between" gap="10px" padding="20px 0 0 40px">
+      <StyledLiveAccountsSection component="section">
         <HypeLanguageDropdown size="small" langs={languagesData} />
         <HypeLiveAccounts variant="row" />
-      </Box>
+      </StyledLiveAccountsSection>
       <Box
         component="section"
         display="flex"

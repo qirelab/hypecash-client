@@ -1,46 +1,24 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import { useLocale } from 'next-intl';
-import { Box, CardActions, CardContent, ListItem, ListItemText, Typography, CircularProgress, styled } from '@mui/material';
+import { Box, CardActions, CardContent, ListItem, ListItemText, Typography, CircularProgress } from '@mui/material';
 import { Scrollbar } from 'swiper/modules';
 import HypeCarousel from '@/components/Common/HypeCarousel/HypeCarousel';
 import HypeCard from '@/components/Common/HypeCard/HypeCard';
 import { formatDateToMonthDay } from '@/utils/serverUtils';
 import { FeedBack } from '../FeedbacksBlock/FeedbacksBlock.styles';
-import { ReviewBlockProps } from './ReviewBlock.styles';
-
-export const StyledGridBox = styled(Box)(() => ({
-  width: '100%',
-  display: 'flex',
-  '@media (width > 540px) and (width <= 1024px)': {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(2, 1fr)',
-    gridTemplateRows: 'repeat(2, 1fr)',
-    gap: '10px',
-    '& > .MuiBox-root': {
-      overflow: 'hidden',
-      '& > .MuiCard-root': {
-        height: '100%',
-        justifyContent: 'flex-start',
-      },
-    },
-  },
-  '@media (width <= 540px)': {
-    flexDirection: 'column',
-    gap: '20px',
-  },
-}));
+import { ReviewBlockProps, StyledGridBox } from './ReviewBlock.styles';
 
 const ReviewBlock: React.FC<ReviewBlockProps> = ({ width = '100%', reviews, ...props }) => {
   const locale = useLocale();
 
-  const [isTablet, setIsTablet] = useState(typeof window !== 'undefined' ? window.innerWidth < 1024 : false);
-  const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' ? window.innerWidth < 540 : false);
+  const [isTablet, setIsTablet] = useState(typeof window !== 'undefined' ? window.innerWidth <= 1024 : false);
+  const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' ? window.innerWidth <= 540 : false);
 
   useEffect(() => {
     const handleResize = () => {
-      setIsTablet(window.innerWidth < 1024);
-      setIsMobile(window.innerWidth < 540);
+      setIsTablet(window.innerWidth <= 1024);
+      setIsMobile(window.innerWidth <= 540);
     };
     window.addEventListener('resize', handleResize);
 
@@ -67,7 +45,7 @@ const ReviewBlock: React.FC<ReviewBlockProps> = ({ width = '100%', reviews, ...p
           spaceBetween={20}
           scrollbar={{ draggable: true }}
           breakpoints={{
-            1024: { slidesPerView: 3 },
+            1025: { slidesPerView: 3 },
           }}
         >
           {groupedReviews.map((group, index) => (

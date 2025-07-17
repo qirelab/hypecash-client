@@ -1,8 +1,9 @@
 import React from 'react';
-import { Box, Typography } from '@mui/material';
+import { Box } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import Icon from '@/components/Common/Icon/Icon';
-import WithdrawBlock, { WithdrawBlockProps } from './WithdrawBlock/WithdrawBlock';
+import { WithdrawBlockProps } from './WithdrawBlock/WithdrawBlock';
+import { StyledTitle, StyledWithdrawBlock } from './WithdrawSection.styles';
 
 export interface WithdrawSectionProps extends WithdrawBlockProps {
   title: string;
@@ -23,11 +24,11 @@ const WithdrawSection: React.FC<WithdrawSectionProps> = ({ title, icon, cards, w
     >
       <Box display="flex" justifyContent="start" alignItems="center" gap="10px" width="100%">
         <Icon size="32px" fill="#91FF4D" name={icon} />
-        <Typography fontWeight={700} fontSize={29}>
+        <StyledTitle>
           {t(`${title}`)}
-        </Typography>
+        </StyledTitle>
       </Box>
-      <WithdrawBlock cards={cards} />
+      <StyledWithdrawBlock cards={cards} />
     </Box>
   );
 };

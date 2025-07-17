@@ -6,13 +6,13 @@ import { useTranslations } from 'next-intl';
 import { useDispatch, useSelector } from 'react-redux';
 import { useUtils } from '@/utils/utils';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
-import HypeChip from '@/components/Common/HypeChip/HypeChip';
 import Icon from '@/components/Common/Icon/Icon';
 import { handleCashoutsFetch } from '@/api/cashout';
 import { setCashouts } from '@/store/slice/cashout';
 import { RootState } from '@/store/store';
 import {
   HypeLiveAccountsProps,
+  StyledHypeChip,
   StyledLiveAccountBoxSeparator,
   StyledLiveAccountList,
   StyledLiveAccountTypography,
@@ -67,7 +67,8 @@ const HypeLiveAccounts: React.FC<HypeLiveAccountsProps> = ({
             </Box>
           </Box>
           <Box display="flex" justifyContent="center" alignItems="center" gap="8px">
-            <HypeChip
+            <StyledHypeChip
+              layoutVariant={variant}
               label={`$${(amount / 1000).toFixed(2)}`}
               size="medium"
               backgroundcolor={variant === 'row' ? '#3E4479' : '#252A58'}

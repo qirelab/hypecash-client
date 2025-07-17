@@ -1,6 +1,7 @@
 import styled from '@emotion/styled';
 import { Box, BoxProps, Typography } from '@mui/material';
 import { StyledBoxSeparator } from '../HypeAppBar/HypeAppBar.styles';
+import HypeChip from '../HypeChip/HypeChip';
 
 export interface HypeLiveAccountsProps extends BoxProps {
   variant?: 'row' | 'column';
@@ -16,6 +17,25 @@ export const StyledLiveCardBox = styled(Box)<Omit<HypeLiveAccountsProps, 'cards'
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
+
+    ...(variant === 'row' && {
+      '@media (width <= 1024px)': {
+        height: '48px',
+        background: '#3E4479',
+        minWidth: '218px',
+        padding: '4px 8px',
+      },
+    }),
+  })
+);
+
+export const StyledHypeChip = styled(HypeChip)<{ layoutVariant: string }>(
+  ({ layoutVariant }) => ({
+    ...(layoutVariant === 'row' && {
+      '@media (max-width: 1024px)': {
+        background: 'rgba(31, 35, 80, 0.8)',
+      },
+    }),
   })
 );
 

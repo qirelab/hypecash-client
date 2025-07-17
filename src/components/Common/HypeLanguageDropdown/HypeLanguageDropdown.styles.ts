@@ -1,4 +1,4 @@
-import { Box, MenuProps, Select, styled} from '@mui/material';
+import { Box, BoxProps, MenuProps, Select, styled } from '@mui/material';
 
 export interface LanguageOption {
   code: string;
@@ -20,7 +20,7 @@ export const StyledSelect = styled(Select)<HypeSelectProps>(({
   '&': {
     backgroundColor: size === 'small' ? '#2f3468' : '#1F2350CC',
     width: size == 'small' ? '75px' : '95px',
-    height: size == 'small' ? '60px' : '40px',
+    height: size == 'small' ? '56px' : '40px',
     padding: size == 'small' ? '18px 10px' : '10px 8px',
     cursor: 'pointer',
     'svg': {
@@ -31,7 +31,6 @@ export const StyledSelect = styled(Select)<HypeSelectProps>(({
     display: 'flex',
     alignItems: 'center',
     overflow: 'hidden',
-    
   },
   '& .MuiSelect-select': {
     maxWidth: '100%',
@@ -52,6 +51,13 @@ export const StyledSelect = styled(Select)<HypeSelectProps>(({
       height: '24px',
     },
   },
+  ...(size === 'small' && {
+    '@media (max-width: 1024px)': {
+      height: '44px',
+      backgroundColor: '#33386f',
+      padding: '10px',
+    },
+  }),
 }));
 
 export const HypeMenuProps: Partial<MenuProps> = {
@@ -97,8 +103,11 @@ export const HypeMenuProps: Partial<MenuProps> = {
   },
 };
 
-export const StyledBackgroundContainer = styled(Box)(() => ({
+export const StyledBackgroundContainer = styled(Box)<BoxProps>(() => ({
   padding: '2px',
   borderRadius: '8px',
   background: 'linear-gradient(180deg, #3E447966, #2f3468)',
+  '@media (max-width: 1024px)': {
+    background: 'linear-gradient(to bottom, #363c72 0, #33386f 62.5%)',
+  },
 }));
