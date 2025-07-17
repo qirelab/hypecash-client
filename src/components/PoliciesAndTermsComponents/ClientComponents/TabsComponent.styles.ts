@@ -1,4 +1,4 @@
-import { styled } from '@mui/material';
+import { Box, BoxProps, styled } from '@mui/material';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 
 export const StyledTabsButton = styled(HypeButton)<{ active: boolean }>(({ active = false }) => ({
@@ -13,5 +13,20 @@ export const StyledTabsButton = styled(HypeButton)<{ active: boolean }>(({ activ
   border: `1px solid ${active ? '#91FF4D' : 'transparent'}`,
   '&:hover': {
     color: '#91FF4D',
+  },
+  '@media (width <= 1024px)': {
+    height: '48px',
+    padding: '10px',
+    fontSize: '16px',
+  },
+}));
+
+export const StyledTabsContainer = styled(Box)<BoxProps>(() => ({
+  display: 'flex',
+  justifyContent: 'left',
+  gap: '20px',
+  flexWrap: 'wrap',
+  '@media (width <= 1024px)': {
+    gap: '10px',
   },
 }));

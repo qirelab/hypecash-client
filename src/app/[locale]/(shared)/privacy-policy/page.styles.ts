@@ -1,5 +1,5 @@
 'use client';
-import { Box, styled } from '@mui/material';
+import { Box, BoxProps, styled, Typography } from '@mui/material';
 
 export const StyledBackgroundContainer = styled(Box)(() => ({
   width: '100%',
@@ -7,8 +7,6 @@ export const StyledBackgroundContainer = styled(Box)(() => ({
   background: 'rgba(77, 84, 146, 0.3)',
   padding: '20px',
   borderRadius: '20px',
-  marginTop: '40px',
-  marginBottom: '80px',
   '& section': {
     margin: 0,
     padding: 0,
@@ -57,5 +55,38 @@ export const StyledBackgroundContainer = styled(Box)(() => ({
     '&:hover': {
       textDecoration: 'none',
     },
+  },
+  '@media (width <= 1024px)': {
+    borderRadius: 'unset',
+    padding: '20px 15px',
+  },
+}));
+
+export const StyledTitle = styled(Typography)(() => ({
+  fontSize: '32px',
+  fontWeight: 900,
+  marginBottom: '15px',
+  '@media (width <= 1024px)': {
+    fontSize: '20px',
+  },
+}));
+
+export const StyledWrapper = styled(Box)(() => ({
+  width: '100%',
+  padding: '0 40px',
+  marginTop: '40px',
+  marginBottom: '80px',
+  '@media (width <= 1024px)': {
+    padding: '0px',
+    marginTop: '20px',
+    marginBottom: '0px',
+  },
+}));
+
+export const StyledTitleSection = styled(Box)<BoxProps>(() => ({
+  width: '100%',
+  padding: '0 40px',
+  '@media (width <= 1024px)': {
+    padding: '0 15px',
   },
 }));

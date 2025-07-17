@@ -2,9 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Box } from '@mui/material';
 import { usePathname, useRouter } from '@/i18n/routing';
-import { StyledTabsButton } from './TabsComponent.styles';
+import { StyledTabsButton, StyledTabsContainer } from './TabsComponent.styles';
 
 const TabsComponent: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string | null>(null);
@@ -23,7 +22,7 @@ const TabsComponent: React.FC = () => {
   };
 
   return (
-    <Box display="flex" justifyContent="left" gap="20px">
+    <StyledTabsContainer>
       <StyledTabsButton
         variant="outlined"
         active={activeTab === 'terms-of-service'}
@@ -45,7 +44,7 @@ const TabsComponent: React.FC = () => {
       >
         {t('cookie_policy')}
       </StyledTabsButton>
-    </Box>
+    </StyledTabsContainer>
   );
 };
 
