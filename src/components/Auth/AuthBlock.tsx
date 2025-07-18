@@ -160,7 +160,10 @@ const AuthBlock: React.FC = () => {
           fontSize="14px"
           texttransform="uppercase"
           isLoading={loading}
-          onClick={() => { handleSignUp(referral); }}
+          onClick={() => {
+            handleSignUp(referral).catch(() => {
+            });
+          }}
         >
           {t('start_button')}
         </StyledAuthButton>

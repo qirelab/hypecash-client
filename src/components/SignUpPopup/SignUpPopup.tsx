@@ -52,8 +52,12 @@ const SignUpPopup: React.FC = () => {
   }, [error]);
 
   const handleSign = async () => {
-    await handleSignUp(referral);
-    dispatch(closeModal('signup-popup'));
+    try{
+      await handleSignUp(referral);
+      dispatch(closeModal('signup-popup'));
+    } catch {
+      return;
+    }
   };
 
   const handleSignIn = async () => {

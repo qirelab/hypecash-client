@@ -238,6 +238,7 @@ export function useAuthLogic() {
       } else if (error instanceof AxiosError && error.status === 400) {
         setError(error.response?.data.message);
       }
+      throw error;
     } finally {
       setLoading(false);
     }
@@ -287,6 +288,7 @@ export function useAuthLogic() {
       if (error instanceof FirebaseError) {
         setError(t('error_incorrect'));
       }
+      throw error;
     } finally {
       setLoading(false);
     }
@@ -323,6 +325,7 @@ export function useAuthLogic() {
         }
         showSnackbar(error.response?.data?.message || error.message, 'error');
       }
+      throw error;
     } finally {
       setLoading(false);
     }
