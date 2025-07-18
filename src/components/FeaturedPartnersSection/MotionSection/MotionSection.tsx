@@ -7,13 +7,23 @@ const MotionSection: React.FC<MotionSectionProps> = ({ images }) => {
   const [scope, animate] = useAnimate();
 
   useEffect(() => {
+    window.addEventListener('resize', setDistanceAnimation);
+
+    return () => window.removeEventListener('resize', setDistanceAnimation);
+  }, []);
+
+  const setDistanceAnimation = () => {
     const containerWidth = scope.current.offsetWidth;
     const contentWidth = scope.current.scrollWidth;
     const distance = contentWidth - containerWidth;
+    return distance;
+  };
 
+  useEffect(() => {
+    setDistanceAnimation();
     animate(scope.current,
-      { x: -distance },
-      { duration: 4, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }
+      { x: -setDistanceAnimation() },
+      { duration: 5, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }
     );
   }, []);
 
@@ -27,8 +37,6 @@ const MotionSection: React.FC<MotionSectionProps> = ({ images }) => {
             <img
               src={src}
               alt={`image-${index}`}
-              width={80}
-              height={80}
             />
           </StyledImageBgContainer>
         ))}

@@ -9,20 +9,14 @@ import { ArrowRight } from '@/icons';
 import { openModal } from '@/store/slice/modal';
 import SignUpPopup from '../SignUpPopup/SignUpPopup';
 import HypeButton from '../Common/HypeButton/HypeButton';
-import { CategoriesStatisticsBlockProps } from './CategoriesStatisticsBlock.styles';
+import { CategoriesStatisticsBlockProps, StyledCategoriesStatisticsBlock } from './CategoriesStatisticsBlock.styles';
 
 const CategoriesStatisticsBlock: React.FC<CategoriesStatisticsBlockProps> = ({ cards }) => {
   const t = useTranslations();
   const dispatch = useDispatch();
 
   return (
-    <Box
-      display="grid"
-      gridTemplateColumns="repeat(3, 1fr)"
-      gap="10px"
-      maxWidth="1110px"
-      width="100%"
-    >
+    <StyledCategoriesStatisticsBlock>
       {cards.map(({ icon, title, description, buttonText }, index) => (
         <HypeCard key={index} width="100%" height="100%">
           <CardContent>
@@ -49,7 +43,7 @@ const CategoriesStatisticsBlock: React.FC<CategoriesStatisticsBlockProps> = ({ c
           </CardActions>
         </HypeCard>
       ))}
-    </Box>
+    </StyledCategoriesStatisticsBlock>
   );
 };
 

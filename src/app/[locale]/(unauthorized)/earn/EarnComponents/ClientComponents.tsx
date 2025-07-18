@@ -12,7 +12,7 @@ export const SignUpButton: React.FC<{ children: React.ReactNode }> = ({ children
       variant="contained"
       color="success"
       height="70px"
-      width="600px"
+      width="100%"
       texttransform="uppercase"
       startIcon={<Signature size="20px" />}
       onClick={() => dispatch(openModal({

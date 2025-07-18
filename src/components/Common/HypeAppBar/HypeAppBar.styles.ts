@@ -10,12 +10,18 @@ export const StyledAppBar = styled(AppBar, {
   boxShadow: 'none',
   backdropFilter: isblurred ? 'blur(10px)' : 'none',
   transition: 'backdrop-filter .3s ease',
+  '@media (width <= 1024px)': {
+    height: '68px',
+  },
 }));
 
 export const StyledToolbar = styled(Toolbar)<ToolbarProps>(() => ({
   height: '100%',
   padding: '0 40px !important',
   justifyContent: 'space-between',
+  '@media (width <= 1024px)': {
+    padding: '0 16px !important',
+  },
 }));
 
 export const StyledBoxLogo = styled(Box)<BoxProps>(() => ({
@@ -30,11 +36,24 @@ export const StyledBoxLogo = styled(Box)<BoxProps>(() => ({
     '& p': {
       display: 'none',
     },
+    '& img': {
+      width: '40px',
+      height: '40px',
+    },
   },
 }));
 
 export const StyledHypeButtonBackground = styled(HypeButton)<HypeButtonProps>(() => ({
   '--variant-containedBg': 'rgba(62, 68, 121, 0.3)',
+  '@media (width <= 1024px)': {
+    height: '48px',
+  },
+}));
+
+export const StyledHypeButton = styled(HypeButton)<HypeButtonProps>(() => ({
+  '@media (width <= 1024px)': {
+    height: '48px',
+  },
 }));
 
 export const StyledHypeButtonWithPadding = styled(StyledHypeButtonBackground)<HypeButtonProps & { textmaxwidth?: string }>(

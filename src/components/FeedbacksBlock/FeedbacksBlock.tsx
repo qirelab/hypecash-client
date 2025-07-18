@@ -1,6 +1,6 @@
 import {
   Box, CardActions, CardContent,
-  CircularProgress, Grid2, Grid2Props,
+  CircularProgress, Grid2Props,
   ListItem, ListItemAvatar, ListItemText,
   Typography,
 } from '@mui/material';
@@ -8,7 +8,7 @@ import { useLocale } from 'next-intl';
 import HypeCard from '@/components/Common/HypeCard/HypeCard';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import { formatDateToMonthDay } from '@/utils/serverUtils';
-import { FeedBack, StyledGridFeedBack } from './FeedbacksBlock.styles';
+import { FeedBack, StyledGridFeedBack, StyledFeedbackContainer } from './FeedbacksBlock.styles';
 
 export interface Reviews {
   total: number;
@@ -23,9 +23,9 @@ const FeedbacksBlock: React.FC<FeedbacksBlockProps> = ({ reviews, maxWidth = '11
   const locale = useLocale();
 
   return (
-    <Grid2 {...props} container spacing="10px" rowSpacing="10px" width="100%" maxWidth={maxWidth}>
+    <StyledFeedbackContainer {...props} maxWidth={maxWidth}>
       {reviews ? reviews.data.slice(0, 6).map(({ id, title, text, author, date, image }) => (
-        <StyledGridFeedBack key={id} size={4}>
+        <StyledGridFeedBack key={id}>
           <HypeCard type="feedback" height="100%">
             <CardContent>
               <Box>
@@ -52,7 +52,7 @@ const FeedbacksBlock: React.FC<FeedbacksBlockProps> = ({ reviews, maxWidth = '11
           <CircularProgress />
         </Box>
       }
-    </Grid2>
+    </StyledFeedbackContainer>
   );
 };
 

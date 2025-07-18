@@ -27,6 +27,7 @@ import SteamAuth from './HomePageComponents/SteamAuth';
 import {
   AboutHypecashSection, BestWaysEarnSection,
   FAQHelpSection, LiveCashoutSection, MainSubtitleBox, MakeMoneySection,
+  StyledAuthSection,
   StatisticBlockSection, StyledAuthContainer, StyledHeaderTitle, StyledLiveAccountsSection, StyledWrapper, WantToEarnSection,
 } from './page.styles';
 
@@ -75,15 +76,7 @@ export default async function HomePage() {
         <HypeLanguageDropdown size="small" langs={languagesData} />
         <HypeLiveAccounts variant="row" />
       </StyledLiveAccountsSection>
-      <Box
-        component="section"
-        marginTop="60px"
-        display="flex"
-        flexDirection="column"
-        alignItems="center"
-        width="100%"
-        padding="0 40px"
-      >
+      <StyledAuthSection component="section">
         <StyledWrapper gap="91px">
           <Box>
             <StyledHeaderTitle variant="h1">
@@ -116,7 +109,7 @@ export default async function HomePage() {
             <IntroBlock offers={offers} reviews={reviews} />
           </StyledAuthContainer>
         </StyledWrapper>
-      </Box>
+      </StyledAuthSection>
       <StatisticBlockSection component="section">
         <StyledWrapper>
           {earnings ? <StatisticsBlock cards={getFormatedEarnings(earnings)} /> :

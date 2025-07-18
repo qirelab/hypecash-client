@@ -4,7 +4,7 @@ import { HeaderTitleProps, StyledMainTitle, StyledSubTitle } from './HeaderTitle
 
 const HeaderTitle: React.FC<HeaderTitleProps> = ({ maxWidth = '100%', children, subtitle, subtitlePadding, ...props }) => {
   return (
-    <Box>
+    <Box className="header-title">
       <StyledMainTitle maxWidth={maxWidth}
         {...props}
       >

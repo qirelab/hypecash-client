@@ -7,13 +7,24 @@ export interface MotionSectionProps {
 
 export const StyledImageBgContainer = styled(Box)(() => ({
   backgroundImage: 'url(/images/background-logo.png)',
-  width: '100px',
-  height: '100px',
+  minWidth: '100px',
+  minHeight: '100px',
+  backgroundSize: 'cover',
   borderRadius: '50%',
-  padding: '20px',
+  padding: '10px',
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
+  '& img': {
+    width: '100%',
+    height: '100%',
+    borderRadius: '50%',
+  },
+  '@media (width <= 1024px)': {
+    minWidth: '60px',
+    minHeight: '60px',
+    padding: '6px',
+  },
 }));
 
 export const StyledContainer = styled(Box)(() => ({
@@ -49,4 +60,13 @@ export const StyledMotionContainer = styled(motion.div)(() => ({
   display: 'flex',
   gap: '45px',
   width: '100%',
+  '@media (width <= 1024px)': {
+    gap: '55px',
+  },
+  '@media (width <= 768px)': {
+    gap: '20px',
+  },
+  '@media (width <= 375px)': {
+    gap: '10px',
+  },
 }));

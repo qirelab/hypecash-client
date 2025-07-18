@@ -185,6 +185,11 @@ export const MainSubtitleBox = styled(Box)<BoxProps>(() => ({
   justifyContent: 'center',
   alignItems: 'center',
   marginTop: '20px',
+  '@media (width <= 1024px)': {
+    flexDirection: 'column',
+    alignItems: 'center',
+    gap: '10px',
+  },
 }));
 
 export const StyledHeaderTitle = styled(HeaderTitle)<HeaderTitleProps>(() => ({
@@ -209,6 +214,19 @@ export const StyledAuthContainer = styled(Box)<BoxProps>(() => ({
   },
 }));
 
+export const StyledAuthSection = styled(Box)<BoxProps>(() => ({
+  marginTop: '40px',
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  width: '100%',
+  padding: '0 40px',
+  '@media (width <= 375px)': {
+    padding: '0 15px',
+    marginTop: '20px',
+  },
+}));
+
 export const StyledLiveAccountsSection = styled(Box)<BoxProps>(() => ({
   display: 'flex',
   alignItems: 'center',
@@ -217,6 +235,7 @@ export const StyledLiveAccountsSection = styled(Box)<BoxProps>(() => ({
   marginTop: '10px',
   padding: '0 0 0 40px',
   '@media (width <= 1024px)': {
+    marginTop: '20px',
     padding: '0 0 0 15px',
   },
 }));

@@ -1,6 +1,6 @@
 'use client';
 
-import { Box, CardActions, CardContent, Grid2, Typography } from '@mui/material';
+import { Box, CardActions, CardContent, Grid2, Typography, useMediaQuery } from '@mui/material';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import HypeCard from '@/components/Common/HypeCard/HypeCard';
@@ -15,8 +15,10 @@ const MakeMoneyBlock: React.FC<MakeMoneyBlockProps> = ({ cards, maxWidth = '1105
     <Grid2 {...props} container spacing="10px" rowSpacing="10px" width="100%" maxWidth={maxWidth}>
       {cards.slice(0, 5).map(({ id, image, title, description }) => {
         const [isExpanded, setIsExpanded] = useState(false);
+        const isMobile = useMediaQuery('(max-width: 540px)');
+        const isTablet = useMediaQuery('(max-width: 1024px)');
         return (
-          <StyledGridMakeMoney key={id} size={id > 3 ? 6 : 4}>
+          <StyledGridMakeMoney key={id} size={isMobile ? 12 : isTablet ? id > 4 ? 12 : 6 : id > 3 ? 6 : 4}>
             <HypeCard width="100%" align="center" height="100%">
               <CardContent>
                 <Box>

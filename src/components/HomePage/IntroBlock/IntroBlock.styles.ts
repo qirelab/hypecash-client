@@ -30,6 +30,9 @@ export const StyledOffersContainer = styled(Box)(() => ({
   '& > div:nth-of-type(3)': {
     width: '32%',
   },
+  '@media (width <= 375px)': {
+    gap: '10px',
+  },
 }));
 
 export const StyledContainer = styled(Box)(() => ({

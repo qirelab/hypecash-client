@@ -9,12 +9,12 @@ import SignInPopup from '@/components/SignInPopup/SignInPopup';
 import { openModal } from '@/store/slice/modal';
 import SignUpPopup from '@/components/SignUpPopup/SignUpPopup';
 import HypeAvatar from '../HypeAvatar/HypeAvatar';
-import HypeButton from '../HypeButton/HypeButton';
 import {
   HypeAppBarProps,
   StyledAppBar,
   StyledBoxLogo,
   StyledBoxSeparator,
+  StyledHypeButton,
   StyledHypeButtonBackground,
   StyledHypeButtonWithPadding,
   StyledHypeButtonWithToogle,
@@ -113,7 +113,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
             >
               {authT('sign_in')}
             </StyledHypeButtonBackground>
-            <HypeButton
+            <StyledHypeButton
               texttransform="uppercase"
               width="120px"
               height="68px"
@@ -128,7 +128,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
               }))}
             >
               {authT('sign_up')}
-            </HypeButton>
+            </StyledHypeButton>
           </Box>
         ) : (
           <Box display="flex" alignItems="center" gap="10px">
