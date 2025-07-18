@@ -30,7 +30,9 @@ export default async function CashoutPage() {
   return (
     <Box component="main" display="flex" flexDirection="column" width="100%">
       <StyledLiveAccountsSection component="section">
-        <HypeLanguageDropdown size="small" langs={languagesData} />
+        {process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true' &&
+          <HypeLanguageDropdown size="small" langs={languagesData} />
+        }
         <HypeLiveAccounts variant="row" />
       </StyledLiveAccountsSection>
       <StyledHeaderTitleSection component="section">

@@ -20,6 +20,7 @@ const Footer: React.FC<BoxProps> = ({ ...props }) => {
   const tAppBar = useTranslations('app_bar');
   const tAuth = useTranslations('auth_block');
   const tFooter = useTranslations('footer');
+  const hidden = ['/how-it-works', '/faq', '/business-inquiries', '/support', '/blog'];
 
   return (
     <footer>
@@ -38,10 +39,12 @@ const Footer: React.FC<BoxProps> = ({ ...props }) => {
           </StyledBoxLogoContainerFooter>
         </Box>
         <StyledLinksContainer>
-          <StyledLinkContainerFooter alignItems="center">
-            <Typography component="h4" marginBottom="8px">{tFooter('language')}</Typography>
-            <HypeLanguageDropdown size="medium" langs={languagesData} />
-          </StyledLinkContainerFooter>
+          {process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true' &&
+            <StyledLinkContainerFooter alignItems="center">
+              <Typography component="h4" marginBottom="8px">{tFooter('language')}</Typography>
+              <HypeLanguageDropdown size="medium" langs={languagesData} />
+            </StyledLinkContainerFooter>
+          }
           <StyledLinkContainerFooter alignItems="start">
             <StyledLinkTitle
               component="h4"
@@ -49,31 +52,43 @@ const Footer: React.FC<BoxProps> = ({ ...props }) => {
               {tFooter('about.title')}
             </StyledLinkTitle>
             <ul>
-              {linksData.about.map(({ href, tFooterKey, useTAuth }) => (
-                <li key={href}>
-                  <Link href={href}>
-                    <StyledLinkItemFooter>{useTAuth ? tAuth(tFooterKey) : tFooter(tFooterKey)}</StyledLinkItemFooter>
-                  </Link>
-                </li>
-              ))}
+              {linksData.about
+                .filter(({ href }) => {
+                  const isFeatureEnabled = process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true';
+                  return isFeatureEnabled || !hidden.includes(href);
+                })
+                .map(({ href, tFooterKey, useTAuth }) => (
+                  <li key={href}>
+                    <Link href={href}>
+                      <StyledLinkItemFooter>{useTAuth ? tAuth(tFooterKey) : tFooter(tFooterKey)}</StyledLinkItemFooter>
+                    </Link>
+                  </li>
+                ))}
             </ul>
           </StyledLinkContainerFooter>
-          <StyledLinkContainerFooter alignItems="start">
-            <StyledLinkTitle
-              component="h4"
-            >
-              {tFooter('support.title')}
-            </StyledLinkTitle>
-            <ul>
-              {linksData.support.map(({ href, tFooterKey }) => (
-                <li key={href}>
-                  <Link href={href}>
-                    <StyledLinkItemFooter>{tFooter(tFooterKey)}</StyledLinkItemFooter>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </StyledLinkContainerFooter>
+          {process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true' &&
+            <StyledLinkContainerFooter alignItems="start">
+              <StyledLinkTitle
+                component="h4"
+              >
+                {tFooter('support.title')}
+              </StyledLinkTitle>
+              <ul>
+                {linksData.support
+                  .filter(({ href }) => {
+                    const isFeatureEnabled = process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true';
+                    return isFeatureEnabled || !hidden.includes(href);
+                  })
+                  .map(({ href, tFooterKey }) => (
+                    <li key={href}>
+                      <Link href={href}>
+                        <StyledLinkItemFooter>{tFooter(tFooterKey)}</StyledLinkItemFooter>
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+            </StyledLinkContainerFooter>
+          }
         </StyledLinksContainer>
       </StyledBoxContainerFooter>
     </footer>

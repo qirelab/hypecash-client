@@ -6,8 +6,6 @@ import AuthBlock from '@/components/Auth/AuthBlock';
 import IntroBlock from '@/components/HomePage/IntroBlock/IntroBlock';
 import { StyledSubTitle } from '@/components/HeaderTitle/HeaderTitle.styles';
 import StartEarningBlock from '@/components/StartEarningBlock/StartEarningBlock';
-import HypeButton from '@/components/Common/HypeButton/HypeButton';
-import { RocketLaunch } from '@/icons';
 import { StyledRaitingContainer } from '@/components/HomePage/IntroBlock/IntroBlock.styles';
 import StatisticsBlock from '@/components/StatisticsBlock/StatisticsBlock';
 import WaysToEarn from '@/store/static/WaysToEarn.json';
@@ -30,6 +28,7 @@ import {
   StyledAuthSection,
   StatisticBlockSection, StyledAuthContainer, StyledHeaderTitle, StyledLiveAccountsSection, StyledWrapper, WantToEarnSection,
 } from './page.styles';
+import { SignUpButton } from './HomePageComponents/ClientComponents';
 
 export interface Earning {
   averageTime: number | string;
@@ -73,7 +72,9 @@ export default async function HomePage() {
     <Box component="main" display="flex" flexDirection="column" width="100%">
       <SteamAuth />
       <StyledLiveAccountsSection component="section">
-        <HypeLanguageDropdown size="small" langs={languagesData} />
+        {process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true' &&
+          <HypeLanguageDropdown size="small" langs={languagesData} />
+        }
         <HypeLiveAccounts variant="row" />
       </StyledLiveAccountsSection>
       <StyledAuthSection component="section">
@@ -128,16 +129,9 @@ export default async function HomePage() {
             </span>
           </HeaderTitle>
           <StartEarningBlock cards={StartEarning} />
-          <HypeButton
-            variant="contained"
-            color="success"
-            height="70px"
-            width="600px"
-            texttransform="uppercase"
-            startIcon={<RocketLaunch size="20px" />}
-          >
+          <SignUpButton>
             {t('start_earning')}
-          </HypeButton>
+          </SignUpButton>
           <Box>
             <Typography variant="subtitle1" color="primary.light" fontWeight={700} textAlign="center">
               {tInroBlock('see_our')} {reviews ? reviews.total : <CircularProgress size={14} />} {tInroBlock('reviews_on')}

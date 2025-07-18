@@ -53,7 +53,9 @@ export default async function UnauthenticatedEarnPage() {
   return (
     <>
       <StyledLiveAccountsSection component="section">
-        <HypeLanguageDropdown size="small" langs={languagesData} />
+        {process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true' &&
+          <HypeLanguageDropdown size="small" langs={languagesData} />
+        }
         <HypeLiveAccounts variant="row" />
       </StyledLiveAccountsSection>
       <StyledIntroBlockSection component="section">
