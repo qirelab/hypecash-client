@@ -321,9 +321,15 @@ export function useAuthLogic() {
     } catch (error: unknown) {
       if (error instanceof AxiosError) {
         if (error.status === 400) {
-          setError(error.response?.data.message);
+          if (Array.isArray(error.response?.data.message)) {
+            setError(error.response?.data.message[0]);
+          } else {
+            setError(error.response?.data.message);
+          }
         }
-        showSnackbar(error.response?.data?.message || error.message, 'error');
+        showSnackbar(Array.isArray(error.response?.data.message)
+          ? error.response?.data.message[0]
+          : error.response?.data?.message || error.message, 'error');
       }
       throw error;
     } finally {

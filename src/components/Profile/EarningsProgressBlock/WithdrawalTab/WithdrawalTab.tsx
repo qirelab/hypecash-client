@@ -69,7 +69,6 @@ const WithdrawalTab: React.FC = () => {
         name={t('withdrawals')}
         columns={withdrawalColumns}
         rows={withdrawalRows}
-        cellwidth="220px"
       />
     </Box>
   );

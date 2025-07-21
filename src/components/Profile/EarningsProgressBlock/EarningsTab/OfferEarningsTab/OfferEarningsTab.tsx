@@ -107,7 +107,6 @@ export const OfferEarningsTab: React.FC = () => {
       name={t('offers_have_been_completed')}
       columns={earningsColumns}
       rows={earningsRows}
-      cellwidth="220px"
       onLoadMore={handleLoadMore}
       isLoading={isLoading}
       hasMore={hasMore}
