@@ -22,7 +22,6 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
   set: (newData) => {
     const { user: prevUser } = get();
     const newUser = (typeof newData === 'function' ? newData(get()) : newData).user;
-    console.log(newUser);
     if (!prevUser && newUser) {
       socketService.createRoom(newUser.uid);
     }
