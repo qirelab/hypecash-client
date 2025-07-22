@@ -87,4 +87,5 @@ export const StyledBackgroundContainer = styled(Box)(() => ({
 
 export interface LiveCashoutsBlockProps {
   earning: Earning;
+  disableFetch?: boolean;
 }
