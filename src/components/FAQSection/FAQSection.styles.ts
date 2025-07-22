@@ -47,9 +47,7 @@ export const StyledBackgroundContainer = styled(Box)(() => ({
       paddingBottom: '8px',
     },
     '& .MuiAccordionDetails-root': {
-      margin: '0 15px',
       borderRadius: '8px',
-      paddingLeft: '5px',
       '@media (width <= 375px)': {
         margin: '0',
         paddingLeft: '15px',

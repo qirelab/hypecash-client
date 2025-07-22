@@ -30,10 +30,16 @@ export const StyledIconContainer = styled(Box)(() => ({
   alignItems: 'center',
   justifyContent: 'center',
   width: '210px',
-  height: '70px',
-  borderRadius: '2px',
+  height: '68px',
+  borderRadius: '8px',
+  overflow: 'hidden',
   '& img': {
     maxWidth: '100%',
+  },
+  '@media (width <= 1024px)': {
+    width: '100%',
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
   },
 }));
 
@@ -47,4 +53,11 @@ export const StyledBonusContainer = styled(Box)(() => ({
   position: 'absolute',
   top: 0,
   right: 0,
+  '@media (width <= 1024px)': {
+    top: 'unset',
+    right: 'unset',
+    position: 'relative',
+    borderRadius: '8px',
+    width: '100%',
+  },
 }));

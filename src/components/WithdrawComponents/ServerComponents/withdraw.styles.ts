@@ -1,8 +1,9 @@
 'use client';
 
-import { Box, BoxProps, styled } from '@mui/material';
+import { Box, BoxProps, styled, Typography } from '@mui/material';
 import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
 import { StyledSubTitle } from '@/components/HeaderTitle/HeaderTitle.styles';
+import WithdrawHypeButtonIntro from '../ClientComponents/WithdrawHypeButtonIntro';
 
 export const StyledSubTitleAlign = styled(StyledSubTitle)(() => ({
   fontSize: '24px',
@@ -12,10 +13,43 @@ export const StyledSubTitleAlign = styled(StyledSubTitle)(() => ({
   textTransform: 'none',
   lineHeight: '32px',
   marginTop: '15px',
+  '@media (width <= 1024px)': {
+    fontSize: '16px',
+    lineHeight: '24px',
+  },
+}));
+
+export const AvailableWaysTitle = styled(Typography)(() => ({
+  fontSize: '29px',
+  fontWeight: 700,
+  lineHeight: '40px',
+  textAlign: 'center',
+  '@media (width <= 1024px)': {
+    fontSize: '20px',
+    lineHeight: '28px',
+  },
+}));
+
+export const WaysToEarnTitle = styled(HeaderTitle)(() => ({
+  '@media (width <= 1024px)': {
+    fontSize: '20px',
+    lineHeight: '28px',
+  },
+}));
+
+export const StyledWithdrawHypeButton = styled(WithdrawHypeButtonIntro)(() => ({
+  '@media (width <= 1024px)': {
+    width: '100%',
+    maxWidth: '542px',
+  },
 }));
 
 export const StyledHeaderTitleAlign = styled(HeaderTitle)(() => ({
   textAlign: 'left',
+  '@media (width <= 1024px)': {
+    fontSize: '20px',
+    lineHeight: '28px',
+  },
 }));
 
 export const StyledBackgroundWithdraw = styled(Box)<{ url: string }>(({
@@ -27,6 +61,9 @@ export const StyledBackgroundWithdraw = styled(Box)<{ url: string }>(({
   display: 'flex',
   flexDirection: 'column',
   width: '100%',
+  '@media (width <= 768px)': {
+    paddingInline: '16px',
+  },
 }));
 
 export const StyledBackgroundSection = styled(Box)<BoxProps>(() => ({
@@ -36,6 +73,61 @@ export const StyledBackgroundSection = styled(Box)<BoxProps>(() => ({
   alignItems: 'center',
   flexDirection: 'column',
   width: '100%',
-  marginBottom: '75px',
   padding: '40px',
+  '@media (width <= 1024px)': {
+    padding: '20px 16px',
+  },
 }));
+
+export const StyledContentContainer = styled(Box)(() => ({
+  component: 'section',
+  display: 'flex',
+  alignItems: 'start',
+  justifyContent: 'space-between',
+  gap: '115px',
+  flexDirection: 'column',
+  minHeight: '492px',
+  width: '100%',
+  padding: '120px 40px 75px 40px',
+  '@media (width <= 1024px)': {
+    padding: '40px 0px 40px 16px',
+    minHeight: '267px',
+    gap: '40px',
+    maxWidth: '650px',
+  },
+  '@media (width <= 768px)': {
+    padding: '68px 0px 40px 0px',
+  },
+}));
+
+export const StyledQuestionsContainer = styled(Box)(() => ({
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  width: '100%',
+  marginBottom: '75px',
+  padding: '0 40px',
+  gap: '40px',
+  '@media (width <= 1024px)': {
+    padding: 'unset',
+    marginBottom: 'unset',
+  },
+}));
+
+export const StyledWaysToEarnContainer = styled(Box)(() => ({
+  display: 'flex',
+  flexDirection: 'column',
+  justifyContent: 'center',
+  alignItems: 'center',
+  width: '100%',
+  marginBottom: '75px',
+  padding: '0 40px',
+  '@media (width <= 1024px)': {
+    padding: '20px 0',
+    marginBottom: 'unset',
+  },
+  '@media (width <= 768px)': {
+    padding: '20px 16px',
+  },
+}));
+
