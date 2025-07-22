@@ -24,15 +24,6 @@ export const StyledWithdrawCardContainer = styled(Box)<{ hashover?: boolean, sel
       border: '2px solid #91FF4D',
     }),
   },
-  '@media (width <= 1024px)': {
-    maxWidth: '177px',
-  },
-  '@media (width <= 812px)': {
-    maxWidth: '188px',
-  },
-  '@media (width <= 768px)': {
-    maxWidth: '167px',
-  },
 }));
 
 export const StyledBackgroundCashout = styled(Box)(() => ({

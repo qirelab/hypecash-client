@@ -120,7 +120,7 @@ export const StyledWaysToEarnContainer = styled(Box)(() => ({
   justifyContent: 'center',
   alignItems: 'center',
   width: '100%',
-  marginBottom: '75px',
+  marginBlock: '80px',
   padding: '0 40px',
   '@media (width <= 1024px)': {
     padding: '20px 0',
