@@ -22,14 +22,14 @@ export const StyledManyMoreBox = styled(Box)(() => ({
 export const StyledManyMoreContainer = styled(Box)(() => ({
   position: 'relative',
   display: 'flex',
+  alignItems: 'center',
   justifyContent: 'center',
   width: '100%',
   margin: '20px 0 40px 0',
   gap: '20px',
-  flexWrap: 'wrap',
   '@media (width <= 1024px)': {
-    gap: '10px',
-    margin: '20px 0',
+    flexDirection: 'column',
+    margin: '20px 0 20px 0',
   },
 }));
 

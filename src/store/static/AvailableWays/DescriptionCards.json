@@ -9,6 +9,13 @@
         "description": "available_ways.crypto_withdrawals",
         "imagesrc": "/images/withdraw/bitcoin-logo.png",
         "bonus": "15% Bonus"
+      },
+      {
+        "id": "2",
+        "title": "available_ways.bitcoin_address",
+        "description": "available_ways.crypto_withdrawals",
+        "imagesrc": "/images/withdraw/bitcoin-logo.png",
+        "bonus": "15% Bonus"
       }
     ]
   },

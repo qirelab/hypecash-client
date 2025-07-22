@@ -10,6 +10,7 @@ export const StyledWithdrawCardContainer = styled(Box)<{ hashover?: boolean, sel
   borderRadius: '16px',
   border: selected ? '2px solid #91FF4D' : '2px solid transparent',
   minWidth: '120px',
+  maxWidth: '260px',
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'center',

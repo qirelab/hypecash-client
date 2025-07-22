@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl';
 import { Box, Typography } from '@mui/material';
 import {
   AvailableWaysTitle,
+  AvailableWaysWithdrawCards,
   StyledBackgroundSection,
   StyledBackgroundWithdraw,
   StyledContentContainer,
@@ -72,9 +73,13 @@ const WithdrawShareBlock: React.FC<{ children: React.ReactNode; pathname: string
             {t('available_ways.currently_available_ways')} {selectedCards.title}
           </AvailableWaysTitle>
           <AvailableWaysBlock maxWidth="1105px" margin="20px 0 40px 0" showMore={skinsCards ? true : false}>
-            {(defaultCards?.cards.map(({ id, title, imagesrc, background }) => (
-              <WithdrawCard width="260px" key={id} title={title} background={background} imagesrc={imagesrc} />
-            )))}
+            {defaultCards && (
+              <AvailableWaysWithdrawCards>
+                {defaultCards.cards.map(({ id, title, imagesrc, background }) => (
+                  <WithdrawCard key={id} title={title} background={background} imagesrc={imagesrc} />
+                ))}
+              </AvailableWaysWithdrawCards>
+            )}
             {(descriptionCards?.cards.map(({ id, title, bonus, description, imagesrc }) => (
               <DescriptionCard key={id} title={title} bonus={bonus ?? undefined} description={description} imagesrc={imagesrc} />
             )))}

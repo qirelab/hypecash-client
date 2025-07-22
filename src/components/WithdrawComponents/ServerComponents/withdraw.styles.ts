@@ -124,10 +124,28 @@ export const StyledWaysToEarnContainer = styled(Box)(() => ({
   padding: '0 40px',
   '@media (width <= 1024px)': {
     padding: '20px 0',
-    marginBottom: 'unset',
+    marginBlock: 'unset',
   },
   '@media (width <= 768px)': {
     padding: '20px 16px',
+  },
+}));
+
+export const AvailableWaysWithdrawCards = styled(Box)(() => ({
+  position: 'relative',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(4, 1fr)',
+  justifyContent: 'center',
+  width: '100%',
+  gap: '20px',
+  '@media (width <= 1024px)': {
+    gap: '10px',
+  },
+  '@media (width <= 768px)': {
+    gridTemplateColumns: 'repeat(auto-fit, minmax(167px, 1fr))',
+  },
+  '@media (width <= 375px)': {
+    gridTemplateColumns: 'repeat(2, 1fr)',
   },
 }));
 
