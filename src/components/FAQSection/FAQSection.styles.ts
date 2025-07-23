@@ -10,9 +10,10 @@ export interface FAQItem {
 
 export interface FAQsectionProps extends BoxProps {
   data: FAQItem[];
+  compact?: boolean;
 }
 
-export const StyledBackgroundContainer = styled(Box)(() => ({
+export const StyledBackgroundContainer = styled(Box)<{ compact?: boolean }>(({ compact = false }) => ({
   padding: '2px',
   borderRadius: '20px',
   background: 'linear-gradient(180deg, #292f5b, #242954)',
@@ -47,7 +48,9 @@ export const StyledBackgroundContainer = styled(Box)(() => ({
       paddingBottom: '8px',
     },
     '& .MuiAccordionDetails-root': {
-      borderRadius: '8px',
+      margin: compact ? 'unset' : '0 15px',
+      borderRadius: compact ? 'unset' : '8px',
+      paddingLeft: compact ? '16px' : '5px',
       '@media (width <= 375px)': {
         margin: '0',
         paddingLeft: '15px',

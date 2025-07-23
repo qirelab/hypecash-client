@@ -122,7 +122,7 @@ const WithdrawShareBlock: React.FC<{ children: React.ReactNode; pathname: string
         </StyledWaysToEarnContainer>}
       {selectedCards && pageData && pageData.faq &&
         <StyledQuestionsContainer>
-          <FAQSection data={pageData.faq} />
+          <FAQSection data={pageData.faq} compact />
         </StyledQuestionsContainer>
       }
       {children}
