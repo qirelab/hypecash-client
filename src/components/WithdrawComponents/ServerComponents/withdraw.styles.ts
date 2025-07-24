@@ -140,9 +140,17 @@ export const AvailableWaysWithdrawCards = styled(Box)(() => ({
   gap: '20px',
   '@media (width <= 1024px)': {
     gap: '10px',
+    display: 'flex',
+    flexWrap: 'wrap',
   },
-  '@media (width <= 768px)': {
+  '@media (width <= 842px)': {
+    display: 'grid',
     gridTemplateColumns: 'repeat(auto-fit, minmax(167px, 1fr))',
+    gridTemplateRows: 'repeat(4, auto)',
+    overflow: 'hidden',
+    '& > *:nth-child(3n + 4):last-child': {
+      gridColumnStart: 2,
+    },
   },
   '@media (width <= 375px)': {
     gridTemplateColumns: 'repeat(2, 1fr)',
