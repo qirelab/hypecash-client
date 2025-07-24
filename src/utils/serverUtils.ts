@@ -9,12 +9,12 @@ export const formatDateToMonthDay = (date: Date | string, locale: string) => {
 };
 
 export const invalidEmail = (value: string): boolean => {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
   return !emailRegex.test(value);
 };
 
 export const validateEmail = (email: string): string | null => {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
   if (!email) return 'auth_block.email_validation.required';
   if (!emailRegex.test(email)) return 'auth_block.email_validation.invalid';
   return null;

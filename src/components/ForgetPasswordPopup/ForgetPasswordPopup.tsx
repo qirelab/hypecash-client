@@ -21,9 +21,13 @@ const ForgetPasswordPopup: React.FC = () => {
   } = useAuthLogic();
 
   const handleSend = async () => {
-    await handleResetPassword();
-    dispatch(openModal(
-      { content: <EmailInstructionsPopup email={email} />, id: 'email-instructions', fullScreenOnMobile: true }));
+    try {
+      await handleResetPassword();
+      dispatch(openModal(
+        { content: <EmailInstructionsPopup email={email} />, id: 'email-instructions', fullScreenOnMobile: true }));
+    } catch {
+      return;
+    }
   };
 
   const handleCancel = () => {

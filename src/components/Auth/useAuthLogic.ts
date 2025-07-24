@@ -233,10 +233,18 @@ export function useAuthLogic() {
       router.push('/dashboard/earn');
 
     } catch (error: unknown) {
-      if (error instanceof FirebaseError && error.code === 'auth/email-already-in-use') {
-        setError(t('account_already_exist'));
-      } else if (error instanceof AxiosError && error.status === 400) {
-        setError(error.response?.data.message);
+      if (error instanceof FirebaseError) {
+        if (error.code === 'auth/email-already-in-use')
+          setError(t('account_already_exist'));
+        else if (error.code === 'auth/invalid-email') {
+          setError(t('email_validation.invalid'));
+        } else {
+          setError(error.message);
+        }
+      } else if (error instanceof AxiosError) {
+        setError(Array.isArray(error.response?.data.message)
+          ? error.response?.data.message[0]
+          : error.response?.data?.message || error.message);
       }
       throw error;
     } finally {
@@ -287,6 +295,10 @@ export function useAuthLogic() {
     } catch (error: unknown) {
       if (error instanceof FirebaseError) {
         setError(t('error_incorrect'));
+      } else if (error instanceof AxiosError) {
+        setError(Array.isArray(error.response?.data.message)
+          ? error.response?.data.message[0]
+          : error.response?.data?.message || error.message);
       }
       throw error;
     } finally {
