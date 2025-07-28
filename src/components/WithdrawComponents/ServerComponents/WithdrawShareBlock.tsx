@@ -76,8 +76,8 @@ const WithdrawShareBlock: React.FC<{ children: React.ReactNode; pathname: string
           <AvailableWaysBlock
             maxWidth="1105px"
             margin={{
-              xs: "20px 0 20px 0",
-              lg: "20px 0 40px 0"
+              xs: '20px 0 20px 0',
+              lg: '20px 0 40px 0',
             }}
             showMore={skinsCards ? true : false}
           >
