@@ -18,3 +18,16 @@ export const StyledManyMoreBox = styled(Box)(() => ({
   backdropFilter: 'blur(3px)',
   gap: '10px',
 }));
+
+export const StyledManyMoreContainer = styled(Box)(() => ({
+  position: 'relative',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  width: '100%',
+  gap: '20px',
+  '@media (width <= 1024px)': {
+    flexDirection: 'column',
+  },
+}));
+

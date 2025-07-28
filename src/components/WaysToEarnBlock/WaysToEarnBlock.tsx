@@ -1,7 +1,8 @@
 import React from 'react';
-import { Box, BoxProps } from '@mui/material';
+import { BoxProps } from '@mui/material';
 import WaysToEarnCard from './WaysToEarnCard/WaysToEarnCard';
 import { WaysToEarnCardProps } from './WaysToEarnCard/WaysToEarnCard.styles';
+import { StyledContainer } from './WaysToEarnBlock.styles';
 
 export interface WaysToEarnBlockProps extends BoxProps {
   cards: WaysToEarnCardProps[];
@@ -9,7 +10,7 @@ export interface WaysToEarnBlockProps extends BoxProps {
 
 const WaysToEarnBlock: React.FC<WaysToEarnBlockProps> = ({ cards, ...props }) => {
   return (
-    <Box {...props} display="flex" gap="10px" width="100%" maxWidth="1105px" justifyContent="center">
+    <StyledContainer {...props}>
       {cards.map(({ title, description, imagesrc }, index) => (
         <WaysToEarnCard
           key={index}
@@ -18,7 +19,7 @@ const WaysToEarnBlock: React.FC<WaysToEarnBlockProps> = ({ cards, ...props }) =>
           imagesrc={imagesrc}
         />
       ))}
-    </Box>
+    </StyledContainer>
   );
 };
 
