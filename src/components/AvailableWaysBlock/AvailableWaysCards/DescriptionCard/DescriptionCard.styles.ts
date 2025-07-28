@@ -30,7 +30,7 @@ export const StyledIconContainer = styled(Box)(() => ({
   alignItems: 'center',
   justifyContent: 'center',
   width: '210px',
-  height: '68px',
+  height: '70px',
   borderRadius: '8px',
   overflow: 'hidden',
   '& img': {

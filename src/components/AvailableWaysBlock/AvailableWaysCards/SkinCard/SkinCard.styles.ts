@@ -11,7 +11,6 @@ export const StyledContainer = styled(Box)(() => ({
   alignItems: 'center',
   justifyContent: 'center',
   height: '165px',
-  width: '205px',
   borderRadius: '12px',
   '& img': {
     maxWidth: '100%',

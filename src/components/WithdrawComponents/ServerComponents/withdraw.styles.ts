@@ -149,3 +149,16 @@ export const AvailableWaysWithdrawCards = styled(Box)(() => ({
   },
 }));
 
+export const AvailableWaysSkinCards = styled(Box)(() => ({
+  position: 'relative',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(5, 1fr)',
+  width: '100%',
+  justifyContent: 'center',
+  gap: '20px',
+  '@media (width <= 1024px)': {
+    gap: '10px',
+    gridTemplateColumns: 'repeat(3, 1fr)',
+    width: '55%',
+  },
+}));

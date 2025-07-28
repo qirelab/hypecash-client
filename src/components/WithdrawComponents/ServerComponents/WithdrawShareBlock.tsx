@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { Box, Typography } from '@mui/material';
 import {
+  AvailableWaysSkinCards,
   AvailableWaysTitle,
   AvailableWaysWithdrawCards,
   StyledBackgroundSection,
@@ -72,7 +73,14 @@ const WithdrawShareBlock: React.FC<{ children: React.ReactNode; pathname: string
           <AvailableWaysTitle>
             {t('available_ways.currently_available_ways')} {selectedCards.title}
           </AvailableWaysTitle>
-          <AvailableWaysBlock maxWidth="1105px" margin="20px 0 40px 0" showMore={skinsCards ? true : false}>
+          <AvailableWaysBlock
+            maxWidth="1105px"
+            margin={{
+              xs: "20px 0 20px 0",
+              lg: "20px 0 40px 0"
+            }}
+            showMore={skinsCards ? true : false}
+          >
             {defaultCards && (
               <AvailableWaysWithdrawCards>
                 {defaultCards.cards.map(({ id, title, imagesrc, background }) => (
@@ -83,9 +91,13 @@ const WithdrawShareBlock: React.FC<{ children: React.ReactNode; pathname: string
             {(descriptionCards?.cards.map(({ id, title, bonus, description, imagesrc }) => (
               <DescriptionCard key={id} title={title} bonus={bonus ?? undefined} description={description} imagesrc={imagesrc} />
             )))}
-            {(skinsCards?.cards.map(({ id, imagesrc }) => (
-              <SkinCard key={id} imagesrc={imagesrc} />
-            )))}
+            {skinsCards && (
+              <AvailableWaysSkinCards>
+                {skinsCards.cards.map(({ id, imagesrc }) => (
+                  <SkinCard key={id} imagesrc={imagesrc} />
+                ))}
+              </AvailableWaysSkinCards>
+            )}
           </AvailableWaysBlock>
           <Typography fontWeight={700} fontSize={16} color="#A7B1F4" marginBottom="20px" textAlign="center">
             {tHowItWorks('to_withdraw_your_earned_coins')}
@@ -122,7 +134,7 @@ const WithdrawShareBlock: React.FC<{ children: React.ReactNode; pathname: string
         </StyledWaysToEarnContainer>}
       {selectedCards && pageData && pageData.faq &&
         <StyledQuestionsContainer>
-          <FAQSection data={pageData.faq} compact />
+          <FAQSection data={pageData.faq} />
         </StyledQuestionsContainer>
       }
       {children}

@@ -4,7 +4,7 @@ import { FAQsectionProps, StyledBackgroundContainer } from './FAQSection.styles'
 
 export default function FAQSection({ data, compact = false, ...props }: FAQsectionProps) {
   return (
-    <StyledBackgroundContainer compact={compact} {...props}>
+    <StyledBackgroundContainer {...props}>
       {data.map(({ id, title, content }) => (
         <HypeAccordion key={id} title={title} content={content} />
       ))}

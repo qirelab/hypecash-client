@@ -25,11 +25,9 @@ export const StyledManyMoreContainer = styled(Box)(() => ({
   alignItems: 'center',
   justifyContent: 'center',
   width: '100%',
-  margin: '20px 0 40px 0',
   gap: '20px',
   '@media (width <= 1024px)': {
     flexDirection: 'column',
-    margin: '20px 0 20px 0',
   },
 }));
 
