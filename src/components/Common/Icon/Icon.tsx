@@ -103,6 +103,9 @@ import {
   SealPercent,
   CurrencyCircleDollar,
   ChartBar,
+  Menu,
+  User,
+  Chats,
 } from '@/icons';
 
 import CustomSVGProps from '@/types/CustomSVGProps';
@@ -212,6 +215,9 @@ const icons = {
   SealPercent,
   CurrencyCircleDollar,
   ChartBar,
+  Menu,
+  User,
+  Chats,
 };
 
 interface IconProps extends CustomSVGProps {

@@ -6,6 +6,7 @@ import Icon from '@/components/Common/Icon/Icon';
 import {
   HypeSelectProps, HypeMenuProps, StyledSelect,
   StyledBackgroundContainer, DropdownProps,
+  StyledCode,
 } from './HypeLanguageDropdown.styles';
 
 const languages = languagesData.map((lang) => ({
@@ -14,7 +15,7 @@ const languages = languagesData.map((lang) => ({
 }));
 
 const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps & DropdownProps> = ({
-  size, ...props
+  size, isTabletMenu = false, ...props
 }) => {
   const [open, setOpen] = useState(false);
   const [selectedLanguage, setSelectedLanguage] = useState<string>('EN');
@@ -22,6 +23,7 @@ const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps & DropdownPro
   const selectComponent = (
     <StyledSelect
       size={size}
+      isTabletMenu={isTabletMenu}
       {...props}
       MenuProps={HypeMenuProps}
       open={open}
@@ -31,19 +33,20 @@ const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps & DropdownPro
         return (
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             {selectedLang?.iconName && <Icon name={selectedLang.iconName} />}
-            {size === 'medium' &&
-              <Typography fontWeight={500}>
+            {(size === 'medium' || isTabletMenu) &&
+              <StyledCode isTabletMenu={isTabletMenu} fontWeight={500}>
                 {selectedLang ? selectedLang.code.charAt(0) + selectedLang.code.charAt(1).toLocaleLowerCase() : ''}
-              </Typography>
+              </StyledCode>
             }
           </div>
         );
       }}
       value={selectedLanguage}
       onChange={(event) => setSelectedLanguage(event.target.value as string)}
-      IconComponent={() => (
-        <Icon name={open ? 'CaretUp' : 'CaretDown'} size="20px" fill="white" />
-      )}
+      IconComponent={!isTabletMenu
+        ? () => <Icon name={open ? 'CaretUp' : 'CaretDown'} size="20px" fill="white" />
+        : undefined
+      }
     >
       {languages.map(({ code, label, iconName }) => (
         <MenuItem key={code} value={code}>

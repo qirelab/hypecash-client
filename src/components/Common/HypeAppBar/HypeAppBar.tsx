@@ -1,14 +1,15 @@
 'use client';
 import { Box, Typography } from '@mui/material';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { BellSimple, BellSimpleUnread, Chat, MoneyFlat } from '@/icons';
+import { BellSimple, BellSimpleUnread, Chat } from '@/icons';
 import { setNotificationState } from '@/store/slice/notification';
 import { Link } from '@/i18n/routing';
 import SignInPopup from '@/components/SignInPopup/SignInPopup';
 import { openModal } from '@/store/slice/modal';
 import SignUpPopup from '@/components/SignUpPopup/SignUpPopup';
 import HypeAvatar from '../HypeAvatar/HypeAvatar';
+import HypeButton from '../HypeButton/HypeButton';
 import {
   HypeAppBarProps,
   StyledAppBar,
@@ -17,10 +18,11 @@ import {
   StyledHypeButton,
   StyledHypeButtonBackground,
   StyledHypeButtonWithPadding,
-  StyledHypeButtonWithToogle,
   StyledToolbar,
 } from './HypeAppBar.styles';
 import { useAppBarLogic } from './useAppBarLogic';
+import HypeBalanceButton from './HypeBalanceButton/HypeBalanceButton';
+import HypeIconToogleButton from './HypeIconToogleButton/HypeIconToogleButton';
 
 interface Notification {
   message: string;
@@ -30,6 +32,8 @@ interface Notification {
 const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification, ...props }) => {
   const appBarT = useTranslations('app_bar');
   const authT = useTranslations('auth_block');
+
+  const [isTablet, setIsTablet] = useState(false);
 
   const {
     dispatch,
@@ -59,15 +63,6 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
   }, [unreadNotification]);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsBlurred(window.scrollY > 0);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
     switch (activeButton) {
       case 'notification':
         if (hasUnreadNotifications(notifications)) {
@@ -81,21 +76,46 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
     }
   }, [activeButton]);
 
+  useEffect(() => {
+    const handleResize = () => {
+      setIsTablet(window.innerWidth <= 1024);
+    };
+
+    const handleScroll = () => {
+      setIsBlurred(window.scrollY > 0);
+    };
+
+    handleResize();
+    handleScroll();
+
+    window.addEventListener('resize', handleResize);
+    window.addEventListener('scroll', handleScroll);
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
 
   return (
-    <StyledAppBar position="sticky" {...props} isblurred={isBlurred}>
+    <StyledAppBar position="sticky" {...props} isblurred={isBlurred} isLoggedIn={!!user}>
       <StyledToolbar>
-        <Link href="/" passHref>
-          <StyledBoxLogo display="flex" alignItems="center" gap="24px">
-            <img src="/images/logo-new.svg" alt="logo" />
-            <Typography
-              fontWeight={900}
-              fontSize={64} color="#FFF">
-              {appBarT('brand.hype')}<span>{appBarT('brand.cash')}</span>
-            </Typography>
-          </StyledBoxLogo>
-        </Link>
-        {!user ? (
+        {isTablet && user ?
+          <HypeButton onClick={handleProfileClick} disableRipple>
+            <HypeAvatar showborder={true} src={user.avatarUrl} size="48px" />
+          </HypeButton>
+          : <Link href="/" passHref>
+            <StyledBoxLogo display="flex" alignItems="center" gap="24px">
+              <img src="/images/logo-new.svg" alt="logo" />
+              <Typography
+                fontWeight={900}
+                fontSize={64} color="#FFF">
+                {appBarT('brand.hype')}<span>{appBarT('brand.cash')}</span>
+              </Typography>
+            </StyledBoxLogo>
+          </Link>
+        }
+        {!user &&
           <Box display="flex" alignItems="center" gap="10px" fontSize="16px" fontWeight={900}>
             <StyledHypeButtonBackground
               texttransform="uppercase"
@@ -104,10 +124,10 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
               color="secondary"
               variant="contained"
               borderradius="10px"
-              onClick={() => dispatch(openModal({ 
-                content: <SignInPopup />, 
-                id: 'signin-popup', 
-                withoutBackButton: true, 
+              onClick={() => dispatch(openModal({
+                content: <SignInPopup />,
+                id: 'signin-popup',
+                withoutBackButton: true,
                 fullScreenOnMobile: true,
               }))}
             >
@@ -120,34 +140,21 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
               color="success"
               variant="contained"
               borderradius="10px"
-              onClick={() => dispatch(openModal({ 
-                content: <SignUpPopup />, 
-                id: 'signup-popup', 
-                withoutBackButton: true, 
+              onClick={() => dispatch(openModal({
+                content: <SignUpPopup />,
+                id: 'signup-popup',
+                withoutBackButton: true,
                 fullScreenOnMobile: true,
               }))}
             >
               {authT('sign_up')}
             </StyledHypeButton>
           </Box>
-        ) : (
+        }
+        {user && !isTablet &&
           <Box display="flex" alignItems="center" gap="10px">
             <Box display="flex" alignItems="center" gap="18px">
-              <StyledHypeButtonWithPadding
-                color="secondary"
-                variant="contained"
-                height="68px"
-                fontWeight="700"
-                fontSize="16px"
-                textmaxwidth="100px"
-                onClick={handleCashoutClick}
-              >
-                <Box display="flex" alignItems="center" gap="10px" justifyContent="center">
-                  <MoneyFlat fill="#91FF4D" size="32px" />
-                  <StyledBoxSeparator background="#A7B1F4" width="1px" height="16px" borderRadius="10px" />
-                  <p>${user.balance / 1000}</p>
-                </Box>
-              </StyledHypeButtonWithPadding>
+              <HypeBalanceButton onClick={handleCashoutClick} balance={user.balance} />
               <StyledBoxSeparator width="1px" height="32px" borderRadius="10px" />
               <Link href="/dashboard/profile" passHref>
                 <StyledHypeButtonWithPadding
@@ -163,33 +170,28 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
                 </StyledHypeButtonWithPadding>
               </Link>
             </Box>
-            <StyledHypeButtonWithToogle
-              active={activeButton === 'chat'}
-              startIcon={
-                React.createElement(notificationIcon, {
-                  size: '32px',
-                  fill: activeButton === 'notification' ? '#91FF4D' : '#A7B1F4',
-                })
-              }
-              width="68px"
-              height="68px"
-              color="secondary"
-              variant="contained"
-              borderradius="10px"
-              onClick={handleNotificationClick}
+            <HypeIconToogleButton
+              isActive={activeButton === 'notification'}
+              icon={notificationIcon}
+              onClick={handleNotificationClick} 
             />
-            <StyledHypeButtonWithToogle
-              active={activeButton === 'chat'}
-              startIcon={<Chat size="32px" fill={activeButton === 'chat' ? '#91FF4D' : '#A7B1F4'} />}
-              width="68px"
-              height="68px"
-              color="secondary"
-              variant="contained"
-              borderradius="10px"
-              onClick={handleChatClick}
+            <HypeIconToogleButton
+              isActive={activeButton === 'chat'}
+              icon={Chat}
+              onClick={handleChatClick} 
             />
           </Box>
-        )}
+        }
+        {user && isTablet &&
+          <>
+            <HypeBalanceButton onClick={handleCashoutClick} balance={user.balance} />
+            <HypeIconToogleButton
+              isActive={activeButton === 'notification'}
+              icon={notificationIcon}
+              onClick={handleNotificationClick} 
+            />
+          </>
+        }
       </StyledToolbar>
     </StyledAppBar>
   );

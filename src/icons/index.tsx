@@ -122,3 +122,6 @@ export { default as RadioOnCheck } from './RadioOnCheck';
 export { default as CurrencyCircleDollar } from './CurrencyCircleDollar';
 export { default as ChartBar } from './ChartBar';
 export { default as ShareNetwork } from './ShareNetwork';
+export { default as Menu } from './Menu';
+export { default as User } from './User';
+export { default as Chats } from './Chats';

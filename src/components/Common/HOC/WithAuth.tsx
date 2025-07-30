@@ -13,7 +13,6 @@ const WithAuth: React.FC<BoxProps> = ({ children }) => {
   useEffect(() => {
     if (/\/dashboard/.test(pathname) && status !== 'authenticated') {
       if (status === 'unauthenticated') {
-        console.log('////');
         router.push('/');
       } else {
         setLoading(true);

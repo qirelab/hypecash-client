@@ -12,7 +12,7 @@ export interface Notification {
 
 export function useAppBarLogic() {
   const [activeButton, setActiveButton] = useState<'notification' | 'chat' | null>(null);
-  const { user } = useAuthStore();
+  const { user, status } = useAuthStore();
   const [unreadNotification, setUnreadNotification] = useState(false);
   const [notificationIcon, setNotificationIcon] = useState(() => BellSimple);
   const [isBlurred, setIsBlurred] = useState<boolean>(false);
@@ -59,5 +59,6 @@ export function useAppBarLogic() {
     setNotificationIcon,
     notificationIcon,
     user,
+    status,
   };
 }
