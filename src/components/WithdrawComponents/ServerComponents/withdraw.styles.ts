@@ -167,6 +167,12 @@ export const AvailableWaysSkinCards = styled(Box)(() => ({
   '@media (width <= 1024px)': {
     gap: '10px',
     gridTemplateColumns: 'repeat(3, 1fr)',
-    width: '55%',
+    maxWidth: '536px',
+  },
+  '@media (width <= 768px)': {
+    gridTemplateColumns: 'repeat(auto-fit, minmax(165px, 1fr))',
+  },
+  '@media (width <= 375px)': {
+    gridTemplateColumns: 'repeat(2, 1fr)',
   },
 }));
