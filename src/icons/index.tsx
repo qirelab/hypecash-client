@@ -87,7 +87,7 @@ export { default as Paypal } from './cashouts/Paypal';
 export { default as Playmarket } from './cashouts/Playmarket';
 export { default as Playstation } from './cashouts/Playstation';
 export { default as Spotify } from './cashouts/Spotify';
-export { default as Strake } from './cashouts/Strake';
+export { default as Strake } from './cashouts/Stake';
 export { default as Visa } from './cashouts/Visa';
 export { default as Xbox } from './cashouts/Xbox';
 export { default as PencilSimpleLine } from './PencilSimpleLine';
