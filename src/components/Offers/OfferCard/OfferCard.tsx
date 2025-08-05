@@ -16,6 +16,7 @@ import SignUpPopup from '@/components/SignUpPopup/SignUpPopup';
 import {
   OfferCardProps, OfferWithTasks, StyledCardContainer, StyledCardMedia, StyledHoverContainer,
   StyledIconContainer, StyledPlayButton,
+  StyledStartPlayText,
   StyledTypography,
 } from './OfferCard.styles';
 
@@ -82,9 +83,9 @@ const OfferCard: React.FC<OfferCardProps> = ({
             <StyledPlayButton>
               <Play size="24px" fill="#91FF4D" />
             </StyledPlayButton>
-            <Typography color="success" variant="subtitle1" fontWeight={500}>
-              {t('start_game')}
-            </Typography>
+            <StyledStartPlayText color="success" variant="subtitle1" fontWeight={500}>
+              {t('start_game')} 
+            </StyledStartPlayText>
           </StyledHoverContainer>
         )}
       </StyledCardMedia>
