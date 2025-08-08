@@ -1,17 +1,21 @@
 'use client';
-import { Box, CircularProgress, Typography } from '@mui/material';
+import { Box, CircularProgress } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import MyOffersSection from '@/components/MyOffersSection/MyOffersSection';
 import RewardSection from '@/components/MyOffersSection/RewardSection/RewardSection';
+import OffersTabs from '@/components/Offers/OffersTabs/OffersTabs';
 import { OfferShortInfo } from '@/components/MyOffersSection/MyOffersSection.style';
 import { handleGetUserOffers } from '@/api/user';
 import { handleOfferFetch } from '@/api/offer';
 import { OfferDetailsProps } from '@/components/MyOffersSection/RewardSection/RewardSection.style';
 import { socketEvents } from '@/utils/socketEvents';
+import { StyledDesktopHeading, StyledHypeButton, StyledMobileHeading, StyledMyOffersContainer } from './page.styles';
 
 export default function MyOffersPage() {
   const t = useTranslations();
+  const router = useRouter();
   const [selectedOffer, setSelectedOffer] = useState<string | null>(null);
   const [offers, setOffers] = useState<OfferShortInfo[]>([]);
   const [offerDetails, setOfferDetails] = useState<OfferDetailsProps>();
@@ -79,24 +83,31 @@ export default function MyOffersPage() {
     };
   }, [selectedOffer]);
 
+  const handleTabChange = (tab: string) => {
+    if (tab === 'my_offers') return;
+
+    if (tab === 'all') {
+      router.push('/dashboard/offers');
+    } else {
+      router.push(`/dashboard/offers?tab=${tab}`);
+    }
+  };
+
   return (
     <Box component="main">
-      <Typography fontSize="20px" fontWeight={900} textTransform="uppercase" paddingY="40px">
+      <StyledDesktopHeading variant="h5" paddingY="40px">
         {t('my_offers')}
-      </Typography>
+      </StyledDesktopHeading>
+      <OffersTabs onTabChange={handleTabChange} currentTab="my_offers" />
       {isLoading ? (
         <Box display="flex" justifyContent="center" padding="40px">
           <CircularProgress />
         </Box>
       ) : (
-        <Box
-          bgcolor="#4D54924D"
-          borderRadius="20px 20px 0 0"
-          padding="40px 0 40px 40px"
-          display="flex"
-          flexDirection="column"
-          gap="40px"
-        >
+        <StyledMyOffersContainer>
+          <StyledMobileHeading variant="h5">
+            {t('my_offers')}
+          </StyledMobileHeading>
           <MyOffersSection
             width="100%"
             offers={offers}
@@ -113,7 +124,6 @@ export default function MyOffersPage() {
               </Box>
             ) : (
               <RewardSection
-                padding="0 40px 0 0"
                 id={offerDetails.id}
                 status={offerDetails.status}
                 name={offerDetails.name}
@@ -126,7 +136,16 @@ export default function MyOffersPage() {
               />
             )
           )}
-        </Box>
+          {offers.length > 0 && (
+            <StyledHypeButton
+              variant="text"
+              color="success"
+              fullWidth
+            >
+              More details
+            </StyledHypeButton>
+          )}
+        </StyledMyOffersContainer>
       )}
     </Box>
   );

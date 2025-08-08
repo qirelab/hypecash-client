@@ -114,7 +114,7 @@ export const StyledHeading = styled(Typography)(() => ({
   whiteSpace: 'nowrap',
   fontWeight: 900,
   '@media (max-width: 1024px)': {
-    textTransform: 'none',
+    textTransform: 'capitalize',
     fontWeight: 700,
   },
 }));

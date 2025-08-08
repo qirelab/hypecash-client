@@ -5,6 +5,25 @@ import { Box, BoxProps, styled } from '@mui/material';
 import { Link } from '@/i18n/routing';
 import HypeButton from '../Common/HypeButton/HypeButton';
 
+export const StyledListOffersBlockContainer = styled(Box)(() => ({
+  minHeight: '250px',
+  paddingRight: '40px',
+  width: '100%',
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '15px',
+  '@media (max-width: 1024px)': {
+    minHeight: '140px',
+    paddingRight: '16px',
+  },
+}));
+
+export const StyledListOffersBlockContainerInner = styled(Box)(() => ({
+  display: 'flex',
+  alignItems: 'center',
+  width: '100%',
+}));
+
 export const StyledLink = styled(Link)(() => ({
   fontWeight: '700',
   fontSize: '16px',
@@ -37,7 +56,7 @@ export const StyledIconContainer = styled(Box)(() => ({
 
 export const StyledBlockedItemsContainer = styled(Box)<{ blocked: boolean }>(({ blocked }) => ({
   display: 'flex',
-  gap: '20px',
+  gap: '10px',
   position: 'relative',
   overflow: blocked ? 'hidden' : 'unset',
 }));
@@ -69,12 +88,19 @@ export const StyledNoItemsContainer = styled(Box)(() => ({
   background: 'rgba(31, 35, 80, 0.8)',
   borderRadius: '8px',
   border: '1px solid #4D5492',
+  '@media (max-width: 1024px)': {
+    paddingBlock: '40px',
+  },
+  '@media (max-width: 768px)': {
+    textAlign: 'center',
+    padding: '40px 20px',
+  },
 }));
 
 export const StyledList = styled(Box)(() => ({
   width: '100%',
   display: 'flex',
-  gap: '20px',
+  gap: '10px',
   overflow: 'auto',
   '& > *': {
     scrollSnapAlign: 'center',

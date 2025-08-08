@@ -9,6 +9,8 @@ import {
   ListOffersBlockProps, StyledBlockedBoxContainer,
   StyledBlockedItemsContainer, StyledButton,
   StyledIconContainer, StyledLink, StyledList,
+  StyledListOffersBlockContainer,
+  StyledListOffersBlockContainerInner,
   StyledNoItemsContainer,
 } from './ListOffersBlock.styles';
 
@@ -82,13 +84,9 @@ const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
   }, [children]);
 
   return (
-    <Box {...props} minHeight="250px" width="100%" display="flex" flexDirection="column" gap="15px">
-      <Box
-        display="flex"
-        justifyContent={title && icon ? 'space-between' : 'flex-end'}
-        paddingRight="40px"
-        alignItems="center"
-        width="100%">
+    <StyledListOffersBlockContainer {...props}>
+      <StyledListOffersBlockContainerInner
+        justifyContent={title && icon ? 'space-between' : 'flex-end'}>
         {title && icon && (<Box display="flex" gap="10px" alignItems="center">
           <Icon name={icon} size={32} fill="#91FF4D" />
           <Typography fontWeight={700} fontSize="29px">
@@ -119,7 +117,7 @@ const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
             />
           </Box>
         </Box>
-      </Box>
+      </StyledListOffersBlockContainerInner>
       {React.Children.toArray(children).length > 0 ?
         <Box width="100%" height="100%">
           <StyledList ref={listRef}>
@@ -154,7 +152,7 @@ const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
             </Typography>)}
         </StyledNoItemsContainer>
       }
-    </Box>
+    </StyledListOffersBlockContainer>
   );
 };
 
