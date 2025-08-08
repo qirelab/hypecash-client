@@ -1,3 +1,4 @@
+export { default as Filter } from './Filter';
 export { default as Alarm } from './Alarm';
 export { default as Alien } from './Alien';
 export { default as AndroidLogo } from './AndroidLogo';

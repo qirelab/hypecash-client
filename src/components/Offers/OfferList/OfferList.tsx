@@ -16,7 +16,7 @@ const OfferList: React.FC<OfferListProps> = ({ ListCard, columns = 14, ...props 
       spacing="10px"
       rowSpacing="10px"
       container
-      columns={columns}
+      columns={{ xs: 6, sm: 10, md: 14 }}
     >
       {ListCard.length ? (
         ListCard.map(({

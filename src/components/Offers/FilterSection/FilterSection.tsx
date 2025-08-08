@@ -4,8 +4,16 @@ import { useTranslations } from 'next-intl';
 import HypeSelect from '@/components/Common/HypeSelect/HypeSelect';
 import HypeCheckbox from '@/components/Common/HypeCheckbox/HypeCheckbox';
 import { FiltersOffers } from '@/app/[locale]/dashboard/(authorized)/offers/page';
-import { AndroidLogo, AppleLogo, ArrowDown, ArrowUp, Desktop, Search, Star } from '@/icons';
-import { StyledFilterSearch, StyledFilterSectionContainer, StyledTypography } from './FilterSection.styles';
+import { AndroidLogo, AppleLogo, ArrowDown, ArrowUp, Desktop, Search, Star, Filter } from '@/icons';
+import {
+  StyledFilterSearch,
+  StyledFilterSectionContainer,
+  StyledHeading,
+  StyledTypography,
+  StyledMobileFilterButton,
+  StyledMobileFilterContainer,
+  StyledDesktopFilterContainer,
+} from './FilterSection.styles';
 
 interface FilterSectionProps extends BoxProps {
   updateFilters: (filters: Omit<FiltersOffers, 'limit'>) => void;
@@ -65,8 +73,8 @@ const FilterSection: React.FC<FilterSectionProps> = ({
 
   return (
     <StyledFilterSectionContainer {...props}>
-      <Box display="flex" gap="10px" alignItems="center">
-        <Typography variant="h5" fontWeight={900} textTransform="uppercase">{titleText}</Typography>
+      <StyledDesktopFilterContainer>
+        <StyledHeading variant="h5">{titleText}</StyledHeading>
         <Typography variant="h5" color="text.secondary" fontWeight={700}>{t('on')}</Typography>
         <HypeCheckbox
           labelPlacement="start"
@@ -118,9 +126,10 @@ const FilterSection: React.FC<FilterSectionProps> = ({
             />
           </StyledFilterSearch>
         }
-      </Box>
-      {includeSort &&
-        <Box display="flex" alignItems="center" gap="10px" marginRight="40px">
+      </StyledDesktopFilterContainer>
+
+      {includeSort && (
+        <StyledDesktopFilterContainer marginRight="40px">
           <Typography variant="subtitle1" fontWeight={700} color="text.secondary">{t('sort_by')}</Typography>
           <HypeSelect
             width="210px"
@@ -132,8 +141,17 @@ const FilterSection: React.FC<FilterSectionProps> = ({
             <MenuItem value="lowest"><ArrowDown /><StyledTypography>{t('lowest_reward')}</StyledTypography></MenuItem>
             <MenuItem value="popular"><Star /><StyledTypography>{t('most_popular')}</StyledTypography></MenuItem>
           </HypeSelect>
-        </Box>
-      }
+        </StyledDesktopFilterContainer>
+      )}
+      <StyledMobileFilterContainer>
+        <StyledHeading variant="h5">{titleText}</StyledHeading>
+        <StyledMobileFilterButton>
+          <Filter size="20px" fill="#A7B1F4" />
+          <Typography variant="subtitle1" fontWeight="bold" color="#A7B1F4">
+            {t('filter')}
+          </Typography>
+        </StyledMobileFilterButton>
+      </StyledMobileFilterContainer>
     </StyledFilterSectionContainer>
   );
 };

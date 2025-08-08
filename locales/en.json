@@ -72,7 +72,8 @@
     "search": "Search",
     "highest_reward": "Highest Reward",
     "lowest_reward": "Lowest Reward",
-    "most_popular": "Most Popular"
+    "most_popular": "Most Popular",
+    "filter": "Filter"
   },
   "app_bar": {
     "brand": {
