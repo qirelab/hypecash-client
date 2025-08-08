@@ -27,6 +27,18 @@ export interface OfferDetailsProps {
   hiddenDetails?: boolean;
 }
 
+export const StyledContainer = styled(Box)(() => ({
+  width: '520px',
+  display: 'flex',
+  flexDirection: 'column',
+  padding: '20px',
+  gap: '20px',
+  height: '100%',
+  '@media (max-width: 562px)': {
+    width: '100%',
+  },
+}));
+
 export const StyledBackgroundContainer = styled(Box)(() => ({
   backgroundImage: 'url(/images/offer-background.png)',
   backgroundSize: 'cover',

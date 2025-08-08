@@ -152,14 +152,11 @@ export default function OffersPage() {
   };
 
   const handleTabChange = (newTab: string) => {
-<<<<<<< HEAD
     if (newTab === 'my_offers') {
       router.push('/dashboard/my-offers');
       return;
     }
 
-=======
->>>>>>> c7304e554233713cd901f73c9c66eaa570f91e03
     const newUrl = newTab === 'all'
       ? '/dashboard/offers'
       : `/dashboard/offers?tab=${newTab}`;

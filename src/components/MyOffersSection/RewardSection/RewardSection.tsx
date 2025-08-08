@@ -52,6 +52,7 @@ const RewardSection: React.FC<OfferDetailsProps> = ({
           hiddenDetails
         />,
         id: 'offer-details-popup',
+        fullScreenOnMobile: true,
       }));
     } catch (error) {
       if (error instanceof AxiosError) {

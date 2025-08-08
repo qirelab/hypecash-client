@@ -8,7 +8,13 @@ import { openModal } from '@/store/slice/modal';
 import QROfferPopup from '@/components/Offers/QROfferPopup/QROfferPopup';
 import { useUtils } from '@/utils/utils';
 import TaskSection from './TaskSection/TaskSection';
-import { OfferDetailsProps, StyledBackgroundContainer, StyledButton, StyledImageContainer } from './OfferDetailsPopup.styles';
+import {
+  OfferDetailsProps,
+  StyledBackgroundContainer,
+  StyledButton,
+  StyledContainer,
+  StyledImageContainer,
+} from './OfferDetailsPopup.styles';
 import InfoSection from './InfoSection/InfoSection';
 import MoreInfoSection from './MoreInfoSection/MoreInfoSection';
 
@@ -51,14 +57,7 @@ const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
   };
 
   return (
-    <Box
-      width="520px"
-      display="flex"
-      flexDirection="column"
-      padding="20px"
-      gap="20px"
-      height="100%"
-    >
+    <StyledContainer>
       <Typography variant="h6" fontWeight={900} textTransform="uppercase">{name}</Typography>
       <StyledBackgroundContainer>
         <StyledImageContainer iconURL={image} />
@@ -120,7 +119,7 @@ const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
           )}
         </Box>
       )}
-    </Box>
+    </StyledContainer>
   );
 };
 

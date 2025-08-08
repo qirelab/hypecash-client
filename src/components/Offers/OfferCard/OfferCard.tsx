@@ -61,6 +61,7 @@ const OfferCard: React.FC<OfferCardProps> = ({
           hiddenDetails={false}
         />,
         id: 'offer-details-popup',
+        fullScreenOnMobile: true,
       }));
     } catch (error) {
       if (error instanceof AxiosError) {
@@ -84,7 +85,7 @@ const OfferCard: React.FC<OfferCardProps> = ({
               <Play size="24px" fill="#91FF4D" />
             </StyledPlayButton>
             <StyledStartPlayText color="success" variant="subtitle1" fontWeight={500}>
-              {t('start_game')} 
+              {t('start_game')}
             </StyledStartPlayText>
           </StyledHoverContainer>
         )}
