@@ -51,7 +51,7 @@ export const StyledWithdrawCardBoxImage = styled(Box)<{ background: string }>(({
   borderRadius: '15px',
   width: '100%',
   height: '135px',
-  backgroundColor: background,
+  background: background,
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',

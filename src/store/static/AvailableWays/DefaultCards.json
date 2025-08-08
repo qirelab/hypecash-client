@@ -151,25 +151,25 @@
         "id": "1",
         "title": "$5",
         "imagesrc": "/images/withdraw/apple-big.png",
-        "background": "#FFF"
+        "background": "#F8F8F8"
       },
       {
         "id": "2",
         "title": "$10",
         "imagesrc": "/images/withdraw/apple-big.png",
-        "background": "#FFF"
+        "background": "#F8F8F8"
       },
       {
         "id": "3",
         "title": "$20",
         "imagesrc": "/images/withdraw/apple-big.png",
-        "background": "#FFF"
+        "background": "#F8F8F8"
       },
       {
         "id": "4",
         "title": "$40",
         "imagesrc": "/images/withdraw/apple-big.png",
-        "background": "#FFF"
+        "background": "#F8F8F8"
       }
     ]
   },
@@ -271,25 +271,25 @@
         "id": "1",
         "title": "$5",
         "imagesrc": "/images/withdraw/steam-big.png",
-        "background": "#2b75d9"
+        "background": "linear-gradient(135deg, #2A78DB 0%, #2063CC 100%)"
       },
       {
         "id": "2",
         "title": "$10",
         "imagesrc": "/images/withdraw/steam-big.png",
-        "background": "#2b75d9"
+        "background": "linear-gradient(135deg, #2A78DB 0%, #2063CC 100%)"
       },
       {
         "id": "3",
         "title": "$20",
         "imagesrc": "/images/withdraw/steam-big.png",
-        "background": "#2b75d9"
+        "background": "linear-gradient(135deg, #2A78DB 0%, #2063CC 100%)"
       },
       {
         "id": "4",
         "title": "$40",
         "imagesrc": "/images/withdraw/steam-big.png",
-        "background": "#2b75d9"
+        "background": "linear-gradient(135deg, #2A78DB 0%, #2063CC 100%)"
       }
     ]
   },
@@ -523,25 +523,25 @@
         "id": "1",
         "title": "$5",
         "imagesrc": "/images/withdraw/fortnite-big.png",
-        "background": "#0063E2"
+        "background": "radial-gradient(circle, #00ABF9 0%, #0058DE 100%)"
       },
       {
         "id": "2",
         "title": "$10",
         "imagesrc": "/images/withdraw/fortnite-big.png",
-        "background": "#0063E2"
+        "background": "radial-gradient(circle, #00ABF9 0%, #0058DE 100%)"
       },
       {
         "id": "3",
         "title": "$20",
         "imagesrc": "/images/withdraw/fortnite-big.png",
-        "background": "#0063E2"
+        "background": "radial-gradient(circle, #00ABF9 0%, #0058DE 100%)"
       },
       {
         "id": "4",
         "title": "$40",
         "imagesrc": "/images/withdraw/fortnite-big.png",
-        "background": "#0063E2"
+        "background": "radial-gradient(circle, #00ABF9 0%, #0058DE 100%)"
       }
     ]
   },
@@ -553,25 +553,25 @@
         "id": "1",
         "title": "$5",
         "imagesrc": "/images/withdraw/roblox-big.png",
-        "background": "#FFF"
+        "background": "#FAFAFA"
       },
       {
         "id": "2",
         "title": "$10",
         "imagesrc": "/images/withdraw/roblox-big.png",
-        "background": "#FFF"
+        "background": "#FAFAFA"
       },
       {
         "id": "3",
         "title": "$20",
         "imagesrc": "/images/withdraw/roblox-big.png",
-        "background": "#FFF"
+        "background": "#FAFAFA"
       },
       {
         "id": "4",
         "title": "$40",
         "imagesrc": "/images/withdraw/roblox-big.png",
-        "background": "#FFF"
+        "background": "#FAFAFA"
       }
     ]
   },
