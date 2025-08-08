@@ -86,17 +86,17 @@ export const StyledContentContainer = styled(Box)(() => ({
   justifyContent: 'space-between',
   gap: '115px',
   flexDirection: 'column',
-  minHeight: '492px',
   width: '100%',
+  minHeight: '490px',
   padding: '120px 40px 75px 40px',
   '@media (width <= 1024px)': {
     padding: '40px 0px 40px 16px',
-    minHeight: '267px',
+    minHeight: 'calc(100vh - 250px)',
     gap: '40px',
     maxWidth: '650px',
   },
   '@media (width <= 768px)': {
-    padding: '68px 0px 40px 0px',
+    padding: '70px 0px 40px 0px',
   },
 }));
 
