@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Box, Typography } from '@mui/material';
 import ReCAPTCHA from 'react-google-recaptcha';
 import { useTranslations } from 'next-intl';
@@ -25,13 +25,16 @@ const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit,
   const { uid, emailVerified, email } = user!;
   const [emailEdit, setEmailEdit] = useState(email);
   const { handleReauthWithCustomToken } = useAuthLogic();
+  const recaptchaRef = useRef<ReCAPTCHA>(null);
 
   const handleVerify = () => {
     handleVerifyEmail(token).then(({ data: { message } }
     ) => {
       showSnackbar(message, 'success');
+      recaptchaRef.current?.reset();
     }).catch((error: AxiosError<{ message: string }>) => {
       showSnackbar(error.response?.data?.message || error.message, 'error');
+      recaptchaRef.current?.reset();
     });
     setToken(null);
   };
@@ -85,7 +88,11 @@ const SettingsSection: React.FC<SettingsProps> = ({ title, items, openEmailEdit,
               </StyledRow>
               {type && !emailVerified && !openEmailEdit && (
                 <Box display="flex" flexDirection="column" gap="5px">
-                  <ReCAPTCHA sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!} onChange={setToken} />
+                  <ReCAPTCHA
+                    ref={recaptchaRef}
+                    sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!}
+                    onChange={setToken}
+                  />
                   <HypeButton
                     color="success"
                     fontWeight="500"
