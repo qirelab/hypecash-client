@@ -3,14 +3,16 @@ import { MenuProps, Select, styled } from '@mui/material';
 export interface HypeSelectProps {
   width?: string;
   height?: string;
+  maxWidth?: string;
 }
 
 export const StyledSelect = styled(Select)<HypeSelectProps>(({
-  width, height,
+  width, height, maxWidth,
 }) => ({
   '&': {
     width: `${width}`,
     height: `${height}`,
+    maxWidth: `${maxWidth}`,
     padding: '10px 20px',
     cursor: 'pointer',
     'svg': {
@@ -77,6 +79,13 @@ export const HypeMenuProps: Partial<MenuProps> = {
         '&[aria-selected="true"]': {
           color: 'white',
           backgroundColor: '#3E4479',
+          '& .MuiCheckbox-root': {
+            '& svg': {
+              '& path': {
+                fill: '#070C16',
+              },
+            },
+          },
           'svg': {
             'path': {
               fill: '#91FF4D',

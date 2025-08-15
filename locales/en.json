@@ -73,7 +73,9 @@
     "highest_reward": "Highest Reward",
     "lowest_reward": "Lowest Reward",
     "most_popular": "Most Popular",
-    "filter": "Filter"
+    "filter": "Filter",
+    "device": "Device",
+    "what_are_you_looking_for": "What are you looking for?"
   },
   "app_bar": {
     "brand": {

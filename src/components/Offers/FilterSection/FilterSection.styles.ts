@@ -1,20 +1,17 @@
 import { Box, styled, Typography } from '@mui/material';
 
 export const StyledFilterSectionContainer = styled(Box)(() => ({
-  height: '110px',
   display: 'flex',
   alignItems: 'center',
   flexWrap: 'wrap',
   justifyContent: 'space-between',
+  padding: '35px 40px 35px 0',
   '& .MuiFormControlLabel-root': {
     background: '#4D54924D',
     borderRadius: '8px',
     padding: '10px',
     height: '42px',
     margin: 0,
-  },
-  '@media (max-width: 1124px)': {
-    paddingRight: '40px',
   },
   '@media (max-width: 1024px)': {
     background: 'rgba(77, 84, 146, 0.3)',
@@ -63,7 +60,7 @@ export const StyledDesktopFilterContainer = styled(Box)(() => ({
   display: 'flex',
   gap: '10px',
   alignItems: 'center',
-  '@media (max-width: 1024px)': {
+  '@media (max-width: 1380px)': {
     display: 'none',
   },
 }));
@@ -73,22 +70,37 @@ export const StyledMobileFilterContainer = styled(Box)(() => ({
   justifyContent: 'space-between',
   alignItems: 'center',
   width: '100%',
-  '@media (max-width: 1024px)': {
+  '@media (max-width: 1380px)': {
     display: 'flex',
+    gap: '10px',
   },
+}));
+
+export const StyledMainFilterContainer = styled(Box)(() => ({
+  display: 'flex',
+  flexDirection: 'column',
+  width: '100%',
+}));
+
+export const StyledMainFilterQueryContainer = styled(Box)(() => ({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '10px',
+  width: '100%',
 }));
 
 export const StyledTypography = styled(Typography)(() => ({
   overflow: 'hidden',
   textOverflow: 'ellipsis',
   whiteSpace: 'nowrap',
-  fontWeight: 700, 
+  fontWeight: 700,
 }));
 
 export const StyledMobileFilterButton = styled(Box)(() => ({
   display: 'none',
   alignItems: 'center',
-  width: '109px',
+  width: '100%',
+  maxWidth: '109px',
   gap: '8px',
   backgroundColor: '#3E4479',
   borderRadius: '8px',
@@ -104,7 +116,7 @@ export const StyledMobileFilterContent = styled(Box)(() => ({
   flexDirection: 'column',
   gap: '20px',
   padding: '20px 0',
-  '@media (max-width: 1024px)': {
+  '@media (max-width: 1380px)': {
     display: 'flex',
   },
 }));
