@@ -6,6 +6,8 @@ export interface StartEarningCardProps {
   title: string;
   description: string;
   imagesrc: string;
+  imagesrctablet?: string;
+  mobilebackground?: boolean;
 }
 
 export const StyledCardContainer = styled(Box)(() => ({
@@ -21,12 +23,24 @@ export const StyledCardContainer = styled(Box)(() => ({
   },
 }));
 
-export const StyledCardMedia = styled(Box)<{ imagesrc: string }>(({
+export const StyledCardMedia = styled(Box)<{ imagesrc: string, imagesrctablet?: string, mobilebackground?: boolean }>(({
   imagesrc,
+  imagesrctablet,
+  mobilebackground,
 }) => ({
   backgroundImage: `url(${imagesrc})`,
   backgroundSize: 'cover',
   backgroundPosition: 'center',
   borderRadius: '18px',
   height: '245px',
+  '@media (width <= 1024px)': {
+    ...(imagesrctablet && {
+      backgroundImage: `url(${imagesrctablet})`,
+    }),
+  },
+  '@media (width <= 375px)': {
+    ...(mobilebackground && {
+      backgroundImage: `url(${imagesrc})`,
+    }),
+  },
 }));

@@ -11,14 +11,22 @@ interface StartEarningBlockProps extends BoxProps {
 const StartEarningBlock: React.FC<StartEarningBlockProps> = ({ cards, ...props }) => {
   return (
     <StyledStatisticBox {...props}>
-      {cards.map((card) => (
-        <StartEarningCard
-          key={card.id}
-          id={card.id}
-          title={card.title}
-          description={card.description}
-          imagesrc={card.imagesrc}
-        />
+      {cards.map(({
+        id,
+        title,
+        description,
+        imagesrc,
+        imagesrctablet,
+        mobilebackground,
+      }) => (
+        <StartEarningCard key={id} {...{
+          id,
+          title,
+          description,
+          imagesrc,
+          imagesrctablet,
+          mobilebackground,
+        }} />
       ))}
     </StyledStatisticBox>
   );

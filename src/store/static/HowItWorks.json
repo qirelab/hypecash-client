@@ -3,18 +3,21 @@
     "id": "1",
     "title": "how_it_works_block.select_an_offer",
     "description": "how_it_works_block.explore_our_earn_page",
-    "imagesrc": "/images/how-it-works1.png"
+    "imagesrc": "/images/how-it-works1.png",
+    "imagesrctablet": "/images/how-it-works1-tablet.png"
   },
   {
     "id": "2",
     "title": "how_it_works_block.earn_hypecash_coins",
     "description": "how_it_works_block.watch_entertaining_videos",
-    "imagesrc": "/images/how-it-works2.png"
+    "imagesrc": "/images/how-it-works2.png",
+    "imagesrctablet": "/images/how-it-works2-tablet.png"
   },
   {
     "id": "3",
     "title": "how_it_works_block.get_rewarded",
     "description": "how_it_works_block.for_every_completed_task",
-    "imagesrc": "/images/start_earning3.png"
+    "imagesrc": "/images/start_earning3.png",
+    "imagesrctablet": "/images/start_earning3-tablet.png"
   }
 ]
