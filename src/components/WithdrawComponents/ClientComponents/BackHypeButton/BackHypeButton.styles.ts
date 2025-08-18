@@ -12,9 +12,6 @@ export const StyledHypeButton = styled(HypeButton)(() => ({
     color: '#FFF',
   },
   '@media (width <= 1024px)': {
-    display: 'none',
-  },
-  '@media (width <= 768px)': {
     display: 'flex',
     fontSize: '16px',
     top: '20px',
