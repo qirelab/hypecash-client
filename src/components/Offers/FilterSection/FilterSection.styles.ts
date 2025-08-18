@@ -1,6 +1,8 @@
 import { Box, styled, Typography } from '@mui/material';
 
-export const StyledFilterSectionContainer = styled(Box)(() => ({
+export const StyledFilterSectionContainer = styled(Box)<{ includeSearch?: boolean, includeSort?: boolean }>(({
+  includeSearch, includeSort,
+}) => ({
   display: 'flex',
   alignItems: 'center',
   flexWrap: 'wrap',
@@ -14,9 +16,12 @@ export const StyledFilterSectionContainer = styled(Box)(() => ({
     margin: 0,
   },
   '@media (max-width: 1024px)': {
-    background: 'rgba(77, 84, 146, 0.3)',
-    padding: '20px 16px 0px 16px',
+    background: includeSearch && includeSort ? 'rgba(77, 84, 146, 0.3)' : 'transparent',
+    padding: includeSearch && includeSort ? '20px 16px 0px 16px' : '15px 0 15px 15px',
     height: 'auto',
+  },
+  '@media (width < 540px)': {
+    display: includeSearch && includeSort ? 'flex' : 'none',
   },
 }));
 
@@ -56,22 +61,26 @@ export const StyledFilterSearch = styled(Box)(() => ({
   },
 }));
 
-export const StyledDesktopFilterContainer = styled(Box)(() => ({
+export const StyledDesktopFilterContainer = styled(Box)<{ includeSearch?: boolean, includeSort?: boolean }>(({
+  includeSearch, includeSort,
+}) => ({
   display: 'flex',
   gap: '10px',
   alignItems: 'center',
   '@media (max-width: 1380px)': {
-    display: 'none',
+    display: !includeSearch && !includeSort ? 'flex' : 'none',
   },
 }));
 
-export const StyledMobileFilterContainer = styled(Box)(() => ({
+export const StyledMobileFilterContainer = styled(Box)<{ includeSearch?: boolean, includeSort?: boolean }>(({
+  includeSearch, includeSort,
+}) => ({
   display: 'none',
   justifyContent: 'space-between',
   alignItems: 'center',
   width: '100%',
   '@media (max-width: 1380px)': {
-    display: 'flex',
+    display: includeSearch && includeSort ? 'flex' : 'none',
     gap: '10px',
   },
 }));

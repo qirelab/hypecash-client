@@ -90,7 +90,7 @@ const FilterSection: React.FC<FilterSectionProps> = ({
 
   return (
     <StyledFilterSectionContainer {...props}>
-      <StyledDesktopFilterContainer>
+      <StyledDesktopFilterContainer includeSearch={includeSearch} includeSort={includeSort}>
         <StyledHeading variant="h5">{titleText}</StyledHeading>
         <Typography variant="h5" color="text.secondary" fontWeight={700}>{t('on')}</Typography>
         <HypeCheckbox
@@ -145,7 +145,7 @@ const FilterSection: React.FC<FilterSectionProps> = ({
         }
       </StyledDesktopFilterContainer>
       {includeSort && (
-        <StyledDesktopFilterContainer>
+        <StyledDesktopFilterContainer includeSearch={includeSearch} includeSort={includeSort}>
           <Typography variant="subtitle1" fontWeight={700} color="text.secondary">{tFilter('sort_by')}</Typography>
           <HypeSelect
             width="210px"
@@ -160,7 +160,7 @@ const FilterSection: React.FC<FilterSectionProps> = ({
         </StyledDesktopFilterContainer>
       )}
       <StyledMainFilterContainer>
-        <StyledMobileFilterContainer>
+        <StyledMobileFilterContainer includeSearch={includeSearch} includeSort={includeSort}>
           <StyledHeading variant="h5">{titleText}</StyledHeading>
           <HypeButton
             variant="contained"

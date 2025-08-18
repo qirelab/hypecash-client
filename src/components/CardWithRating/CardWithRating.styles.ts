@@ -1,5 +1,5 @@
 'use client';
-import { Box, BoxProps, styled } from '@mui/material';
+import { Box, BoxProps, styled, Typography } from '@mui/material';
 
 export const StyledBackgroundContainer = styled(Box)(() => ({
   cursor: 'pointer',
@@ -19,6 +19,17 @@ export const StyledBackgroundContainer = styled(Box)(() => ({
       opacity: 1,
     },
   },
+}));
+
+export const StyledTitle = styled(Typography)(() => ({
+  fontSize: '16px',
+  fontWeight: 700,
+  marginTop: '10px',
+  whiteSpace: 'nowrap',
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  width: '100%',
+  textAlign: 'center',
 }));
 
 export const StyledImageContainer = styled(Box)(() => ({

@@ -3,7 +3,7 @@ import * as React from 'react';
 import ListOffersBlock from '@/components/ListOffersBlock/ListOffersBlock';
 import featuedSection from '@/store/static/FeaturedSectionData.json';
 import offerPartnersCards from '@/store/static/OfferPartnersCards.json';
-import CardWithRating from '../CardWithRating/CardWithRating';
+import { StyledCardWithRating } from './FeaturedSections.styles';
 
 const OfferPartnersSection: React.FC<BoxProps> = ({ ...props }) => {
   const {
@@ -26,11 +26,10 @@ const OfferPartnersSection: React.FC<BoxProps> = ({ ...props }) => {
       >
         {
           offerPartnersCards.map(({ id, title, image, rating, bonus, linkHref, partnerUrl }) => (
-            <CardWithRating
+            <StyledCardWithRating
               key={id}
               title={title}
-              minWidth="160px"
-              width="160px"
+              maxWidth="160px"
               linkHref={linkHref}
               partnerUrl={partnerUrl}
               rating={rating}
