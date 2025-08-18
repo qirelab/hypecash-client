@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Box, CircularProgress, Typography, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { AxiosResponse } from 'axios';
+import { useDispatch } from 'react-redux';
 import { PaginatedResponse } from '@/configs/api-contracts';
 import { handleGetUserEarnings } from '@/api/user';
 import OfferCard from '@/components/Offers/OfferCard/OfferCard';
@@ -9,13 +10,15 @@ import { ColumnDefinition } from '@/components/Common/HypeTable/HypeTable.styles
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { AndroidLogo, AppleLogo, ArrowSquareOut, CardDisplay, Desktop, ListDisplay, Offer, Ticket } from '@/icons';
 import { Link } from '@/i18n/routing';
+import { openModal } from '@/store/slice/modal';
 import { Row, UserOffer } from '../EarningsProgressBlock.styles';
 import DetailsButton from '../DetailsButton/DetailsButton';
+import EarningDetailsPopup from '../EarningDetailsPopup/EarningDetailsPopup';
 import { EarningsInProgressTabProps, StyledHypeTable } from './EarningsInProgressTab.styles';
 
 const PAGE_SIZE = 50;
 
-const transformDataToRows = (data: UserOffer[], isMobileView: boolean): Row[] =>
+const transformDataToRows = (data: UserOffer[], isMobileView: boolean, onOpen: (offer: UserOffer) => void): Row[] =>
   data.map(({ offer }) => ({
     name: (
       <Box display="flex" alignItems="center" gap={1}>
@@ -68,7 +71,7 @@ const transformDataToRows = (data: UserOffer[], isMobileView: boolean): Row[] =>
     ...(isMobileView && {
       details: (
         <Box display="flex" justifyContent="flex-end">
-          <DetailsButton size="small" />
+          <DetailsButton size="small" onClick={() => onOpen({ id: '', status: 'in-progress', offer, tasks: [] } as UserOffer)} />
         </Box>
       ),
     }),
@@ -135,7 +138,49 @@ const EarningsInProgressTab: React.FC<EarningsInProgressTabProps> = ({ isCardVie
   }, []);
 
   const isMobile = useMediaQuery('(max-width: 1024px)');
-  const earningsInProgressRows = transformDataToRows(earnings, isMobile);
+  const dispatch = useDispatch();
+  const openDetails = ({ offer }: UserOffer) => {
+    const {
+      id,
+      name,
+      image,
+      price,
+      partner,
+      isAndroid,
+      isDesktop,
+      isIos,
+      supportUrl,
+    } = offer;
+
+    dispatch(openModal({
+      content: (
+        <EarningDetailsPopup
+          id={id}
+          name={name}
+          image={image}
+          reward={price}
+          partner={partner}
+          status={t('in_progress')}
+          date={new Date().toLocaleDateString(navigator.language, {
+            day: '2-digit',
+            month: '2-digit',
+            year: '2-digit',
+          })}
+          isAndroid={isAndroid}
+          isDesktop={isDesktop}
+          isIos={isIos}
+          supportUrl={supportUrl}
+          showStatus={false}
+          showSupport
+          showCTA
+        />
+      ),
+      id: 'earning-details',
+      fullScreenOnMobile: false,
+      withoutBackButton: true,
+    }));
+  };
+  const earningsInProgressRows = transformDataToRows(earnings, isMobile, openDetails);
   const baseColumns: ColumnDefinition<Row>[] = [
     { key: 'name', label: t('offer_name'), align: 'left' },
     {

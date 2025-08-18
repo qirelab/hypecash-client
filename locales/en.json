@@ -349,7 +349,10 @@
     "reward": "Reward",
     "device": "Device",
     "offer_partner": "Offer Partner",
-    "support": "Support"
+    "support": "Support",
+    "view_offer": "View offer",
+    "in_progress": "In Progress",
+    "pending": "Pending"
   },
   "back": "Back",
   "email_updated": "Email updated",

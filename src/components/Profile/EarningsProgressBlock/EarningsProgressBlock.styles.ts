@@ -13,6 +13,7 @@ export interface UserOffer {
     isDesktop: boolean;
     partner: string;
     type: string;
+    supportUrl?: string;
   };
   tasks: UserTask[];
 }
