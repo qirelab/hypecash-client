@@ -1,16 +1,17 @@
 import React, { JSX, useCallback, useEffect, useState } from 'react';
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { AxiosResponse } from 'axios';
 import { PaginatedResponse } from '@/configs/api-contracts';
 import { handleGetUserEarnings } from '@/api/user';
-import HypeTable from '@/components/Common/HypeTable/HypeTable';
 import { ColumnDefinition } from '@/components/Common/HypeTable/HypeTable.styles';
 import { Offer } from '@/icons';
 import { useUtils } from '@/utils/utils';
 import Icon from '@/components/Common/Icon/Icon';
 import { Row } from '../EarningsTab.styles';
 import { UserOffer, UserTask } from '../../EarningsProgressBlock.styles';
+import DetailsButton from '../../DetailsButton/DetailsButton';
+import { StyledHypeTable } from './OfferEarningsTab.styles';
 
 const PAGE_SIZE = 50;
 
@@ -53,13 +54,21 @@ export const OfferEarningsTab: React.FC = () => {
     setIsLoading(true);
   }, []);
 
-  const earningsColumns: ColumnDefinition<Row>[] = [
-    { key: 'name', label: t('offer_name'), align: 'left' },
-    { key: 'reward', label: t('reward'), align: 'left' },
-    { key: 'status', label: t('reward_status'), align: 'left' },
-    { key: 'partner', label: t('offer_partner'), align: 'left' },
-    { key: 'date', label: t('date'), align: 'right' },
-  ];
+  const isMobile = useMediaQuery('(max-width: 1024px)');
+
+  const earningsColumns: ColumnDefinition<Row>[] = isMobile
+    ? [
+      { key: 'name', label: t('offer_name'), align: 'left' },
+      { key: 'reward', label: t('reward'), align: 'left' },
+      { key: 'details', label: '', align: 'right' },
+    ]
+    : [
+      { key: 'name', label: t('offer_name'), align: 'left' },
+      { key: 'reward', label: t('reward'), align: 'left' },
+      { key: 'status', label: t('reward_status'), align: 'left' },
+      { key: 'partner', label: t('offer_partner'), align: 'left' },
+      { key: 'date', label: t('date'), align: 'right' },
+    ];
 
   const getTaskStatusLabel = (task: UserTask): JSX.Element => {
     const { icon, colorText, name } = mapStatusToStatusTable(task.status);
@@ -85,6 +94,15 @@ export const OfferEarningsTab: React.FC = () => {
           </Box>
         ),
         reward: `$${(task.price / 1000).toFixed(2)}`,
+        ...(isMobile
+          ? {
+            details: (
+              <Box display="flex" justifyContent="flex-end">
+                <DetailsButton size="small" />
+              </Box>
+            ),
+          }
+          : {}),
         status: getTaskStatusLabel(task),
         partner: (
           <Box display="flex" alignItems="center" gap={1}>
@@ -103,13 +121,15 @@ export const OfferEarningsTab: React.FC = () => {
   const earningsRows = transformDataToRows(earnings);
 
   return (
-    <HypeTable
-      name={t('offers_have_been_completed')}
-      columns={earningsColumns}
-      rows={earningsRows}
-      onLoadMore={handleLoadMore}
-      isLoading={isLoading}
-      hasMore={hasMore}
-    />
+    <>
+      <StyledHypeTable
+        name={t('offers_have_been_completed')}
+        columns={earningsColumns}
+        rows={earningsRows}
+        onLoadMore={handleLoadMore}
+        isLoading={isLoading}
+        hasMore={hasMore}
+      />
+    </>
   );
 };
