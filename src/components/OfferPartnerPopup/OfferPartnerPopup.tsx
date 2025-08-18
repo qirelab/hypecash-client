@@ -27,7 +27,7 @@ const OfferPartnerPopup: React.FC<OfferPartnerPopupProps> = (
   };
 
   return (
-    <Box width="520px" height="510px" display="flex" flexDirection="column" {...props}>
+    <Box width="520px" maxWidth="100%" height="510px" display="flex" flexDirection="column" {...props}>
       <Box width="100%" height="70px" display="flex" alignItems="center" padding="15px" gap="8px">
         <Typography fontWeight={900} fontSize={20} textTransform="uppercase">
           {title}
