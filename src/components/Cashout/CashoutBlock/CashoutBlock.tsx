@@ -38,6 +38,8 @@ const CashoutBlock: React.FC<CashoutBlockProps> = ({
                 dispatch(
                   openModal({
                     id: 'cashout-popup',
+                    fullScreenOnMobile: true,
+                    withoutBackButton: true,
                     content: (
                       <CashoutPopup
                         imageMethod={image}

@@ -3,6 +3,35 @@ import HypeInput from '../Common/HypeTextField/HypeTextField';
 import HypeButton from '../Common/HypeButton/HypeButton';
 import { WithdrawCardProps } from '../WithdrawSection/WithdrawBlock/WithdrawCard/WithdrawCard.styles';
 
+export const StyledCashoutPopupContainer = styled(Box)(() => ({
+  width: '720px',
+  maxWidth: '100%',
+  display: 'flex',
+  flexDirection: 'column',
+  padding: '20px',
+  '@media (width < 1024px)': {
+    width: '536px',
+    padding: '20px 16px',
+  },
+}));
+
+export const StyledWithdrawCardContainer = styled(Box)(() => ({
+  display: 'grid',
+  gap: '20px',
+  gridTemplateColumns: 'repeat(auto-fill, minmax(155px, 1fr))',
+  '@media (width < 1024px)': {
+    gap: '10px',
+    gridTemplateColumns: 'repeat(3, 1fr)',
+    '& > *': {
+      maxWidth: 'unset',
+      width: '100%',
+    },
+  },
+  '@media (width < 480px)': {
+    gridTemplateColumns: 'repeat(2, 1fr)',
+  },
+}));
+
 export const StyledTypographyHead = styled(Typography)(() => ({
   fontSize: '14px',
   fontWeight: 500,
