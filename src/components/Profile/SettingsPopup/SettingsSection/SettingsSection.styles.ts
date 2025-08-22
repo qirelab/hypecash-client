@@ -1,6 +1,7 @@
 import React, { Dispatch, SetStateAction } from 'react';
 import { Box } from '@mui/material';
 import { styled } from '@mui/system';
+import HypeButton from '@/components/Common/HypeButton/HypeButton';
 
 export interface SettingsItem {
   label: string;
@@ -30,6 +31,7 @@ export const StyledInfoContainer = styled(Box)(({ theme }) => ({
   borderRadius: '16px',
   flexDirection: 'column',
   height: '100%',
+  width: '100%',
 }));
 
 export const StyledRow = styled(Box)(() => ({
@@ -55,5 +57,12 @@ export const StyledBackgroundContainer = styled(Box)(({ theme }) => ({
   borderRadius: '16px',
   background: `linear-gradient(180deg, #373c6f, ${theme.palette.secondary.main})`,
   width: '50%',
+  '@media (width < 1024px)': {
+    width: '100%',
+  },
+}));
+
+export const StyledHypeButton = styled(HypeButton)(() => ({
+  flexShrink: 0,
 }));
 

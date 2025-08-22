@@ -15,11 +15,12 @@ import ActionsAccountPopup from '../ActionsAccountPopup/ActionsAccountPopup';
 import {
   StyledBackgroundContainer, StyledButton, StyledContainer,
   StyledFlagContainer,
-  StyledIconContainer, StyledInfoContainer,
+  StyledIconContainer, StyledIdTypography, StyledInfoContainer,
+  StyledSettingsContainer,
   StyledTypography,
 } from './SettingsPopup.styles';
 import SettingsSection from './SettingsSection/SettingsSection';
-import { SettingsItem } from './SettingsSection/SettingsSection.styles';
+import { SettingsItem, StyledHypeButton } from './SettingsSection/SettingsSection.styles';
 
 const SettingsPopup: React.FC = () => {
   const t = useTranslations();
@@ -100,7 +101,7 @@ const SettingsPopup: React.FC = () => {
       label: 'HypeCash ID',
       content: (
         <StyledIconContainer>
-          <Typography fontWeight={700}>{uid}</Typography>
+          <StyledIdTypography fontWeight={700}>{uid}</StyledIdTypography>
           <HypeButton startIcon={<Copy size="20px" fill="#91FF4D" />} onClick={handleCopy} />
         </StyledIconContainer>
       ),
@@ -175,7 +176,7 @@ const SettingsPopup: React.FC = () => {
           </StyledIconContainer>
         </Box>
       </Box>
-      <Box display="flex" gap="20px">
+      <StyledSettingsContainer>
         <SettingsSection title={t('information')} items={informationItems} />
         <SettingsSection
           title={t('settings')}
@@ -183,7 +184,7 @@ const SettingsPopup: React.FC = () => {
           openEmailEdit={openEmailEdit}
           setOpenEmailEdit={setOpenEmailEdit}
         />
-      </Box>
+      </StyledSettingsContainer>
       <StyledBackgroundContainer>
         <StyledInfoContainer>
           <Box display="flex" flexDirection="column" gap="10px">
@@ -194,7 +195,7 @@ const SettingsPopup: React.FC = () => {
               {tSettings('refer_your_friends')}
             </Typography>
           </Box>
-          <HypeButton
+          <StyledHypeButton
             color="success"
             width="48px"
             height="48px"

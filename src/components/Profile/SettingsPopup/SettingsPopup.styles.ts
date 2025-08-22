@@ -9,6 +9,19 @@ export const StyledContainer = styled(Box)(() => ({
   width: '904px',
   marginTop: '70px',
   padding: '20px',
+  maxWidth: '100%',
+  '@media (width < 1024px)': {
+    width: '536px',
+    padding: '20px 16px',
+  },
+}));
+
+export const StyledSettingsContainer = styled(Box)(() => ({
+  display: 'flex',
+  gap: '20px',
+  '@media (width < 1024px)': {
+    flexDirection: 'column',
+  },
 }));
 
 export const StyledIconContainer = styled(Box)(() => ({
@@ -52,10 +65,21 @@ export const StyledButton = styled(HypeButton)(() => ({
   fontSize: '20px',
   height: '35px',
   width: '30%',
+  minWidth: '200px',
+  flexShrink: 0,
 }));
 
 export const StyledTypography = styled(Typography)(() => ({
   whiteSpace: 'nowrap',
   overflow: 'hidden',
   textOverflow: 'ellipsis',
+}));
+
+export const StyledIdTypography = styled(Typography)(() => ({
+  '@media (width < 550px)': {
+    whiteSpace: 'nowrap',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    maxWidth: '100px',
+  },
 }));
