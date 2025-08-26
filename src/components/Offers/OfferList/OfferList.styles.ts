@@ -12,6 +12,10 @@ export const StyledOfferContainer = styled(Grid2)(() => ({
   padding: '40px',
   borderRadius: '20px 20px 0 0',
   alignContent: 'flex-start',
+  '@media (max-width: 1024px)': {
+    borderRadius: 'unset',
+    padding: '20px 16px',
+  },
 }));
 
 export const StyledLoadingBox = styled(Box, {

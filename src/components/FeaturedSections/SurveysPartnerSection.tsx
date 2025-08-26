@@ -2,7 +2,7 @@ import { Box, BoxProps } from '@mui/material';
 import * as React from 'react';
 import ListOffersBlock from '@/components/ListOffersBlock/ListOffersBlock';
 import featuedSection from '@/store/static/FeaturedSectionData.json';
-import CardWithRating from '../CardWithRating/CardWithRating';
+import { StyledCardWithRating } from './FeaturedSections.styles';
 
 const SurveysPartnerSection: React.FC<BoxProps> = ({ ...props }) => {
   const {
@@ -25,7 +25,7 @@ const SurveysPartnerSection: React.FC<BoxProps> = ({ ...props }) => {
       >
         {
           ([].map((index) => (
-            <CardWithRating
+            <StyledCardWithRating
               key={index}
               title="torox"
               minWidth="160px"

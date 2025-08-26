@@ -11,6 +11,7 @@ export interface Row {
   status: JSX.Element;
   partner: JSX.Element;
   date: string;
+  details?: JSX.Element;
 }
 
 export interface DataItem {

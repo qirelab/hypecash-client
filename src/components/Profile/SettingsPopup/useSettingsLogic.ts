@@ -14,6 +14,8 @@ export const useSettingsLogic = () => {
   const [openEmailEdit, setOpenEmailEdit] = useState(false);
   const [openNameEdit, setOpenNameEdit] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [isEditNameInputOpen, setIsEditNameInputOpen] = useState(false);
+  const [isEditNamePopupOpen, setIsEditNamePopupOpen] = useState(false);
   const {
     name, uid, private: privateAccount, promoEmailsOn,
   } = user!;
@@ -87,6 +89,8 @@ export const useSettingsLogic = () => {
 
   const handleClose = async () => {
     setNameEdit(name);
+    setIsEditNameInputOpen(false);
+    setIsEditNamePopupOpen(false);
     setOpenNameEdit(false);
   };
 
@@ -152,5 +156,9 @@ export const useSettingsLogic = () => {
     handleShowUSDChange,
     handlePromoOffersChange,
     handleLiveStatsChange,
+    isEditNameInputOpen,
+    isEditNamePopupOpen,
+    setIsEditNameInputOpen,
+    setIsEditNamePopupOpen,
   };
 };

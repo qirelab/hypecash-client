@@ -15,6 +15,32 @@ export interface OfferDetailsProps extends BoxProps {
   status: string;
 }
 
+export const StyledRewardSectionContainer = styled(Box)(() => ({
+  display: 'flex',
+  gap: '20px',
+  padding: '0 40px 0 0',
+  '@media (max-width: 1024px)': {
+    flexDirection: 'column',
+    padding: '0 16px 0 0',
+  },
+}));
+
+export const StyledRewardSectionInnerContainer = styled(Box)(() => ({
+  backgroundColor: '#3E4479',
+  borderRadius: '16px',
+  maxWidth: '310px',
+  width: '100%',
+  padding: '10px',
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '10px',
+  boxShadow: '4px 4px 9px 0px #00000017',
+  height: '215px',
+  '@media (max-width: 1024px)': {
+    maxWidth: '380px',
+  },
+}));
+
 export const StyledOfferCardBoxImage = styled(Box)<{ imagesrc: string }>(({ imagesrc }) => ({
   borderRadius: '14px',
   width: '100%',

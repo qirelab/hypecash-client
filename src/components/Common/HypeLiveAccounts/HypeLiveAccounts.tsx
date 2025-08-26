@@ -22,6 +22,7 @@ import {
 
 const HypeLiveAccounts: React.FC<HypeLiveAccountsProps> = ({
   variant = 'column',
+  disableFetch = false,
   ...props
 }) => {
   const t = useTranslations('');
@@ -38,7 +39,7 @@ const HypeLiveAccounts: React.FC<HypeLiveAccountsProps> = ({
         dispatch(setCashouts(res.data));
     };
 
-    if (!hasRun.current)
+    if (!hasRun.current && !disableFetch)
       fetchCashouts();
   }, []);
   

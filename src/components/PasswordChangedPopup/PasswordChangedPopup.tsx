@@ -17,7 +17,7 @@ const PasswordChangedPopup: React.FC<BoxProps> = () => {
   const dispatch = useDispatch();
 
   const handleSignIn = async () => {
-    router.push('/');
+    router.push('/?openPopup=signin-popup');
     dispatch(closeAllModals());
   };
 

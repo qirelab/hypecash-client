@@ -1,11 +1,12 @@
 'use client';
-import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
+import { useSearchParams, useRouter } from 'next/navigation';
 import { Box, CircularProgress } from '@mui/material';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AxiosError, AxiosResponse } from 'axios';
 import FilterSection from '@/components/Offers/FilterSection/FilterSection';
 import OfferList from '@/components/Offers/OfferList/OfferList';
+import OffersTabs from '@/components/Offers/OffersTabs/OffersTabs';
 import { handleOffersFetch } from '@/api/offer';
 import { OfferCardProps } from '@/components/Offers/OfferCard/OfferCard.styles';
 import { StyledLoadingBox } from '@/components/Offers/OfferList/OfferList.styles';
@@ -41,6 +42,7 @@ export default function OffersPage() {
   const [fetching, setFetching] = useState(false);
   const [totalCount, setTotalCount] = useState(0);
   const searchParams = useSearchParams();
+  const router = useRouter();
   const tab = searchParams.get('tab');
   const [filterAttributes, setFilterAttributes] = useState({
     search: '',
@@ -149,8 +151,29 @@ export default function OffersPage() {
     }
   };
 
+  const handleTabChange = (newTab: string) => {
+    if (newTab === 'my_offers') {
+      router.push('/dashboard/my-offers');
+      return;
+    }
+
+    const newUrl = newTab === 'all'
+      ? '/dashboard/offers'
+      : `/dashboard/offers?tab=${newTab}`;
+
+    router.replace(newUrl);
+
+    setListOffers([]);
+    setOffset(0);
+    setFetching(true);
+  };
+
   return (
     <Box height="100%">
+      <OffersTabs
+        currentTab={tab || 'all'}
+        onTabChange={handleTabChange}
+      />
       <FilterSection updateFilters={updateFilters} titleText={t('filter_offer.all_offers')} />
       <Box>
         <OfferList ListCard={listOffers} />

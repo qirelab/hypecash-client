@@ -1,31 +1,23 @@
 'use client';
 import { useTranslations } from 'next-intl';
-import { Box, Typography } from '@mui/material';
+import { Box } from '@mui/material';
 import { useRouter } from '@/i18n/routing';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import cashouts from '@/store/static/Cashout.json';
 import CashoutBlock from '@/components/Cashout/CashoutBlock/CashoutBlock';
+import { StyledContainer, StyledDescription, StyledTitle } from './page.styles';
 
 export default function CashoutPage() {
   const t = useTranslations();
   const router = useRouter();
   return (
-    <Box
-      component="main"
-      display="flex"
-      flexDirection="column"
-      width="100%"
-      bgcolor="#4D54924D"
-      borderRadius="20px 20px 0 0 "
-      padding="40px"
-      gap="40px"
-    >
+    <StyledContainer>
       <Box display="flex" flexDirection="column" gap="20px">
-        <Typography fontSize="29px" fontWeight={700}>{t('cashout')}</Typography>
+        <StyledTitle>{t('cashout')}</StyledTitle>
         <Box display="flex" flexDirection="column" gap="10px">
-          <Typography fontWeight={500} color="primary.light" maxWidth="430px">
+          <StyledDescription>
             {t('redeem_your_earnings')}
-          </Typography>
+          </StyledDescription>
           <HypeButton
             color="success"
             fontWeight="700"
@@ -43,6 +35,6 @@ export default function CashoutPage() {
           cashouts={cashouts}
         />
       ))}
-    </Box>
+    </StyledContainer>
   );
 }

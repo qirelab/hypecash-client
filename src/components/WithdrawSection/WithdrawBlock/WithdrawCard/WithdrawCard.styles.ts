@@ -10,6 +10,7 @@ export const StyledWithdrawCardContainer = styled(Box)<{ hashover?: boolean, sel
   borderRadius: '16px',
   border: selected ? '2px solid #91FF4D' : '2px solid transparent',
   minWidth: '120px',
+  maxWidth: '260px',
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'center',
@@ -23,6 +24,12 @@ export const StyledWithdrawCardContainer = styled(Box)<{ hashover?: boolean, sel
       transform: 'scale(1.11)',
       border: '2px solid #91FF4D',
     }),
+  },
+  '@media (width <= 1024px)': {
+    maxWidth: '195px',
+  },
+  '@media (width <= 842px)': {
+    maxWidth: 'unset',
   },
 }));
 
@@ -44,7 +51,7 @@ export const StyledWithdrawCardBoxImage = styled(Box)<{ background: string }>(({
   borderRadius: '15px',
   width: '100%',
   height: '135px',
-  backgroundColor: background,
+  background: background,
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',

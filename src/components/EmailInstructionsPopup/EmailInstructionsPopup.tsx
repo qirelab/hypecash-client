@@ -26,8 +26,12 @@ const EmailInstructionsPopup: React.FC<EmailInstructionsPopupProps> = ({ email }
   }, [email, setEmail]);
 
   const handleResendClick = async () => {
-    await handleResetPassword();
-    showSnackbar(t('email_instruction_sent'), 'success');
+    try {
+      await handleResetPassword();
+      showSnackbar(t('email_instruction_sent'), 'success');
+    } catch {
+      return;
+    }
   };
 
   return (

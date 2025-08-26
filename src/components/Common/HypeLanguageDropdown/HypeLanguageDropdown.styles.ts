@@ -1,4 +1,4 @@
-import { Box, BoxProps, MenuProps, Select, styled } from '@mui/material';
+import { Box, BoxProps, MenuProps, Select, styled, Typography } from '@mui/material';
 
 export interface LanguageOption {
   code: string;
@@ -8,6 +8,7 @@ export interface LanguageOption {
 
 export interface HypeSelectProps {
   size: 'small' | 'medium';
+  isTabletMenu?: boolean;
 }
 
 export interface DropdownProps {
@@ -15,14 +16,28 @@ export interface DropdownProps {
 }
 
 export const StyledSelect = styled(Select)<HypeSelectProps>(({
-  size,
+  size, isTabletMenu,
 }) => ({
   '&': {
     backgroundColor: size === 'small' ? '#2f3468' : '#1F2350CC',
-    width: size == 'small' ? '75px' : '95px',
+    width: isTabletMenu
+      ? '95px'
+      : size === 'small'
+        ? '75px'
+        : '95px',
     height: size == 'small' ? '56px' : '40px',
     padding: size == 'small' ? '18px 10px' : '10px 8px',
     cursor: 'pointer',
+    ...(isTabletMenu && {
+      backgroundColor: '#3E4479 !important',
+      '& > div.MuiSelect-select': {
+        paddingRight: '0px !important',
+        justifyContent: 'center',
+      },
+      '& .MuiSvgIcon-root': {
+        display: 'none',
+      },
+    }),
     'svg': {
       flexShrink: 0,
     },
@@ -42,7 +57,7 @@ export const StyledSelect = styled(Select)<HypeSelectProps>(({
     fontWeight: 700,
     '& p': {
       color: '#A7B1F4',
-      display: size === 'small' ? 'none' : 'block',
+      display: (isTabletMenu || size !== 'small') ? 'block' : 'none',
     },
     'svg': {
       borderRadius: '50%',
@@ -110,4 +125,13 @@ export const StyledBackgroundContainer = styled(Box)<BoxProps>(() => ({
   '@media (max-width: 1024px)': {
     background: 'linear-gradient(to bottom, #363c72 0, #33386f 62.5%)',
   },
+}));
+
+export const StyledCode = styled(Typography)<{isTabletMenu: boolean}>(({isTabletMenu}) => ({
+  fontWeight: 500,
+  ...(isTabletMenu && {
+    fontSize: '16px',
+    textTransform: 'uppercase',
+    color: '#FFFFFF !important',
+  }),
 }));

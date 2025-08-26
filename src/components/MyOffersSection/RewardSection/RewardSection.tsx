@@ -12,7 +12,7 @@ import { handleOfferFetch } from '@/api/offer';
 import { OfferWithTasks } from '@/components/Offers/OfferCard/OfferCard.styles';
 import {
   OfferDetailsProps, StyledBackgroundContainer,
-  StyledOfferCardBoxImage, StyledTypeContainer,
+  StyledOfferCardBoxImage, StyledRewardSectionContainer, StyledRewardSectionInnerContainer, StyledTypeContainer,
 } from './RewardSection.style';
 
 
@@ -52,6 +52,7 @@ const RewardSection: React.FC<OfferDetailsProps> = ({
           hiddenDetails
         />,
         id: 'offer-details-popup',
+        fullScreenOnMobile: true,
       }));
     } catch (error) {
       if (error instanceof AxiosError) {
@@ -60,19 +61,8 @@ const RewardSection: React.FC<OfferDetailsProps> = ({
     }
   };
   return (
-    <Box display="flex" gap="20px" {...props}>
-      <Box
-        bgcolor="#3E4479"
-        maxWidth="310px"
-        width="100%"
-        borderRadius="16px"
-        padding="10px"
-        display="flex"
-        flexDirection="column"
-        gap="10px"
-        boxShadow="4px 4px 9px 0px #00000017"
-        height="215px"
-      >
+    <StyledRewardSectionContainer {...props}>
+      <StyledRewardSectionInnerContainer>
         <StyledBackgroundContainer position="relative">
           <StyledTypeContainer>
             {isAndroid && <AndroidLogo size="20px" fill="white" />}
@@ -128,7 +118,7 @@ const RewardSection: React.FC<OfferDetailsProps> = ({
             />
           </Box>
         </Box>
-      </Box>
+      </StyledRewardSectionInnerContainer>
       <Box display="flex" flexDirection="column" gap="20px" width="100%">
         <Typography fontSize="20px" fontWeight={900}>{t('rewards')}</Typography>
         <Box display="flex" flexDirection="column" gap="10px">
@@ -137,7 +127,7 @@ const RewardSection: React.FC<OfferDetailsProps> = ({
           ))}
         </Box>
       </Box>
-    </Box>
+    </StyledRewardSectionContainer>
   );
 };
 

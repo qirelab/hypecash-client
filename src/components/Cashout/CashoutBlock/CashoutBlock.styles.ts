@@ -1,4 +1,5 @@
 'use client';
+import { styled, Box, Typography } from '@mui/material';
 import { CashoutCardProps } from '@/components/Cashout/CashoutCard/CashoutCard.styles';
 import { WithdrawCardWithAmount } from '@/components/CashoutPopup/CashoutPopup.styles';
 
@@ -13,3 +14,30 @@ export interface CashoutBlockProps {
   title: string;
   cashouts: CashoutCardsWithDetailInfo[];
 }
+
+export const CashoutCardsContainer = styled(Box)(() => ({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+  gap: '20px',
+  width: '100%',
+  '@media (max-width: 1024px)': {
+    gap: '10px',
+    maxWidth: '740px',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(175px, max-content))',
+  },
+  '@media (max-width: 768px)': {
+    maxWidth: '100%',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(165px, 1fr))',
+  },
+  '@media (max-width: 375px)': {
+    gridTemplateColumns: 'repeat(auto-fit, minmax(125px, 1fr))',
+  }, 
+}));
+
+export const StyledTitle = styled(Typography)(() => ({
+  fontSize: '29px',
+  fontWeight: 700,
+  '@media (max-width: 1024px)': {
+    fontSize: '20px',
+  },
+}));

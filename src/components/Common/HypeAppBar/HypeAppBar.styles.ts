@@ -4,7 +4,7 @@ import HypeButton from '../HypeButton/HypeButton';
 
 export const StyledAppBar = styled(AppBar, {
   shouldForwardProp: (prop) => prop !== 'isblurred',
-})<AppBarProps & { isblurred?: boolean }>(({ isblurred }) => ({
+})<AppBarProps & { isblurred?: boolean, isLoggedIn?: boolean }>(({ isblurred, isLoggedIn = false }) => ({
   height: '167px',
   background: 'none',
   boxShadow: 'none',
@@ -13,6 +13,14 @@ export const StyledAppBar = styled(AppBar, {
   '@media (width <= 1024px)': {
     height: '68px',
   },
+
+  ...(isLoggedIn && {
+    '@media (width <= 1024px)': {
+      backdropFilter: 'blur(10px)',
+      background: '#4D54924D',
+      height: '68px',
+    },
+  }),
 }));
 
 export const StyledToolbar = styled(Toolbar)<ToolbarProps>(() => ({
@@ -67,14 +75,6 @@ export const StyledHypeButtonWithPadding = styled(StyledHypeButtonBackground)<Hy
       maxWidth: textmaxwidth,
       whiteSpace: 'nowrap',
     },
-  })
-);
-
-export const StyledHypeButtonWithToogle = styled(StyledHypeButtonBackground, {
-  shouldForwardProp: (prop) => prop !== 'active',
-})<HypeButtonProps & { active?: boolean }>(
-  ({ active = false }) => ({
-    border: active ? '1px solid #91FF4D' : 'none',
   })
 );
 

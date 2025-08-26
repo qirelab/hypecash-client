@@ -16,6 +16,7 @@ import SignUpPopup from '@/components/SignUpPopup/SignUpPopup';
 import {
   OfferCardProps, OfferWithTasks, StyledCardContainer, StyledCardMedia, StyledHoverContainer,
   StyledIconContainer, StyledPlayButton,
+  StyledStartPlayText,
   StyledTypography,
 } from './OfferCard.styles';
 
@@ -60,6 +61,7 @@ const OfferCard: React.FC<OfferCardProps> = ({
           hiddenDetails={false}
         />,
         id: 'offer-details-popup',
+        fullScreenOnMobile: true,
       }));
     } catch (error) {
       if (error instanceof AxiosError) {
@@ -82,9 +84,9 @@ const OfferCard: React.FC<OfferCardProps> = ({
             <StyledPlayButton>
               <Play size="24px" fill="#91FF4D" />
             </StyledPlayButton>
-            <Typography color="success" variant="subtitle1" fontWeight={500}>
+            <StyledStartPlayText color="success" variant="subtitle1" fontWeight={500}>
               {t('start_game')}
-            </Typography>
+            </StyledStartPlayText>
           </StyledHoverContainer>
         )}
       </StyledCardMedia>

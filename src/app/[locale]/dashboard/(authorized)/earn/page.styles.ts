@@ -12,6 +12,10 @@ export const StyledBackgroundContainer = styled(Box)(() => ({
   justifyContent: 'center',
   gap: '20px',
   padding: '40px 0 30px 40px',
+  '@media (width < 1024px)': {
+    padding: '20px 0 20px 15px',
+    borderRadius: '0',
+  },
 }));
 
 export const StyledFilterSection = styled(FilterSection)(() => ({

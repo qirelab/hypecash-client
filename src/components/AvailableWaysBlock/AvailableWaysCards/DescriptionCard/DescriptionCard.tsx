@@ -7,6 +7,13 @@ const DescriptionCard: React.FC<DescriptionCardProps> = ({ title, bonus, descrip
   const t = useTranslations('');
   return (
     <StyledContainer {...props}>
+      {bonus && (
+        <StyledBonusContainer>
+          <Typography color="#91FF4D" fontWeight={400} fontSize={16}>
+            {bonus}
+          </Typography>
+        </StyledBonusContainer>
+      )}
       <StyledIconContainer>
         <img src={imagesrc} alt="brand icon" title="brand icon" />
       </StyledIconContainer>
@@ -27,13 +34,6 @@ const DescriptionCard: React.FC<DescriptionCardProps> = ({ title, bonus, descrip
       >
         {t(`${description}`)}
       </Typography>
-      {bonus && (
-        <StyledBonusContainer>
-          <Typography color="#91FF4D" fontWeight={400} fontSize={16}>
-            {bonus}
-          </Typography>
-        </StyledBonusContainer>
-      )}
     </StyledContainer>
   );
 };

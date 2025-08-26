@@ -7,6 +7,9 @@ export const StyledAffiliatesContainer = styled(Box)<BoxProps>(() => ({
   display: 'flex',
   flexDirection: 'column',
   width: '100%',
+  '@media (width <= 1024px)': {
+    borderRadius: 'unset',
+  },
 }));
 
 export const StyledWrapper = styled(Box)(() => ({

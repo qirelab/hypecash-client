@@ -1,9 +1,9 @@
 import { Box, BoxProps } from '@mui/material';
 import * as React from 'react';
 import ListOffersBlock from '@/components/ListOffersBlock/ListOffersBlock';
-import OfferCard from '@/components/Offers/OfferCard/OfferCard';
 import featuedSection from '@/store/static/FeaturedSectionData.json';
 import { OfferCardProps } from '../Offers/OfferCard/OfferCard.styles';
+import { StyledOfferCard } from './FeaturedSections.styles';
 
 export interface OfferListProps extends BoxProps {
   offers: OfferCardProps[];
@@ -39,9 +39,8 @@ const FeaturedOffersSection: React.FC<OfferListProps> = ({ offers, ...props }) =
             isDesktop,
             type,
           }, index) => (
-            <OfferCard
+            <StyledOfferCard
               key={index}
-              minWidth="160px"
               id={id}
               name={name}
               price={price}

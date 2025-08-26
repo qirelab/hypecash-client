@@ -11,7 +11,7 @@ const MuiAccordionSummary = {
         position: 'absolute',
         bottom: '0px',
         left: '20px',
-        right: '0px',
+        right: '20px',
         borderBottom: '1px solid #2d3362',
       },
       padding: '0 20px',

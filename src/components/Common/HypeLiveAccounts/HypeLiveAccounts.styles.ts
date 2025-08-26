@@ -5,6 +5,7 @@ import HypeChip from '../HypeChip/HypeChip';
 
 export interface HypeLiveAccountsProps extends BoxProps {
   variant?: 'row' | 'column';
+  disableFetch?: boolean;
 }
 
 export const StyledLiveCardBox = styled(Box)<Omit<HypeLiveAccountsProps, 'cards'>>(

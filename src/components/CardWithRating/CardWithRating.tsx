@@ -13,6 +13,7 @@ import {
   StyledHoverContainer,
   StyledImageContainer,
   StyledPlayIconContainer,
+  StyledTitle,
 } from './CardWithRating.styles';
 
 const CardWithRating: React.FC<CardWithRatingProps> = (
@@ -62,9 +63,7 @@ const CardWithRating: React.FC<CardWithRatingProps> = (
           </Typography>
         </StyledHoverContainer>
       </StyledImageContainer>
-      <Typography fontWeight={700} fontSize="16px" marginTop="10px">
-        {title}
-      </Typography>
+      <StyledTitle>{title}</StyledTitle>
       <Box display="flex" gap="5px" marginTop="7px">
         {[...Array(5)].map((_, index) => (
           <Star key={index} size="20px" fill={index < Math.round(rating) ? '#EFC045' : '#EFC04580'} />

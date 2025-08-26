@@ -1,7 +1,7 @@
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useDispatch } from 'react-redux';
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import { ArrowRight, Check, Close, Copy, PencilSimpleLine, SealCheck, Warning } from '@/icons';
 import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
@@ -9,22 +9,26 @@ import HypeSwitch from '@/components/Common/HypeSwitch/HypeSwitch';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import countries from '@/store/static/countries.json';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
-import { openModal } from '@/store/slice/modal';
+import { closeModal, openModal } from '@/store/slice/modal';
 import { useSettingsLogic } from '@/components/Profile/SettingsPopup/useSettingsLogic';
 import ActionsAccountPopup from '../ActionsAccountPopup/ActionsAccountPopup';
+import EditNamePopup from '../EditNamePopup/EditNamePopup';
 import {
   StyledBackgroundContainer, StyledButton, StyledContainer,
   StyledFlagContainer,
-  StyledIconContainer, StyledInfoContainer,
+  StyledIconContainer, StyledIdTypography, StyledInfoContainer,
+  StyledSettingsContainer,
   StyledTypography,
 } from './SettingsPopup.styles';
 import SettingsSection from './SettingsSection/SettingsSection';
-import { SettingsItem } from './SettingsSection/SettingsSection.styles';
+import { SettingsItem, StyledHypeButton } from './SettingsSection/SettingsSection.styles';
 
 const SettingsPopup: React.FC = () => {
   const t = useTranslations();
   const dispatch = useDispatch();
   const tSettings = useTranslations('profile_settings');
+  const [isTablet, setIsTablet] = useState(false);
+
   const {
     openEmailEdit, setOpenEmailEdit,
     openNameEdit, setOpenNameEdit,
@@ -33,12 +37,38 @@ const SettingsPopup: React.FC = () => {
     handleUpdate, handleClose, handleCopy,
     handleToggle, handlePromoOffersChange,
     handleShowUSDChange, handleLiveStatsChange, user,
+    isEditNameInputOpen, setIsEditNameInputOpen,
+    isEditNamePopupOpen, setIsEditNamePopupOpen,
   } = useSettingsLogic();
 
   const {
     name, email, uid, signUpCountryCode,
     avatarUrl, createdAt, emailVerified,
   } = user!;
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsTablet(window.innerWidth <= 1024);
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (isTablet && !isEditNamePopupOpen && openNameEdit) {
+      setIsEditNameInputOpen(false);
+      setIsEditNamePopupOpen(true);
+      dispatch(openModal({ content: <EditNamePopup />, id: 'edit_name_popup', onClose: handleClose }));
+    }
+    if (!isTablet && isEditNamePopupOpen && openNameEdit) {
+      setIsEditNameInputOpen(true);
+      setIsEditNamePopupOpen(false);
+      dispatch(closeModal('edit_name_popup'));
+    }
+  }, [isTablet, isEditNamePopupOpen, openNameEdit, isEditNameInputOpen]);
 
   const settingsItems: SettingsItem[] = useMemo(() => [
     {
@@ -100,7 +130,7 @@ const SettingsPopup: React.FC = () => {
       label: 'HypeCash ID',
       content: (
         <StyledIconContainer>
-          <Typography fontWeight={700}>{uid}</Typography>
+          <StyledIdTypography fontWeight={700}>{uid}</StyledIdTypography>
           <HypeButton startIcon={<Copy size="20px" fill="#91FF4D" />} onClick={handleCopy} />
         </StyledIconContainer>
       ),
@@ -128,7 +158,7 @@ const SettingsPopup: React.FC = () => {
       <Box display="flex" gap="20px" alignItems="center">
         <HypeAvatar size="80px" src={avatarUrl} />
         <Box display="flex" flexDirection="column" gap="10px" overflow="hidden">
-          {openNameEdit ? (
+          {isEditNameInputOpen ? (
             <Box display="flex" gap="10px" justifyContent="center">
               <HypeInput
                 backgroundcolor="#1C2147"
@@ -165,7 +195,13 @@ const SettingsPopup: React.FC = () => {
                 <StyledTypography variant="h5" fontWeight={700}>{name}</StyledTypography>
               </Box>
               <HypeButton
-                startIcon={<PencilSimpleLine size="24px" fill="#91FF4D" onClick={() => setOpenNameEdit(true)} />}
+                startIcon={<PencilSimpleLine size="24px" fill="#91FF4D" onClick={() => {
+                  setOpenNameEdit(true);
+                  if (isTablet) {
+                    setIsEditNamePopupOpen(true);
+                    dispatch(openModal({ content: <EditNamePopup />, id: 'edit_name_popup', onClose: handleClose }));
+                  } else setIsEditNameInputOpen(true);
+                }} />}
               />
             </StyledIconContainer>
           )}
@@ -175,7 +211,7 @@ const SettingsPopup: React.FC = () => {
           </StyledIconContainer>
         </Box>
       </Box>
-      <Box display="flex" gap="20px">
+      <StyledSettingsContainer>
         <SettingsSection title={t('information')} items={informationItems} />
         <SettingsSection
           title={t('settings')}
@@ -183,7 +219,7 @@ const SettingsPopup: React.FC = () => {
           openEmailEdit={openEmailEdit}
           setOpenEmailEdit={setOpenEmailEdit}
         />
-      </Box>
+      </StyledSettingsContainer>
       <StyledBackgroundContainer>
         <StyledInfoContainer>
           <Box display="flex" flexDirection="column" gap="10px">
@@ -194,7 +230,7 @@ const SettingsPopup: React.FC = () => {
               {tSettings('refer_your_friends')}
             </Typography>
           </Box>
-          <HypeButton
+          <StyledHypeButton
             color="success"
             width="48px"
             height="48px"

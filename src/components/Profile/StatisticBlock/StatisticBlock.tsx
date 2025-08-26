@@ -2,7 +2,7 @@ import { Box, Typography } from '@mui/material';
 import React from 'react';
 import { useTranslations } from 'next-intl';
 import Icon from '@/components/Common/Icon/Icon';
-import { StatisticBlockProps, StyledIconContainer } from './StatisticBlock.styles';
+import { StatisticBlockProps, StyledIconContainer, StyledSubtitle } from './StatisticBlock.styles';
 
 const StatisticBlock: React.FC<StatisticBlockProps> = ({
   title, subtitle, icon,
@@ -13,9 +13,9 @@ const StatisticBlock: React.FC<StatisticBlockProps> = ({
       <StyledIconContainer>
         <Icon name={icon} size="24px" fill="#91FF4D" />
       </StyledIconContainer>
-      <Box display="flex" flexDirection="column" justifyContent="space-between">
-        <Typography variant="h6" fontWeight={900}>{title}</Typography>
-        <Typography variant="subtitle1" fontWeight={500} color="primary.light">{t(subtitle)}</Typography>
+      <Box display="flex" flexDirection="column">
+        <Typography variant="h6" fontWeight={900} lineHeight="27px">{title}</Typography>
+        <StyledSubtitle color="primary.light">{t(subtitle)}</StyledSubtitle>
       </Box>
     </Box>
   );

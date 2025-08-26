@@ -1,5 +1,5 @@
 'use client';
-import { Box, BoxProps, styled } from '@mui/material';
+import { Box, BoxProps, styled, Typography } from '@mui/material';
 
 export const StyledMyOfferCardContainer = styled(Box)<{ selected: boolean }>(({
   selected,
@@ -7,6 +7,7 @@ export const StyledMyOfferCardContainer = styled(Box)<{ selected: boolean }>(({
   background: '#3E4479',
   borderRadius: '16px',
   display: 'flex',
+  width: '150px',
   flexDirection: 'column',
   alignItems: 'center',
   padding: '10px',
@@ -18,6 +19,9 @@ export const StyledMyOfferCardContainer = styled(Box)<{ selected: boolean }>(({
   boxShadow: '4px 4px 9px 0px #00000017',
   '&:hover': {
     border: '2px solid #91FF4D',
+  },
+  '@media (max-width: 1024px)': {
+    width: '110px',
   },
 }));
 
@@ -39,6 +43,23 @@ export const StyledOfferCardBoxImage = styled(Box)<{ imagesrc: string }>(({ imag
   backgroundRepeat: 'no-repeat',
   backgroundPosition: 'center',
   backgroundSize: 'cover',
+  '@media (max-width: 1024px)': {
+    height: '85px',
+  },
+}));
+
+export const StyledOfferCardBoxTitle = styled(Typography)(() => ({
+  textTransform: 'capitalize',
+  whiteSpace: 'nowrap',
+  fontWeight: 700,
+  fontSize: '16px',
+  lineHeight: '22px',
+  textOverflow: 'ellipsis',
+  overflow: 'hidden',
+  width: '100%',
+  '@media (max-width: 1024px)': {
+    textAlign: 'center',
+  },
 }));
 
 export interface MyOfferCardProps extends BoxProps {

@@ -86,6 +86,7 @@ export const StyledIconContainer = styled(Box)(() => ({
 }));
 
 export const StyledHoverContainer = styled(Box)(() => ({
+  containerType: 'inline-size',
   backdropFilter: 'blur(12px)',
   backgroundColor: 'transparent',
   opacity: 0,
@@ -105,11 +106,18 @@ export const StyledPlayButton = styled(Box)(() => ({
   backgroundColor: '#91FF4D33',
   border: '1px solid #91FF4D',
   borderRadius: '50%',
-  width: '60px',
-  height: '60px',
+  width: '45%',
+  maxWidth: '60px',
+  aspectRatio: '1 / 1',
   display: 'flex',
   justifyContent: 'center',
   alignItems: 'center',
+  '@container (width < 85px)': {
+    '& svg': {
+      width: '20px',
+      height: '20px',
+    },
+  },
 }));
 
 export const StyledTypography = styled(Typography)(() => ({
@@ -118,7 +126,13 @@ export const StyledTypography = styled(Typography)(() => ({
   whiteSpace: 'nowrap',
 }));
 
-export interface OfferCardProps extends BoxProps{
+export const StyledStartPlayText = styled(Typography)(() => ({
+  '@container (width < 85px)': {
+    display: 'none',
+  },
+}));
+
+export interface OfferCardProps extends BoxProps {
   id: string;
   name: string;
   type?: 'game' | 'other';

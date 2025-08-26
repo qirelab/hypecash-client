@@ -1,7 +1,7 @@
 import { Drawer, styled } from '@mui/material';
 import HypeListButton from '../Common/HypeList/HypeList';
 
-export const StyledDrawer = styled(Drawer)(() => ({
+export const StyledDrawer = styled(Drawer)<{isOpenMenu: boolean}>(({isOpenMenu}) => ({
   '& .MuiDrawer-paper': {
     background: 'none',
     color: '#fff',
@@ -11,6 +11,7 @@ export const StyledDrawer = styled(Drawer)(() => ({
   },
   '@media (width <= 1024px)': {
     '& .MuiDrawer-paper': {
+      paddingRight: isOpenMenu ? '14px' : '0px',
       background: '#3E4479',
       borderTop: 'solid 1px #4E548A',
       height: 'auto',
@@ -37,7 +38,7 @@ export const StyledDrawer = styled(Drawer)(() => ({
   },
 }));
 
-export const StyledHypeListButton = styled(HypeListButton)(() => ({
+export const StyledHypeListButton = styled(HypeListButton)<{ isLoggedIn?: boolean }>(({ isLoggedIn }) => ({
   flexGrow: 0,
   height: '60px',
   '@media (width <= 1024px)': {
@@ -47,5 +48,24 @@ export const StyledHypeListButton = styled(HypeListButton)(() => ({
     '& > .MuiListItemText-root': {
       flex: 'unset',
     },
+    ...(isLoggedIn && {
+      flexDirection: 'column',
+      padding: 'unset',
+      alingItems: 'center',
+      justifyContent: 'center',
+      '& .MuiTypography-root': {
+        fontSize: '10px',
+        marginTop: '5px',
+      },
+      '& > .MuiListItemIcon-root, & > .MuiListItemText-root': {
+        marginRight: 'unset',
+        marginTop: 'unset',
+        marginBottom: 'unset',
+        flex: 'none',
+      },
+      '& > svg': {
+        display: 'none',
+      },
+    }),
   },
 }));

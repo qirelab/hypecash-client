@@ -2,18 +2,18 @@
 
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useSearchParams } from 'next/navigation';
 import { confirmPasswordReset, verifyPasswordResetCode } from 'firebase/auth';
 import { Lock } from '@/icons';
 import { useAuthLogic } from '@/components/Auth/useAuthLogic';
+import { auth } from '@/configs/firebase-config';
 import { closeModal, openModal } from '@/store/slice/modal';
 import HypeBorderIcon from '@/components/Common/HypeBorderIcon/HypeBorderIcon';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
 import { StyledAuthAnimatedBox, StyledAuthList } from '@/components/Auth/AuthBlock.styles';
 import ValidationItem from '@/components/Common/HypeValidationItem/HypeValidationItem';
-import { auth } from '@/configs/firebase-config';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import { useRouter } from '@/i18n/routing';
 import PasswordChangedPopup from '@/components/PasswordChangedPopup/PasswordChangedPopup';
@@ -37,20 +37,30 @@ const ChangePasswordPopup: React.FC = () => {
     hasAnyInvalidPassword, setSecondAttempt, secondAttempt,
   } = useAuthLogic();
 
-  const handleConfirmPasswordChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      const newConfirmPassword = e.target.value.trim();
-      setConfirmPassword(newConfirmPassword);
-      if (password !== newConfirmPassword && secondAttempt) {
-        setConfirmPasswordError(true);
-        setErrorConfirmPassword({ invalid: true, message: tChangePassword('password_dont_match') });
-      } else {
-        setConfirmPasswordError(false);
-        setErrorConfirmPassword({ invalid: false, message: '' });
-      }
-    },
-    [setConfirmPasswordError, setErrorConfirmPassword, setConfirmPassword, secondAttempt]
-  );
+  const validateConfirmPassword = (password: string, confirmPassword: string, secondAttempt: boolean) => {
+    if (password !== confirmPassword && secondAttempt) {
+      setConfirmPasswordError(true);
+      setErrorConfirmPassword({
+        invalid: true,
+        message: tChangePassword('password_dont_match'),
+      });
+    } else {
+      setConfirmPasswordError(false);
+      setErrorConfirmPassword({ invalid: false, message: '' });
+    }
+  };
+
+  const handleConfirmPasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newConfirmPassword = e.target.value.trim();
+    setConfirmPassword(newConfirmPassword);
+    validateConfirmPassword(password, newConfirmPassword, secondAttempt);
+  };
+
+  const onPasswordInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newPassword = e.target.value.trim();
+    validateConfirmPassword(newPassword, confirmPassword, secondAttempt);
+    handlePasswordChange(e, 'change-password');
+  };
 
   const handleClose = async () => {
     router.push('/');
@@ -66,7 +76,7 @@ const ChangePasswordPopup: React.FC = () => {
       flag = true;
     }
 
-    if (password !== confirmPassword || confirmPassword === '' || confirmPassword === '') {
+    if (password !== confirmPassword || confirmPassword === '' || password === '') {
       if (password !== '' && confirmPassword !== '') {
         setErrorConfirmPassword({
           invalid: true,
@@ -155,7 +165,7 @@ const ChangePasswordPopup: React.FC = () => {
             inputType="password"
             lefticon={<Lock size="24px" />}
             backgroundcolor="#1C2147"
-            onChange={(e) => handlePasswordChange(e, 'change-password')}
+            onChange={onPasswordInputChange}
             error={errorPassword}
           />
           <StyledAuthAnimatedBox

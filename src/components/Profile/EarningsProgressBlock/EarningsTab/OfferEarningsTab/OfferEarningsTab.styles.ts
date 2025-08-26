@@ -1,0 +1,27 @@
+import { styled } from '@mui/material';
+import HypeTable from '@/components/Common/HypeTable/HypeTable';
+import { Row } from '../EarningsTab.styles';
+
+export const StyledHypeTable = styled(HypeTable<Row>)(() => ({
+  '& .MuiTableCell-root .MuiTypography-root': {
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+  },
+  '& svg': {
+    minWidth: '20px',
+    minHeight: '20px',
+    flexShrink: 0,
+  },
+  '@media (max-width: 1024px)': {
+    '& .MuiTableCell-root:nth-of-type(1)': {
+      textAlign: 'left',
+    },
+    '& .MuiTableCell-root:nth-of-type(2)': {
+      textAlign: 'center',
+    },
+    '& .MuiTableCell-root:last-of-type': {
+      textAlign: 'right',
+    },
+  },
+}));

@@ -10,6 +10,7 @@ export interface FAQItem {
 
 export interface FAQsectionProps extends BoxProps {
   data: FAQItem[];
+  compact?: boolean;
 }
 
 export const StyledBackgroundContainer = styled(Box)(() => ({

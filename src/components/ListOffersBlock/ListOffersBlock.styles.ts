@@ -1,9 +1,53 @@
 'use client';
 
 import { ReactNode } from 'react';
-import { Box, BoxProps, styled } from '@mui/material';
+import { Box, BoxProps, styled, Typography } from '@mui/material';
 import { Link } from '@/i18n/routing';
 import HypeButton from '../Common/HypeButton/HypeButton';
+import Icon from '../Common/Icon/Icon';
+
+export const StyledListOffersBlockContainer = styled(Box)(() => ({
+  minHeight: '250px',
+  width: '100%',
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '15px',
+  '@media (max-width: 1024px)': {
+    minHeight: '140px',
+    paddingRight: '0',
+  },
+}));
+
+export const StyledListOffersBlockContainerInner = styled(Box)(() => ({
+  display: 'flex',
+  alignItems: 'center',
+  width: '100%',
+}));
+
+export const StyledIcon = styled(Icon)(() => ({
+  '@media (width < 1024px)': {
+    width: '24px',
+    height: '24px',
+  },
+}));
+
+export const StyledNavContainer = styled(Box)(() => ({
+  display: 'flex',
+  alignItems: 'center',
+  gap: '17px',
+  paddingRight: '40px',
+  '@media (width < 1024px)': {
+    display: 'none',
+  },
+}));
+
+export const StyledTitle = styled(Typography)(() => ({
+  fontWeight: '700',
+  fontSize: '29px',
+  '@media (width < 1024px)': {
+    fontSize: '20px',
+  },
+}));
 
 export const StyledLink = styled(Link)(() => ({
   fontWeight: '700',
@@ -37,7 +81,7 @@ export const StyledIconContainer = styled(Box)(() => ({
 
 export const StyledBlockedItemsContainer = styled(Box)<{ blocked: boolean }>(({ blocked }) => ({
   display: 'flex',
-  gap: '20px',
+  gap: '10px',
   position: 'relative',
   overflow: blocked ? 'hidden' : 'unset',
 }));
@@ -69,12 +113,19 @@ export const StyledNoItemsContainer = styled(Box)(() => ({
   background: 'rgba(31, 35, 80, 0.8)',
   borderRadius: '8px',
   border: '1px solid #4D5492',
+  '@media (max-width: 1024px)': {
+    paddingBlock: '40px',
+  },
+  '@media (max-width: 768px)': {
+    textAlign: 'center',
+    padding: '40px 20px',
+  },
 }));
 
 export const StyledList = styled(Box)(() => ({
   width: '100%',
   display: 'flex',
-  gap: '20px',
+  gap: '10px',
   overflow: 'auto',
   '& > *': {
     scrollSnapAlign: 'center',

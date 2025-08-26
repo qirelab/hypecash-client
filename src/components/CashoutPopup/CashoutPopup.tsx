@@ -12,11 +12,13 @@ import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import CashoutErrorPopup from '../Cashout/CashoutErrorPopup/CashoutErrorPopup';
 import {
   CashoutPopupProps,
+  StyledCashoutPopupContainer,
   StyledHypeButton, StyledHypeButtonInput,
   StyledHypeInputAccount, StyledImageMethodCashout,
   StyledSeparator, StyledTypographyCheckBox,
   StyledTypographyHead, StyledTypographyPolicy,
   StyledTypographyTable,
+  StyledWithdrawCardContainer,
 } from './CashoutPopup.styles';
 
 const CashoutPopup: React.FC<CashoutPopupProps> = (
@@ -97,12 +99,12 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
   };
 
   return (
-    <Box {...props} width="720px" display="flex" flexDirection="column" padding="20px">
+    <StyledCashoutPopupContainer {...props}>
       <Box display="flex" flexDirection="column" gap="20px">
         <Typography fontSize={20} fontWeight={900} textTransform="uppercase">
           {title}
         </Typography>
-        <Box display="flex" width="100%" alignItems="center" gap="15px">
+        <Box display="flex" width="100%" alignItems="center" gap="20px">
           <StyledImageMethodCashout background={backgroundImageMethod}>
             <img src={imageMethod} alt="brand icon" title="brand icon" />
           </StyledImageMethodCashout>
@@ -116,13 +118,13 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
           </Box>
         </Box>
       </Box>
-      <Box display="flex" flexDirection="column" gap="5px" marginTop="20px">
+      <Box display="flex" flexDirection="column" gap="10px" marginTop="20px">
         <Typography fontSize="20px" fontWeight={700}>
           {t('cashout_popup.select_an_amount')}:
         </Typography>
-        <Box display="flex" flexWrap="wrap" gap="20px">
+        <StyledWithdrawCardContainer>
           {(cards.map(({ title, background, imagesrc, amount }, index) => (
-            <WithdrawCard key={index} width="155px"
+            <WithdrawCard key={index}
               selected={selectedIndexCard === index}
               title={title}
               background={background}
@@ -134,7 +136,7 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
               }}
             />
           )))}
-        </Box>
+        </StyledWithdrawCardContainer>
       </Box>
       {
         !isGiftCardPopup &&
@@ -230,7 +232,7 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
           {t('cashout_popup.paypal_is_not_a_sponsor')}
         </span>
       </StyledTypographyPolicy>
-    </Box>
+    </StyledCashoutPopupContainer>
   );
 };
 

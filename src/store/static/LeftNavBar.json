@@ -5,6 +5,12 @@
     "title": "earn",
     "url": "/dashboard/earn",
     "mode": "authenticated",
+    "onDesktop": true,
+    "onTablet": true,
+    "onTabletLeft": false,
+    "orderDesktop": 1,
+    "orderTablet": 2,
+    "orderTabletLeft": null,
     "links": []
   },
   {
@@ -13,6 +19,12 @@
     "title": "earn",
     "url": "/earn",
     "mode": "unauthenticated",
+    "onDesktop": true,
+    "onTablet": true,
+    "onTabletLeft": false,
+    "orderDesktop": 1,
+    "orderTablet": 1,
+    "orderTabletLeft": null,
     "links": []
   },
   {
@@ -21,6 +33,12 @@
     "title": "offers",
     "url": "/dashboard/offers",
     "mode": "authenticated",
+    "onDesktop": true,
+    "onTablet": false,
+    "onTabletLeft": false,
+    "orderDesktop": 2,
+    "orderTablet": null,
+    "orderTabletLeft": null,
     "links": [
       {
         "id": "0",
@@ -50,6 +68,12 @@
     "title": "surveys",
     "url": "/dashboard/surveys",
     "mode": "authenticated",
+    "onDesktop": true,
+    "onTablet": false,
+    "onTabletLeft": true,
+    "orderDesktop": 3,
+    "orderTablet": null,
+    "orderTabletLeft": 4,
     "links": []
   },
   {
@@ -58,6 +82,12 @@
     "title": "cashout",
     "url": "/dashboard/cashout",
     "mode": "authenticated",
+    "onDesktop": true,
+    "onTablet": true,
+    "onTabletLeft": false,
+    "orderDesktop": 4,
+    "orderTablet": 1,
+    "orderTabletLeft": null,
     "links": []
   },
   {
@@ -66,6 +96,12 @@
     "title": "cashout",
     "url": "/cashout",
     "mode": "unauthenticated",
+    "onDesktop": true,
+    "onTablet": true,
+    "onTabletLeft": false,
+    "orderDesktop": 2,
+    "orderTablet": 2,
+    "orderTabletLeft": null,
     "links": []
   },
   {
@@ -74,6 +110,12 @@
     "title": "leaderboard",
     "url": "/dashboard/leaderboard",
     "mode": "authenticated",
+    "onDesktop": true,
+    "onTablet": false,
+    "onTabletLeft": true,
+    "orderDesktop": 5,
+    "orderTablet": null,
+    "orderTabletLeft": 1,
     "links": []
   },
   {
@@ -82,6 +124,12 @@
     "title": "rewards",
     "url": "/dashboard/rewards",
     "mode": "authenticated",
+    "onDesktop": true,
+    "onTablet": true,
+    "onTabletLeft": true,
+    "orderDesktop": 6,
+    "orderTablet": 4,
+    "orderTabletLeft": 6,
     "links": []
   },
   {
@@ -90,6 +138,54 @@
     "title": "affiliates",
     "url": "/dashboard/affiliates",
     "mode": "authenticated",
+    "onDesktop": true,
+    "onTablet": false,
+    "onTabletLeft": true,
+    "orderDesktop": 7,
+    "orderTablet": null,
+    "orderTabletLeft": 3,
+    "links": []
+  },
+  {
+    "id": "7",
+    "icon": "Tag",
+    "title": "offers",
+    "url": "/dashboard/my-offers",
+    "mode": "authenticated",
+    "onDesktop": false,
+    "onTablet": true,
+    "onTabletLeft": false,
+    "orderDesktop": null,
+    "orderTablet": 3,
+    "orderTabletLeft": null,
+    "links": []
+  },
+  {
+    "id": "8",
+    "icon": "User",
+    "title": "profile",
+    "url": "/dashboard/profile",
+    "mode": "authenticated",
+    "onDesktop": false,
+    "onTablet": false,
+    "onTabletLeft": true,
+    "orderDesktop": null,
+    "orderTablet": null,
+    "orderTabletLeft": 2,
+    "links": []
+  },
+  {
+    "id": "9",
+    "icon": "Chats",
+    "title": "chat",
+    "url": "",
+    "mode": "authenticated",
+    "onDesktop": false,
+    "onTablet": false,
+    "onTabletLeft": true,
+    "orderDesktop": null,
+    "orderTablet": null,
+    "orderTabletLeft": 5,
     "links": []
   }
 ]

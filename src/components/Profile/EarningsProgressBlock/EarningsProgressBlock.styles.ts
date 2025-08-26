@@ -13,6 +13,7 @@ export interface UserOffer {
     isDesktop: boolean;
     partner: string;
     type: string;
+    supportUrl?: string;
   };
   tasks: UserTask[];
 }
@@ -36,4 +37,5 @@ export interface Row {
   device: JSX.Element;
   partner: JSX.Element;
   support: JSX.Element;
+  details?: JSX.Element;
 }

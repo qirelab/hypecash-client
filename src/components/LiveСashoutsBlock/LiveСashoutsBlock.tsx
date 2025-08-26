@@ -9,7 +9,7 @@ import {
   StyledImageContainer, StyledLiveCashoutBox, StyledMoneyContainer,
 } from './LiveСashoutsBlock.styles';
 
-const LiveCashoutsBlock: React.FC<LiveCashoutsBlockProps> = ({ earning }) => {
+const LiveCashoutsBlock: React.FC<LiveCashoutsBlockProps> = ({ earning, disableFetch = false }) => {
   const t = useTranslations();
   return (
     <StyledBackgroundContainer>
@@ -21,7 +21,7 @@ const LiveCashoutsBlock: React.FC<LiveCashoutsBlockProps> = ({ earning }) => {
               {t('live_cashouts')}
             </Typography>
           </Box>
-          <HypeLiveAccounts />
+          <HypeLiveAccounts disableFetch={disableFetch} />
         </StyledLiveCashoutBox>
         <StyledImageContainer>
           <Typography variant="h6" fontWeight={700}>

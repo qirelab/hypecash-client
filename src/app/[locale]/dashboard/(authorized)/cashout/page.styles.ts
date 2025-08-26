@@ -1,0 +1,33 @@
+import { styled, Box, Typography } from '@mui/material';
+
+export const StyledContainer = styled(Box)(() => ({
+  display: 'flex',
+  flexDirection: 'column',
+  width: '100%',
+  backgroundColor: '#4D54924D',
+  borderRadius: '20px 20px 0 0',
+  padding: '40px',
+  gap: '40px',
+  '@media (max-width: 1024px)': {
+    padding: '20px 16px',
+    borderRadius: 'unset',
+    borderBlock: '1px solid #4D54924D',
+  },
+}));
+
+export const StyledTitle = styled(Typography)(() => ({
+  fontSize: '29px',
+  fontWeight: 700,
+  '@media (max-width: 1024px)': {
+    fontSize: '20px',
+  },
+}));
+
+export const StyledDescription = styled(Typography)(({ theme }) => ({
+  fontWeight: 500,
+  color: theme.palette.primary.light,
+  maxWidth: '430px',
+  '@media (max-width: 1024px)': {
+    maxWidth: 'unset',
+  },
+}));

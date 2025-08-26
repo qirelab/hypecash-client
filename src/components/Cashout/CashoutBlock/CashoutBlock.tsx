@@ -2,12 +2,12 @@
 import React from 'react';
 import { useTranslations } from 'next-intl';
 import { useDispatch } from 'react-redux';
-import { Box, CircularProgress, Typography } from '@mui/material';
+import { Box, CircularProgress } from '@mui/material';
 import CashoutCard from '@/components/Cashout/CashoutCard/CashoutCard';
 import { openModal } from '@/store/slice/modal';
 import CashoutPopup from '@/components/CashoutPopup/CashoutPopup';
 import { useAuthStore } from '@/hooks/use-auth-store';
-import { CashoutBlockProps } from './CashoutBlock.styles';
+import { CashoutBlockProps, CashoutCardsContainer, StyledTitle } from './CashoutBlock.styles';
 
 const CashoutBlock: React.FC<CashoutBlockProps> = ({
   title, cashouts,
@@ -18,15 +18,15 @@ const CashoutBlock: React.FC<CashoutBlockProps> = ({
 
   return (
     <Box display="flex" flexDirection="column" gap="20px">
-      <Typography fontSize={29} fontWeight={700}>
+      <StyledTitle>
         {t(title)}
-      </Typography>
+      </StyledTitle>
       {!user ? (
         <Box display="flex" alignItems="center" justifyContent="center" height="33vh">
           <CircularProgress />
         </Box>
       ) : (
-        <Box display="flex" flexWrap="wrap" gap="20px">
+        <CashoutCardsContainer>
           {cashouts.map(({ name, image, minAmount, withdrawalFee, backgroundImageMethod, note, cards }) => (
             <CashoutCard
               key={name}
@@ -38,6 +38,8 @@ const CashoutBlock: React.FC<CashoutBlockProps> = ({
                 dispatch(
                   openModal({
                     id: 'cashout-popup',
+                    fullScreenOnMobile: true,
+                    withoutBackButton: true,
                     content: (
                       <CashoutPopup
                         imageMethod={image}
@@ -53,7 +55,7 @@ const CashoutBlock: React.FC<CashoutBlockProps> = ({
               }
             />
           ))}
-        </Box>
+        </CashoutCardsContainer>
       )}
     </Box>
   );

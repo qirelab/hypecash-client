@@ -3,18 +3,22 @@
     "id": "1",
     "title": "start_earning_block.choose_an_offer",
     "description": "start_earning_block.take_your_pick",
-    "imagesrc": "/images/start_earning1.png"
+    "imagesrc": "/images/start_earning1.png",
+    "imagesrctablet": "/images/start_earning1-tablet.png",
+    "mobilebackground": true
   },
   {
     "id": "2",
     "title": "start_earning_block.complete_the_offer",
     "description": "start_earning_block.most_offers",
-    "imagesrc": "/images/start_earning2.png"
+    "imagesrc": "/images/start_earning2.png",
+    "imagesrctablet": "/images/start_earning2-tablet.png"
   },
   {
     "id": "3",
     "title": "start_earning_block.get_paid",
     "description": "start_earning_block.for_each_task",
-    "imagesrc": "/images/start_earning3.png"
+    "imagesrc": "/images/start_earning3.png",
+    "imagesrctablet": "/images/start_earning3-tablet.png"
   }
 ]

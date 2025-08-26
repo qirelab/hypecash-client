@@ -4,12 +4,16 @@ import { useTranslations } from 'next-intl';
 import { Box, Typography } from '@mui/material';
 import { CaretLeft, CaretRight, Info, LockLaminated, Question } from '@/icons';
 import HypeTooltip from '@/components/Common/HypeTooltip/HypeTooltip';
-import Icon from '@/components/Common/Icon/Icon';
 import {
   ListOffersBlockProps, StyledBlockedBoxContainer,
   StyledBlockedItemsContainer, StyledButton,
+  StyledIcon,
   StyledIconContainer, StyledLink, StyledList,
+  StyledListOffersBlockContainer,
+  StyledListOffersBlockContainerInner,
+  StyledNavContainer,
   StyledNoItemsContainer,
+  StyledTitle,
 } from './ListOffersBlock.styles';
 
 const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
@@ -82,25 +86,21 @@ const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
   }, [children]);
 
   return (
-    <Box {...props} minHeight="250px" width="100%" display="flex" flexDirection="column" gap="15px">
-      <Box
-        display="flex"
-        justifyContent={title && icon ? 'space-between' : 'flex-end'}
-        paddingRight="40px"
-        alignItems="center"
-        width="100%">
+    <StyledListOffersBlockContainer {...props}>
+      <StyledListOffersBlockContainerInner
+        justifyContent={title && icon ? 'space-between' : 'flex-end'}>
         {title && icon && (<Box display="flex" gap="10px" alignItems="center">
-          <Icon name={icon} size={32} fill="#91FF4D" />
-          <Typography fontWeight={700} fontSize="29px">
+          <StyledIcon name={icon} size={32} fill="#91FF4D" />
+          <StyledTitle>
             {t(title)}
-          </Typography>
+          </StyledTitle>
           {tooltip &&
             <HypeTooltip variant="light" placement="top" title={t(tooltip)}>
               <Question size="24px" fill="#A7B1F4" />
             </HypeTooltip>
           }
         </Box>)}
-        <Box display="flex" alignItems="center" gap="17px">
+        <StyledNavContainer>
           {href && (<StyledLink href={href}>
             {t('view_all')}
           </StyledLink>)}
@@ -118,8 +118,8 @@ const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
               disabled={disableRightButton}
             />
           </Box>
-        </Box>
-      </Box>
+        </StyledNavContainer>
+      </StyledListOffersBlockContainerInner>
       {React.Children.toArray(children).length > 0 ?
         <Box width="100%" height="100%">
           <StyledList ref={listRef}>
@@ -131,10 +131,21 @@ const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
                   <StyledIconContainer>
                     <LockLaminated size="24px" fill="#91FF4D" />
                   </StyledIconContainer>
-                  <Typography fontWeight={700} fontSize="20px" lineHeight="28px">
+                  <Typography
+                    fontWeight={700}
+                    fontSize="20px"
+                    lineHeight="28px"
+                    textAlign="center"
+                  >
                     {countBlocked}{' '}{t(blockedTitle as string)}
                   </Typography>
-                  <Typography fontWeight={500} fontSize="16px" lineHeight="28px" color="#A7B1F4">
+                  <Typography
+                    fontWeight={500}
+                    fontSize="16px"
+                    lineHeight="28px"
+                    color="#A7B1F4"
+                    textAlign="center"
+                  >
                     {t(blockedSubtitle as string)}
                   </Typography>
                 </StyledBlockedBoxContainer>}
@@ -149,12 +160,18 @@ const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
             {t(nothingTitle)}
           </Typography>
           {nothingSubtitile &&
-            (<Typography fontWeight={500} fontSize="16px" lineHeight="28px" color="#A7B1F4">
+            (<Typography
+              fontWeight={500}
+              fontSize="16px"
+              lineHeight="28px"
+              color="#A7B1F4"
+              textAlign="center"
+            >
               {t(nothingSubtitile)}
             </Typography>)}
         </StyledNoItemsContainer>
       }
-    </Box>
+    </StyledListOffersBlockContainer>
   );
 };
 

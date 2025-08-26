@@ -20,8 +20,6 @@ const MyOffersSection: React.FC<MyOffersSectionProps> = ({ onSelectOffer, select
           <MyOfferCard
             key={id}
             id={id}
-            width="150px"
-            minWidth="150px"
             title={name}
             imagesrc={image}
             selected={selectedOffer === id}

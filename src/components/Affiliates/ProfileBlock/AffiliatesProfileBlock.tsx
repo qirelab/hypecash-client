@@ -8,12 +8,18 @@ import { StyleddAffiliatesProfile, UserAffiliatesStats } from './AffiliatesProfi
 
 export default function AffiliatesProfileBlock() {
   const [stats, setStats] = useState<UserAffiliatesStats | null>(null);
+  const [loading, setLoading] = useState(true);
   const [refresh, setRefresh] = useState(false);
 
   const fetchStats = async () => {
-    const result = await handleUserAffiliatesStats();
-    setStats(result.data);
-    setRefresh(false);
+    try {
+      setLoading(true);
+      const result = await handleUserAffiliatesStats();
+      setStats(result.data);
+    } finally {
+      setLoading(false);
+      setRefresh(false);
+    }
   };
 
   useEffect(() => {
@@ -21,11 +27,12 @@ export default function AffiliatesProfileBlock() {
   }, []);
 
   useEffect(() => {
-    if (refresh)
+    if (refresh) {
       fetchStats();
+    }
   }, [refresh]);
 
-  if (!stats || refresh)
+  if (!stats || loading)
     return (
       <Box
         display="flex" width="100%"

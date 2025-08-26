@@ -17,7 +17,7 @@ export const StyledCardContainer = styled(Box)(() => ({
   borderRadius: '12px',
   boxShadow: '4px 4px 9px 0px #00000017',
   maxWidth: '260px',
-  minWidth: '180px',
+  minWidth: '160px',
   flex: '1 1 0',
   width: '100%',
   border: '1px solid transparent',
@@ -27,6 +27,9 @@ export const StyledCardContainer = styled(Box)(() => ({
   },
   '& .MuiLinearProgress-root': {
     width: 'auto',
+  },
+  '@media (max-width: 375px)': {
+    minWidth: '125px',
   },
 }));
 

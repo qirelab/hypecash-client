@@ -72,7 +72,10 @@
     "search": "Search",
     "highest_reward": "Highest Reward",
     "lowest_reward": "Lowest Reward",
-    "most_popular": "Most Popular"
+    "most_popular": "Most Popular",
+    "filter": "Filter",
+    "device": "Device",
+    "what_are_you_looking_for": "What are you looking for?"
   },
   "app_bar": {
     "brand": {
@@ -346,7 +349,10 @@
     "reward": "Reward",
     "device": "Device",
     "offer_partner": "Offer Partner",
-    "support": "Support"
+    "support": "Support",
+    "view_offer": "View offer",
+    "in_progress": "In Progress",
+    "pending": "Pending"
   },
   "back": "Back",
   "email_updated": "Email updated",
@@ -701,5 +707,9 @@
   "this_is_a_private": "This is a private profile",
   "referral_user": "Referral",
   "people_that_used_your_referral_code":"People that used your referral code to sign up are listed here. You earn a cut every time they complete an offer.",
-  "send":"Send"
+  "send":"Send",
+  "chat": "chat",
+  "earnings": "earnings",
+  "change_name": "Change name",
+  "save": "Save"
 }

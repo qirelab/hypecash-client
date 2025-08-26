@@ -4,8 +4,19 @@ import { useTranslations } from 'next-intl';
 import HypeSelect from '@/components/Common/HypeSelect/HypeSelect';
 import HypeCheckbox from '@/components/Common/HypeCheckbox/HypeCheckbox';
 import { FiltersOffers } from '@/app/[locale]/dashboard/(authorized)/offers/page';
-import { AndroidLogo, AppleLogo, ArrowDown, ArrowUp, Desktop, Search, Star } from '@/icons';
-import { StyledFilterSearch, StyledFilterSectionContainer, StyledTypography } from './FilterSection.styles';
+import { AndroidLogo, AppleLogo, ArrowDown, ArrowUp, Desktop, Search, Star, Filter, Close } from '@/icons';
+import { useUtils } from '@/utils/utils';
+import HypeButton from '@/components/Common/HypeButton/HypeButton';
+import {
+  StyledFilterSearch,
+  StyledFilterSectionContainer,
+  StyledHeading,
+  StyledTypography,
+  StyledMobileFilterContainer,
+  StyledDesktopFilterContainer,
+  StyledMainFilterContainer,
+} from './FilterSection.styles';
+import FilterSectionTablet from './FilterSectionTablet/FilterSectionTablet';
 
 interface FilterSectionProps extends BoxProps {
   updateFilters: (filters: Omit<FiltersOffers, 'limit'>) => void;
@@ -23,7 +34,9 @@ const FilterSection: React.FC<FilterSectionProps> = ({
   atLeastOnePlatform = false,
   ...props
 }) => {
-  const t = useTranslations('filter_offer');
+  const tFilter = useTranslations('filter_offer');
+  const { capitalize } = useUtils();
+  const t = useTranslations();
   const [platformSelection, setPlatformSelection] = useState({
     android: atLeastOnePlatform,
     ios: false,
@@ -32,6 +45,18 @@ const FilterSection: React.FC<FilterSectionProps> = ({
   const [searchInput, setSearchInput] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [sortOption, setSortOption] = useState('popular');
+  const [isOpenFilter, setIsOpenFilter] = useState(false);
+  const [isTablet, setIsTablet] = useState(false);
+  useEffect(() => {
+    const handleResize = () => {
+      setIsTablet(window.innerWidth <= 1380);
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
 
   useEffect(() => {
     const handler = setTimeout(() => {
@@ -65,8 +90,8 @@ const FilterSection: React.FC<FilterSectionProps> = ({
 
   return (
     <StyledFilterSectionContainer {...props}>
-      <Box display="flex" gap="10px" alignItems="center">
-        <Typography variant="h5" fontWeight={900} textTransform="uppercase">{titleText}</Typography>
+      <StyledDesktopFilterContainer includeSearch={includeSearch} includeSort={includeSort}>
+        <StyledHeading variant="h5">{titleText}</StyledHeading>
         <Typography variant="h5" color="text.secondary" fontWeight={700}>{t('on')}</Typography>
         <HypeCheckbox
           labelPlacement="start"
@@ -111,29 +136,57 @@ const FilterSection: React.FC<FilterSectionProps> = ({
           <StyledFilterSearch>
             <Search size="20px" fill="#A7B1F4" />
             <TextField
-              placeholder={t('search')}
+              placeholder={tFilter('search')}
               variant="standard"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
             />
           </StyledFilterSearch>
         }
-      </Box>
-      {includeSort &&
-        <Box display="flex" alignItems="center" gap="10px" marginRight="40px">
-          <Typography variant="subtitle1" fontWeight={700} color="text.secondary">{t('sort_by')}</Typography>
+      </StyledDesktopFilterContainer>
+      {includeSort && (
+        <StyledDesktopFilterContainer includeSearch={includeSearch} includeSort={includeSort}>
+          <Typography variant="subtitle1" fontWeight={700} color="text.secondary">{tFilter('sort_by')}</Typography>
           <HypeSelect
             width="210px"
             height="42px"
             value={sortOption}
             onChange={(e) => handleSortChange(e.target.value as string)}
           >
-            <MenuItem value="highest"><ArrowUp /><StyledTypography>{t('highest_reward')}</StyledTypography></MenuItem>
-            <MenuItem value="lowest"><ArrowDown /><StyledTypography>{t('lowest_reward')}</StyledTypography></MenuItem>
-            <MenuItem value="popular"><Star /><StyledTypography>{t('most_popular')}</StyledTypography></MenuItem>
+            <MenuItem value="highest"><ArrowUp /><StyledTypography>{tFilter('highest_reward')}</StyledTypography></MenuItem>
+            <MenuItem value="lowest"><ArrowDown /><StyledTypography>{tFilter('lowest_reward')}</StyledTypography></MenuItem>
+            <MenuItem value="popular"><Star /><StyledTypography>{tFilter('most_popular')}</StyledTypography></MenuItem>
           </HypeSelect>
-        </Box>
-      }
+        </StyledDesktopFilterContainer>
+      )}
+      <StyledMainFilterContainer>
+        <StyledMobileFilterContainer includeSearch={includeSearch} includeSort={includeSort}>
+          <StyledHeading variant="h5">{titleText}</StyledHeading>
+          <HypeButton
+            variant="contained"
+            backgroundcolor="#3E4479"
+            textcolor="#A7B1F4"
+            fontWeight="700"
+            startIcon={isOpenFilter ? <Close size="20px" fill="#A7B1F4" /> : <Filter size="20px" fill="#A7B1F4" />}
+            width="112px"
+            height="42px"
+            onClick={() => setIsOpenFilter(!isOpenFilter)}
+          >
+            {isOpenFilter ? capitalize(t('close')) : tFilter('filter')}
+          </HypeButton>
+        </StyledMobileFilterContainer>
+        {isTablet && (
+          <FilterSectionTablet
+            isOpenFilter={isOpenFilter}
+            sortOption={sortOption}
+            handleSortChange={handleSortChange}
+            searchInput={searchInput}
+            handleSearchChange={setSearchInput}
+            platformSelection={platformSelection}
+            handleCheckboxChange={handleCheckboxChange}
+          />
+        )}
+      </StyledMainFilterContainer>
     </StyledFilterSectionContainer>
   );
 };

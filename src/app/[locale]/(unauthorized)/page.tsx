@@ -29,6 +29,8 @@ import {
   StatisticBlockSection, StyledAuthContainer, StyledHeaderTitle, StyledLiveAccountsSection, StyledWrapper, WantToEarnSection,
 } from './page.styles';
 import { SignUpButton } from './HomePageComponents/ClientComponents';
+import Cashouts from './HomePageComponents/Cashouts';
+import OpenPopup from './HomePageComponents/OpenModal';
 
 export interface Earning {
   averageTime: number | string;
@@ -71,11 +73,13 @@ export default async function HomePage() {
   return (
     <Box component="main" display="flex" flexDirection="column" width="100%">
       <SteamAuth />
+      <Cashouts />
+      <OpenPopup />
       <StyledLiveAccountsSection component="section">
         {process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true' &&
           <HypeLanguageDropdown size="small" langs={languagesData} />
         }
-        <HypeLiveAccounts variant="row" />
+        <HypeLiveAccounts variant="row" disableFetch={true} />
       </StyledLiveAccountsSection>
       <StyledAuthSection component="section">
         <StyledWrapper gap="91px">
@@ -182,7 +186,7 @@ export default async function HomePage() {
       </AboutHypecashSection>
       <LiveCashoutSection component="section">
         <StyledWrapper>
-          <LiveCashoutsBlock earning={earnings} />
+          <LiveCashoutsBlock earning={earnings} disableFetch={true} />
         </StyledWrapper>
       </LiveCashoutSection>
       <FAQHelpSection component="section">
