@@ -709,5 +709,7 @@
   "people_that_used_your_referral_code":"People that used your referral code to sign up are listed here. You earn a cut every time they complete an offer.",
   "send":"Send",
   "chat": "chat",
-  "earnings": "earnings"
+  "earnings": "earnings",
+  "change_name": "Change name",
+  "save": "Save"
 }
