@@ -1,7 +1,6 @@
 'use client';
 import { useTranslations } from 'next-intl';
 import { Box, CircularProgress } from '@mui/material';
-import { useRouter } from '@/i18n/routing';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import AffiliatesProfileBlock from '@/components/Affiliates/ProfileBlock/AffiliatesProfileBlock';
 import ReferralLinkBlock from '@/components/Affiliates/ReferralLinkSection/ReferralLinkSection';
@@ -17,11 +16,6 @@ import {
 export default function AffiliatesPage() {
   const { user } = useAuthStore();
   const t = useTranslations();
-  const router = useRouter();
-  if (process.env.NEXT_PUBLIC_FEATURE_X_ENABLED !== 'true') {
-    router.replace('/');
-    return null;
-  }
 
   if (!user) {
     return (
