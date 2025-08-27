@@ -6,8 +6,9 @@ export interface EarningDetailsProps {
   name: string;
   image: string;
   reward: number;
-  partner: string;
-  status: string;
+  partner?: string;
+  rewardStatus?: string;
+  withdrawalStatus?: string;
   date: string;
   isAndroid?: boolean;
   isIos?: boolean;
@@ -16,6 +17,8 @@ export interface EarningDetailsProps {
   showStatus?: boolean;
   showSupport?: boolean;
   showCTA?: boolean;
+  emailAddress?: string;
+  transactionId?: string;
 }
 
 export const StyledContainer = styled(Box)(() => ({

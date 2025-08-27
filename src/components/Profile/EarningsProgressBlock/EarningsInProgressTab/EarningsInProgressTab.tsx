@@ -160,7 +160,7 @@ const EarningsInProgressTab: React.FC<EarningsInProgressTabProps> = ({ isCardVie
           image={image}
           reward={price}
           partner={partner}
-          status={t('in_progress')}
+          rewardStatus={t('in_progress')}
           date={new Date().toLocaleDateString(navigator.language, {
             day: '2-digit',
             month: '2-digit',

@@ -41,7 +41,7 @@ const WithdrawalTab: React.FC = () => {
   const isMobile = useMediaQuery('(max-width: 1024px)');
 
   const openWithdrawalDetails = (cashout: Cashout) => {
-    const { method, amount, transactionId, completedAt, status } = cashout;
+    const { method, amount, email, transactionId, completedAt, status } = cashout;
 
     dispatch(openModal({
       content: (
@@ -50,14 +50,14 @@ const WithdrawalTab: React.FC = () => {
           name={`${method} Withdrawal`}
           image={`/images/withdraw/${method.toLowerCase()}.png`}
           reward={amount}
-          partner={method}
-          status={status}
           date={new Date(completedAt).toLocaleDateString(navigator.language, {
             day: '2-digit',
             month: '2-digit',
             year: '2-digit',
           })}
-          showStatus={true}
+          emailAddress={email}
+          transactionId={transactionId}
+          withdrawalStatus={status}
         />
       ),
       id: 'withdrawal-details',

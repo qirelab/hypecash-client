@@ -18,15 +18,19 @@ import {
 const EarningDetailsPopup: React.FC<EarningDetailsProps> = ({
   name,
   reward,
-  status,
+  rewardStatus,
+  withdrawalStatus,
+  partner,
   date,
   isAndroid,
   isDesktop,
   isIos,
   supportUrl,
-  showStatus = true,
+  showStatus = false,
   showSupport = false,
-  showCTA = true,
+  showCTA = false,
+  emailAddress,
+  transactionId,
 }) => {
   const dispatch = useDispatch();
   const t = useTranslations();
@@ -48,6 +52,20 @@ const EarningDetailsPopup: React.FC<EarningDetailsProps> = ({
             <Typography fontWeight={700} fontSize={14}>${(reward / 1000).toFixed(2)}</Typography>
           </StyledLine>
 
+          {emailAddress && (
+            <StyledLine>
+              <Typography variant="subtitle1" fontWeight={700} textTransform="capitalize">{t('email/address')}</Typography>
+              <Typography fontWeight={700} fontSize={14}>{emailAddress}</Typography>
+            </StyledLine>
+          )}
+
+          {transactionId && (
+            <StyledLine>
+              <Typography variant="subtitle1" fontWeight={700}>{t('transaction_id')}</Typography>
+              <Typography fontWeight={700} fontSize={14}>{transactionId}</Typography>
+            </StyledLine>
+          )}
+
           {(isAndroid || isIos || isDesktop) && (
             <StyledLine>
               <Typography variant="subtitle1" fontWeight={700}>{t('earnings_progress.device')}</Typography>
@@ -62,14 +80,16 @@ const EarningDetailsPopup: React.FC<EarningDetailsProps> = ({
           {showStatus && (
             <StyledLine>
               <Typography variant="subtitle1" fontWeight={700}>{t('reward_status')}</Typography>
-              <Typography color="#91FF4D" fontWeight={700} fontSize={14}>{status}</Typography>
+              <Typography color="#91FF4D" fontWeight={700} fontSize={14}>{rewardStatus}</Typography>
             </StyledLine>
           )}
 
-          <StyledLine>
-            <Typography variant="subtitle1" fontWeight={700}>{t('offer_partner')}</Typography>
-            <Box width={24} height={24} borderRadius={1} bgcolor="#596081" />
-          </StyledLine>
+          {partner && (
+            <StyledLine>
+              <Typography variant="subtitle1" fontWeight={700}>{t('offer_partner')}</Typography>
+              <Box width={24} height={24} borderRadius={1} bgcolor="#596081" />
+            </StyledLine>
+          )}
 
           <StyledLine>
             <Typography variant="subtitle1" fontWeight={700}>{t('date')}</Typography>
@@ -86,6 +106,13 @@ const EarningDetailsPopup: React.FC<EarningDetailsProps> = ({
                   </a>
                 )}
               </Box>
+            </StyledLine>
+          )}
+
+          {withdrawalStatus && (
+            <StyledLine>
+              <Typography variant="subtitle1" fontWeight={700}>{t('status')}</Typography>
+              <Typography color="#91FF4D" fontWeight={700} fontSize={14}>{withdrawalStatus}</Typography>
             </StyledLine>
           )}
         </Box>

@@ -113,7 +113,7 @@ export const OfferEarningsTab: React.FC = () => {
           image={image}
           reward={price}
           partner={partner}
-          status={t(mapStatusToStatusTable(normalizedStatus).name || t('earnings_progress.pending'))}
+          rewardStatus={t(mapStatusToStatusTable(normalizedStatus).name || t('earnings_progress.pending'))}
           date={new Date(completionDate).toLocaleDateString(navigator.language, {
             day: '2-digit',
             month: '2-digit',

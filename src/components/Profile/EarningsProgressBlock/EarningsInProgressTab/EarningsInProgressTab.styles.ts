@@ -18,6 +18,9 @@ export const StyledHypeTable = styled(HypeTable<Row>)(() => ({
     minHeight: '20px',
     flexShrink: 0,
   },
+  '& .MuiTableBody-root tr:last-child td': {
+    borderBottom: 'none',
+  },
   '@media (max-width: 1024px)': {
     '& .MuiTableCell-root:nth-of-type(1)': {
       textAlign: 'left',
