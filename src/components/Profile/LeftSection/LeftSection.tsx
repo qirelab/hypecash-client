@@ -1,7 +1,10 @@
 import { Box, Typography } from '@mui/material';
 import React, { useCallback, useMemo } from 'react';
-import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
-import { LeftSectionProps, StyledContainer, StyledHypeLinearProgress, StyledNameTypography } from './LeftSection.styles';
+import {
+  LeftSectionProps, StyledContainer, StyledHypeAvatar,
+  StyledHypeAvatarTablet, StyledHypeLinearProgress,
+  StyledNameContainer, StyledNameTypography, StyledJoinedTypography,
+} from './LeftSection.styles';
 
 const LeftSection: React.FC<LeftSectionProps> = ({
   name,
@@ -28,11 +31,16 @@ const LeftSection: React.FC<LeftSectionProps> = ({
   const joinedTime = useMemo(() => calculateJoinedTime(createAt), [calculateJoinedTime, createAt]);
   return (
     <StyledContainer>
-      <HypeAvatar src={avatarUrl} size="140px" />
-      <Box display="flex" flex="1" flexDirection="column" justifyContent="flex-end" gap="40px" overflow="hidden">
-        <Box>
-          <StyledNameTypography variant="h6">{`${name}`}</StyledNameTypography>
-          <Typography color="primary.light" fontWeight={500} marginTop="10px">{`Joined ${joinedTime}`}</Typography>
+      <StyledHypeAvatar src={avatarUrl} />
+      <StyledNameContainer>
+        <Box display="flex" gap="20px">
+          <StyledHypeAvatarTablet src={avatarUrl} size="60px" />
+          <Box maxWidth="300px" overflow="hidden" flex={1}>
+            <StyledNameTypography variant="h6">{`${name}`}</StyledNameTypography>
+            <StyledJoinedTypography color="primary.light" fontWeight={500} marginTop="10px">
+              {`Joined ${joinedTime}`}
+            </StyledJoinedTypography>
+          </Box>
         </Box>
         <Box>
           <Box display="flex" justifyContent="space-between" alignItems="center">
@@ -43,7 +51,7 @@ const LeftSection: React.FC<LeftSectionProps> = ({
           </Box>
           <StyledHypeLinearProgress variant="determinate" value={progress} />
         </Box>
-      </Box>
+      </StyledNameContainer>
     </StyledContainer>
   );
 };

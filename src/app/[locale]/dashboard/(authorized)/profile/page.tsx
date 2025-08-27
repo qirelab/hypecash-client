@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useSearchParams } from 'next/navigation';
-import { Box, Typography, CircularProgress } from '@mui/material';
+import { Box, CircularProgress } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { Gear } from '@/icons';
@@ -14,7 +14,7 @@ import EarningsProgressBlock from '@/components/Profile/EarningsProgressBlock/Ea
 import { closeAllModals, openModal } from '@/store/slice/modal';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import { handleGetUserStats } from '@/api/user';
-import { ProfileData, StyledProfileContainer } from './page.styles';
+import { ProfileData, StyledHeaderContainer, StyledProfileContainer, StyledTypography } from './page.styles';
 
 export default function ProfilePage() {
   const dispatch = useDispatch();
@@ -78,10 +78,10 @@ export default function ProfilePage() {
 
   return (
     <StyledProfileContainer>
-      <Box display="flex" justifyContent="space-between">
-        <Typography variant="h1" fontWeight={700} lineHeight="40px">
+      <Box display="flex" justifyContent="space-between" marginBottom="20px">
+        <StyledTypography variant="h1" fontWeight={700}>
           {t('my_profile')}
-        </Typography>
+        </StyledTypography>
         <HypeButton
           onClick={() => dispatch(openModal({ content: <SettingsPopup />, id: 'settings_popup' }))}
           color="success"
@@ -96,7 +96,7 @@ export default function ProfilePage() {
           {t('settings')}
         </HypeButton>
       </Box>
-      <Box marginTop="20px" display="grid" gap="20px" gridTemplateColumns="repeat(2, 1fr)">
+      <StyledHeaderContainer>
         <LeftSection
           name={name}
           avatarUrl={avatarUrl}
@@ -106,8 +106,8 @@ export default function ProfilePage() {
           progress={progress}
         />
         <RightSection statistic={statistic} />
-      </Box>
-      <Box marginTop="40px">
+      </StyledHeaderContainer>
+      <Box>
         <EarningsProgressBlock />
       </Box>
     </StyledProfileContainer>

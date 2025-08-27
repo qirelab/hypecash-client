@@ -12,6 +12,11 @@ export const StyledContainer = styled(Box)(() => ({
   flexDirection: 'column',
   width: '680px',
   padding: '20px',
+  maxWidth: '100%',
+  '@media (width < 1024px)': {
+    width: '536px',
+    padding: '20px 16px',
+  },
 }));
 
 export const StyledButton = styled(HypeButton)(() => ({

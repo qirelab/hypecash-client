@@ -711,5 +711,7 @@
   "chat": "chat",
   "earnings": "earnings",
   "on": "on",
-  "close": "close"
+  "close": "close",
+  "change_name": "Change name",
+  "save": "Save"
 }
