@@ -82,7 +82,7 @@ export function useNavBarLogic() {
     );
 
     if (!process.env.NEXT_PUBLIC_FEATURE_X_ENABLED || process.env.NEXT_PUBLIC_FEATURE_X_ENABLED !== 'true') {
-      const hidden = ['surveys', 'leaderboard', 'rewards', 'affiliates'];
+      const hidden = ['surveys', 'leaderboard', 'rewards'];
       data = data.filter(({ title }) => !hidden.includes(title));
     }
 
