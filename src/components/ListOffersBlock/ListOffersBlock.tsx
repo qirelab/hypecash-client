@@ -101,7 +101,7 @@ const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
           }
         </Box>)}
         {viewAllButton && (
-          <StyledLink href={href} variant="secondary">
+          <StyledLink href={href || '/'} variant="secondary">
             {t('view_all')}
           </StyledLink>
         )}
