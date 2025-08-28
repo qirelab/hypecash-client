@@ -352,7 +352,11 @@
     "support": "Support",
     "view_offer": "View offer",
     "in_progress": "In Progress",
-    "pending": "Pending"
+    "pending": "Pending",
+    "no_earnings_in_progress": "No earnings in progress",
+    "complete_offers_to_see_earnings": "Complete offers to see earnings",
+    "blocked_offers": "Blocked offers",
+    "blocked_offers_subtitle": "You can't see blocked offers here. You can find them in the offer wall popups."
   },
   "back": "Back",
   "email_updated": "Email updated",

@@ -19,7 +19,7 @@ import {
 const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
   children, tooltip, href, countBlocked,
   title, icon, nothingTitle, nothingSubtitile,
-  blockedTitle, blockedSubtitle, blocked = false, onScrollEnd, ...props
+  blockedTitle, blockedSubtitle, blocked = false, onScrollEnd, viewAllButton = false, ...props
 }) => {
   const [disableLeftButton, setDisableLeftButton] = useState(blocked);
   const [disableRightButton, setDisableRightButton] = useState(blocked);
@@ -100,8 +100,13 @@ const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
             </HypeTooltip>
           }
         </Box>)}
+        {viewAllButton && (
+          <StyledLink href={href} variant="secondary">
+            {t('view_all')}
+          </StyledLink>
+        )}
         <StyledNavContainer>
-          {href && (<StyledLink href={href}>
+          {href && (<StyledLink href={href} variant="primary">
             {t('view_all')}
           </StyledLink>)}
           <Box display="flex" alignItems="center" gap="7px">

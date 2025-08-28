@@ -49,10 +49,10 @@ export const StyledTitle = styled(Typography)(() => ({
   },
 }));
 
-export const StyledLink = styled(Link)(() => ({
-  fontWeight: '700',
+export const StyledLink = styled(Link)<{ variant?: 'primary' | 'secondary' }>(({ variant }) => ({
+  fontWeight: variant === 'primary' ? '700' : '500',
   fontSize: '16px',
-  color: '#A7B1F4',
+  color: variant === 'primary' ? '#A7B1F4' : '#91FF4D',
   '&:hover': {
     filter: 'brightness(0.8)',
   },
@@ -141,6 +141,7 @@ export interface ListOffersBlockProps extends BoxProps {
   nothingSubtitile?: string,
   children?: ReactNode[] | ReactNode;
   blocked?: boolean,
+  viewAllButton?: boolean,
   blockedTitle?: string | null,
   blockedSubtitle?: string | null,
   countBlocked?: number | null,

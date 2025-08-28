@@ -11,10 +11,11 @@ import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { AndroidLogo, AppleLogo, ArrowSquareOut, CardDisplay, Desktop, ListDisplay, Offer, Ticket } from '@/icons';
 import { Link } from '@/i18n/routing';
 import { openModal } from '@/store/slice/modal';
+import ListOffersBlock from '@/components/ListOffersBlock/ListOffersBlock';
 import { Row, UserOffer } from '../EarningsProgressBlock.styles';
 import DetailsButton from '../DetailsButton/DetailsButton';
 import EarningDetailsPopup from '../EarningDetailsPopup/EarningDetailsPopup';
-import { EarningsInProgressTabProps, StyledHypeTable } from './EarningsInProgressTab.styles';
+import { EarningsInProgressTabProps, StyledCard, StyledCardContainer, StyledHypeTable } from './EarningsInProgressTab.styles';
 
 const PAGE_SIZE = 50;
 
@@ -83,6 +84,13 @@ const EarningsInProgressTab: React.FC<EarningsInProgressTabProps> = ({ isCardVie
   const [hasMore, setHasMore] = useState(true);
   const [page, setPage] = useState(1);
   const [isFetching, setIsFetching] = useState(false);
+  const isMobile = useMediaQuery('(max-width: 1024px)');
+
+  useEffect(() => {
+    if (isMobile && !isCardView) {
+      setCardView(true);
+    }
+  }, [isMobile, isCardView, setCardView]);
 
   const hasMoreRef = useRef(hasMore);
   const fetchingRef = useRef(isFetching);
@@ -137,7 +145,6 @@ const EarningsInProgressTab: React.FC<EarningsInProgressTabProps> = ({ isCardVie
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const isMobile = useMediaQuery('(max-width: 1024px)');
   const dispatch = useDispatch();
   const openDetails = ({ offer }: UserOffer) => {
     const {
@@ -207,17 +214,21 @@ const EarningsInProgressTab: React.FC<EarningsInProgressTabProps> = ({ isCardVie
   return (
     <Box display="flex" flexDirection="column" gap="40px">
       <Box display="flex" justifyContent="space-between">
-        <Typography fontWeight={500} color="primary.light">
-          {t('only_featured_offers')}
-        </Typography>
-        <Box display="flex" gap="10px">
-          <HypeButton onClick={() => setCardView(true)}>
-            <CardDisplay fill={isCardView ? '#91FF4D' : '#A7B1F4'} />
-          </HypeButton>
-          <HypeButton onClick={() => setCardView(false)}>
-            <ListDisplay fill={isCardView ? '#A7B1F4' : '#91FF4D'} />
-          </HypeButton>
-        </Box>
+        {!isMobile && (
+          <Typography fontWeight={500} color="primary.light">
+            {t('only_featured_offers')}
+          </Typography>
+        )}
+        {!isMobile && (
+          <Box display="flex" gap="10px">
+            <HypeButton onClick={() => setCardView(true)}>
+              <CardDisplay fill={isCardView ? '#91FF4D' : '#A7B1F4'} />
+            </HypeButton>
+            <HypeButton onClick={() => setCardView(false)}>
+              <ListDisplay fill={isCardView ? '#A7B1F4' : '#91FF4D'} />
+            </HypeButton>
+          </Box>
+        )}
       </Box>
       {!isCardView ? (
         <StyledHypeTable
@@ -227,27 +238,77 @@ const EarningsInProgressTab: React.FC<EarningsInProgressTabProps> = ({ isCardVie
           isLoading={isFetching}
         />
       ) : (
-        <Box display="flex" flexWrap="wrap" gap="20px">
-          {earnings.map(({ offer }) => (
-            <Box width="160px" key={offer.id}>
-              <OfferCard
-                id={offer.id}
-                name={offer.name}
-                image={offer.image}
-                price={offer.price / 1000}
-                isAndroid={offer.isAndroid}
-                isDesktop={offer.isDesktop}
-                isIos={offer.isIos}
-                withbutton
-              />
+        <>
+          {isMobile ? (
+            <Box display="flex" justifyContent="space-between" alignItems="center">
+              <ListOffersBlock
+                title={t('earnings_in_progress')}
+                icon="Offer"
+                viewAllButton={earnings.length > 0}
+                tooltip={t('earnings_in_progress_tooltip')}
+                href="" // The link will be added in task H552: Vertical tabs
+                nothingTitle={t('no_earnings_in_progress')}
+                nothingSubtitile={t('complete_offers_to_see_earnings')}
+                blockedTitle={t('blocked_offers')}
+                blockedSubtitle={t('blocked_offers_subtitle')}
+                blocked={false}
+              >
+                {earnings.map(({ offer }) => (
+                  <Box key={offer.id} sx={{ minWidth: '160px', flexShrink: 0 }}>
+                    <OfferCard
+                      id={offer.id}
+                      name={offer.name}
+                      image={offer.image}
+                      price={offer.price / 1000}
+                      isAndroid={offer.isAndroid}
+                      isDesktop={offer.isDesktop}
+                      isIos={offer.isIos}
+                      withbutton
+                    />
+                  </Box>
+                ))}
+              </ListOffersBlock>
             </Box>
-          ))}
-          {isFetching && (
-            <Box width="100%" display="flex" justifyContent="center">
-              <CircularProgress />
+          ) : earnings.length > 0 ? (
+            <StyledCardContainer>
+              {earnings.map(({ offer }) => (
+                <StyledCard key={offer.id}>
+                  <OfferCard
+                    id={offer.id}
+                    name={offer.name}
+                    image={offer.image}
+                    price={offer.price / 1000}
+                    isAndroid={offer.isAndroid}
+                    isDesktop={offer.isDesktop}
+                    isIos={offer.isIos}
+                    withbutton
+                  />
+                </StyledCard>
+              ))}
+              {isFetching && (
+                <Box width="100%" display="flex" justifyContent="center">
+                  <CircularProgress />
+                </Box>
+              )}
+            </StyledCardContainer>
+          ) : (
+            <Box
+              display="flex"
+              flexDirection="column"
+              alignItems="center"
+              justifyContent="center"
+              py="15px"
+              gap="10px"
+            >
+              <Typography variant="h6" color="text.secondary" textAlign="center" fontWeight={700}>
+                {t('no_earnings_in_progress')}
+              </Typography>
+              <Typography variant="body2" color="text.secondary" textAlign="center" fontWeight={500}>
+                {t('complete_offers_to_see_earnings')}
+              </Typography>
             </Box>
           )}
-        </Box>
+        </>
       )}
     </Box>
   );

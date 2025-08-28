@@ -1,4 +1,4 @@
-import { styled } from '@mui/material';
+import { Box, styled } from '@mui/material';
 import HypeTable from '@/components/Common/HypeTable/HypeTable';
 import { Row } from '../EarningsProgressBlock.styles';
 
@@ -31,5 +31,21 @@ export const StyledHypeTable = styled(HypeTable<Row>)(() => ({
     '& .MuiTableCell-root:last-of-type': {
       textAlign: 'right',
     },
+  },
+}));
+
+export const StyledCardContainer = styled(Box)(() => ({
+  display: 'flex',
+  flexWrap: 'wrap',
+  gap: '20px',
+  '@media (max-width: 1024px)': {
+    gap: '10px',
+  },
+}));
+
+export const StyledCard = styled(Box)(() => ({
+  width: '160px',
+  '@media (max-width: 1024px)': {
+    width: '145px',
   },
 }));
