@@ -1,12 +1,13 @@
 import { Box, styled, Typography } from '@mui/material';
 import HypeChip from '@/components/Common/HypeChip/HypeChip';
-import Icon from '@/components/Common/Icon/Icon';
 
 export interface Task {
   price: number;
   description: string;
   status: string;
   offerStatus: string;
+  taskId?: string; //must deleted, only for test
+  gameId?: string; //must deleted, only for test
 }
 
 export const StyledTaskName = styled(Typography)<{ isStrikethrough?: boolean }>(({ isStrikethrough }) => ({
@@ -53,11 +54,5 @@ export const StyledHypeChip = styled(HypeChip)(() => ({
   },
   '@media (max-width: 768px)': {
     padding: '0 20px',
-  },
-}));
-
-export const StyledTaskSectionIcon = styled(Icon)(() => ({
-  '@media (max-width: 1024px)': {
-    display: 'none',
   },
 }));

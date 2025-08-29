@@ -21,6 +21,7 @@ const SurveysPartnerSection: React.FC<BoxProps> = ({ ...props }) => {
         href={href}
         nothingTitle={nothingTitle}
         nothingSubtitile={nothingSubtitile}
+        hideNavButtonsOnTablet={true}
         tooltip={tooltip}
       >
         {

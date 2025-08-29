@@ -11,6 +11,7 @@ import {
   StyledIconContainer, StyledLink, StyledList,
   StyledListOffersBlockContainer,
   StyledListOffersBlockContainerInner,
+  StyledNavButtonsContainer,
   StyledNavContainer,
   StyledNoItemsContainer,
   StyledTitle,
@@ -19,7 +20,11 @@ import {
 const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
   children, tooltip, href, countBlocked,
   title, icon, nothingTitle, nothingSubtitile,
-  blockedTitle, blockedSubtitle, blocked = false, onScrollEnd, viewAllButton = false, ...props
+  blockedTitle, blockedSubtitle, blocked = false,
+  onScrollEnd, hideNavButtonsOnTablet = false,
+  hideViewAllOnTablet = true, viewAllButtonVariant = 'primary',
+  hideViewAll = false, hideNavButtons = false,
+  capitalizeBoldMobileHeading = false, ...props
 }) => {
   const [disableLeftButton, setDisableLeftButton] = useState(blocked);
   const [disableRightButton, setDisableRightButton] = useState(blocked);
@@ -88,41 +93,45 @@ const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
   return (
     <StyledListOffersBlockContainer {...props}>
       <StyledListOffersBlockContainerInner
-        justifyContent={title && icon ? 'space-between' : 'flex-end'}>
-        {title && icon && (<Box display="flex" gap="10px" alignItems="center">
-          <StyledIcon name={icon} size={32} fill="#91FF4D" />
-          <StyledTitle>
-            {t(title)}
-          </StyledTitle>
+        justifyContent={(title || icon) ? 'space-between' : 'flex-end'}>
+        {(title || icon) && (<Box display="flex" gap="10px" alignItems="center">
+          {icon && <StyledIcon name={icon} size={32} fill="#91FF4D" />}
+          {title &&
+            <StyledTitle
+              capitalizeBoldMobileHeading={capitalizeBoldMobileHeading}>
+              {t(title)}
+            </StyledTitle>
+          }
           {tooltip &&
             <HypeTooltip variant="light" placement="top" title={t(tooltip)}>
               <Question size="24px" fill="#A7B1F4" />
             </HypeTooltip>
           }
         </Box>)}
-        {viewAllButton && (
-          <StyledLink href={href || '/'} variant="secondary">
-            {t('view_all')}
-          </StyledLink>
-        )}
         <StyledNavContainer>
-          {href && (<StyledLink href={href} variant="primary">
-            {t('view_all')}
-          </StyledLink>)}
-          <Box display="flex" alignItems="center" gap="7px">
-            <StyledButton
-              variant="contained"
-              startIcon={<CaretLeft fill="#91FF4D" width="6px" height="12px" />}
-              onClick={() => scroll('left')}
-              disabled={disableLeftButton}
-            />
-            <StyledButton
-              variant="contained"
-              startIcon={<CaretRight fill="#91FF4D" width="6px" height="12px" />}
-              onClick={() => scroll('right')}
-              disabled={disableRightButton}
-            />
-          </Box>
+          {href && !hideViewAll &&
+            <StyledLink href={href}
+              variant={viewAllButtonVariant}
+              hideViewAllOnTablet={hideViewAllOnTablet}>
+              {t('view_all')}
+            </StyledLink>
+          }
+          {!hideNavButtons &&
+            <StyledNavButtonsContainer hideNavButtonsOnTablet={hideNavButtonsOnTablet}>
+              <StyledButton
+                variant="contained"
+                startIcon={<CaretLeft fill="#91FF4D" width="6px" height="12px" />}
+                onClick={() => scroll('left')}
+                disabled={disableLeftButton}
+              />
+              <StyledButton
+                variant="contained"
+                startIcon={<CaretRight fill="#91FF4D" width="6px" height="12px" />}
+                onClick={() => scroll('right')}
+                disabled={disableRightButton}
+              />
+            </StyledNavButtonsContainer>
+          }
         </StyledNavContainer>
       </StyledListOffersBlockContainerInner>
       {React.Children.toArray(children).length > 0 ?

@@ -100,7 +100,6 @@ const EarningsInProgressTab: React.FC<EarningsInProgressTabProps> = ({ isCardVie
     fetchingRef.current = isFetching;
   }, [hasMore, isFetching]);
 
-
   const fetchData = useCallback(async () => {
     try {
       const offset = (page - 1) * PAGE_SIZE;
@@ -148,15 +147,9 @@ const EarningsInProgressTab: React.FC<EarningsInProgressTabProps> = ({ isCardVie
   const dispatch = useDispatch();
   const openDetails = ({ offer }: UserOffer) => {
     const {
-      id,
-      name,
-      image,
-      price,
-      partner,
-      isAndroid,
-      isDesktop,
-      isIos,
-      supportUrl,
+      id, name, image,
+      price, partner,
+      isAndroid, isDesktop, isIos, supportUrl,
     } = offer;
 
     dispatch(openModal({
@@ -244,9 +237,12 @@ const EarningsInProgressTab: React.FC<EarningsInProgressTabProps> = ({ isCardVie
               <ListOffersBlock
                 title={t('earnings_in_progress')}
                 icon="Offer"
-                viewAllButton={earnings.length > 0}
-                tooltip={t('earnings_in_progress_tooltip')}
-                href="" // The link will be added in task H552: Vertical tabs
+                hideViewAll={earnings.length === 0}
+                hideViewAllOnTablet={false}
+                hideNavButtons={true}
+                viewAllButtonVariant="secondary"
+                tooltip="earnings_in_progress_tooltip" // Must add tooltip text
+                href="/" // The link will be added in task H552: Vertical tabs
                 nothingTitle={t('no_earnings_in_progress')}
                 nothingSubtitile={t('complete_offers_to_see_earnings')}
                 blockedTitle={t('blocked_offers')}
@@ -254,7 +250,7 @@ const EarningsInProgressTab: React.FC<EarningsInProgressTabProps> = ({ isCardVie
                 blocked={false}
               >
                 {earnings.map(({ offer }) => (
-                  <Box key={offer.id} sx={{ minWidth: '160px', flexShrink: 0 }}>
+                  <Box key={offer.id} minWidth="160px" flexShrink={0}>
                     <OfferCard
                       id={offer.id}
                       name={offer.name}

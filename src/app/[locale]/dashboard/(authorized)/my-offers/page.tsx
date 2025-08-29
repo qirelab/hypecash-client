@@ -11,7 +11,7 @@ import { handleGetUserOffers } from '@/api/user';
 import { handleOfferFetch } from '@/api/offer';
 import { OfferDetailsProps } from '@/components/MyOffersSection/RewardSection/RewardSection.style';
 import { socketEvents } from '@/utils/socketEvents';
-import { StyledDesktopHeading, StyledHypeButton, StyledMobileHeading, StyledMyOffersContainer } from './page.styles';
+import { StyledDesktopHeading, StyledHypeButton, StyledMyOffersContainer } from './page.styles';
 
 export default function MyOffersPage() {
   const t = useTranslations();
@@ -105,9 +105,6 @@ export default function MyOffersPage() {
         </Box>
       ) : (
         <StyledMyOffersContainer>
-          <StyledMobileHeading variant="h5">
-            {t('my_offers')}
-          </StyledMobileHeading>
           <MyOffersSection
             width="100%"
             offers={offers}
@@ -133,6 +130,7 @@ export default function MyOffersPage() {
                 isDesktop={offerDetails.isDesktop}
                 isIos={offerDetails.isIos}
                 tasks={offerDetails.tasks}
+                gameId={offerDetails.gameId} //must deleted, only for test
               />
             )
           )}

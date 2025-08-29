@@ -6,6 +6,7 @@ export interface Task {
   price: number;
   description: string;
   status: string;
+  taskId?: string; // must deleted, only for test
 }
 
 export interface OfferDetailsProps {

@@ -1,28 +1,69 @@
 import { Box, Typography } from '@mui/material';
 import React from 'react';
+import axios from 'axios';
 import { useTranslations } from 'next-intl';
 import { useUtils } from '@/utils/utils';
 import HypeTooltip from '@/components/Common/HypeTooltip/HypeTooltip';
-import { StyledContainer, StyledHypeChip, StyledTaskName, StyledTaskSectionIcon, Task } from './TaskSection.styles';
+import Icon from '@/components/Common/Icon/Icon';
+import HypeButton from '@/components/Common/HypeButton/HypeButton';
+import { useSession } from '@/hooks/use-session';
+import { StyledContainer, StyledHypeChip, StyledTaskName, Task } from './TaskSection.styles';
+
 
 const TaskSection: React.FC<Task> = ({
+  taskId, gameId, //must deleted, only for test
   price, description, status, offerStatus,
 }) => {
   const t = useTranslations();
   const { mapStatusToStatusToolTip, isTaskExpired } = useUtils();
   const isExpiredStatus = isTaskExpired(offerStatus, status);
   const { icon, text } = mapStatusToStatusToolTip(isExpiredStatus ? 'expired' : status);
+  //must deleted, only for test
+  const { user } = useSession();
+  const handleStatusChange = async (newStatus: string) => {
+    if (!user) return;
+    try {
+      await axios.get(`${process.env.NEXT_PUBLIC_SERVER}/offers/callback`, {
+        params: {
+          uid: user.uid,
+          offerState: newStatus,
+          offerId: gameId,
+          taskId,
+          reward: price,
+          usd: price / 1000,
+          tranId: `${Date.now()}-${Math.random()}`,
+        },
+      });
+      console.log(`✅ Task ${taskId} updated to ${newStatus}`);
+    } catch (err) {
+      console.error(`❌ Failed to update task ${taskId}`, err);
+    }
+  };
 
   return (
     <StyledContainer isOpacityBlock={isExpiredStatus}>
       <StyledHypeChip label={`$${price / 1000}`} />
       <Box display="flex" width="100%" alignItems="center" justifyContent="space-between">
         <StyledTaskName color="primary.light" isStrikethrough={isExpiredStatus}>{description}</StyledTaskName>
+        {/* Box must deleted, only for test  */}
+        {gameId &&
+          <Box display="flex" justifyContent="right" gap="10px" flex={1} paddingRight="10px">
+            <HypeButton variant="contained" color="warning" onClick={() => handleStatusChange('pending')}>
+              pending
+            </HypeButton>
+            <HypeButton variant="contained" color="success" onClick={() => handleStatusChange('completed')}>
+              completed
+            </HypeButton>
+            <HypeButton variant="contained" color="info" onClick={() => handleStatusChange('reconciled')}>
+              reconciled
+            </HypeButton>
+          </Box>
+        }
         {
           text && (
             icon ? (
               <HypeTooltip variant="dark" placement="left-start" title={t(text)}>
-                <StyledTaskSectionIcon size="20px" name={icon} />
+                <Icon size="20px" name={icon} />
               </HypeTooltip>
             ) : (
               <Typography fontWeight={500} color="primary.light">{t(text)}</Typography>

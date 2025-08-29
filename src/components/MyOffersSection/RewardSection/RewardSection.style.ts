@@ -13,6 +13,7 @@ export interface OfferDetailsProps extends BoxProps {
   isDesktop?: boolean;
   tasks: Task[];
   status: string;
+  gameId?: string; // must deleted, only for test
 }
 
 export const StyledRewardSectionContainer = styled(Box)(() => ({

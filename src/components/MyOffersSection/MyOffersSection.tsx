@@ -15,6 +15,8 @@ const MyOffersSection: React.FC<MyOffersSectionProps> = ({ onSelectOffer, select
       <ListOffersBlock
         nothingTitle={t('you_not_started')}
         onScrollEnd={onScrollEnd}
+        title="my_offers"
+        capitalizeBoldMobileHeading={true}
       >
         {offers.map(({ id, name, image }) => (
           <MyOfferCard

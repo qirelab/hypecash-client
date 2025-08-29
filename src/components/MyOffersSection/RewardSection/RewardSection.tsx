@@ -17,6 +17,7 @@ import {
 
 
 const RewardSection: React.FC<OfferDetailsProps> = ({
+  gameId, //must deleted, only for test
   id, name, status, image, price, isAndroid, isDesktop, isIos, tasks, ...props
 }) => {
   const t = useTranslations();
@@ -122,8 +123,11 @@ const RewardSection: React.FC<OfferDetailsProps> = ({
       <Box display="flex" flexDirection="column" gap="20px" width="100%">
         <Typography fontSize="20px" fontWeight={900}>{t('rewards')}</Typography>
         <Box display="flex" flexDirection="column" gap="10px">
-          {tasks.map(({ id, price, description, status: taskStatus }) => (
-            <TaskSection key={id} price={price} offerStatus={status} description={description} status={taskStatus} />
+          {tasks.map(({ id, price, description, status: taskStatus, taskId }) => ( // taskId must deleted, only for test
+            <TaskSection key={id}
+              price={price} offerStatus={status} description={description}
+              status={taskStatus} gameId={gameId} taskId={taskId}
+            />
           ))}
         </Box>
       </Box>
