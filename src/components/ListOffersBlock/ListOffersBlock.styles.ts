@@ -6,15 +6,16 @@ import { Link } from '@/i18n/routing';
 import HypeButton from '../Common/HypeButton/HypeButton';
 import Icon from '../Common/Icon/Icon';
 
-export const StyledListOffersBlockContainer = styled(Box)(() => ({
+export const StyledListOffersBlockContainer = styled(Box)<{ isEmpty?: boolean }>(({ isEmpty }) => ({
   minHeight: '250px',
   width: '100%',
   display: 'flex',
   flexDirection: 'column',
   gap: '15px',
+  paddingRight: isEmpty ? '40px' : '0',
   '@media (max-width: 1024px)': {
     minHeight: '140px',
-    paddingRight: '0',
+    paddingRight: isEmpty ? '20px' : '0',
   },
 }));
 
@@ -31,11 +32,11 @@ export const StyledIcon = styled(Icon)(() => ({
   },
 }));
 
-export const StyledNavContainer = styled(Box)(() => ({
+export const StyledNavContainer = styled(Box)<{ isEmpty?: boolean }>(({ isEmpty }) => ({
   display: 'flex',
   alignItems: 'center',
   gap: '17px',
-  paddingRight: '40px',
+  paddingRight: isEmpty ? '0' : '40px',
   '@media (width < 1024px)': {
     paddingRight: '16px',
   },

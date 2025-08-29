@@ -81,7 +81,7 @@ const OfferCard: React.FC<OfferCardProps> = ({
         )}
         {!withbutton && (
           <StyledHoverContainer>
-            <StyledPlayButton>
+            <StyledPlayButton className="play-button">
               <Play size="24px" fill="#91FF4D" />
             </StyledPlayButton>
             <StyledStartPlayText color="success" variant="subtitle1" fontWeight={500}>

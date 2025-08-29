@@ -88,8 +88,8 @@ export const StyledHoverContainer = styled(Box)(() => ({
   transition: 'opacity 0.3s ease',
   opacity: 0,
   '& svg': {
-    width: '42%',
-    height: 'auto',
+    width: '24px',
+    height: '24px',
   },
 }));
 

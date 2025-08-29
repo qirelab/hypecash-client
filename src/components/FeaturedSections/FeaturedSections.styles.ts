@@ -8,7 +8,10 @@ export const StyledOfferCard = styled(OfferCard)(() => ({
     minWidth: '124px',
     aspectRatio: '1 / 2',
     '& div:first-of-type': {
-      aspectRatio: '25 / 34',
+      aspectRatio: '25 / 34',  
+    },
+    '& .play-button': {
+      aspectRatio: '1 / 1 !important',
     },
   },
 }));
@@ -23,6 +26,9 @@ export const StyledCardWithRating = styled(CardWithRating)(() => ({
     },
     '& div:first-of-type': {
       aspectRatio: '25 / 34',
+    },
+    '& .play-button': {
+      aspectRatio: '1 / 1 !important',
     },
   },
 }));

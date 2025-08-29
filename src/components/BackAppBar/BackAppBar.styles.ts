@@ -17,17 +17,8 @@ export const StyledContainer = styled(Box)(() => ({
   '@media (max-width: 1024px)': {
     padding: '20px 16px',
     height: '60px',
-  },
-}));
-
-export const StyledDekstopContainer = styled(Box)(() => ({
-  '@media (max-width: 1024px)': {
-    display: 'none',
-  },
-}));
-
-export const StyledMobileContainer = styled(Box)(() => ({
-  '@media (min-width: 1024px)': {
-    display: 'none',
+    '& img': {
+      display: 'none',
+    },
   },
 }));

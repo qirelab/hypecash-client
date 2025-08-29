@@ -91,7 +91,10 @@ const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
   }, [children]);
 
   return (
-    <StyledListOffersBlockContainer {...props}>
+    <StyledListOffersBlockContainer
+      {...props}
+      isEmpty={React.Children.toArray(children).length === 0}
+    >
       <StyledListOffersBlockContainerInner
         justifyContent={(title || icon) ? 'space-between' : 'flex-end'}>
         {(title || icon) && (<Box display="flex" gap="10px" alignItems="center">
@@ -108,7 +111,9 @@ const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
             </HypeTooltip>
           }
         </Box>)}
-        <StyledNavContainer>
+        <StyledNavContainer
+          isEmpty={React.Children.toArray(children).length === 0}
+        >
           {href && !hideViewAll &&
             <StyledLink href={href}
               variant={viewAllButtonVariant}
