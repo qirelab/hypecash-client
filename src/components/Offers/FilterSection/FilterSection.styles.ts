@@ -1,4 +1,5 @@
 import { Box, styled, Typography } from '@mui/material';
+import HypeButton from '@/components/Common/HypeButton/HypeButton';
 
 export const StyledFilterSectionContainer = styled(Box)<{ includeSearch?: boolean, includeSort?: boolean }>(({
   includeSearch, includeSort,
@@ -137,5 +138,16 @@ export const StyledHeading = styled(Typography)(() => ({
   '@media (max-width: 1024px)': {
     textTransform: 'capitalize',
     fontWeight: 700,
+    fontSize: '20px',
   },
+}));
+
+export const StyledClearAllButton = styled(HypeButton)(() => ({
+  fontSize: '16px',
+  fontWeight: 700,
+  color: '#A7B1F4',
+  textDecoration: 'underline',
+  textUnderlineOffset: '3px',
+  textDecorationThickness: '1px',
+  cursor: 'pointer',
 }));

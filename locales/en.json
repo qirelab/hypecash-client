@@ -717,5 +717,6 @@
   "on": "on",
   "close": "close",
   "change_name": "Change name",
-  "save": "Save"
+  "save": "Save",
+  "clear_all": "Clear all"
 }

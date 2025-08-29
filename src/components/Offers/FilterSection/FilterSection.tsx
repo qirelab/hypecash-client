@@ -15,6 +15,7 @@ import {
   StyledMobileFilterContainer,
   StyledDesktopFilterContainer,
   StyledMainFilterContainer,
+  StyledClearAllButton,
 } from './FilterSection.styles';
 import FilterSectionTablet from './FilterSectionTablet/FilterSectionTablet';
 
@@ -34,6 +35,15 @@ const FilterSection: React.FC<FilterSectionProps> = ({
   atLeastOnePlatform = false,
   ...props
 }) => {
+  const defaultFilters = {
+    search: '',
+    sort: 'popular',
+    platforms: {
+      android: atLeastOnePlatform,
+      ios: false,
+      desktop: false,
+    },
+  };
   const tFilter = useTranslations('filter_offer');
   const { capitalize } = useUtils();
   const t = useTranslations();
@@ -47,6 +57,7 @@ const FilterSection: React.FC<FilterSectionProps> = ({
   const [sortOption, setSortOption] = useState('popular');
   const [isOpenFilter, setIsOpenFilter] = useState(false);
   const [isTablet, setIsTablet] = useState(false);
+  const [countFilters, setCountFilters] = useState(0);
   useEffect(() => {
     const handleResize = () => {
       setIsTablet(window.innerWidth <= 1380);
@@ -66,6 +77,22 @@ const FilterSection: React.FC<FilterSectionProps> = ({
       clearTimeout(handler);
     };
   }, [searchInput]);
+
+  useEffect(() => {
+    let count = 0;
+    if (debouncedSearch !== defaultFilters.search) {
+      count += 1;
+    }
+    if (sortOption !== defaultFilters.sort) {
+      count += 1;
+    }
+    const samePlatforms =
+      JSON.stringify(platformSelection) === JSON.stringify(defaultFilters.platforms);
+    if (!samePlatforms) {
+      count += 1;
+    }
+    setCountFilters(count);
+  }, [debouncedSearch, sortOption, platformSelection, atLeastOnePlatform]);
 
   const handleCheckboxChange = (platform: string, checked: boolean) => {
     if (atLeastOnePlatform && !checked && Object.values(platformSelection).filter(Boolean).length <= 1) return;
@@ -88,8 +115,14 @@ const FilterSection: React.FC<FilterSectionProps> = ({
     });
   }, [debouncedSearch, platformSelection, sortOption]);
 
+  const handleClearAll = () => {
+    setPlatformSelection(defaultFilters.platforms);
+    setSearchInput(defaultFilters.search);
+    setDebouncedSearch(defaultFilters.search);
+    setSortOption(defaultFilters.sort);
+  };
   return (
-    <StyledFilterSectionContainer {...props}>
+    <StyledFilterSectionContainer {...props} includeSearch={includeSearch} includeSort={includeSort}>
       <StyledDesktopFilterContainer includeSearch={includeSearch} includeSort={includeSort}>
         <StyledHeading variant="h5">{titleText}</StyledHeading>
         <Typography variant="h5" color="text.secondary" fontWeight={700}>{t('on')}</Typography>
@@ -162,18 +195,23 @@ const FilterSection: React.FC<FilterSectionProps> = ({
       <StyledMainFilterContainer>
         <StyledMobileFilterContainer includeSearch={includeSearch} includeSort={includeSort}>
           <StyledHeading variant="h5">{titleText}</StyledHeading>
-          <HypeButton
-            variant="contained"
-            backgroundcolor="#3E4479"
-            textcolor="#A7B1F4"
-            fontWeight="700"
-            startIcon={isOpenFilter ? <Close size="20px" fill="#A7B1F4" /> : <Filter size="20px" fill="#A7B1F4" />}
-            width="112px"
-            height="42px"
-            onClick={() => setIsOpenFilter(!isOpenFilter)}
-          >
-            {isOpenFilter ? capitalize(t('close')) : tFilter('filter')}
-          </HypeButton>
+          <Box display="flex" alignItems="center" gap="15px">
+            <StyledClearAllButton onClick={handleClearAll}>
+              {t('clear_all')}
+            </StyledClearAllButton>
+            <HypeButton
+              variant="contained"
+              backgroundcolor="#3E4479"
+              textcolor={countFilters > 0 && !isOpenFilter ? '#91FF4D' : '#A7B1F4'}
+              fontWeight="700"
+              startIcon={isOpenFilter ? <Close size="20px" fill="#A7B1F4" /> : <Filter size="20px" fill="#A7B1F4" />}
+              width="112px"
+              height="42px"
+              onClick={() => setIsOpenFilter(!isOpenFilter)}
+            >
+              {isOpenFilter ? capitalize(t('close')) : tFilter('filter') + (countFilters > 0 ? ` ${countFilters}` : '')}
+            </HypeButton>
+          </Box>
         </StyledMobileFilterContainer>
         {isTablet && (
           <FilterSectionTablet

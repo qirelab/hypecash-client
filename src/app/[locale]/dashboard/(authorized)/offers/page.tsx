@@ -174,7 +174,13 @@ export default function OffersPage() {
         currentTab={tab || 'all'}
         onTabChange={handleTabChange}
       />
-      <FilterSection updateFilters={updateFilters} titleText={t('filter_offer.all_offers')} />
+      <FilterSection
+        updateFilters={updateFilters}
+        titleText={t('filter_offer.all_offers')}
+        includeSearch={true}
+        includeSort={true}
+        atLeastOnePlatform={true}
+      />
       <Box>
         <OfferList ListCard={listOffers} />
         <StyledLoadingBox displayloading={displayloading}>

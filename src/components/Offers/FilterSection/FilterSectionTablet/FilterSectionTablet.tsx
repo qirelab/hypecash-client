@@ -69,7 +69,7 @@ const FilterSectionTablet: React.FC<StyledFilterTabletrops> = ({
               });
             }}
           >
-            <MenuItem value="desktop">
+            <MenuItem value="desktop" onClick={(e) => e.stopPropagation()}>
               <Box display="flex" justifyContent="space-between" alignItems="center" gap="10px" width="100%">
                 <Box display="flex" gap="10px" alignItems="center">
                   <Desktop />
@@ -84,7 +84,7 @@ const FilterSectionTablet: React.FC<StyledFilterTabletrops> = ({
                 />
               </Box>
             </MenuItem>
-            <MenuItem value="ios">
+            <MenuItem value="ios" onClick={(e) => e.stopPropagation()}>
               <Box display="flex" justifyContent="space-between" alignItems="center" gap="10px" width="100%">
                 <Box display="flex" gap="10px" alignItems="center">
                   <AppleLogo />
@@ -99,7 +99,7 @@ const FilterSectionTablet: React.FC<StyledFilterTabletrops> = ({
                 />
               </Box>
             </MenuItem>
-            <MenuItem value="android">
+            <MenuItem value="android" onClick={(e) => e.stopPropagation()}>
               <Box display="flex" justifyContent="space-between" alignItems="center" gap="10px" width="100%">
                 <Box display="flex" gap="10px" alignItems="center">
                   <AndroidLogo />
