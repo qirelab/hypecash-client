@@ -15,49 +15,51 @@ import ListOffersBlock from '@/components/ListOffersBlock/ListOffersBlock';
 import { Row, UserOffer } from '../EarningsProgressBlock.styles';
 import DetailsButton from '../DetailsButton/DetailsButton';
 import EarningDetailsPopup from '../EarningDetailsPopup/EarningDetailsPopup';
-import { EarningsInProgressTabProps, StyledCard, StyledCardContainer, StyledHypeTable } from './EarningsInProgressTab.styles';
+import {
+  EarningsInProgressTabProps,
+  StyledCard,
+  StyledCardContainer,
+  StyledContainer,
+  StyledHypeTable,
+  StyledNullContainer,
+} from './EarningsInProgressTab.styles';
 
 const PAGE_SIZE = 50;
 
 const transformDataToRows = (data: UserOffer[], isMobileView: boolean, onOpen: (offer: UserOffer) => void): Row[] =>
   data.map(({ offer }) => ({
     name: (
-      <Box display="flex" alignItems="center" gap={1}>
+      <Box display="flex" alignItems="center" gap="10px">
         <Offer />
         <Typography fontWeight={700}>{offer.name}</Typography>
       </Box>
     ),
     reward: `$${(offer.price / 1000).toFixed(2)}`,
     device: (
-      <Box display="flex" alignItems="center" gap={1}>
-        {offer.isAndroid && (
-          <>
-            <AndroidLogo size="20px" fill="white" />
-            <Typography fontWeight={700}>Android</Typography>
-          </>
-        )}
-        {offer.isIos && (
-          <>
-            <AppleLogo size="20px" fill="white" />
-            <Typography fontWeight={700}>iOS</Typography>
-          </>
-        )}
-        {offer.isDesktop && (
-          <>
-            <Desktop size="20px" fill="white" />
-            <Typography fontWeight={700}>Desktop</Typography>
-          </>
+      <Box display="flex" alignItems="center" gap="10px">
+        {[
+          { show: offer.isAndroid, icon: <AndroidLogo size="20px" fill="white" />, label: 'Android' },
+          { show: offer.isIos, icon: <AppleLogo size="20px" fill="white" />, label: 'iOS' },
+          { show: offer.isDesktop, icon: <Desktop size="20px" fill="white" />, label: 'Desktop' },
+        ].map(
+          (device, i) =>
+            device.show && (
+              <Box key={i} display="flex" alignItems="center" gap={0.5}>
+                {device.icon}
+                <Typography fontWeight={700}>{device.label}</Typography>
+              </Box>
+            )
         )}
       </Box>
     ),
     partner: (
-      <Box display="flex" alignItems="center" gap={1}>
+      <Box display="flex" alignItems="center" gap="10px">
         <Offer />
         <Typography fontWeight={700}>{offer.partner}</Typography>
       </Box>
     ),
     support: (
-      <Box display="flex" alignItems="center" gap={1} justifyContent="flex-end">
+      <Box display="flex" alignItems="center" gap="10px" justifyContent="flex-end">
         {offer.type === 'offer' ? (
           <Link href="">
             <ArrowSquareOut fill="#91FF4D" />
@@ -78,7 +80,7 @@ const transformDataToRows = (data: UserOffer[], isMobileView: boolean, onOpen: (
     }),
   }));
 
-const EarningsInProgressTab: React.FC<EarningsInProgressTabProps> = ({ isCardView, setCardView }) => {
+const EarningsInProgressTab: React.FC<EarningsInProgressTabProps> = ({ isCardView, setCardView, forceTableView }) => {
   const t = useTranslations('earnings_progress');
   const [earnings, setEarnings] = useState<UserOffer[]>([]);
   const [hasMore, setHasMore] = useState(true);
@@ -87,10 +89,12 @@ const EarningsInProgressTab: React.FC<EarningsInProgressTabProps> = ({ isCardVie
   const isMobile = useMediaQuery('(max-width: 1024px)');
 
   useEffect(() => {
-    if (isMobile && !isCardView) {
+    if (forceTableView) {
+      setCardView(false);
+    } else if (isMobile && !isCardView) {
       setCardView(true);
     }
-  }, [isMobile, isCardView, setCardView]);
+  }, [isMobile, isCardView, setCardView, forceTableView]);
 
   const hasMoreRef = useRef(hasMore);
   const fetchingRef = useRef(isFetching);
@@ -180,14 +184,23 @@ const EarningsInProgressTab: React.FC<EarningsInProgressTabProps> = ({ isCardVie
       withoutBackButton: true,
     }));
   };
+
   const earningsInProgressRows = transformDataToRows(earnings, isMobile, openDetails);
+  const renderOfferCard = (offer: UserOffer['offer']) => (
+    <OfferCard
+      id={offer.id}
+      name={offer.name}
+      image={offer.image}
+      price={offer.price / 1000}
+      isAndroid={offer.isAndroid}
+      isDesktop={offer.isDesktop}
+      isIos={offer.isIos}
+      withbutton
+    />
+  );
   const baseColumns: ColumnDefinition<Row>[] = [
     { key: 'name', label: t('offer_name'), align: 'left' },
-    {
-      key: 'reward',
-      label: t('reward'),
-      align: isMobile ? 'center' : 'left',
-    },
+    { key: 'reward', label: t('reward'), align: isMobile ? 'center' : 'left' },
   ];
 
   const extraColumns: ColumnDefinition<Row>[] = isMobile
@@ -200,19 +213,17 @@ const EarningsInProgressTab: React.FC<EarningsInProgressTabProps> = ({ isCardVie
       { key: 'support', label: t('support'), align: 'right' },
     ];
 
-  const earningsInProgressColumns: ColumnDefinition<Row>[] = [
-    ...baseColumns,
-    ...extraColumns,
-  ];
+  const earningsInProgressColumns: ColumnDefinition<Row>[] = [...baseColumns, ...extraColumns];
+
   return (
-    <Box display="flex" flexDirection="column" gap="40px">
+    <StyledContainer>
       <Box display="flex" justifyContent="space-between">
-        {!isMobile && (
+        {!isMobile && !forceTableView && (
           <Typography fontWeight={500} color="primary.light">
             {t('only_featured_offers')}
           </Typography>
         )}
-        {!isMobile && (
+        {!isMobile && !forceTableView && (
           <Box display="flex" gap="10px">
             <HypeButton onClick={() => setCardView(true)}>
               <CardDisplay fill={isCardView ? '#91FF4D' : '#A7B1F4'} />
@@ -223,7 +234,7 @@ const EarningsInProgressTab: React.FC<EarningsInProgressTabProps> = ({ isCardVie
           </Box>
         )}
       </Box>
-      {!isCardView ? (
+      {!isMobile && !isCardView || forceTableView ? (
         <StyledHypeTable
           name="earnings"
           columns={earningsInProgressColumns}
@@ -241,8 +252,8 @@ const EarningsInProgressTab: React.FC<EarningsInProgressTabProps> = ({ isCardVie
                 hideViewAllOnTablet={false}
                 hideNavButtons={true}
                 viewAllButtonVariant="secondary"
-                tooltip="earnings_in_progress_tooltip" // Must add tooltip text
-                href="/" // The link will be added in task H552: Vertical tabs
+                tooltip="earnings_in_progress_tooltip"
+                href="/dashboard/profile/earnings-in-progress"
                 nothingTitle={t('no_earnings_in_progress')}
                 nothingSubtitile={t('complete_offers_to_see_earnings')}
                 blockedTitle={t('blocked_offers')}
@@ -251,16 +262,7 @@ const EarningsInProgressTab: React.FC<EarningsInProgressTabProps> = ({ isCardVie
               >
                 {earnings.map(({ offer }) => (
                   <Box key={offer.id} minWidth="160px" flexShrink={0}>
-                    <OfferCard
-                      id={offer.id}
-                      name={offer.name}
-                      image={offer.image}
-                      price={offer.price / 1000}
-                      isAndroid={offer.isAndroid}
-                      isDesktop={offer.isDesktop}
-                      isIos={offer.isIos}
-                      withbutton
-                    />
+                    {renderOfferCard(offer)}
                   </Box>
                 ))}
               </ListOffersBlock>
@@ -269,16 +271,7 @@ const EarningsInProgressTab: React.FC<EarningsInProgressTabProps> = ({ isCardVie
             <StyledCardContainer>
               {earnings.map(({ offer }) => (
                 <StyledCard key={offer.id}>
-                  <OfferCard
-                    id={offer.id}
-                    name={offer.name}
-                    image={offer.image}
-                    price={offer.price / 1000}
-                    isAndroid={offer.isAndroid}
-                    isDesktop={offer.isDesktop}
-                    isIos={offer.isIos}
-                    withbutton
-                  />
+                  {renderOfferCard(offer)}
                 </StyledCard>
               ))}
               {isFetching && (
@@ -288,25 +281,18 @@ const EarningsInProgressTab: React.FC<EarningsInProgressTabProps> = ({ isCardVie
               )}
             </StyledCardContainer>
           ) : (
-            <Box
-              display="flex"
-              flexDirection="column"
-              alignItems="center"
-              justifyContent="center"
-              py="15px"
-              gap="10px"
-            >
+            <StyledNullContainer>
               <Typography variant="h6" color="text.secondary" textAlign="center" fontWeight={700}>
                 {t('no_earnings_in_progress')}
               </Typography>
               <Typography variant="body2" color="text.secondary" textAlign="center" fontWeight={500}>
                 {t('complete_offers_to_see_earnings')}
               </Typography>
-            </Box>
+            </StyledNullContainer>
           )}
         </>
       )}
-    </Box>
+    </StyledContainer>
   );
 };
 

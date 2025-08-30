@@ -1,3 +1,5 @@
+'use client';
+
 import React, { JSX, useCallback, useEffect, useState } from 'react';
 import { Box, Typography, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';

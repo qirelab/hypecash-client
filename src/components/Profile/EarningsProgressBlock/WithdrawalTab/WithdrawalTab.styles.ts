@@ -1,4 +1,4 @@
-import { styled } from '@mui/material';
+import { Box, styled } from '@mui/material';
 import { JSX } from 'react';
 import HypeTable from '@/components/Common/HypeTable/HypeTable';
 
@@ -46,5 +46,22 @@ export const StyledHypeTable = styled(HypeTable<Row>)(() => ({
     '& .MuiTableCell-root:last-of-type': {
       textAlign: 'right',
     },
+  },
+}));
+
+export const StyledContainer = styled(Box)(() => ({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '40px',
+  '@media (max-width: 1024px)': {
+    gap: '20px',
+  },
+}));
+
+export const StyledTypographyContainer = styled(Box)(() => ({
+  display: 'flex',
+  justifyContent: 'space-between',
+  '@media (max-width: 1024px)': {
+    display: 'none',
   },
 }));

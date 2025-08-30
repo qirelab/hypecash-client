@@ -9,7 +9,7 @@ import Icon from '@/components/Common/Icon/Icon';
 import { handleGetUserCashouts } from '@/api/user';
 import DetailsButton from '../DetailsButton/DetailsButton';
 import EarningDetailsPopup from '../EarningDetailsPopup/EarningDetailsPopup';
-import { Cashout, Row, StyledHypeTable } from './WithdrawalTab.styles';
+import { Cashout, Row, StyledContainer, StyledHypeTable, StyledTypographyContainer } from './WithdrawalTab.styles';
 
 const WithdrawalTab: React.FC = () => {
   const t = useTranslations();
@@ -117,18 +117,18 @@ const WithdrawalTab: React.FC = () => {
   const withdrawalRows = transformDataToRows(cashouts, isMobile);
 
   return (
-    <Box display="flex" flexDirection="column" gap="40px">
-      <Box display="flex" justifyContent="space-between">
+    <StyledContainer>
+      <StyledTypographyContainer>
         <Typography fontWeight={500} color="primary.light">
           {t('all_your_withdrawls')}
         </Typography>
-      </Box>
+      </StyledTypographyContainer>
       <StyledHypeTable
         name={t('withdrawals')}
         columns={withdrawalColumns}
         rows={withdrawalRows}
       />
-    </Box>
+    </StyledContainer>
   );
 };
 

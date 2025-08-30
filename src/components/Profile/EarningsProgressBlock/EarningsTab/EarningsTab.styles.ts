@@ -24,10 +24,16 @@ export interface DataItem {
 }
 
 export const StyledContainer = styled(Box)(() => ({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '40px',
   '& .MuiButtonBase-root': {
     maxWidth: '70px',
     minWidth: 'auto',
     height: '42px',
     minHeight: 'auto',
+  },
+  '@media (max-width: 1024px)': {
+    gap: '20px',
   },
 }));

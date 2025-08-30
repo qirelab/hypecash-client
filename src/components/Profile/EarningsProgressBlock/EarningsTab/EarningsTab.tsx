@@ -9,7 +9,7 @@ const EarningsTab: React.FC = () => {
   const t = useTranslations();
 
   return (
-    <StyledContainer display="flex" flexDirection="column" gap="40px">
+    <StyledContainer>
       <HypeTabs
         tabs={[
           { label: t('offers'), value: '1' },
