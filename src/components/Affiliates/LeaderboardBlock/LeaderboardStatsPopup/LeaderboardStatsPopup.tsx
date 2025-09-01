@@ -2,12 +2,13 @@
 import { useEffect, useState } from 'react';
 import { AxiosError } from 'axios';
 import { useTranslations } from 'next-intl';
-import { Box, CircularProgress, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import { handleAffiliatesLeaderboardUserData } from '@/api/affiliates';
 import { useUtils } from '@/utils/utils';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import statsPopupData from '@/store/static/Affiliates/leaderboardStatsPopup.json';
+import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
 import {
   LeaderboardEntryResponse, LeaderboardStatsPopupProps,
   StyledEmail, StyledName,
@@ -44,7 +45,7 @@ const LeaderboardStatsPopup: React.FC<LeaderboardStatsPopupProps> = ({ uid, ...p
   if (!leaderboardUserStats || isLoading) {
     return (
       <Box display="flex" justifyContent="center" alignItems="center" minHeight="206px" width="536px">
-        <CircularProgress />
+        <HypeCircularProgress width="50px" height="50px" />
       </Box>
     );
   }

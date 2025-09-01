@@ -1,10 +1,11 @@
 'use client';
 import { useTranslations } from 'next-intl';
-import { Box, CircularProgress } from '@mui/material';
+import { Box } from '@mui/material';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import AffiliatesProfileBlock from '@/components/Affiliates/ProfileBlock/AffiliatesProfileBlock';
 import ReferralLinkBlock from '@/components/Affiliates/ReferralLinkSection/ReferralLinkSection';
 import AffiliatesTabs from '@/components/Affiliates/AffiliatesTabs/AffiliatesTabs';
+import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
 import {
   HeaderSection, StyledAffiliatesContainer,
   StyledHeaderTitle, StyledHowItWorksButton,
@@ -20,7 +21,7 @@ export default function AffiliatesPage() {
   if (!user) {
     return (
       <Box display="flex" alignItems="center" justifyContent="center" height="50vh">
-        <CircularProgress />
+        <HypeCircularProgress width="50px" height="50px" />
       </Box>
     );
   }

@@ -6,6 +6,7 @@ export const StyledAffiliatesContainer = styled(Box)<BoxProps>(() => ({
   borderRadius: '20px 20px 0 0',
   display: 'flex',
   flexDirection: 'column',
+  flex: 1,
   width: '100%',
   '@media (width <= 1024px)': {
     borderRadius: 'unset',

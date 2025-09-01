@@ -1,6 +1,6 @@
 import {
   Box, CardActions, CardContent,
-  CircularProgress, Grid2Props,
+  Grid2Props,
   ListItem, ListItemAvatar, ListItemText,
   Typography,
 } from '@mui/material';
@@ -8,6 +8,7 @@ import { useLocale } from 'next-intl';
 import HypeCard from '@/components/Common/HypeCard/HypeCard';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import { formatDateToMonthDay } from '@/utils/serverUtils';
+import HypeCircularProgress from '../Common/HypeCircularProgress/HypeCircularProgress';
 import { FeedBack, StyledGridFeedBack, StyledFeedbackContainer } from './FeedbacksBlock.styles';
 
 export interface Reviews {
@@ -49,7 +50,7 @@ const FeedbacksBlock: React.FC<FeedbacksBlockProps> = ({ reviews, maxWidth = '11
         </StyledGridFeedBack>
       )) :
         <Box display="flex" alignItems="center" justifyContent="center" width="100%" height="100%">
-          <CircularProgress />
+          <HypeCircularProgress width="50px" height="50px" />
         </Box>
       }
     </StyledFeedbackContainer>

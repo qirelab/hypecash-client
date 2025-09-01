@@ -1,5 +1,5 @@
 'use client';
-import { Box, CircularProgress } from '@mui/material';
+import { Box } from '@mui/material';
 import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { useSearchParams } from 'next/navigation';
@@ -9,6 +9,7 @@ import { useRouter } from '@/i18n/routing';
 import { useSession } from '@/hooks/use-session';
 import ChangePasswordPopup from '@/components/ChangePasswordPopup/ChangePasswordPopup';
 import { openModal } from '@/store/slice/modal';
+import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
 
 export default function ResetPasswordPage() {
   const dispatch = useDispatch();
@@ -42,7 +43,7 @@ export default function ResetPasswordPage() {
 
   return (
     <Box display="flex" alignItems="center" justifyContent="center" height="50vh">
-      <CircularProgress />
+      <HypeCircularProgress width="50px" height="50px" />
     </Box>
   );
 }

@@ -1,5 +1,5 @@
 'use client';
-import { Box, CircularProgress } from '@mui/material';
+import { Box } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -10,6 +10,7 @@ import { OfferShortInfo } from '@/components/MyOffersSection/MyOffersSection.sty
 import { handleGetUserOffers } from '@/api/user';
 import { handleOfferFetch } from '@/api/offer';
 import { OfferDetailsProps } from '@/components/MyOffersSection/RewardSection/RewardSection.style';
+import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
 import { socketEvents } from '@/utils/socketEvents';
 import { StyledDesktopHeading, StyledHypeButton, StyledMyOffersContainer } from './page.styles';
 
@@ -94,14 +95,14 @@ export default function MyOffersPage() {
   };
 
   return (
-    <Box component="main">
+    <Box component="main" display="flex" flex={1} flexDirection="column">
       <StyledDesktopHeading variant="h5" paddingY="40px">
         {t('my_offers')}
       </StyledDesktopHeading>
       <OffersTabs onTabChange={handleTabChange} currentTab="my_offers" />
       {isLoading ? (
         <Box display="flex" justifyContent="center" padding="40px">
-          <CircularProgress />
+          <HypeCircularProgress width="50px" height="50px" />
         </Box>
       ) : (
         <StyledMyOffersContainer>
@@ -117,7 +118,7 @@ export default function MyOffersPage() {
           {selectedOffer && (
             isLoadingDetails || !offerDetails ? (
               <Box display="flex" justifyContent="center" padding="40px">
-                <CircularProgress />
+                <HypeCircularProgress width="50px" height="50px" />
               </Box>
             ) : (
               <RewardSection

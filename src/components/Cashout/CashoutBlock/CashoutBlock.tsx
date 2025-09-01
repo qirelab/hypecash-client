@@ -2,11 +2,12 @@
 import React from 'react';
 import { useTranslations } from 'next-intl';
 import { useDispatch } from 'react-redux';
-import { Box, CircularProgress } from '@mui/material';
+import { Box } from '@mui/material';
 import CashoutCard from '@/components/Cashout/CashoutCard/CashoutCard';
 import { openModal } from '@/store/slice/modal';
 import CashoutPopup from '@/components/CashoutPopup/CashoutPopup';
 import { useAuthStore } from '@/hooks/use-auth-store';
+import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
 import { CashoutBlockProps, CashoutCardsContainer, StyledTitle } from './CashoutBlock.styles';
 
 const CashoutBlock: React.FC<CashoutBlockProps> = ({
@@ -23,7 +24,7 @@ const CashoutBlock: React.FC<CashoutBlockProps> = ({
       </StyledTitle>
       {!user ? (
         <Box display="flex" alignItems="center" justifyContent="center" height="33vh">
-          <CircularProgress />
+          <HypeCircularProgress width="50px" height="50px" />
         </Box>
       ) : (
         <CashoutCardsContainer>

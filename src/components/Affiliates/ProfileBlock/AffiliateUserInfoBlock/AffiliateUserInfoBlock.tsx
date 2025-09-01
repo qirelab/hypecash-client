@@ -2,12 +2,13 @@
 import { useState } from 'react';
 import { AxiosError } from 'axios';
 import { useTranslations } from 'next-intl';
-import { Box, CircularProgress, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import { CurrencyCircleDollar } from '@/icons';
 import { useUtils } from '@/utils/utils';
 import { handleAffiliatesClaimMoney } from '@/api/affiliates';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
+import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
 import {
   AffiliateUserInfoBlockProps,
   StyledAvatar, StyledAvatarContainer,
@@ -19,7 +20,7 @@ import {
   StyledTypographyTier, StyledUserInfoContainer,
 } from './AffiliateUserInfoBlock.styles';
 
-const AffiliateUserInfoBlock: React.FC<AffiliateUserInfoBlockProps> = ({ commission,  setRefresh}) => {
+const AffiliateUserInfoBlock: React.FC<AffiliateUserInfoBlockProps> = ({ commission, setRefresh }) => {
   const { user } = useAuthStore();
   const { getInfoByTier } = useUtils();
   const t = useTranslations();
@@ -28,7 +29,7 @@ const AffiliateUserInfoBlock: React.FC<AffiliateUserInfoBlockProps> = ({ commiss
   if (!user) {
     return (
       <Box display="flex" alignItems="center" justifyContent="center" height="50vh">
-        <CircularProgress />
+        <HypeCircularProgress width="50px" height="50px" />
       </Box>
     );
   }

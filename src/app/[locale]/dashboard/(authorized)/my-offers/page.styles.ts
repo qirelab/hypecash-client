@@ -7,6 +7,7 @@ export const StyledMyOffersContainer = styled(Box)({
   borderRadius: '20px 20px 0 0',
   padding: '40px 0 40px 40px',
   display: 'flex',
+  flex: 1,
   flexDirection: 'column',
   gap: '40px',
   '@media (max-width: 1024px)': {

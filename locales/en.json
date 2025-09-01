@@ -340,6 +340,7 @@
   "delete_account": "Delete account",
   "information": "Information",
   "earnings_progress": {
+    "earnings_in_progress_tooltip": "Displays your current earnings",
     "only_featured_offers": "Only featured offers are shown here. Your other offers can be found directly in the offer wall popups.",
     "earnings_in_progress": "Earnings in progress",
     "earnings": "Earnings",
@@ -718,5 +719,6 @@
   "close": "close",
   "change_name": "Change name",
   "save": "Save",
-  "clear_all": "Clear all"
+  "clear_all": "Clear all",
+  "open_on_your_device": "Open on your device"
 }

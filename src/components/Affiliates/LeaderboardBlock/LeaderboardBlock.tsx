@@ -2,9 +2,10 @@
 import { useEffect, useState } from 'react';
 import { AxiosError } from 'axios';
 import { useTranslations } from 'next-intl';
-import { Box, BoxProps, CircularProgress, Typography } from '@mui/material';
+import { Box, BoxProps, Typography } from '@mui/material';
 import { handleAffiliatesLeaderboardData } from '@/api/affiliates';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
+import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
 import LeaderboardSpotsBlock from './LeaderboardSpotsBlock/LeaderboardSpotsBlock';
 import LeaderboardListBlock from './LeaderboardListBlock/LeaderboardListBlock';
 import { LeaderboardUser } from './LeaderboardSpotsBlock/LeaderboardSpotsBlock.styles';
@@ -35,7 +36,7 @@ const LeaderboardBlock: React.FC<BoxProps> = ({ ...props }) => {
   if (loading) {
     return (
       <Box display="flex" justifyContent="center" alignItems="center" minHeight="300px">
-        <CircularProgress />
+        <HypeCircularProgress width="50px" height="50px" />
       </Box>
     );
   }

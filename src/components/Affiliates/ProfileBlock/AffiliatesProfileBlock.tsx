@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { Box, CircularProgress } from '@mui/material';
+import { Box } from '@mui/material';
 import { handleUserAffiliatesStats } from '@/api/affiliates';
+import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
 import AffiliateUserInfoBlock from './AffiliateUserInfoBlock/AffiliateUserInfoBlock';
 import AffiliateStatsBlock from './AffiliateStatsBlock/AffiliateStatsBlock';
 import { StyleddAffiliatesProfile, UserAffiliatesStats } from './AffiliatesProfileBlock.styles';
@@ -38,7 +39,7 @@ export default function AffiliatesProfileBlock() {
         display="flex" width="100%"
         height="232px" justifyContent="center"
         alignItems="center">
-        <CircularProgress size={30} />
+        <HypeCircularProgress width="30px" height="30px" />
       </Box>
     );
   return (

@@ -1,6 +1,6 @@
 import React from 'react';
 import { getTranslations } from 'next-intl/server';
-import { Box, CircularProgress, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
 import FeedbacksBlock from '@/components/FeedbacksBlock/FeedbacksBlock';
 import { StyledRaitingContainer } from '@/components/HomePage/IntroBlock/IntroBlock.styles';
@@ -19,6 +19,7 @@ import FAQ from '@/store/static/FAQ.json';
 import HowItWorksData from '@/store/static/HowItWorksEarn.json';
 import StartEarningBlock from '@/components/StartEarningBlock/StartEarningBlock';
 import { FeedBack } from '@/components/FeedbacksBlock/FeedbacksBlock.styles';
+import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
 import { SignUpButton } from './EarnComponents/ClientComponents';
 import {
   StyledCategoriesSection,
@@ -68,7 +69,10 @@ export default async function UnauthenticatedEarnPage() {
           </HeaderTitle>
           <Box>
             <Typography variant="subtitle1" color="primary.light" fontWeight={700} textAlign="center">
-              {t('intro_block.see_our')} {reviews ? reviews.total : <CircularProgress size={14} />} {t('intro_block.reviews_on')}
+              {t('intro_block.see_our')} {reviews ?
+                reviews.total :
+                <HypeCircularProgress width="14px" height="14px" />
+              } {t('intro_block.reviews_on')}
             </Typography>
             <StyledRaitingContainer />
           </Box>
@@ -150,7 +154,7 @@ export default async function UnauthenticatedEarnPage() {
             <StyledRaitingSection>
               <Typography variant="subtitle1" color="primary.light" fontWeight={700} textAlign="center">
                 {t('intro_block.see_our')}
-                {reviews ? reviews.total : <CircularProgress size={14} />}
+                {reviews ? reviews.total : <HypeCircularProgress width="14px" height="14px" />}
                 {t('intro_block.reviews_on')}
               </Typography>
               <StyledRaitingContainer />

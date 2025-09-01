@@ -9,8 +9,8 @@ import {
   TableRow,
   Box,
   Typography,
-  CircularProgress,
 } from '@mui/material';
+import HypeCircularProgress from '../HypeCircularProgress/HypeCircularProgress';
 import { HypeTableProps, StyledHypeTable } from './HypeTable.styles';
 
 const HypeTable = <T,>({
@@ -86,7 +86,9 @@ const HypeTable = <T,>({
               {isLoading && (
                 <TableRow>
                   <TableCell colSpan={columns.length} align="center">
-                    <CircularProgress size={24} />
+                    <Box display="flex" justifyContent="center" alignItems="center">
+                      <HypeCircularProgress width="24px" height="24px" />
+                    </Box>
                   </TableCell>
                 </TableRow>
               )}

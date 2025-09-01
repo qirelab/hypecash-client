@@ -131,8 +131,7 @@ const EarningsChart: React.FC = () => {
             </Typography>
           </StyledPeriodContainer>
         </StyledHeaderContainer>
-
-        <Box sx={{ height: '200px', position: 'relative' }}>
+        <Box height="200px" position="relative">
           <Line ref={chartRef} data={chartData} options={options} />
         </Box>
       </StyledChartContainer>

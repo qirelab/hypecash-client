@@ -6,9 +6,10 @@ export interface HypeModalProps extends Omit<ModalProps, 'children' | 'open'> {
   fullScreenOnMobile?: boolean;
 }
 
-export const StyledModal = styled(Modal)(() => ({
+export const StyledModal = styled(Modal)<{position: 'center' | 'end'}>(({position}) => ({
   padding: '20px',
   '@media (width <= 480px)': {
+    alignItems: position,
     padding: '0',
   },
 }));

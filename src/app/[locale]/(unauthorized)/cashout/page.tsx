@@ -28,7 +28,7 @@ export default async function CashoutPage() {
   const tHowItWorks = await getTranslations('how_it_works_block');
   const t = await getTranslations('');
   return (
-    <Box component="main" display="flex" flexDirection="column" width="100%">
+    <Box component="main" display="flex" flexDirection="column" width="100%" flex={1}>
       <StyledLiveAccountsSection component="section">
         {process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true' &&
           <HypeLanguageDropdown size="small" langs={languagesData} />

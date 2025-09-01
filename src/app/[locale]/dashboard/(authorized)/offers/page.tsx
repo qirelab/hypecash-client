@@ -1,7 +1,7 @@
 'use client';
 import { useTranslations } from 'next-intl';
 import { useSearchParams, useRouter } from 'next/navigation';
-import { Box, CircularProgress } from '@mui/material';
+import { Box } from '@mui/material';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AxiosError, AxiosResponse } from 'axios';
 import FilterSection from '@/components/Offers/FilterSection/FilterSection';
@@ -11,6 +11,7 @@ import { handleOffersFetch } from '@/api/offer';
 import { OfferCardProps } from '@/components/Offers/OfferCard/OfferCard.styles';
 import { StyledLoadingBox } from '@/components/Offers/OfferList/OfferList.styles';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
+import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
 
 export interface OffersResponse {
   meta: {
@@ -48,10 +49,11 @@ export default function OffersPage() {
     search: '',
     platforms: { android: false, ios: false, desktop: false },
     sort: '',
-    limit: 50,
+    limit: 10,
   });
 
   const listOffersRef = useRef<OfferCardProps[]>(listOffers);
+  const listOffersContainerRef = useRef<HTMLDivElement | null>(null);
   const totalCountRef = useRef(totalCount);
   const offsetRef = useRef(offset);
   const fetchingRef = useRef(fetching);
@@ -81,12 +83,12 @@ export default function OffersPage() {
         if (offset) {
           currentOffers = listOffers;
           currentOffers.push(...offers);
-          setDisplayLoading(false);
         } else {
           currentOffers = offers;
         }
         setListOffers(currentOffers);
         setFetching(false);
+        setDisplayLoading(false);
         setTotalCount(meta.total);
       }
     } catch (error) {
@@ -102,8 +104,10 @@ export default function OffersPage() {
   }, [tab]);
 
   useEffect(() => {
-    if (fetching)
+    if (fetching) {
+      setDisplayLoading(true);
       fetchData();
+    }
   }, [fetching, tab]);
 
   const updateFilters = useCallback(
@@ -140,14 +144,15 @@ export default function OffersPage() {
   };
 
   const scrollHandler = () => {
-    const { scrollHeight, scrollTop } = document.documentElement;
-    const { innerHeight } = window;
-    if (scrollHeight - (scrollTop + innerHeight) < 100
+    if (!listOffersContainerRef.current) return;
+    const rect = listOffersContainerRef.current.getBoundingClientRect();
+    const isBottomVisible = rect.bottom <= window.innerHeight + 100;
+    if (isBottomVisible
       && totalCountRef.current > listOffersRef.current.length
       && listOffersRef.current.length && !fetchingRef.current) {
       setOffset(offsetRef.current + filterAttributes.limit);
-      setDisplayLoading(true);
       setFetching(true);
+      setDisplayLoading(true);
     }
   };
 
@@ -169,7 +174,7 @@ export default function OffersPage() {
   };
 
   return (
-    <Box height="100%">
+    <Box component="main" display="flex" flexDirection="column" flex={1}>
       <OffersTabs
         currentTab={tab || 'all'}
         onTabChange={handleTabChange}
@@ -181,10 +186,12 @@ export default function OffersPage() {
         includeSort={true}
         atLeastOnePlatform={true}
       />
-      <Box>
-        <OfferList ListCard={listOffers} />
+      <Box component="section" display="flex" flexDirection="column" flex={1}>
+        {(!fetching || listOffers.length > 0) &&
+          <OfferList ListCard={listOffers} ref={listOffersContainerRef} />
+        }
         <StyledLoadingBox displayloading={displayloading}>
-          <CircularProgress />
+          <HypeCircularProgress width="50px" height="50px" />
         </StyledLoadingBox>
       </Box>
     </Box>

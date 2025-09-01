@@ -15,8 +15,13 @@ export const StyledDrawer = styled(Drawer)(() => ({
 }));
 
 export const StyledBackground = styled(Box)<{ isOpenMenu: boolean }>(({ isOpenMenu }) => ({
+  display: 'none',
   '@media (width <= 1024px)': {
-    display: isOpenMenu ? 'block' : 'none',
+    display: 'block',
+    visibility: 'hidden',
+    opacity: '0',
+    pointerEvents: 'none',
+    transition: 'opacity 0.3s ease, visibility 0s linear 0.3s',
     zIndex: '1201',
     position: 'fixed',
     top: '0px',
@@ -24,6 +29,12 @@ export const StyledBackground = styled(Box)<{ isOpenMenu: boolean }>(({ isOpenMe
     width: '100%',
     height: '100vh',
     background: 'rgba(0, 0, 0, 0.6)',
+    ...(isOpenMenu && {
+      visibility: 'visible',
+      opacity: '1',
+      pointerEvents: 'auto',
+      transition: 'opacity 0.3s ease, visibility 0s linear 0s',
+    }),
   },
 }));
 

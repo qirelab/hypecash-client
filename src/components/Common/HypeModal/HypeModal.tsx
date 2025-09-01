@@ -30,10 +30,11 @@ const HypeModal: React.FC = () => {
 
   return (
     <>
-      {modals.map(({ id, content, onClose, fullScreenOnMobile = false, withoutBackButton = false }) => (
+      {modals.map(({ id, content, onClose, fullScreenOnMobile = false, withoutBackButton = false, position = 'center' }) => (
         <StyledModal
           key={id}
           open
+          position={position}
           onClose={() => {
             closeModalHandler(id, onClose);
           }}

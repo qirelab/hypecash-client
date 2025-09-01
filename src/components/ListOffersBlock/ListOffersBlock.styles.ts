@@ -99,6 +99,7 @@ export const StyledIconContainer = styled(Box)(() => ({
 export const StyledBlockedItemsContainer = styled(Box)<{ blocked: boolean }>(({ blocked }) => ({
   display: 'flex',
   gap: '10px',
+  flex: 1,
   position: 'relative',
   overflow: blocked ? 'hidden' : 'unset',
 }));

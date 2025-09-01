@@ -65,6 +65,7 @@ export function useUtils() {
   };
 
   type StatusKey = 'in-progress' | 'completed' | 'reconciled' | 'expired' | 'not-started';
+  type OfferStatusKey = 'in-progress' | 'completed' | 'expired';
 
   const statusMap: Record<StatusKey,
     {
@@ -93,6 +94,28 @@ export function useUtils() {
     'not-started': {
       icon: null, text: null,
       name: null, colorText: null,
+    },
+  };
+
+  const offerStatusMap: Record<OfferStatusKey,
+    {
+      icon: string | null,
+      name: string | null,
+      text: string | null,
+      colorText: string | null
+    }> =
+  {
+    'in-progress': {
+      icon: 'Pending', text: null,
+      name: 'pending', colorText: '#EFC045',
+    },
+    'completed': {
+      icon: 'Completed', text: null,
+      name: 'completed', colorText: '#91FF4D',
+    },
+    'expired': {
+      icon: null, text: null,
+      name: 'expired', colorText: null,
     },
   };
 
@@ -149,9 +172,25 @@ export function useUtils() {
     return statusMap[key] || { icon: 'Pending', name: 'Pending', colorText: '#EFC045' };
   };
 
+  const mapOfferStatusToStatusTable = (status: string): {
+    icon: string | null, colorText: string | null, name: string | null, text: string | null,
+  } => {
+    const key = status.toLowerCase() as OfferStatusKey;
+    return offerStatusMap[key] || { icon: 'Pending', name: 'pending', colorText: '#EFC045' };
+  };
+
   const getInfoByTier = (tierNumber: number): { tierNumber: number; commissionPercent: number; earningsRequirement: number; } => {
     const tier = tiers.find(t => t.tierNumber === tierNumber);
     return tier || tiers[0];
+  };
+
+  const calculateLevelProgress = (earning: number, threshold: number) => {
+    const level = Math.floor(earning / threshold);
+    const progress = earning % threshold;
+    const percentage = Math.floor((progress / threshold) * 100);
+    const coinsToLevelUp = threshold - progress;
+
+    return { level, progress: percentage, coinsToLevelUp };
   };
 
   return {
@@ -166,5 +205,7 @@ export function useUtils() {
     capitalize,
     capitalizeEachWord,
     getInfoByTier,
+    calculateLevelProgress,
+    mapOfferStatusToStatusTable,
   };
 }

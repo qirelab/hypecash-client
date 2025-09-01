@@ -1,5 +1,5 @@
 import { getTranslations } from 'next-intl/server';
-import { Box, CircularProgress, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import languagesData from '@/store/static/Languages.json';
 import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
 import AuthBlock from '@/components/Auth/AuthBlock';
@@ -20,6 +20,7 @@ import CashoutsViaBlock from '@/components/CashoutsViaBlock/CashoutsViaBlock';
 import LiveCashoutsBlock from '@/components/LiveСashoutsBlock/LiveСashoutsBlock';
 import ReviewBlock from '@/components/ReviewBlock/ReviewBlock';
 import HypeLiveAccounts from '@/components/Common/HypeLiveAccounts/HypeLiveAccounts';
+import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
 import { getFormatedEarnings } from '@/utils/serverUtils';
 import SteamAuth from './HomePageComponents/SteamAuth';
 import {
@@ -102,7 +103,7 @@ export default async function HomePage() {
                 <Box borderRadius="50%" width="6px" height="6px" sx={{ backgroundColor: 'success.main' }} />
                 <StyledSubTitle>
                   <Typography component="span" variant="inherit" color="white">
-                    {offers ? offers.meta.total : <CircularProgress size={14} />}
+                    {offers ? offers.meta.total : <HypeCircularProgress width="14px" height="14px" />}
                   </Typography>{' '}
                   {tPaid('title.available_offers_now')}
                 </StyledSubTitle>
@@ -119,7 +120,7 @@ export default async function HomePage() {
         <StyledWrapper>
           {earnings ? <StatisticsBlock cards={getFormatedEarnings(earnings)} /> :
             <Box display="flex" alignItems="center" justifyContent="center" width="100%" height="100%">
-              <CircularProgress />
+              <HypeCircularProgress width="50px" height="50px" />
             </Box>
           }
         </StyledWrapper>
@@ -138,7 +139,10 @@ export default async function HomePage() {
           </SignUpButton>
           <Box>
             <Typography variant="subtitle1" color="primary.light" fontWeight={700} textAlign="center">
-              {tInroBlock('see_our')} {reviews ? reviews.total : <CircularProgress size={14} />} {tInroBlock('reviews_on')}
+              {tInroBlock('see_our')} {reviews ?
+                reviews.total :
+                <HypeCircularProgress width="14px" height="14px" />
+              } {tInroBlock('reviews_on')}
             </Typography>
             <StyledRaitingContainer />
           </Box>

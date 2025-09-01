@@ -46,7 +46,7 @@ const SignInPopup: React.FC = () => {
     try {
       await handleSignIn();
       dispatch(closeModal('signin-popup'));
-    } catch { 
+    } catch {
       return;
     }
   };
@@ -205,7 +205,10 @@ const SignInPopup: React.FC = () => {
         <Typography variant="h6" fontWeight={700}>{t('yesterday_users_cashed_out')}</Typography>
         <StyledMoneyContainer>
           <Typography fontSize="56px" fontWeight={800} color="black">
-            {earning ? '$' + earning.cashoutsYesterday.toLocaleString('en-US') : <CircularProgress />}
+            {earning ?
+              '$' + earning.cashoutsYesterday.toLocaleString('en-US') :
+              <CircularProgress />
+            }
           </Typography>
         </StyledMoneyContainer>
       </StyledImageContainer>

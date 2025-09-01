@@ -53,6 +53,7 @@ const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
         />
       ),
       id: 'qr-offer',
+      position: 'end',
     }));
   };
 

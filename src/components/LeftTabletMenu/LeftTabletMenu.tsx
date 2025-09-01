@@ -50,9 +50,11 @@ const LeftTabletMenu: React.FC<DrawerProps> = ({ ...props }) => {
               <ListItemText primary={t(title)} />
             </StyledHypeListButton>
           ))}
-          <StyledLanguageDropdownContainer>
-            <HypeLanguageDropdown size="small" isTabletMenu={true} langs={languagesData} />
-          </StyledLanguageDropdownContainer>
+          {isOpenMenu &&
+            <StyledLanguageDropdownContainer>
+              <HypeLanguageDropdown size="small" isTabletMenu={true} langs={languagesData} />
+            </StyledLanguageDropdownContainer>
+          }
         </Box>
       </StyledDrawer>
       <StyledBackground isOpenMenu={isOpenMenu} onClick={() => dispatch(setOpenTabletMenu(false))} />
