@@ -10,4 +10,7 @@ export const StyledHypeAlert = styled(Alert)<HypeAlertProps>(({
 }) => ({
   width,
   height,
+  '@media (width < 735px)': {
+    padding: '10px',
+  },
 }));

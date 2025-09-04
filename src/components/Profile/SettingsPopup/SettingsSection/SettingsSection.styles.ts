@@ -65,4 +65,3 @@ export const StyledBackgroundContainer = styled(Box)(({ theme }) => ({
 export const StyledHypeButton = styled(HypeButton)(() => ({
   flexShrink: 0,
 }));
-

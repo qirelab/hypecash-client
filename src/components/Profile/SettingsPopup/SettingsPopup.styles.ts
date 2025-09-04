@@ -73,6 +73,10 @@ export const StyledTypography = styled(Typography)(() => ({
   whiteSpace: 'nowrap',
   overflow: 'hidden',
   textOverflow: 'ellipsis',
+  maxWidth: '400px',
+  '@media (width < 1024px)': {
+    maxWidth: '200px',
+  },
 }));
 
 export const StyledIdTypography = styled(Typography)(() => ({
