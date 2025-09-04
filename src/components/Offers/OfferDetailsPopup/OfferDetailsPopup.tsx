@@ -37,36 +37,24 @@ const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
     { label: t('category'), content: type.charAt(0).toUpperCase() + type.slice(1) },
     { label: t('provider'), content: provider },
   ], [status, type, provider]);
-
-  const isMobileDevice = () => {
-    if (typeof navigator === 'undefined') return false;
-    return /android|iphone|ipad|ipod/i.test(navigator.userAgent);
-  };
-
   const handleOpenOffer = () => {
-    if (isMobileDevice()) {
-      if (gameUrl) {
-        window.location.href = gameUrl;
-      }
-    } else {
-      dispatch(openModal({
-        content: (
-          <QROfferPopup
-            id={id}
-            name={name}
-            description={description}
-            price={price}
-            image={image}
-            gameUrl={gameUrl}
-            isAndroid={isAndroid}
-            isDesktop={isDesktop}
-            isIos={isIos}
-          />
-        ),
-        id: 'qr-offer',
-        position: 'end',
-      }));
-    }
+    dispatch(openModal({
+      content: (
+        <QROfferPopup
+          id={id}
+          name={name}
+          description={description}
+          price={price}
+          image={image}
+          gameUrl={gameUrl}
+          isAndroid={isAndroid}
+          isDesktop={isDesktop}
+          isIos={isIos}
+        />
+      ),
+      id: 'qr-offer',
+      position: 'end',
+    }));
   };
 
   return (
