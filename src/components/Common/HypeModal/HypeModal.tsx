@@ -41,17 +41,6 @@ const HypeModal: React.FC = () => {
         >
           <StyledModalWrapper fullScreenOnMobile={fullScreenOnMobile}>
             <StyledButtonContainer fullScreenOnMobile={fullScreenOnMobile} withoutBackButton={withoutBackButton}>
-              <StyledModalCloseButton
-                withoutBackButton={withoutBackButton}
-                fullScreenOnMobile={fullScreenOnMobile}
-                onClick={() => {
-                  closeModalHandler(id, onClose);
-                }}
-                variant="contained"
-                width="32px"
-                height="32px"
-                startIcon={<Close size="20px" fill="white" />}
-              />
               <StyledModalCloseButtonMobile
                 withoutBackButton={withoutBackButton}
                 fullScreenOnMobile={fullScreenOnMobile}
@@ -66,6 +55,19 @@ const HypeModal: React.FC = () => {
               </StyledModalCloseButtonMobile>
             </StyledButtonContainer>
             <StyledModalContainer>
+              <StyledButtonContainer fullScreenOnMobile={fullScreenOnMobile} withoutBackButton={withoutBackButton}>
+                <StyledModalCloseButton
+                  withoutBackButton={withoutBackButton}
+                  fullScreenOnMobile={fullScreenOnMobile}
+                  onClick={() => {
+                    closeModalHandler(id, onClose);
+                  }}
+                  variant="contained"
+                  width="32px"
+                  height="32px"
+                  startIcon={<Close size="20px" fill="white" />}
+                />
+              </StyledButtonContainer>
               {content}
             </StyledModalContainer>
           </StyledModalWrapper>

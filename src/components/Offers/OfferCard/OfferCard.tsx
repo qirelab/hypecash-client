@@ -62,6 +62,7 @@ const OfferCard: React.FC<OfferCardProps> = ({
         />,
         id: 'offer-details-popup',
         fullScreenOnMobile: true,
+        withoutBackButton: true,
       }));
     } catch (error) {
       if (error instanceof AxiosError) {
