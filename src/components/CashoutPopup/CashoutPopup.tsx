@@ -35,6 +35,7 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
   }) => {
   const t = useTranslations('');
   const dispatch = useDispatch();
+  const { user } = useAuthStore();
   const [isNonRefundable, setIsNonRefundable] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [amountCashout, setAmountCashout] = useState(0);
@@ -43,10 +44,9 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
   const [isWithdrawEnabled, setIsWithdrawEnabled] = useState(false);
   const [canReceivePayments, setCanReceivePayments] = useState(false);
   const [emailCashoutEdit, setEmailCashoutEdit] = useState(true);
-  const [emailCashout, setEmailCashout] = useState('');
+  const [emailCashout, setEmailCashout] = useState(user?.email || '');
   const [attemptCount, setAttemptCount] = useState(0);
   const [emailCashoutError, setEmailCashoutError] = useState<string | null>(null);
-  const { user } = useAuthStore();
 
   const handleSaveOrEditClick = () => {
     if (emailCashoutEdit) {
