@@ -30,14 +30,12 @@ export interface OfferDetailsProps {
 
 export const StyledContainer = styled(Box)(() => ({
   width: '520px',
+  maxWidth: '100%',
   display: 'flex',
   flexDirection: 'column',
   padding: '20px',
   gap: '20px',
   height: '100%',
-  '@media (max-width: 562px)': {
-    width: '100%',
-  },
 }));
 
 export const StyledBackgroundContainer = styled(Box)(() => ({
