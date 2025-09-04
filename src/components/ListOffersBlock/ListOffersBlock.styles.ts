@@ -15,7 +15,7 @@ export const StyledListOffersBlockContainer = styled(Box)<{ isEmpty?: boolean }>
   paddingRight: isEmpty ? '40px' : '0',
   '@media (max-width: 1024px)': {
     minHeight: '140px',
-    paddingRight: isEmpty ? '20px' : '0',
+    paddingRight: isEmpty ? '15px' : '0',
   },
 }));
 

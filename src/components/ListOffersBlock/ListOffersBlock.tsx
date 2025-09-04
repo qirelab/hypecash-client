@@ -78,6 +78,7 @@ const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
         handleScroll();
       }, 0);
     }
+    window.addEventListener('resize', handleScroll);
     if (React.Children.toArray(children).length === 0) {
       setDisableLeftButton(true);
       setDisableRightButton(true);

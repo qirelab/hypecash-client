@@ -196,9 +196,11 @@ const FilterSection: React.FC<FilterSectionProps> = ({
         <StyledMobileFilterContainer includeSearch={includeSearch} includeSort={includeSort}>
           <StyledHeading variant="h5">{titleText}</StyledHeading>
           <Box display="flex" alignItems="center" gap="15px">
-            <StyledClearAllButton onClick={handleClearAll}>
-              {t('clear_all')}
-            </StyledClearAllButton>
+            {countFilters > 0 && !isOpenFilter && (
+              <StyledClearAllButton onClick={handleClearAll}>
+                {t('clear_all')}
+              </StyledClearAllButton>
+            )}
             <HypeButton
               variant="contained"
               backgroundcolor="#3E4479"

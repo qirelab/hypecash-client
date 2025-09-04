@@ -99,6 +99,7 @@ export default function OffersPage() {
   }, [filterAttributes, listOffers, offset, tab]);
 
   useEffect(() => {
+    setListOffers([]);
     setOffset(0);
     setFetching(true);
   }, [tab]);
@@ -167,10 +168,6 @@ export default function OffersPage() {
       : `/dashboard/offers?tab=${newTab}`;
 
     router.replace(newUrl);
-
-    setListOffers([]);
-    setOffset(0);
-    setFetching(true);
   };
 
   return (
