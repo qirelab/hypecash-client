@@ -1,62 +1,58 @@
 import { useEffect, useState } from 'react';
-import { useUtils } from '@/utils/utils';
-import { FiltersOffers } from '@/app/[locale]/dashboard/(authorized)/offers/page';
 
-interface Platforms {
+export enum SortOption {
+  Lowest = 'lowest',
+  Highest = 'highest',
+  Popular = 'popular',
+}
+
+export interface Platforms {
   android: boolean;
   ios: boolean;
   desktop: boolean;
 };
 
-interface Filters {
+export interface FiltersOffers {
   search: string;
-  sort: string;
   platforms: Platforms;
+  sort: SortOption;
+}
+
+const STORAGE_KEY = 'offerFilters';
+
+const getStoredFilters = (): FiltersOffers | null => {
+  if (typeof window === 'undefined') return null;
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+  } catch {
+    return null;
+  }
 };
 
-const decodeFilters = (
-  defaultFilters: Filters
-): Filters => {
-  const platforms: Platforms = { ...defaultFilters.platforms };
-  const { getParamsFromURL } = useUtils();
-  const { platformParam, searchParam, sortParam } = getParamsFromURL('platforms', 'search', 'sort');
-  if (platformParam) {
-    const values = platformParam.split(',');
-    for (const key of Object.keys(platforms) as (keyof Platforms)[]) {
-      platforms[key] = values.includes(key);
-    }
+const saveFilters = (filters: FiltersOffers) => {
+  if (typeof window !== 'undefined') {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(filters));
   }
-  console.log({
-    search: searchParam,
-    sort: sortParam,
-    platforms,
-  });
-
-  return {
-    search: searchParam ?? defaultFilters.search,
-    sort: sortParam ?? defaultFilters.sort,
-    platforms,
-  };
 };
 
 export function useFilterDesktopLogic(
   updateFilters: (filters: Omit<FiltersOffers, 'limit'>) => void,
   atLeastOnePlatform: boolean
 ) {
-  const defaultFilters: Filters = {
+  const defaultFilters: FiltersOffers = {
     search: '',
-    sort: 'popular',
+    sort: SortOption.Popular,
     platforms: {
       android: atLeastOnePlatform,
       ios: false,
       desktop: false,
     },
   };
-  const { setParamsToURL } = useUtils();
-  const { search, sort, platforms } = decodeFilters(defaultFilters);
+  const stored = getStoredFilters();
+  const { platforms, search, sort } = stored ?? defaultFilters;
   const [searchInput, setSearchInput] = useState(search);
   const [debouncedSearch, setDebouncedSearch] = useState(search);
-  const [sortOption, setSortOption] = useState(sort);
+  const [sortOption, setSortOption] = useState<SortOption>(sort);
   const [countFilters, setCountFilters] = useState(0);
   const [platformSelection, setPlatformSelection] = useState(platforms);
   const handleCheckboxChange = (platform: string, checked: boolean) => {
@@ -68,7 +64,7 @@ export function useFilterDesktopLogic(
     }));
   };
 
-  const handleSortChange = (value: string) => {
+  const handleSortChange = (value: SortOption) => {
     setSortOption(value);
   };
 
@@ -105,21 +101,14 @@ export function useFilterDesktopLogic(
   }, [searchInput]);
 
   useEffect(() => {
-    const platformParam = Object.entries(platformSelection)
-      .filter(([, withValue]) => withValue)
-      .map(([namekey]) => namekey)
-      .join(',');
-
-    setParamsToURL({
-      search: debouncedSearch || null,
-      sort: sortOption !== defaultFilters.sort ? sortOption : null,
-      platforms: platformParam || null,
-    });
-    updateFilters({
+    const newFilters: FiltersOffers = {
       search: debouncedSearch,
       platforms: platformSelection,
       sort: sortOption,
-    });
+    };
+
+    saveFilters(newFilters);
+    updateFilters(newFilters);
   }, [debouncedSearch, platformSelection, sortOption]);
 
   return {

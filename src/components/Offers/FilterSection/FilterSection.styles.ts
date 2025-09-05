@@ -1,7 +1,7 @@
 import { BoxProps, styled } from '@mui/material';
-import { FiltersOffers } from '@/app/[locale]/dashboard/(authorized)/offers/page';
 import FilterTabletBlock from './FilterTabletBlock/FilterTabletBlock';
 import FilterDesktopBlock from './FilterDesktopBlock/FilterDesktopBlock';
+import { FiltersOffers } from './useFilterLogic';
 
 export const StyledFilterTabletBlock = styled(FilterTabletBlock)(() => ({
   display: 'none',
@@ -22,7 +22,7 @@ export const StyledFilterDesktopBlock = styled(FilterDesktopBlock)<{ showTabletV
 }));
 
 export interface FilterSectionProps extends BoxProps {
-  updateFilters: (filters: Omit<FiltersOffers, 'limit'>) => void;
+  updateFilters: (filters: FiltersOffers) => void;
   includeSearch?: boolean;
   includeSort?: boolean;
   titleText: string;

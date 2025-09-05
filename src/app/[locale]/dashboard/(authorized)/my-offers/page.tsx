@@ -1,7 +1,6 @@
 'use client';
 import { Box } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import MyOffersSection from '@/components/MyOffersSection/MyOffersSection';
 import RewardSection from '@/components/MyOffersSection/RewardSection/RewardSection';
@@ -16,7 +15,6 @@ import { StyledDesktopHeading, StyledMyOffersContainer } from './page.styles';
 
 export default function MyOffersPage() {
   const t = useTranslations();
-  const router = useRouter();
   const [selectedOffer, setSelectedOffer] = useState<string | null>(null);
   const [offers, setOffers] = useState<OfferShortInfo[]>([]);
   const [offerDetails, setOfferDetails] = useState<OfferDetailsProps>();
@@ -84,22 +82,12 @@ export default function MyOffersPage() {
     };
   }, [selectedOffer]);
 
-  const handleTabChange = (tab: string) => {
-    if (tab === 'my_offers') return;
-
-    if (tab === 'all') {
-      router.push('/dashboard/offers');
-    } else {
-      router.push(`/dashboard/offers?tab=${tab}`);
-    }
-  };
-
   return (
     <Box component="main" display="flex" flex={1} flexDirection="column">
       <StyledDesktopHeading variant="h5" paddingY="40px">
         {t('my_offers')}
       </StyledDesktopHeading>
-      <OffersTabs onTabChange={handleTabChange} currentTab="my_offers" />
+      <OffersTabs currentTab="my_offers" />
       {isLoading ? (
         <Box display="flex" justifyContent="center" padding="40px">
           <HypeCircularProgress width="50px" height="50px" />

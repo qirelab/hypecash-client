@@ -4,12 +4,18 @@ interface UseInfiniteScrollOptions {
   threshold?: number;
   triggerAreaRef: RefObject<HTMLElement | null>;
   initialPage?: number;
+  inititalFetching?: boolean;
+  inititalMore?: boolean;
 }
 
-export function useInfiniteScroll({ threshold = 100, initialPage = 1, triggerAreaRef }: UseInfiniteScrollOptions) {
+export function useInfiniteScroll(
+  {
+    threshold = 100, initialPage = 1, triggerAreaRef,
+    inititalFetching = true, inititalMore = true,
+  }: UseInfiniteScrollOptions) {
   const [page, setPage] = useState(initialPage);
-  const [isFetching, setIsFetching] = useState(true);
-  const [hasMore, setHasMore] = useState(true);
+  const [isFetching, setIsFetching] = useState(inititalFetching);
+  const [hasMore, setHasMore] = useState(inititalMore);
 
   const hasMoreRef = useRef(hasMore);
   const fetchingRef = useRef(isFetching);
@@ -48,8 +54,8 @@ export function useInfiniteScroll({ threshold = 100, initialPage = 1, triggerAre
     nextPage,
     reset: () => {
       setPage(initialPage);
-      setHasMore(true);
-      setIsFetching(true);
+      setHasMore(inititalMore);
+      setIsFetching(inititalFetching);
     },
   };
 }

@@ -4,6 +4,7 @@ import HypeSelect from '@/components/Common/HypeSelect/HypeSelect';
 import HypeCheckbox from '@/components/Common/HypeCheckbox/HypeCheckbox';
 import Icon from '@/components/Common/Icon/Icon';
 import { ArrowDown, ArrowUp, Search, Star } from '@/icons';
+import { SortOption } from '../useFilterLogic';
 import {
   StyledFilterSearch,
   StyledFilterSectionContainer,
@@ -24,7 +25,7 @@ interface FilterBlockProps extends BoxProps {
   searchInput: string;
   sortOption: string;
   handleCheckboxChange: (platform: string, checked: boolean) => void;
-  handleSortChange: (value: string) => void;
+  handleSortChange: (value: SortOption) => void;
   handleSearchChange: (value: string) => void;
 }
 
@@ -95,7 +96,7 @@ const FilterDesktopBlock: React.FC<FilterBlockProps> = ({
             width="210px"
             height="42px"
             value={sortOption}
-            onChange={(e) => handleSortChange(e.target.value as string)}
+            onChange={(e) => handleSortChange(e.target.value as SortOption)}
           >
             <MenuItem value="highest"><ArrowUp /><StyledTypography>{tFilter('highest_reward')}</StyledTypography></MenuItem>
             <MenuItem value="lowest"><ArrowDown /><StyledTypography>{tFilter('lowest_reward')}</StyledTypography></MenuItem>

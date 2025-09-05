@@ -1,6 +1,7 @@
 import { Box, BoxProps, styled, Typography } from '@mui/material';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import HypeSelect from '@/components/Common/HypeSelect/HypeSelect';
+import { SortOption } from '../useFilterLogic';
 
 export const StyledHeadButtonsContainer = styled(Box)(() => ({
   display: 'flex',
@@ -187,7 +188,7 @@ export interface FilterTabletBlockProps extends BoxProps {
   countFilters: number;
   searchInput: string;
   sortOption: string;
-  handleSortChange: (value: string) => void;
+  handleSortChange: (value: SortOption) => void;
   handleSearchChange: (value: string) => void;
   handleClearAll: () => void;
   handleCheckboxChange: (platform: string, checked: boolean) => void;

@@ -1,17 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import { Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
+import { Typography } from '@mui/material';
+import { useSmartRouter } from '@/hooks/use-smart-route';
 import { StyledTab, StyledTabsContainer } from './OffersTabs.styles';
 
 interface OffersTabsProps {
   currentTab: string;
-  onTabChange: (tab: string) => void;
 }
 
-const OffersTabs: React.FC<OffersTabsProps> = ({ currentTab, onTabChange }) => {
+const OffersTabs: React.FC<OffersTabsProps> = ({ currentTab }) => {
   const t = useTranslations('');
   const searchParams = useSearchParams();
+  const router = useSmartRouter();
   const [activeTab, setActiveTab] = useState(currentTab);
 
   useEffect(() => {
@@ -23,9 +24,19 @@ const OffersTabs: React.FC<OffersTabsProps> = ({ currentTab, onTabChange }) => {
     setActiveTab(currentTab);
   }, [currentTab]);
 
+  const handleTabChange = (newTab: string) => {
+    if (newTab === currentTab) return;
+    if (newTab === 'my_offers') {
+      router.push(`/dashboard/my-offers`);
+      return;
+    }
+
+    router.replace(`/dashboard/offers`, { extraParams: { tab: newTab === 'all' ? null : newTab } });
+  };
+
   const handleTabClick = (tabValue: string) => {
     setActiveTab(tabValue);
-    onTabChange(tabValue);
+    handleTabChange(tabValue);
   };
 
   const tabs = [

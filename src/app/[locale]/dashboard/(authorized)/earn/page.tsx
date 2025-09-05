@@ -8,9 +8,10 @@ import FeaturedSurveysSection from '@/components/FeaturedSections/FeaturedSurvey
 import OfferPartnersSection from '@/components/FeaturedSections/OfferPartnersSection';
 import SurveysPartnerSection from '@/components/FeaturedSections/SurveysPartnerSection';
 import { OfferCardProps } from '@/components/Offers/OfferCard/OfferCard.styles';
+import { Platforms } from '@/components/Offers/FilterSection/useFilterLogic';
 import { handleOffersFetch } from '@/api/offer';
 import { showSnackbar } from '../../../HypeSnackbarProvider';
-import { OffersResponse, Platforms } from '../offers/page';
+import { OffersResponse } from '../offers/page';
 import { FiltersOffers, StyledBackgroundContainer, StyledFilterSection } from './page.styles';
 
 export default function AuthenticatedEarnPage() {
@@ -73,6 +74,7 @@ export default function AuthenticatedEarnPage() {
       <StyledFilterSection updateFilters={updateFilters}
         includeSearch={false}
         includeSort={false}
+        showTabletView={false}
         titleText={t('filter_offer.earn')}
       />
       <StyledBackgroundContainer>

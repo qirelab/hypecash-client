@@ -5,6 +5,7 @@ import HypeCheckbox from '@/components/Common/HypeCheckbox/HypeCheckbox';
 import { useUtils } from '@/utils/utils';
 import { AndroidLogo, AppleLogo, ArrowDown, ArrowUp, Desktop, Search, Star, Filter, Close } from '@/icons';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
+import { SortOption } from '../useFilterLogic';
 import {
   StyledClearAllButton, StyledHeading, StyledTabletFilterContainer,
   StyledHeadButtonsContainer, StyledFilterSectionContainer, StyledFilterTitle,
@@ -70,7 +71,7 @@ const FilterTabletBlock: React.FC<FilterTabletBlockProps> = ({
             </StyledFilterSearch>
             <StyledHypeSelect width="100%" height="42px"
               value={sortOption}
-              onChange={(e) => handleSortChange(e.target.value as string)}
+              onChange={(e) => handleSortChange(e.target.value as SortOption)}
             >
               <MenuItem value="highest"><ArrowUp /><StyledTypography>{tFilter('highest_reward')}</StyledTypography></MenuItem>
               <MenuItem value="lowest"><ArrowDown /><StyledTypography>{tFilter('lowest_reward')}</StyledTypography></MenuItem>
