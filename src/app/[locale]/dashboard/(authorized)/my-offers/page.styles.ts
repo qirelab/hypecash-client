@@ -1,6 +1,5 @@
 import styled from '@emotion/styled';
 import { Box, Typography } from '@mui/material';
-import HypeButton from '@/components/Common/HypeButton/HypeButton';
 
 export const StyledMyOffersContainer = styled(Box)({
   backgroundColor: '#4D54924D',
@@ -33,14 +32,5 @@ export const StyledDesktopHeading = styled(Typography)({
   fontWeight: 900,
   '@media (max-width: 1024px)': {
     display: 'none',
-  },
-});
-
-export const StyledHypeButton = styled(HypeButton)({
-  display: 'none',
-  fontWeight: 500,
-  fontSize: '16px',
-  '@media (max-width: 1024px)': {
-    display: 'block',
   },
 });

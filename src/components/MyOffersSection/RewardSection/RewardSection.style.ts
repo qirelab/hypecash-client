@@ -2,6 +2,7 @@
 import { Box, BoxProps } from '@mui/material';
 import { styled } from '@mui/system';
 import { Task } from '@/components/Offers/OfferDetailsPopup/OfferDetailsPopup.styles';
+import HypeButton from '@/components/Common/HypeButton/HypeButton';
 
 export interface OfferDetailsProps extends BoxProps {
   id: string;
@@ -75,3 +76,15 @@ export const StyledTypeContainer = styled(Box)(() => ({
   display: 'flex',
   padding: '5px 10px',
 }));
+
+export const StyledHypeButton = styled(HypeButton)({
+  display: 'none',
+  fontWeight: 500,
+  fontSize: '16px',
+  '@media (width <= 1024px)': {
+    display: 'block',
+  },
+  '&:hover': {
+    backgroundColor: 'transparent',
+  },
+});

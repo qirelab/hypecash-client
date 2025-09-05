@@ -1,19 +1,48 @@
-import { Box, styled, Typography } from '@mui/material';
+import { Box, BoxProps, styled, Typography } from '@mui/material';
+import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import HypeSelect from '@/components/Common/HypeSelect/HypeSelect';
 
-export interface StyledFilterTabletrops {
-  isOpenFilter: boolean;
-  sortOption: string;
-  handleSortChange: (value: string) => void;
-  searchInput: string;
-  handleSearchChange: (value: string) => void;
-  platformSelection: {
-    android: boolean;
-    ios: boolean;
-    desktop: boolean;
-  };
-  handleCheckboxChange: (platform: string, checked: boolean) => void;
-}
+export const StyledHeadButtonsContainer = styled(Box)(() => ({
+  display: 'flex',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+  width: '100%',
+  '@media (max-width: 1380px)': {
+    gap: '10px',
+  },
+}));
+
+export const StyledHeading = styled(Typography)(() => ({
+  textTransform: 'uppercase',
+  whiteSpace: 'nowrap',
+  fontWeight: 900,
+  '@media (max-width: 1024px)': {
+    textTransform: 'capitalize',
+    fontWeight: 700,
+    fontSize: '20px',
+  },
+}));
+
+export const StyledClearAllButton = styled(HypeButton)(() => ({
+  fontSize: '16px',
+  fontWeight: 700,
+  color: '#A7B1F4',
+  textDecoration: 'underline',
+  textUnderlineOffset: '3px',
+  textDecorationThickness: '1px',
+  cursor: 'pointer',
+}));
+
+export const StyledTabletFilterContainer = styled(Box)(() => ({
+  display: 'flex',
+  flexDirection: 'column',
+  width: '100%',
+  padding: '35px 40px 35px 0px',
+  '@media (width <= 1024px)': {
+    padding: '20px 16px 0px',
+    background: 'rgba(77, 84, 146, 0.3)',
+  },
+}));
 
 export const StyledFilterSectionContainer = styled(Box)<{ open: boolean }>(({
   open,
@@ -44,21 +73,6 @@ export const StyledFilterTitle = styled(Typography)(() => ({
   display: 'flex',
   alignItems: 'center',
   whiteSpace: 'nowrap',
-}));
-
-export const StyledFilterSection = styled(Box)(() => ({
-  display: 'flex',
-  width: '100%',
-  justifyContent: 'space-between',
-  alignItems: 'center',
-  gap: '10px',
-}));
-
-export const StyledTypography = styled(Typography)(() => ({
-  overflow: 'hidden',
-  textOverflow: 'ellipsis',
-  whiteSpace: 'nowrap',
-  fontWeight: 700,
 }));
 
 export const StyledFilterSearch = styled(Box)(() => ({
@@ -145,6 +159,13 @@ export const StyledHypeSelectType = styled(HypeSelect)(() => ({
   },
 }));
 
+export const StyledTypography = styled(Typography)(() => ({
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  whiteSpace: 'nowrap',
+  fontWeight: 700,
+}));
+
 export const StyledFilterLine = styled(Box)(() => ({
   width: '100%',
   height: '1px',
@@ -155,3 +176,19 @@ export const StyledFilterLine = styled(Box)(() => ({
     display: 'flex',
   },
 }));
+
+export interface FilterTabletBlockProps extends BoxProps {
+  titleText: string;
+  platformSelection: {
+    android: boolean;
+    ios: boolean;
+    desktop: boolean;
+  };
+  countFilters: number;
+  searchInput: string;
+  sortOption: string;
+  handleSortChange: (value: string) => void;
+  handleSearchChange: (value: string) => void;
+  handleClearAll: () => void;
+  handleCheckboxChange: (platform: string, checked: boolean) => void;
+}

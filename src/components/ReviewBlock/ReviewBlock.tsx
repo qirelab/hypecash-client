@@ -52,7 +52,10 @@ const ReviewBlock: React.FC<ReviewBlockProps> = ({ width = '100%', reviews, ...p
           {groupedReviews.map((group, index) => (
             <StyledGridBox key={index}>
               {group.map(({ id, title, text, author, date }) => (
-                <HypeCard key={id} type="feedback" height="-webkit-fill-available">
+                <HypeCard
+                  key={id}
+                  type="feedback"
+                  height={isMobile ? 'auto' : '-webkit-fill-available'}>
                   <CardContent>
                     <Box>
                       <img src="/images/feedback.png" alt="feedback" />

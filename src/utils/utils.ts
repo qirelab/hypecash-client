@@ -1,10 +1,14 @@
 'use client';
 import { useEffect, useState, RefObject } from 'react';
 import { useTranslations } from 'next-intl';
+import { useSearchParams } from 'next/navigation';
+import { useRouter } from '@/i18n/routing';
 import tiers from '@/store/static/Affiliates/TiersList.json';
 
 export function useUtils() {
   const t = useTranslations();
+  const searchParams = useSearchParams();
+  const router = useRouter();
   const intervals = [
     { label: [t('year')], seconds: 31536000 },
     { label: [t('month')], seconds: 2592000 },
@@ -193,6 +197,23 @@ export function useUtils() {
     return { level, progress: percentage, coinsToLevelUp };
   };
 
+  const getParamsFromURL = (...keys: string[]) =>
+    Object.fromEntries(keys.map((key) => [key, searchParams.get(key)]));
+
+  const setParamsToURL = (params: Record<string, string | null>) => {
+    const newParams = new URLSearchParams(searchParams.toString());
+
+    Object.entries(params).forEach(([key, value]) => {
+      if (value === null || value === '') {
+        newParams.delete(key);
+      } else {
+        newParams.set(key, value);
+      }
+    });
+
+    router.replace(`?${newParams.toString()}`, { scroll: false });
+  };
+
   return {
     getTimeAgo,
     calculatePrice,
@@ -207,5 +228,7 @@ export function useUtils() {
     getInfoByTier,
     calculateLevelProgress,
     mapOfferStatusToStatusTable,
+    getParamsFromURL,
+    setParamsToURL,
   };
 }

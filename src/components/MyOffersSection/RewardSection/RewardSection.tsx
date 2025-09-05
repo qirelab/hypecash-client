@@ -12,6 +12,7 @@ import { handleOfferFetch } from '@/api/offer';
 import { OfferWithTasks } from '@/components/Offers/OfferCard/OfferCard.styles';
 import {
   OfferDetailsProps, StyledBackgroundContainer,
+  StyledHypeButton,
   StyledOfferCardBoxImage, StyledRewardSectionContainer, StyledRewardSectionInnerContainer, StyledTypeContainer,
 } from './RewardSection.style';
 
@@ -84,14 +85,13 @@ const RewardSection: React.FC<OfferDetailsProps> = ({
             justifyContent="center"
             borderRadius="4px"
             overflow="hidden"
-            padding="5px"
+            padding="10px"
           >
             <Typography
               fontWeight={900}
               color="success"
               whiteSpace="nowrap"
               overflow="hidden"
-              textOverflow="ellipsis"
             >
               ${price / 1000}
             </Typography>
@@ -101,6 +101,7 @@ const RewardSection: React.FC<OfferDetailsProps> = ({
             flexDirection="column"
             justifyContent="space-between"
             maxWidth="160px"
+            width="100%"
             overflow="hidden"
             flexGrow={1}
           >
@@ -132,6 +133,14 @@ const RewardSection: React.FC<OfferDetailsProps> = ({
           ))}
         </Box>
       </Box>
+      <StyledHypeButton
+        variant="text"
+        color="success"
+        fullWidth
+        onClick={handleClick}
+      >
+        {t('more_details')}
+      </StyledHypeButton>
     </StyledRewardSectionContainer>
   );
 };

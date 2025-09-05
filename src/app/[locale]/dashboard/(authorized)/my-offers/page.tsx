@@ -12,7 +12,7 @@ import { handleOfferFetch } from '@/api/offer';
 import { OfferDetailsProps } from '@/components/MyOffersSection/RewardSection/RewardSection.style';
 import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
 import { socketEvents } from '@/utils/socketEvents';
-import { StyledDesktopHeading, StyledHypeButton, StyledMyOffersContainer } from './page.styles';
+import { StyledDesktopHeading, StyledMyOffersContainer } from './page.styles';
 
 export default function MyOffersPage() {
   const t = useTranslations();
@@ -134,15 +134,6 @@ export default function MyOffersPage() {
                 gameId={offerDetails.gameId} //must deleted, only for test
               />
             )
-          )}
-          {offers.length > 0 && (
-            <StyledHypeButton
-              variant="text"
-              color="success"
-              fullWidth
-            >
-              More details
-            </StyledHypeButton>
           )}
         </StyledMyOffersContainer>
       )}
