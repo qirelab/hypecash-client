@@ -1,7 +1,7 @@
 'use client';
 import { Box, styled } from '@mui/material';
 import FilterSection from '@/components/Offers/FilterSection/FilterSection';
-import { Platforms } from '../offers/page';
+import { Platforms } from '@/components/Offers/FilterSection/useFilterLogic';
 
 export const StyledBackgroundContainer = styled(Box)(() => ({
   display: 'flex',
