@@ -1,5 +1,5 @@
 import { Box, MenuItem, TextField } from '@mui/material';
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import HypeCheckbox from '@/components/Common/HypeCheckbox/HypeCheckbox';
 import { useUtils } from '@/utils/utils';
@@ -80,6 +80,17 @@ const FilterTabletBlock: React.FC<FilterTabletBlockProps> = ({
             <StyledHypeSelectType width="100%" height="42px"
               multiple
               value={selectedPlatforms}
+              renderValue={(selected) => {
+                const selectedArray = selected as string[];
+                return (
+                  <>
+                    {selectedArray.map((platform) => {
+                      const { icon } = platforms.find(p => p.value === platform)!;
+                      return <React.Fragment key={platform}>{icon}</React.Fragment>;
+                    })}
+                  </>
+                );
+              }}
               onChange={({ target: { value } }) => {
                 const newSelectedPlatforms = value as string[];
                 Object.keys(platformSelection).forEach(platform => {

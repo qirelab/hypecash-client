@@ -55,6 +55,7 @@ export const StyledModalCloseButton = styled(HypeButton)<{ fullScreenOnMobile?: 
   '@media (width <= 480px)': {
     display: fullScreenOnMobile && !withoutBackButton ? 'none' : 'inline-flex',
   },
+  pointerEvents: 'auto',
   position: 'sticky',
   top: '20px',
   zIndex: 1,
@@ -86,6 +87,7 @@ export const StyledButtonContainer = styled(Box)<{ fullScreenOnMobile?: boolean,
 }) => ({
   position: 'absolute',
   right: '20px',
+  pointerEvents: 'none',
   '@media (width <= 480px)': {
     left: fullScreenOnMobile && !withoutBackButton ? '20px' : 'unset',
   },

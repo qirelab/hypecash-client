@@ -7,6 +7,8 @@ import { RocketLaunch, Star } from '@/icons';
 import { openModal } from '@/store/slice/modal';
 import QROfferPopup from '@/components/Offers/QROfferPopup/QROfferPopup';
 import { useUtils } from '@/utils/utils';
+import { useDeviceDetect } from '@/hooks/use-device-detect';
+import { useSession } from '@/hooks/use-session';
 import TaskSection from './TaskSection/TaskSection';
 import {
   OfferDetailsProps,
@@ -19,7 +21,7 @@ import InfoSection from './InfoSection/InfoSection';
 import MoreInfoSection from './MoreInfoSection/MoreInfoSection';
 
 const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
-  name, image, price, popularity, tasks, gameUrl, id,
+  name, image, price, popularity, tasks, id,
   description, provider, status, type, requirements,
   isAndroid, isDesktop, isIos, hiddenDetails = false,
 }) => {
@@ -28,6 +30,12 @@ const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
   const { useIsVisible } = useUtils();
   const buttonRef = useRef(null);
   const isVisible = useIsVisible(buttonRef);
+  const { user } = useSession();
+  const {
+    isAndroid: isDeviceAndroid, isIOS: isDeviceIOS,
+    isDesktop: isDeviceDesktop,
+  } = useDeviceDetect();
+  const apiUrl = `${process.env.NEXT_PUBLIC_SERVER}/offers/${id}/redirect/users/${user?.uid}`;
 
   const items = useMemo(() => [
     {
@@ -38,22 +46,27 @@ const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
     { label: t('provider'), content: provider },
   ], [status, type, provider]);
   const handleOpenOffer = () => {
+    if (!user) return;
+    if ((isDeviceDesktop && isDesktop) ||
+      (isDeviceAndroid && isAndroid) ||
+      (isDeviceIOS && isIos)) {
+      window.open(apiUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
     dispatch(openModal({
       content: (
         <QROfferPopup
-          id={id}
           name={name}
           description={description}
           price={price}
           image={image}
-          gameUrl={gameUrl}
+          apiUrl={apiUrl}
           isAndroid={isAndroid}
           isDesktop={isDesktop}
           isIos={isIos}
         />
       ),
       id: 'qr-offer',
-      position: 'end',
     }));
   };
 

@@ -7,10 +7,6 @@ import { useTranslations } from 'next-intl';
 import { CaretLeft, MoneyFlat } from '@/icons';
 import Icon from '@/components/Common/Icon/Icon';
 import { closeModal } from '@/store/slice/modal';
-import { useSession } from '@/hooks/use-session';
-import HypeButton from '@/components/Common/HypeButton/HypeButton';
-import { useDeviceDetect } from '@/hooks/use-device-detect';
-import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
 import {
   QROfferPopupProps,
   StyledBackButtonPopup,
@@ -28,7 +24,7 @@ const QROfferPopup: React.FC<QROfferPopupProps> = ({
   isDesktop = false,
   isAndroid = false,
   isIos = false,
-  id,
+  apiUrl,
   name,
   image,
   price,
@@ -39,36 +35,12 @@ const QROfferPopup: React.FC<QROfferPopupProps> = ({
     { available: isIos, icon: 'AppleLogo' },
     { available: isDesktop, icon: 'Desktop' },
   ].filter(device => device.available);
-  const {
-    isAndroid: isDeviceAndroid, isIOS: isDeviceIOS,
-    isDesktop: isDeviceDesktop,
-  } = useDeviceDetect();
   const dispatch = useDispatch();
   const t = useTranslations();
-  const { user } = useSession();
-  const apiUrl = `${process.env.NEXT_PUBLIC_SERVER}/offers/${id}/redirect/users/${user?.uid}`;
-  const showOpenButton =
-    (isDeviceDesktop && isDesktop) ||
-    (isDeviceAndroid && isAndroid) ||
-    (isDeviceIOS && isIos);
 
   const handleCloseModal = async () => {
     dispatch(closeModal('qr-offer'));
   };
-
-  const handleOpenOffer = () => {
-    window.open(apiUrl, '_blank', 'noopener,noreferrer');
-  };
-
-  if (!user) {
-    return (
-      <StyledContainer>
-        <Box display="flex" justifyContent="center" alignItems="center" width="100%" height="100%">
-          <HypeCircularProgress width="50px" height="50px" />
-        </Box>
-      </StyledContainer>
-    );
-  }
 
   return (
     <StyledContainer>
@@ -91,11 +63,9 @@ const QROfferPopup: React.FC<QROfferPopupProps> = ({
         <StyledTitlePopup component="h1">
           {t('qr_offer.scan_the_qr_code')}
         </StyledTitlePopup>
-        {user &&
-          <StyledQRContainerPopup>
-            <QRCodeCanvas value={apiUrl} size={105} />
-          </StyledQRContainerPopup>
-        }
+        <StyledQRContainerPopup>
+          <QRCodeCanvas value={apiUrl} size={105} />
+        </StyledQRContainerPopup>
         <Typography
           component="p"
           fontWeight={700}
@@ -118,16 +88,6 @@ const QROfferPopup: React.FC<QROfferPopupProps> = ({
             </StyledDeviceBoxPopup>
           ))}
         </Box>
-        {showOpenButton &&
-          <HypeButton
-            variant="contained"
-            color="secondary"
-            height="40px"
-            width="170px"
-            onClick={handleOpenOffer}>
-            {t('open_on_your_device')}
-          </HypeButton>
-        }
       </StyledBackgroundContainerPopup>
       <StyledOfferContainer>
         <StyledOfferImagePopup backgroundimage={image} />

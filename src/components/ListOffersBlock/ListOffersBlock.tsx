@@ -30,6 +30,7 @@ const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
   const [disableRightButton, setDisableRightButton] = useState(blocked);
   const t = useTranslations();
   const listRef = useRef<HTMLDivElement>(null);
+  const hasChildren = React.Children.count(children) > 0;
 
   const scroll = (direction: 'left' | 'right') => {
     if (!listRef.current) return;
@@ -79,7 +80,7 @@ const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
       }, 0);
     }
     window.addEventListener('resize', handleScroll);
-    if (React.Children.toArray(children).length === 0) {
+    if (!hasChildren) {
       setDisableLeftButton(true);
       setDisableRightButton(true);
     }
@@ -94,7 +95,7 @@ const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
   return (
     <StyledListOffersBlockContainer
       {...props}
-      isEmpty={React.Children.toArray(children).length === 0}
+      isEmpty={!hasChildren}
     >
       <StyledListOffersBlockContainerInner
         justifyContent={(title || icon) ? 'space-between' : 'flex-end'}>
@@ -113,7 +114,7 @@ const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
           }
         </Box>)}
         <StyledNavContainer
-          isEmpty={React.Children.toArray(children).length === 0}
+          isEmpty={!hasChildren}
         >
           {href && !hideViewAll &&
             <StyledLink href={href}
@@ -122,7 +123,7 @@ const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
               {t('view_all')}
             </StyledLink>
           }
-          {!hideNavButtons &&
+          {!hideNavButtons && hasChildren &&
             <StyledNavButtonsContainer hideNavButtonsOnTablet={hideNavButtonsOnTablet}>
               <StyledButton
                 variant="contained"
@@ -140,7 +141,7 @@ const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
           }
         </StyledNavContainer>
       </StyledListOffersBlockContainerInner>
-      {React.Children.toArray(children).length > 0 ?
+      {hasChildren ?
         <Box width="100%" height="100%">
           <StyledList ref={listRef}>
             {React.Children.toArray(children)[0]}

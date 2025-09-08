@@ -77,21 +77,17 @@ const RewardSection: React.FC<OfferDetailsProps> = ({
         <Box display="flex" gap="10px" width="100%">
           <Box
             bgcolor="#91FF4D33"
-            maxWidth="60px"
-            width="100%"
             height="45px"
             display="flex"
             alignItems="center"
             justifyContent="center"
             borderRadius="4px"
-            overflow="hidden"
             padding="10px"
           >
             <Typography
               fontWeight={900}
               color="success"
               whiteSpace="nowrap"
-              overflow="hidden"
             >
               ${price / 1000}
             </Typography>
@@ -100,13 +96,19 @@ const RewardSection: React.FC<OfferDetailsProps> = ({
             display="flex"
             flexDirection="column"
             justifyContent="space-between"
-            maxWidth="160px"
-            width="100%"
             overflow="hidden"
-            flexGrow={1}
+            flex={1}
           >
-            <Typography fontWeight={700} textOverflow="ellipsis" overflow="hidden">{name}</Typography>
-            <Typography fontSize="14px" fontWeight={500} color="success">{t('reward_details')}</Typography>
+            <Typography
+              fontWeight={700} textOverflow="ellipsis"
+              overflow="hidden" whiteSpace="nowrap">
+              {name}
+            </Typography>
+            <Typography
+              fontSize="14px" fontWeight={500} color="success"
+              textOverflow="ellipsis" overflow="hidden" whiteSpace="nowrap">
+              {t('reward_details')}
+            </Typography>
           </Box>
           <Box width="46px" flexShrink={0}>
             <HypeButton

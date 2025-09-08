@@ -109,11 +109,10 @@ export const StyledOfferContainer = styled(Box)({
 });
 
 export interface QROfferPopupProps {
-  id: string;
   isAndroid?: boolean;
   isIos?: boolean;
   isDesktop?: boolean;
-  gameUrl: string;
+  apiUrl: string;
   name: string;
   image: string;
   price: number;
