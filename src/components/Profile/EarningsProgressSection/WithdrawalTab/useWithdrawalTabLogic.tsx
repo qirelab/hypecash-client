@@ -17,7 +17,7 @@ export function useWithdrawalTabLogic() {
   const dispatch = useDispatch();
   const { isTablet } = useBreakpoint();
   const [cashouts, setCashouts] = useState<Cashout[]>([]);
-  const { mapWithdrawlsStatusToStatusTable, getTimeAgo } = useUtils();
+  const { mapWithdrawlsStatusToStatusTable, getTimeAgo, capitalize } = useUtils();
 
   const baseColumns: ColumnDefinition<Row>[] = [
     { key: 'type', label: t('type'), align: 'left' },
@@ -53,7 +53,7 @@ export function useWithdrawalTabLogic() {
       content: (
         <EarningDetailsPopup
           id={transactionId}
-          name={`${method} Withdrawal`}
+          name={capitalize(method)}
           image={`/images/withdraw/${method.toLowerCase()}.png`}
           reward={amount}
           date={new Date(completedAt).toLocaleDateString(navigator.language, {
@@ -63,7 +63,7 @@ export function useWithdrawalTabLogic() {
           })}
           emailAddress={email}
           transactionId={transactionId}
-          withdrawalStatus={withdrawalStatus}
+          withdrawalStatus={capitalize(withdrawalStatus)}
           withdrawalStatusColor={colorText}
         />
       ),
@@ -91,8 +91,8 @@ export function useWithdrawalTabLogic() {
       return {
         type: (
           <Box display="flex" alignItems="center" gap={1}>
-            <Icon name={method} fill="white" />
-            <Typography fontWeight={700}>{method}</Typography>
+            <Icon name={method} fill="white" size="28px" />
+            <Typography fontWeight={700}>{capitalize(method)}</Typography>
           </Box>
         ),
         reward: `$${(amount / 1000).toFixed(2)}`,

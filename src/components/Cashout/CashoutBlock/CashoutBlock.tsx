@@ -8,7 +8,7 @@ import { openModal } from '@/store/slice/modal';
 import CashoutPopup from '@/components/CashoutPopup/CashoutPopup';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
-import { CashoutBlockProps, CashoutCardsContainer, StyledTitle } from './CashoutBlock.styles';
+import { CashoutBlockProps, CashoutCardsContainer, StyledCashoutBlock, StyledTitle } from './CashoutBlock.styles';
 
 const CashoutBlock: React.FC<CashoutBlockProps> = ({
   title, cashouts,
@@ -18,7 +18,7 @@ const CashoutBlock: React.FC<CashoutBlockProps> = ({
   const { user } = useAuthStore();
 
   return (
-    <Box display="flex" flexDirection="column" gap="20px">
+    <StyledCashoutBlock>
       <StyledTitle>
         {t(title)}
       </StyledTitle>
@@ -58,7 +58,7 @@ const CashoutBlock: React.FC<CashoutBlockProps> = ({
           ))}
         </CashoutCardsContainer>
       )}
-    </Box>
+    </StyledCashoutBlock>
   );
 };
 

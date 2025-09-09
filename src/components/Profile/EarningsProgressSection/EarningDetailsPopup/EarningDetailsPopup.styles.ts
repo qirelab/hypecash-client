@@ -30,10 +30,7 @@ export const StyledContainer = styled(Box)(() => ({
   padding: '20px 16px',
   height: '100%',
   marginTop: '72px',
-  '@media (max-width: 570px)': {
-    minWidth: '450px',
-    width: '100%',
-  },
+  maxWidth: '100%',
 }));
 
 export const StyledContent = styled(Box)(() => ({
@@ -73,7 +70,7 @@ export const StyledLine = styled(Box)(() => ({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
-  padding: '15px 0',
+  padding: '10px 0',
   borderBottom: '1px solid #394065',
   '&:last-of-type': {
     borderBottom: 'none',

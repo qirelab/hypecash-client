@@ -1,18 +1,25 @@
 import { useTranslations } from 'next-intl';
 import React, { useCallback, useEffect, useState } from 'react';
 import { AxiosError } from 'axios';
+import { useDispatch, useSelector } from 'react-redux';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import { User, UserSettings } from '@/configs/api-contracts';
 import LocalStorageSDK from '@/store/storage/storage';
 import { handleGetUserStats, handleUserUpdate } from '@/api/user';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
+import { RootState } from '@/store/store';
+import { setNameEdit as setNameEditAction, setOpenNameEdit as setOpenNameEditAction } from '@/store/slice/settings';
 
 export const useSettingsLogic = () => {
   const tSettings = useTranslations('profile_settings');
   const t = useTranslations('');
   const { user, set } = useAuthStore();
+  const dispatch = useDispatch();
   const [openEmailEdit, setOpenEmailEdit] = useState(false);
-  const [openNameEdit, setOpenNameEdit] = useState(false);
+  const openNameEdit = useSelector((state: RootState) => state.settings.openNameEdit);
+  const setOpenNameEdit = useCallback((value: boolean) => {
+    dispatch(setOpenNameEditAction(value));
+  }, [dispatch]);
   const [loading, setLoading] = useState(false);
   const [isEditNameInputOpen, setIsEditNameInputOpen] = useState(false);
   const [isEditNamePopupOpen, setIsEditNamePopupOpen] = useState(false);
@@ -20,7 +27,10 @@ export const useSettingsLogic = () => {
     name, uid, private: privateAccount, promoEmailsOn,
   } = user!;
 
-  const [nameEdit, setNameEdit] = useState(name);
+  const nameEdit = useSelector((state: RootState) => state.settings.nameEdit);
+  const setNameEdit = useCallback((value: string) => {
+    dispatch(setNameEditAction(value));
+  }, [dispatch]);
   const [isPrivate, setIsPrivate] = useState(privateAccount);
   const [isPromoEmailsOn, setIsPromoEmailsOn] = useState(promoEmailsOn);
   const [referral, setReferral] = useState(0);
@@ -28,6 +38,18 @@ export const useSettingsLogic = () => {
     showUSD: false,
     liveStats: false,
   });
+  const [isTablet, setIsTablet] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsTablet(window.innerWidth <= 1024);
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
 
   const saveSettings = (newSettings: UserSettings) => {
     LocalStorageSDK.set(uid, newSettings);
@@ -74,6 +96,7 @@ export const useSettingsLogic = () => {
       } else {
         if (name !== nameEdit) {
           await handleUpdateUser({ name: nameEdit });
+          dispatch(setNameEditAction(nameEdit));
         }
         showSnackbar(tSettings('username_changed'), 'success');
       }
@@ -117,6 +140,11 @@ export const useSettingsLogic = () => {
   }, []);
 
   useEffect(() => {
+    if (openNameEdit)
+      dispatch(setNameEditAction(name));
+  }, [openNameEdit]);
+
+  useEffect(() => {
     let isMounted = true;
 
     const fetchData = async () => {
@@ -142,8 +170,6 @@ export const useSettingsLogic = () => {
     openNameEdit,
     setOpenNameEdit,
     loading,
-    nameEdit,
-    setNameEdit,
     isPrivate,
     isPromoEmailsOn,
     referral,
@@ -160,5 +186,6 @@ export const useSettingsLogic = () => {
     isEditNamePopupOpen,
     setIsEditNameInputOpen,
     setIsEditNamePopupOpen,
+    isTablet,
   };
 };

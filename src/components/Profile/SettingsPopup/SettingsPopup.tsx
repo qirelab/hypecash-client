@@ -1,7 +1,7 @@
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useDispatch } from 'react-redux';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import React, { useCallback, useEffect, useMemo } from 'react';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import { ArrowRight, Check, Close, Copy, PencilSimpleLine, SealCheck, Warning } from '@/icons';
 import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
@@ -11,6 +11,8 @@ import countries from '@/store/static/countries.json';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
 import { closeModal, openModal } from '@/store/slice/modal';
 import { useSettingsLogic } from '@/components/Profile/SettingsPopup/useSettingsLogic';
+import { RootState } from '@/store/store';
+import { setNameEdit as setNameEditAction } from '@/store/slice/settings';
 import ActionsAccountPopup from '../ActionsAccountPopup/ActionsAccountPopup';
 import EditNamePopup from '../EditNamePopup/EditNamePopup';
 import {
@@ -27,12 +29,15 @@ const SettingsPopup: React.FC = () => {
   const t = useTranslations();
   const dispatch = useDispatch();
   const tSettings = useTranslations('profile_settings');
-  const [isTablet, setIsTablet] = useState(false);
+  const nameEdit = useSelector((state: RootState) => state.settings.nameEdit);
+  const setNameEdit = useCallback((value: string) => {
+    dispatch(setNameEditAction(value));
+  }, [dispatch]);
 
   const {
     openEmailEdit, setOpenEmailEdit,
     openNameEdit, setOpenNameEdit,
-    loading, nameEdit, setNameEdit,
+    loading, isTablet,
     isPrivate, isPromoEmailsOn, referral, settingsData,
     handleUpdate, handleClose, handleCopy,
     handleToggle, handlePromoOffersChange,
@@ -46,27 +51,29 @@ const SettingsPopup: React.FC = () => {
     avatarUrl, createdAt, emailVerified,
   } = user!;
 
-  useEffect(() => {
-    const handleResize = () => {
-      setIsTablet(window.innerWidth <= 1024);
-    };
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => {
-      window.removeEventListener('resize', handleResize);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (isTablet && !isEditNamePopupOpen && openNameEdit) {
-      setIsEditNameInputOpen(false);
+  const handleOpenNameEdit = useCallback(() => {
+    setOpenNameEdit(true);
+    if (isTablet) {
       setIsEditNamePopupOpen(true);
       dispatch(openModal({ content: <EditNamePopup />, id: 'edit_name_popup', onClose: handleClose }));
-    }
+    } else setIsEditNameInputOpen(true);
+  }, [dispatch, isTablet, setIsEditNamePopupOpen, setIsEditNameInputOpen, setOpenNameEdit, handleClose]);
+
+  useEffect(() => {
     if (!isTablet && isEditNamePopupOpen && openNameEdit) {
       setIsEditNameInputOpen(true);
       setIsEditNamePopupOpen(false);
       dispatch(closeModal('edit_name_popup'));
+    }
+    if (!openNameEdit) {
+      setIsEditNameInputOpen(false);
+      setIsEditNamePopupOpen(false);
+      dispatch(closeModal('edit_name_popup'));
+    }
+    if (isTablet && !isEditNamePopupOpen && openNameEdit) {
+      setIsEditNameInputOpen(false);
+      setIsEditNamePopupOpen(true);
+      dispatch(openModal({ content: <EditNamePopup />, id: 'edit_name_popup', onClose: handleClose }));
     }
   }, [isTablet, isEditNamePopupOpen, openNameEdit, isEditNameInputOpen]);
 
@@ -195,13 +202,7 @@ const SettingsPopup: React.FC = () => {
                 <StyledTypography variant="h5" fontWeight={700}>{name}</StyledTypography>
               </Box>
               <HypeButton
-                startIcon={<PencilSimpleLine size="24px" fill="#91FF4D" onClick={() => {
-                  setOpenNameEdit(true);
-                  if (isTablet) {
-                    setIsEditNamePopupOpen(true);
-                    dispatch(openModal({ content: <EditNamePopup />, id: 'edit_name_popup', onClose: handleClose }));
-                  } else setIsEditNameInputOpen(true);
-                }} />}
+                startIcon={<PencilSimpleLine size="24px" fill="#91FF4D" onClick={handleOpenNameEdit} />}
               />
             </StyledIconContainer>
           )}

@@ -120,6 +120,7 @@ const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
               left={0}
               width="100%"
               zIndex={1000}
+              paddingBottom="10px"
             >
               <StyledButton
                 variant="contained"

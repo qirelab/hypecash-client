@@ -136,7 +136,7 @@ export function useUtils() {
   {
     'success': { icon: 'Completed', name: 'paid', colorText: '#91FF4D' },
     'unclaimed': { icon: 'Reconciled', name: 'unclaimed', colorText: '#FF8D8D' },
-    'onhold': { icon: 'Pending', name: 'onhold', colorText: '#EFC045' },
+    'onhold': { icon: 'Pending', name: 'on hold', colorText: '#EFC045' },
     'failed': { icon: 'Reconciled', name: 'failed', colorText: '#FF8D8D' },
     'returned': { icon: 'Reconciled', name: 'returned', colorText: '#FF8D8D' },
     'blocked': { icon: 'Reconciled', name: 'blocked', colorText: '#FF8D8D' },
