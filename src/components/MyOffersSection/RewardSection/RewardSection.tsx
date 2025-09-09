@@ -1,62 +1,64 @@
+import { useState } from 'react';
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useDispatch } from 'react-redux';
-import { AxiosError, AxiosResponse } from 'axios';
+import { AxiosError } from 'axios';
 import { AndroidLogo, AppleLogo, Desktop, Play } from '@/icons';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import TaskSection from '@/components/Offers/OfferDetailsPopup/TaskSection/TaskSection';
 import { openModal } from '@/store/slice/modal';
-import OfferDetailsPopup from '@/components/Offers/OfferDetailsPopup/OfferDetailsPopup';
+import { useSession } from '@/hooks/use-session';
+import { useDeviceDetect } from '@/hooks/use-device-detect';
+import QROfferPopup from '@/components/Offers/QROfferPopup/QROfferPopup';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
-import { handleOfferFetch } from '@/api/offer';
-import { OfferWithTasks } from '@/components/Offers/OfferCard/OfferCard.styles';
 import {
+  AnimatedTasksContainer,
   OfferDetailsProps, StyledBackgroundContainer,
-  StyledHypeButton,
-  StyledOfferCardBoxImage, StyledRewardSectionContainer, StyledRewardSectionInnerContainer, StyledTypeContainer,
+  StyledHypeButton, StyledOfferCardBoxImage,
+  StyledRewardSectionContainer, StyledRewardSectionInnerContainer,
+  StyledTasksContainer, StyledTypeContainer,
 } from './RewardSection.style';
-
 
 const RewardSection: React.FC<OfferDetailsProps> = ({
   gameId, //must deleted, only for test
-  id, name, status, image, price, isAndroid, isDesktop, isIos, tasks, ...props
+  id, name, status, image, price, isAndroid, isDesktop, isIos, tasks, description, ...props
 }) => {
   const t = useTranslations();
   const dispatch = useDispatch();
+  const [showAllTasks, setShowAllTasks] = useState(false);
+  const { user } = useSession();
+  const {
+    isAndroid: isDeviceAndroid, isIOS: isDeviceIOS,
+    isDesktop: isDeviceDesktop,
+  } = useDeviceDetect();
+  const apiUrl = `${process.env.NEXT_PUBLIC_SERVER}/offers/${id}/redirect/users/${user?.uid}`;
+  const hideMoreButton = tasks.length <= 5;
+
   const handleClick = async () => {
     try {
-      const { data }: AxiosResponse<OfferWithTasks> = await handleOfferFetch(id);
-      if (!data) {
+      if (!user) return;
+      if ((isDeviceDesktop && isDesktop) ||
+        (isDeviceAndroid && isAndroid) ||
+        (isDeviceIOS && isIos)) {
+        window.open(apiUrl, '_blank', 'noopener,noreferrer');
         return;
       }
-      const {
-        name, image, price, popularity, gameUrl, tasks,
-        description, requirements, type,
-        status, partner, isAndroid, isIos, isDesktop,
-      } = data;
       dispatch(openModal({
-        content: <OfferDetailsPopup
-          id={id}
-          name={name}
-          image={image}
-          price={price}
-          popularity={popularity}
-          gameUrl={gameUrl}
-          tasks={tasks}
-          description={description}
-          requirements={requirements}
-          type={type}
-          status={status}
-          provider={partner}
-          isAndroid={isAndroid}
-          isDesktop={isDesktop}
-          isIos={isIos}
-          hiddenDetails
-        />,
-        id: 'offer-details-popup',
-        fullScreenOnMobile: true,
-        withoutBackButton: true,
+        content: (
+          <QROfferPopup
+            name={name}
+            description={description}
+            price={price}
+            image={image}
+            apiUrl={apiUrl}
+            isAndroid={isAndroid}
+            isDesktop={isDesktop}
+            isIos={isIos}
+          />
+        ),
+        id: 'qr-offer',
       }));
+
     } catch (error) {
       if (error instanceof AxiosError) {
         showSnackbar(error.response?.data?.message || error.message, 'error');
@@ -126,23 +128,43 @@ const RewardSection: React.FC<OfferDetailsProps> = ({
       </StyledRewardSectionInnerContainer>
       <Box display="flex" flexDirection="column" gap="20px" width="100%">
         <Typography fontSize="20px" fontWeight={900}>{t('rewards')}</Typography>
-        <Box display="flex" flexDirection="column" gap="10px">
-          {tasks.map(({ id, price, description, status: taskStatus, taskId }) => ( // taskId must deleted, only for test
-            <TaskSection key={id}
-              price={price} offerStatus={status} description={description}
-              status={taskStatus} gameId={gameId} taskId={taskId}
+        <StyledTasksContainer>
+          {tasks.slice(0, 3).map(({ id, price, description, status: taskStatus }) => (
+            <TaskSection
+              key={id}
+              price={price}
+              offerStatus={status}
+              description={description}
+              status={taskStatus}
+              gameId={gameId}
             />
           ))}
-        </Box>
+          <AnimatedTasksContainer expanded={showAllTasks || hideMoreButton}>
+            {tasks.slice(3).map(({ id, price, description, status: taskStatus }) => (
+              <TaskSection
+                key={id}
+                price={price}
+                offerStatus={status}
+                description={description}
+                status={taskStatus}
+                gameId={gameId}
+              />
+            ))}
+          </AnimatedTasksContainer>
+        </StyledTasksContainer>
       </Box>
-      <StyledHypeButton
-        variant="text"
-        color="success"
-        fullWidth
-        onClick={handleClick}
-      >
-        {t('more_details')}
-      </StyledHypeButton>
+      {!hideMoreButton &&
+        <Box width="100%" display="flex" justifyContent="center">
+          <StyledHypeButton
+            variant="text"
+            color="success"
+            disableRipple
+            onClick={() => setShowAllTasks(prev => !prev)}
+          >
+            {showAllTasks ? t('hide_details') : t('more_details')}
+          </StyledHypeButton>
+        </Box>
+      }
     </StyledRewardSectionContainer>
   );
 };

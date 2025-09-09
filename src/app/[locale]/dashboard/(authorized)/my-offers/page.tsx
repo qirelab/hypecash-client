@@ -119,6 +119,7 @@ export default function MyOffersPage() {
                 isDesktop={offerDetails.isDesktop}
                 isIos={offerDetails.isIos}
                 tasks={offerDetails.tasks}
+                description={offerDetails.description}
                 gameId={offerDetails.gameId} //must deleted, only for test
               />
             )

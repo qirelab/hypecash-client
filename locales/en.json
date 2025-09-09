@@ -722,5 +722,6 @@
   "save": "Save",
   "clear_all": "Clear all",
   "more_details": "More details",
-  "open_on_your_device": "Open on your device"
+  "open_on_your_device": "Open on your device",
+  "hide_details": "Hide details"
 }
