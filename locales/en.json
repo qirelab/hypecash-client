@@ -640,6 +640,7 @@
   "you_not_started": "You haven't started any offers yet",
   "reward_details": "Reward Details",
   "cashout_popup": {
+    "insufficient_balance_to_withdraw": "Insufficient balance to withdraw",
     "select_an_amount": "Select an amount",
     "currency": "Currency",
     "note": "Note",

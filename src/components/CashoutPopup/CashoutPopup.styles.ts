@@ -91,7 +91,6 @@ export const StyledHypeButton = styled(HypeButton)(() => ({
   width: '100%',
   height: '70px',
   borderRadius: '8px',
-  marginTop: '20px',
   transition: 'opacity 0.3s ease, background-color 0.3s ease',
 }));
 
