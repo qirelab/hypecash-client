@@ -26,7 +26,7 @@ const transformDataToRows = (
       name: (
         <Box display="flex" alignItems="center" gap="10px">
           <OfferIcon />
-          <Typography fontWeight={700}>{offer.name}</Typography>
+          <Typography fontWeight={700} title={offer.name}>{offer.name}</Typography>
         </Box>
       ),
       reward: `$${(offer.price / 1000).toFixed(2)}`,

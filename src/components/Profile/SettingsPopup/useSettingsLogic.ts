@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AxiosError } from 'axios';
 import { useDispatch, useSelector } from 'react-redux';
 import { useAuthStore } from '@/hooks/use-auth-store';
@@ -39,6 +39,7 @@ export const useSettingsLogic = () => {
     liveStats: false,
   });
   const [isTablet, setIsTablet] = useState(false);
+  const prevOpen = useRef(openNameEdit);
 
   useEffect(() => {
     const handleResize = () => {
@@ -140,9 +141,11 @@ export const useSettingsLogic = () => {
   }, []);
 
   useEffect(() => {
-    if (openNameEdit)
+    if (!prevOpen.current && openNameEdit) {
       dispatch(setNameEditAction(name));
-  }, [openNameEdit]);
+    }
+    prevOpen.current = openNameEdit;
+  }, [openNameEdit, name, dispatch]);
 
   useEffect(() => {
     let isMounted = true;

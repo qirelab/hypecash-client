@@ -123,7 +123,7 @@ export function useOfferEarningsTabLogic() {
         name: (
           <Box display="flex" alignItems="center" gap={1}>
             <Offer />
-            <Typography fontWeight={700}>{offer.name}</Typography>
+            <Typography fontWeight={700} title={offer.name}>{offer.name}</Typography>
           </Box>
         ),
         reward: `$${(task.price / 1000).toFixed(2)}`,
