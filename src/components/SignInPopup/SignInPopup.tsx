@@ -24,7 +24,9 @@ import {
   StyledOAuthButton,
 } from './SignInPopup.styles';
 
-const SignInPopup: React.FC = () => {
+const SignInPopup: React.FC<{ disableClose?: boolean }> = ({
+  disableClose = false,
+}) => {
   const steamRedirectUrl = process.env.NEXT_PUBLIC_SERVER + '/auth/steam/redirect';
   const { earning } = useSelector((state: RootState) => state.statisticSliceMode);
   const t = useTranslations();
@@ -53,7 +55,10 @@ const SignInPopup: React.FC = () => {
 
   const handleSignUp = async () => {
     dispatch(closeModal('signin-popup'));
-    dispatch(openModal({ content: <SignUpPopup />, id: 'signup-popup', withoutBackButton: true, fullScreenOnMobile: true }));
+    dispatch(openModal({
+      content: <SignUpPopup disableClose={disableClose} />, id: 'signup-popup',
+      withoutBackButton: true, fullScreenOnMobile: true, disableClose,
+    }));
   };
 
   const { fetchEarning } = useStatistics();

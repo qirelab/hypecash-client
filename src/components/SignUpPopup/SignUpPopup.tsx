@@ -28,7 +28,9 @@ import {
   StyledMoneyContainer,
 } from './SignUpPopup.styles';
 
-const SignUpPopup: React.FC = () => {
+const SignUpPopup: React.FC<{ disableClose?: boolean }> = ({
+  disableClose = false,
+}) => {
   const steamRedirectUrl = process.env.NEXT_PUBLIC_SERVER + '/auth/steam/redirect';
   const searchParams = useSearchParams();
   const referral = searchParams.get('r');
@@ -62,7 +64,10 @@ const SignUpPopup: React.FC = () => {
 
   const handleSignIn = async () => {
     dispatch(closeModal('signup-popup'));
-    dispatch(openModal({ content: <SignInPopup />, id: 'signin-popup', withoutBackButton: true, fullScreenOnMobile: true }));
+    dispatch(openModal({
+      content: <SignInPopup disableClose={disableClose} />, id: 'signin-popup',
+      withoutBackButton: true, fullScreenOnMobile: true, disableClose,
+    }));
   };
 
   const { fetchEarning } = useStatistics();

@@ -81,5 +81,5 @@ export default async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next|favicon.ico|api|images|manifest.webmanifest).*)'],
+  matcher: ['/((?!_next|favicon.ico|api|images|.well-known|manifest.webmanifest).*)'],
 };

@@ -17,6 +17,9 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
   clear: () => {
     const { user } = get();
     if (user) socketService.leaveRoom(user.uid);
+    if (window?.ReactNativeWebView?.postMessage) {
+      window.ReactNativeWebView.postMessage('logout');
+    }
     set({ user: null, status: 'unauthenticated' });
   },
   set: (newData) => {

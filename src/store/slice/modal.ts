@@ -8,6 +8,7 @@ export interface Modal {
   fullScreenOnMobile?: boolean;
   withoutBackButton?: boolean;
   position?: 'center' | 'end';
+  disableClose?: boolean;
 }
 
 export interface ModalState {

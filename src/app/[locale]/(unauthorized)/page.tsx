@@ -32,6 +32,7 @@ import {
 import { SignUpButton } from './HomePageComponents/ClientComponents';
 import Cashouts from './HomePageComponents/Cashouts';
 import OpenPopup from './HomePageComponents/OpenModal';
+import OpenSignInPopup from './HomePageComponents/OpenSignInPopup';
 
 export interface Earning {
   averageTime: number | string;
@@ -76,6 +77,7 @@ export default async function HomePage() {
       <SteamAuth />
       <Cashouts />
       <OpenPopup />
+      <OpenSignInPopup />
       <StyledLiveAccountsSection component="section">
         {process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true' &&
           <HypeLanguageDropdown size="small" langs={languagesData} />
