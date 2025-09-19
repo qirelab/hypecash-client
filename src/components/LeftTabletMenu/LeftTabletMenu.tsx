@@ -32,9 +32,8 @@ const LeftTabletMenu: React.FC<DrawerProps> = ({ ...props }) => {
             <img src="/images/logo-new.svg" alt="logo" />
             <Typography
               fontWeight={900}
-              fontSize="24px" color="#FFF">
-              {appBarT('brand.hype')}<span>{appBarT('brand.cash')}</span>
-            </Typography>
+              fontSize="24px" color="#FFF"
+              dangerouslySetInnerHTML={{ __html: appBarT.raw('brand.hypecash') }} />
           </StyledLink>
           {filteredData.map(({ id, title, url, icon }) => (
             <StyledHypeListButton

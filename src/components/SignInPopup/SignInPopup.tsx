@@ -17,7 +17,6 @@ import ForgetPasswordPopup from '../ForgetPasswordPopup/ForgetPasswordPopup';
 import {
   StyledImageContainer,
   StyledLeftContainer,
-  StyledLink,
   StyledMainContainer,
   StyledMainTitle,
   StyledMoneyContainer,
@@ -79,10 +78,8 @@ const SignInPopup: React.FC<{ disableClose?: boolean }> = ({
       }}
     >
       <StyledLeftContainer width="50%" display="flex" flexDirection="column" gap="20px" padding="20px 10px">
-        <StyledMainTitle variant="h5" fontWeight={900} textTransform="uppercase">
-          {t('auth_block.sign')}{' '}
-          <span>{t('auth_block.in')}</span>
-        </StyledMainTitle>
+        <StyledMainTitle variant="h5" fontWeight={900} textTransform="uppercase"
+          dangerouslySetInnerHTML={{ __html: t.raw('auth_block.sign_in_with_span') }} />
         <Box display="flex" flexDirection="column" gap="10px">
           <StyledOAuthButton
             backgroundcolor="white"
@@ -192,18 +189,8 @@ const SignInPopup: React.FC<{ disableClose?: boolean }> = ({
               {t('auth_block.sign_up')}
             </HypeButton>
           </Typography>
-          <Typography variant="subtitle2" fontWeight={500} color="primary.light">
-            {t('auth_block.by_signing_in')}{' '}
-            <StyledLink href="/terms-of-service" onClick={() => dispatch(closeModal('signin-popup'))}>
-              {t('auth_block.terms_of_service')}
-            </StyledLink>
-            {' '}
-            {t('auth_block.and')}{' '}
-            <StyledLink href="/privacy-policy" onClick={() => dispatch(closeModal('signin-popup'))}>
-              {t('auth_block.privacy_policy')}
-            </StyledLink>
-            {t('auth_block.general_prohibited')}
-          </Typography>
+          <Typography variant="subtitle2" fontWeight={500} color="primary.light"
+            dangerouslySetInnerHTML={{ __html: `${t.raw('auth_block.by_signing_in')} ${t('auth_block.general_prohibited')}` }} />
         </Box>
       </StyledLeftContainer>
       <StyledImageContainer>

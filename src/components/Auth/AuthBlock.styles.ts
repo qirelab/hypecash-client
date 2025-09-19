@@ -1,5 +1,4 @@
-import styled from '@emotion/styled';
-import { Box, List } from '@mui/material';
+import { Box, List, styled, Typography, TypographyProps } from '@mui/material';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
 
@@ -11,8 +10,13 @@ export const StyledAuthBoxContainer = styled(Box)({
   },
 });
 
-export const StyledAuthSpan = styled('span')<{ color?: string }>(({ color }) => ({
-  color,
+export const StyledAuthTitle = styled(Typography)<TypographyProps>(() => ({
+  fontWeight: 900,
+  textTransform: 'uppercase',
+  textAlign: 'center',
+  '& > span': {
+    color: '#91FF4D',
+  },
 }));
 
 export const StyledAuthForm = styled('form')({

@@ -13,7 +13,6 @@ import ValidationItem from '@/components/Common/HypeValidationItem/HypeValidatio
 import HypeCheckbox from '@/components/Common/HypeCheckbox/HypeCheckbox';
 import useStatistics from '@/hooks/use-statistics';
 import { RootState } from '@/store/store';
-import { Link } from '@/i18n/routing';
 import { useAuthLogic } from '@/components/Auth/useAuthLogic';
 import { closeModal, openModal } from '@/store/slice/modal';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
@@ -88,10 +87,8 @@ const SignUpPopup: React.FC<{ disableClose?: boolean }> = ({
       }}
     >
       <StyledLeftContainer width="50%" display="flex" flexDirection="column" gap="20px" padding="30px 10px">
-        <StyledMainTitle variant="h5" fontWeight={900} textTransform="uppercase">
-          {t('auth_block.sign')}{' '}
-          <span>{t('auth_block.up')}</span>
-        </StyledMainTitle>
+        <StyledMainTitle variant="h5" fontWeight={900} textTransform="uppercase"
+          dangerouslySetInnerHTML={{ __html: t.raw('auth_block.sign_up_with_span') }} />
         <Box display="flex" flexDirection="column" gap="10px">
           <StyledOAuthButton
             backgroundcolor="white"
@@ -194,16 +191,7 @@ const SignUpPopup: React.FC<{ disableClose?: boolean }> = ({
                   variant="body2"
                   textAlign="left"
                   lineHeight="1.5"
-                >
-                  {t('auth_block.checkbox_agreement_policy_and_terms_part')}{' '}
-                  <Link color="success" href="/terms-of-service" target="_blank" rel="noopener noreferrer">
-                    {t('auth_block.terms_of_service')}
-                  </Link>{' '}
-                  {t('auth_block.and')}{' '}
-                  <Link color="success" href="/privacy-policy" target="_blank" rel="noopener noreferrer">
-                    {t('auth_block.privacy_policy')}
-                  </Link>
-                </Typography>
+                  dangerouslySetInnerHTML={{ __html: t.raw('auth_block.checkbox_agreement_policy_and_terms_part') }} />
               }
             />
             {showCheckBoxError && (

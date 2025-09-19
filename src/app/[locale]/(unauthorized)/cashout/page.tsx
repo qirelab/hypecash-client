@@ -40,12 +40,9 @@ export default async function CashoutPage() {
           <StyledHeaderTitle
             variant="h2"
             subtitle={t('cashout_earnings.use_your_earned_coins')}
-            subtitlePadding="10px">
-            {t('cashout_earnings.sign_up_and_cashout')}<br />
-            <span>
-              {t('cashout_earnings.your_earnings')}
-            </span>
-          </StyledHeaderTitle>
+            subtitlePadding="10px"
+            dangerouslySetInnerHTML={{ __html: t.raw('cashout_earnings.sign_up_and_cashout') }}
+          />
           <Box>
             <Typography variant="subtitle1" color="primary.light" fontWeight={700} textAlign="center">
               {t('intro_block.see_our')} {reviews.total.toLocaleString('en-US')} {t('intro_block.reviews_on')}

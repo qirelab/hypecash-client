@@ -33,9 +33,8 @@ const Footer: React.FC<BoxProps> = ({ ...props }) => {
               src="/images/logo-new.svg"
               alt="logo"
             />
-            <StyledTextLogo>
-              {tAppBar('brand.hype')}<span>{tAppBar('brand.cash')}</span>
-            </StyledTextLogo>
+            <StyledTextLogo
+              dangerouslySetInnerHTML={{ __html: tAppBar.raw('brand.hypecash') }} />
           </StyledBoxLogoContainerFooter>
         </Box>
         <StyledLinksContainer>

@@ -87,12 +87,9 @@ export default async function HomePage() {
       <StyledAuthSection component="section">
         <StyledWrapper gap="91px">
           <Box>
-            <StyledHeaderTitle variant="h1">
-              <span>
-                {tPaid('title.get_paid')}
-              </span>{' '}
-              {tPaid('title.for_testing')}
-            </StyledHeaderTitle>
+            <StyledHeaderTitle
+              variant="h1"
+              dangerouslySetInnerHTML={{ __html: tPaid.raw('title.get_paid') }} />
             <MainSubtitleBox>
               <StyledSubTitle>
                 {tPaid('title.earn_up_to')}{' '}
@@ -129,12 +126,9 @@ export default async function HomePage() {
       </StatisticBlockSection>
       <WantToEarnSection component="section">
         <StyledWrapper>
-          <HeaderTitle variant="h2">
-            {tWantToEarn('want_to_earn')}<br />
-            <span>
-              {tWantToEarn('here_how')}
-            </span>
-          </HeaderTitle>
+          <HeaderTitle
+            variant="h2"
+            dangerouslySetInnerHTML={{ __html: tWantToEarn.raw('want_to_earn_here_how') }} />
           <StartEarningBlock cards={StartEarning} />
           <SignUpButton>
             {t('start_earning')}
@@ -155,24 +149,15 @@ export default async function HomePage() {
       </Box>
       <BestWaysEarnSection component="section">
         <StyledWrapper gap="38px">
-          <HeaderTitle variant="h1">
-            {tWaysToEarn('best')}
-            <span>{' '}
-              {tWaysToEarn('ways_to_earn')}
-            </span>
-          </HeaderTitle>
+          <HeaderTitle variant="h1"
+            dangerouslySetInnerHTML={{ __html: tWaysToEarn.raw('best_ways_to_earn') }} />
           <StatisticsBlock typographyWidth="300px" cards={WaysToEarn} />
         </StyledWrapper>
       </BestWaysEarnSection>
       <MakeMoneySection component="section">
         <StyledWrapper gap="38px">
-          <HeaderTitle variant="h1">
-            {tSiteToMakeMoney('we_are_the_1_site_to_make_money')}
-            <span>
-              <br />
-              {tSiteToMakeMoney('here_is_why')}
-            </span>
-          </HeaderTitle>
+          <HeaderTitle variant="h1"
+            dangerouslySetInnerHTML={{ __html: tSiteToMakeMoney.raw('we_are_the_1_site_to_make_money') }} />
           <StatisticsBlock typographyWidth="300px" cards={ReasonsToMakeMoney} />
         </StyledWrapper>
       </MakeMoneySection>
@@ -181,12 +166,8 @@ export default async function HomePage() {
       </Box>
       <AboutHypecashSection component="section">
         <StyledWrapper gap="38px">
-          <HeaderTitle variant="h1">
-            {tReviewBlock('everyones_talking_about')}{' '}
-            <span>
-              {t('hype_cash')}
-            </span>
-          </HeaderTitle>
+          <HeaderTitle variant="h1"
+            dangerouslySetInnerHTML={{ __html: tReviewBlock.raw('everyones_talking_about') }} />
           <ReviewBlock reviews={reviews} maxWidth="1105px" />
         </StyledWrapper>
       </AboutHypecashSection>

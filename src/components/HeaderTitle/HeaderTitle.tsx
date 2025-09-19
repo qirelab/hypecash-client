@@ -12,9 +12,8 @@ const HeaderTitle: React.FC<HeaderTitleProps> = ({ maxWidth = '100%', children, 
       </StyledMainTitle>
       {
         subtitle && (
-          <StyledSubTitle maxWidth={maxWidth} marginTop={subtitlePadding || '20px'}>
-            {subtitle}
-          </StyledSubTitle>
+          <StyledSubTitle maxWidth={maxWidth} marginTop={subtitlePadding || '20px'}
+            dangerouslySetInnerHTML={{ __html: subtitle }} />
         )
       }
     </Box>

@@ -61,12 +61,8 @@ export default async function UnauthenticatedEarnPage() {
       </StyledLiveAccountsSection>
       <StyledIntroBlockSection component="section">
         <StyledWrapper>
-          <HeaderTitle variant="h2" subtitle={t('earn_money.we_have_got')} subtitlePadding="10px">
-            {t('earn_money.earn_money')}<br />{t('earn_money.in_the_next')}{' '}
-            <span>
-              15 {t('minutes')}
-            </span>
-          </HeaderTitle>
+          <HeaderTitle variant="h2" subtitle={t('earn_money.we_have_got')} subtitlePadding="10px"
+            dangerouslySetInnerHTML={{ __html: t.raw('earn_money.earn_money') }} />
           <Box>
             <Typography variant="subtitle1" color="primary.light" fontWeight={700} textAlign="center">
               {t('intro_block.see_our')} {reviews ?
@@ -88,9 +84,7 @@ export default async function UnauthenticatedEarnPage() {
         <StyledWrapper>
           <HeaderTitle
             variant="h2"
-            subtitle={
-              <>{t('categories.discover_offer')}<br />{t('categories.explore_categories')}</>
-            }
+            subtitle={t('categories.discover_offer')}
             subtitlePadding="10px"
           >
             <span>
@@ -128,12 +122,9 @@ export default async function UnauthenticatedEarnPage() {
             <HeaderTitle
               variant="h2"
               lineHeight="55px"
-            >
-              {tSiteToMakeMoney('we_are_the_1_site_to_make_money')}{'.'}<br />
-              <span>
-                {tSiteToMakeMoney('here_is_why')}{':'}
-              </span>
-            </HeaderTitle>
+              dangerouslySetInnerHTML={{
+                __html: `${tSiteToMakeMoney.raw('we_are_the_1_site_to_make_money')}<span>:</span>`,
+              }} />
             <StyledSubTitle maxWidth="455px" lineHeight="22px">
               {tSiteToMakeMoney('where_profitable_opportunity')}
             </StyledSubTitle>
@@ -143,18 +134,14 @@ export default async function UnauthenticatedEarnPage() {
       </StyledMakeMoneySection>
       <StyledReviewsSection component="section">
         <StyledWrapper>
-          <HeaderTitle variant="h2" lineHeight="55px">
-            {tReviewBlock('everyones_talking_about')}{' '}
-            <span>
-              {t('hype_cash')}
-            </span>
-          </HeaderTitle>
+          <HeaderTitle variant="h2" lineHeight="55px"
+            dangerouslySetInnerHTML={{ __html: tReviewBlock.raw('everyones_talking_about') }} />
           <FeedbacksBlock reviews={reviews} />
           <StyledSignUpButtonSection>
             <StyledRaitingSection>
               <Typography variant="subtitle1" color="primary.light" fontWeight={700} textAlign="center">
-                {t('intro_block.see_our')}
-                {reviews ? reviews.total : <HypeCircularProgress width="14px" height="14px" />}
+                {t('intro_block.see_our')}{' '}
+                {reviews ? reviews.total : <HypeCircularProgress width="14px" height="14px" />} {' '}
                 {t('intro_block.reviews_on')}
               </Typography>
               <StyledRaitingContainer />
@@ -166,12 +153,8 @@ export default async function UnauthenticatedEarnPage() {
         </StyledWrapper>
       </StyledReviewsSection>
       <StyledFAQSection component="section">
-        <HeaderTitle variant="h2" lineHeight="55px">
-          {tFAQ('frequently')}{' '}
-          <span>
-            {tFAQ('asked_questions')}
-          </span>
-        </HeaderTitle>
+        <HeaderTitle variant="h2" lineHeight="55px"
+          dangerouslySetInnerHTML={{ __html: tFAQ.raw('frequently_asked_questions') }} />
         <FAQSection data={FAQ} />
       </StyledFAQSection>
     </>
