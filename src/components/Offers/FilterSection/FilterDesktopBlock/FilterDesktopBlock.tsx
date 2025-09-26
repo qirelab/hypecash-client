@@ -59,8 +59,8 @@ const FilterDesktopBlock: React.FC<FilterBlockProps> = ({
   return (
     <StyledFilterSectionContainer {...props}>
       <StyledDesktopFilterContainer>
-        <StyledHeading variant="h5">{titleText}</StyledHeading>
-        <Typography variant="h5" color="text.secondary" fontWeight={700}>{t('on')}</Typography>
+        <StyledHeading variant="h5"
+          dangerouslySetInnerHTML={{ __html: t.raw(titleText) }} />
         {platforms.map(({ key, label, icon }, index) => (
           <HypeCheckbox
             key={index}

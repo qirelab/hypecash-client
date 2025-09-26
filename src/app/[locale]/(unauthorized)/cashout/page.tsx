@@ -45,7 +45,7 @@ export default async function CashoutPage() {
           />
           <Box>
             <Typography variant="subtitle1" color="primary.light" fontWeight={700} textAlign="center">
-              {t('intro_block.see_our')} {reviews.total.toLocaleString('en-US')} {t('intro_block.reviews_on')}
+              {t('intro_block.see_our', { amount: reviews ? reviews.total.toLocaleString('en-US') : 0 })}
             </Typography>
             <StyledRaitingContainer />
           </Box>

@@ -158,7 +158,7 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
             righticon={
               <StyledHypeButtonInput disableRipple color="success"
                 onClick={handleSaveOrEditClick}>
-                {emailCashoutEdit ? 'Save' : 'Edit'}
+                {emailCashoutEdit ? t('save') : t('edit')}
               </StyledHypeButtonInput>}
             backgroundcolor="#1C2147"
             onChange={handleEmailCashoutChange}
@@ -186,7 +186,7 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
         <Box display="flex" justifyContent="space-between">
           <StyledTypographyTable color="#A7B1F4">{t('cashout_popup.withdrawal_fee')}</StyledTypographyTable>
           <StyledTypographyTable color="#91FF4D">
-            {withdrawalFee === 0 ? 'Free' : `${withdrawalFee * 100}%`}
+            {withdrawalFee === 0 ? t('free') : `${withdrawalFee * 100}%`}
           </StyledTypographyTable>
         </Box>
         <Box display="flex" justifyContent="space-between">

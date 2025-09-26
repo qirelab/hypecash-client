@@ -1,0 +1,714 @@
+{
+    "get_paid": "Werden Sie für das Testen von Apps, Spielen und Umfragen bezahlt",
+    "auth_block": {
+        "sign_in_with_google": "Mit Google anmelden",
+        "sign_in_with_facebook": "Mit Facebook anmelden",
+        "sign_in_with_steam": "Mit Steam anmelden",
+        "sign_up_for_free": "Kostenlos <span>anmelden</span>",
+        "sign_up": "Konto erstellen",
+        "sign_up_with_span": "<span>anmelden</span>",
+        "sign_up_now": "jetzt einschreiben",
+        "sign_in": "Eintragen",
+        "sign_in_with_span": "Anmelden <span>in</span>",
+        "subtitle": "und gewinnen Sie bis zu 250 $ im kostenlosen Fall",
+        "start_button": "jetzt anfangen zu verdienen",
+        "email": "E-Mail",
+        "password": "Passwort",
+        "forgot_your_password": "Haben Sie Ihr Passwort vergessen?",
+        "enter_your_email": "Geben Sie unten Ihre registrierte E-Mail-Adresse ein, um Anweisungen zum Zurücksetzen Ihres Passworts zu erhalten.",
+        "send_instructions": "Anweisungen senden",
+        "email_placeholder": "E-Mail Adresse",
+        "password_placeholder": "Passwort eingeben",
+        "or": "OR",
+        "no_account": "Kein Konto?",
+        "get_an_account": "Ein Konto bekommen?",
+        "sign_up_with_google": "Anmeldung bei Google",
+        "sign_up_with_facebook": "Mit Facebook anmelden",
+        "sign_up_with_steam": "Anmeldung bei Steam",
+        "error_unknown": "Ein unbekannter Fehler ist aufgetreten",
+        "error_incorrect": "Falsches Passwort oder falsche E-Mail",
+        "error_please_wait": "Bitte warten Sie eine Minute, bevor Sie diese Aktion erneut versuchen",
+        "account_already_exist": "Bereits verwendete Mails",
+        "terms_of_service": "Bedingungen der Dienstleistung",
+        "privacy_policy": "Datenschutzbestimmungen",
+        "error_agreement_privacy_and_terms_checkbox": "Sie müssen der Datenschutzrichtlinie und den Nutzungsbedingungen zustimmen",
+        "personal_data_info": "Weitere Informationen über die Verarbeitung Ihrer personenbezogenen Daten finden Sie in der <a href='/privacy-policy'>Datenschutzerklärung</a>",
+        "checkbox_agreement_policy_and_terms_part": "Ich stimme den <a href='/terms-of-service'>Nutzungsbedingungen</a> und der <a href='/privacy-policy'>Datenschutzrichtlinie</a> zu",
+        "by_signing_in": "Mit Ihrer Anmeldung erklären Sie sich mit unseren <a href='/terms-of-service'>Nutzungsbedingungen</a> und <a href='/privacy-policy'>Datenschutzbestimmungen</a> einverstanden.",
+        "general_prohibited": "Generell untersagt ist die Nutzung mehrerer Konten, das Abschließen von Angeboten über das Konto eines anderen Nutzers oder die Nutzung von VPN-, VPS- oder Emulator-Software jeglicher Art.",
+        "users_are_prohibited": "Benutzern ist es untersagt, mehrere Konten zu verwenden, Angebote über das Konto eines anderen Benutzers zu vervollständigen oder irgendeine Art von VPN-, VPS- oder Emulator-Software zu verwenden.",
+        "email_validation": {
+            "required": "E-Mail ist erforderlich",
+            "invalid": "Bitte geben Sie eine gültige E-Mail Adresse ein",
+            "incorrect": "Die E-Mail ist falsch"
+        },
+        "password_validation": {
+            "min_length": "Muss mindestens 8 Zeichen enthalten",
+            "number": "Muss mindestens 1 Nummer haben",
+            "uppercase": "Muss mindestens 1 Großbuchstabe enthalten",
+            "lowercase": "Muss mindestens 1 Kleinbuchstabe enthalten"
+        }
+    },
+    "ui": {
+        "sign_in": "Eintragen",
+        "input_amount_button": "Maximaler Betrag",
+        "input_amount_placeholder": "E-Mail eingeben",
+        "list_button_games": "spiele",
+        "vision_button_off": "Weniger anzeigen",
+        "vision_button_on": "Mehr anzeigen",
+        "tooltip": {
+            "reach_level_100_to_unlock": "Erreiche Stufe 100, um diesen Chatraum freizuschalten.",
+            "survey_partners_connect": "Umfragepartner verbinden Sie mit Hunderten von Umfragen, die Sie pro Teilnahme bezahlen"
+        }
+    },
+    "filter_offer": {
+        "earn": "VERDIENE <span>an</span>",
+        "all_offers": "Alle Angebote <span>an</span>",
+        "on": "auf",
+        "sort_by": "Sortieren nach",
+        "search": "Suche",
+        "highest_reward": "Höchste Belohnung",
+        "lowest_reward": "Geringste Belohnung",
+        "most_popular": "Am beliebtesten",
+        "filter": "Filter",
+        "device": "Gerät",
+        "what_are_you_looking_for": "Wonach suchen Sie?"
+    },
+    "offer_list": {
+        "no_offers_found": "Keine Angebote gefunden"
+    },
+    "footer": {
+        "language": "Sprache",
+        "about": {
+            "title": "Über",
+            "blog": "Blog",
+            "cookie_policy": "Cookie-Richtlinie"
+        },
+        "support": {
+            "title": "Unterstützung",
+            "how_does_hypecash_work": "Wie funktioniert HypeCash?",
+            "faq": "FAQ",
+            "business_inquiries": "Geschäftliche Anfragen"
+        }
+    },
+    "get_paid_for_testing_apps_block": {
+        "title": {
+            "get_paid": "<span>Bezahlt werden</span> für das Testen von Apps, Spielen und Umfragen",
+            "earn_up_to": "Verdienen Sie bis zu <bold>{amount}</bold> pro Angebot",
+            "available_offers_now": "jetzt verfügbare Angebote"
+        }
+    },
+    "want_to_earn_free_cash": {
+        "want_to_earn_here_how": "Möchten Sie innerhalb weniger Minuten kostenloses Bargeld verdienen?<br/><span>So geht's</span>"
+    },
+    "start_earning_block": {
+        "choose_an_offer": "Wählen Sie ein Angebot",
+        "complete_the_offer": "Vervollständigen Sie das Angebot",
+        "get_paid": "Bezahlt werden",
+        "take_your_pick": "Suchen Sie sich eine der Aufgaben auf der Verdienstseite aus. Wir listen die besten Angebote von Unternehmen auf, die für ihre Apps, Umfragen und Produkte werben wollen.",
+        "most_offers": "Die meisten Angebote sind sehr einfach und haben schon Tausenden von Menschen Geld eingebracht. Die meisten Angebote dauern etwa 5-10 Minuten.",
+        "for_each_task": "Für jede erfüllte Aufgabe werden Sie mit Münzen belohnt: 1000 Münzen = $1,00. Lassen Sie sich die Münzen auszahlen und holen Sie sich Ihr kostenloses Geld!"
+    },
+    "how_it_works_block": {
+        "how_it_works": "Wie es funktioniert",
+        "to_withdraw_your_earned_coins": "Um Ihre verdienten Münzen abzuheben, melden Sie sich einfach an.",
+        "you_are_just_three_easy_steps": "Sie sind nur drei einfache Schritte davon entfernt, Ihre Lieblingsgeschenkkarten zu erhalten! Folgen Sie unserer schnellen und einfachen Anleitung unten, um zu erfahren, wie es geht.",
+        "select_an_offer": "Wählen Sie ein Angebot",
+        "earn_hypecash_coins": "Hypecash-Münzen verdienen",
+        "get_rewarded": "Belohnt werden",
+        "explore_our_earn_page": "Erkunden Sie unsere <a href='/earn'>Earn Seite</a> und wählen Sie aus einer Vielzahl von Angeboten, die Sie wahrnehmen können.",
+        "explore_our": "Erkunden Sie unsere Verdienstseite und wählen Sie aus einer Vielzahl von Angeboten, die Sie abschließen können.",
+        "watch_entertaining_videos": "Sehen Sie sich unterhaltsame Videos an, spielen Sie Spiele, füllen Sie Umfragen aus oder laden Sie einfach Apps herunter.",
+        "for_every_completed_task": "Für jede erledigte Aufgabe erhalten Sie Hype-Cash-Münzen.",
+        "once_you_reach": "Sobald Sie den Auszahlungsbetrag erreicht haben, wählen Sie auf der Auszahlungsseite Ihre Prämie aus."
+    },
+    "faq": {
+        "frequently_asked_questions": "Häufig <span>Gestellte Fragen</span>",
+        "how_to_make": "Wie kann man mit HypeCash Geld verdienen?",
+        "how_much_money": "Wie viel Geld kann man mit HypeCash wirklich verdienen?",
+        "how_long": "Wie lange dauert es, bis Sie sich Ihr Geld auszahlen lassen können?",
+        "hypecashcom_works": "HypeCash.com arbeitet mit Unternehmen zusammen, die für ihre Apps, Umfragen und Produkte werben wollen. Eine Aufgabe könnte sein: Lade eine App herunter und erreiche innerhalb von 2 Tagen Level 5, um 4000 Coins zu verdienen. Um loszulegen, wählen Sie ein Angebot oder eine Umfrage. Wir können die vorgestellten Angebote oben auf der Earn-Seite empfehlen. Diese Aufgaben sind sehr einfach und viele Leute haben sie in der Vergangenheit bereits erfolgreich abgeschlossen. Nachdem Sie eine Aufgabe erfüllt haben, erhalten Sie Münzen. 1000 Münzen entsprechen $1,00. Sie können die Münzen gegen PayPal, VISA-Karten, Bitcoin, CS:GO-Skins, Amazon-Geschenkkarten und mehrere andere Arten von Geschenkkarten einlösen.",
+        "how_to_earn_paypal": "Wie kann ich PayPal-Geschenkkarten verdienen?",
+        "the_easiest_way_to_earn_paypal": "Der einfachste Weg, PayPal-Geschenkkarten zu verdienen, ist hier auf HypeCash, indem Sie sich einfach auf unserer Plattform registrieren und ein paar einfache Aufgaben erfüllen. Die Aufgaben können das Ansehen von unterhaltsamen Videos, das Spielen von Spielen, das Ausfüllen von Umfragen oder das Herunterladen von Apps umfassen. Sie können völlig frei entscheiden, wie Sie HypeCash-Münzen verdienen, und sobald Sie mindestens 10.000 HypeCash-Münzen verdient haben, können Sie Ihre PayPal-Geschenkkarten direkt auf unserer Plattform abheben.",
+        "is_earning_paypal": "Ist das Sammeln von PayPal-Geschenkkarten legal?",
+        "how_many_paypal_gift": "Wie viele PayPal-Geschenkkarten kann ich bekommen?",
+        "how_to_earn_bitcoin": "Wie kann man Bitcoin verdienen?",
+        "the_best_way_to_earn": "Der beste Weg, Bitcoin zu verdienen, ist die Nutzung unserer Plattform - HypeCash. Wir bieten eine riesige Auswahl an Online-Aufgaben, die Sie erledigen können, um HypeCash-Münzen zu erhalten, die Sie sofort in Bitcoin eintauschen können - denn unsere Auszahlungen erfolgen sofort! Sie können diese Aufgaben auch unterwegs erledigen, denn wir haben auch eine einfach zu bedienende Android-App, mit der Sie alles rund um HypeCash erledigen können. Darüber hinaus haben wir niedrige Auszahlungsbeträge, so dass Sie Bitcoin abheben können, selbst wenn Sie nur 5 $ in BTC verdient haben. Wenn Sie uns also ausprobieren möchten, registrieren Sie sich bei HypeCash und beginnen Sie sofort, Bitcoin zu verdienen!",
+        "is_earning_bitcoin_legit": "Ist es legal, Bitcoin zu verdienen?",
+        "how_many_bitcoin_can_i_get": "Wie viele Bitcoin kann ich bekommen?",
+        "how_to_earn_ethereum": "Wie kann man Ethereum verdienen?",
+        "the_easiest_way_to_earn_ethereum": "Der einfachste Weg, Ethereum zu verdienen, ist direkt hier auf HypeCash, indem Sie sich einfach auf unserer Plattform registrieren und ein paar einfache Aufgaben erfüllen. Die Aufgaben können das Anschauen von unterhaltsamen Videos, das Spielen von Spielen, das Ausfüllen von Umfragen oder einfach das Herunterladen von Apps umfassen. Sie können völlig frei entscheiden, wie Sie HypeCash-Münzen verdienen möchten. Sobald Sie mindestens 10.000 HypeCash-Münzen verdient haben, können Sie sich Ihr Ethereum direkt auf unserer Plattform auszahlen lassen.",
+        "is_earning_ethereum_legit": "Ist es legal, Ethereum zu verdienen?",
+        "how_many_Ethereum_can_i_get": "Wie viele Ethereum kann ich bekommen?",
+        "how_to_earn_litecoin": "Wie kann man Litecoin verdienen?",
+        "in_2023_cryptocurrency": "Im Jahr 2023 ist das Mining von Kryptowährungen weiterhin eine rentable Gewinnquelle, wenn auch mit geringeren Gewinnen als in den Vorjahren. Dazu tragen mehrere Faktoren bei, wie z. B. die relativ niedrigen Kryptowährungspreise während des größten Teils des Jahres 2022 und zu Beginn des Jahres 2023.",
+        "is_earning_Litecoin_legit": "Ist das Verdienen von Litecoin legal?",
+        "how_many_litecoin_can": "Wie viele Litecoin kann ich bekommen?",
+        "how_to_earn_dogecoin": "Wie kann man Dogecoin verdienen?",
+        "is_earning_dogecoin_legit": "Ist es legitim, Dogecoin zu verdienen?",
+        "how_many_dogecoin_can_i_get": "Wie viele Dogecoin kann ich bekommen?",
+        "how_to_earn_amazon_gift": "Wie kann man Amazon-Geschenkkarten verdienen?",
+        "the_easiest_way_to_earn": "Der einfachste Weg, Amazon-Geschenkkarten zu verdienen, ist direkt hier auf HypeCash, indem Sie sich einfach auf unserer Plattform registrieren und ein paar einfache Aufgaben erfüllen. Die Aufgaben können das Anschauen von unterhaltsamen Videos, das Spielen von Spielen, das Ausfüllen von Umfragen oder einfach das Herunterladen von Apps umfassen. Sie können völlig frei entscheiden, wie Sie HypeCash-Münzen verdienen, und sobald Sie mindestens 10.000 HypeCash-Münzen verdient haben, können Sie Ihre Amazon-Geschenkkarten direkt auf unserer Plattform abheben.",
+        "is_earning_amazon_gift_cards_legit": "Ist das Sammeln von Amazon-Geschenkkarten legal?",
+        "how_many_amazon_gift": "Wie viele Amazon-Geschenkkarten kann ich bekommen?",
+        "can_i_use_visa_gift_card": "Kann ich die Visa-Geschenkkarte weltweit verwenden?",
+        "the_visa_gift_card": "Die Visa-Geschenkkarte wird weltweit akzeptiert, überall dort, wo Visa-Karten akzeptiert werden. Personen, die eine Visa-Geschenkkarte erhalten, können damit in jedem Geschäft, das Visa-Karten akzeptiert, ein Geschenk ihrer Wahl kaufen.",
+        "how_can_i_check_my_visa": "Wie kann ich den Kontostand meiner Visa-Geschenkkarte überprüfen?",
+        "can_visa_cards": "Können Visa-Karten verfallen?",
+        "can_you_really_earn_apple": "Kann man wirklich Apple Geschenkkarten verdienen?",
+        "yes_earning_apple": "Ja, es ist völlig legal, Apple-Geschenkkarten zu verdienen, und Sie können sie sogar ganz einfach hier auf HypeCash verdienen, indem Sie Aufgaben Ihrer Wahl erfüllen. Kein Trick, besuchen Sie einfach unsere Seite \"Verdienen\" und wählen Sie aus einer Vielzahl von Angeboten, die Sie erfüllen können. Für jede erfüllte Aufgabe erhalten Sie HypeCash-Münzen. Sobald Sie 10.000 HypeCash-Münzen gesammelt haben, können Sie sich Ihre Apple-Geschenkkarte direkt auf unserer Auszahlungsseite auszahlen lassen - so einfach ist das!",
+        "how_to_earn_apple": "Wie kann ich Apple Geschenkkarten verdienen?",
+        "how_can_you_load": "Wie können Sie Ihre Geschenkkarte auf iTunes laden?",
+        "how_to_earn_netflix": "Wie kann man Netflix-Kartencodes verdienen?",
+        "the_easiest_way_to_earn_netflix": "Der einfachste Weg, Netflix-Geschenkkartencodes zu verdienen, ist hier auf HypeCash, indem Sie sich einfach auf unserer Plattform registrieren und ein paar einfache Aufgaben erfüllen. Die Aufgaben können das Anschauen von unterhaltsamen Videos, das Spielen von Spielen, das Ausfüllen von Umfragen oder einfach das Herunterladen von Apps umfassen. Sie können völlig frei entscheiden, wie Sie HypeCash-Münzen verdienen, und sobald Sie mindestens 10.000 HypeCash-Münzen verdient haben, können Sie Ihre Netflix-Codes direkt auf unserer Plattform einlösen.",
+        "is_earning_netflix": "Ist das Sammeln von Netflix-Geschenkkartencodes legal?",
+        "how_many_netflix": "Wie viele Netflix-Codes kann ich bekommen?",
+        "how_do_people_earn_zalando": "Wie kann man sich Zalando Geschenkkarten verdienen?",
+        "the_easiest_way_to_earn_zalando": "Der einfachste Weg, Zalando-Geschenkkarten zu verdienen, ist hier auf HypeCash, indem du dich einfach auf unserer Plattform registrierst und ein paar einfache Aufgaben erfüllst. Die Aufgaben können das Anschauen von unterhaltsamen Videos, das Spielen von Spielen, das Ausfüllen von Umfragen oder einfach das Herunterladen von Apps umfassen. Sie können völlig frei entscheiden, wie Sie HypeCash-Münzen verdienen möchten. Sobald Sie mindestens 10.000 HypeCash-Münzen verdient haben, können Sie sich einen Zalando-Geschenkgutschein im Wert von 10 € direkt auf unserer Plattform auszahlen lassen.",
+        "how_to_redeem_zalando": "Wie kann ich Zalando Geschenkkarten einlösen?",
+        "do_zalando_gift_cards": "Haben Zalando Geschenkkarten ein Verfallsdatum?",
+        "how_to_earn_plastation": "Wie kann ich eine Plastation-Geschenkkarte erhalten?",
+        "as_explained_above": "Wie oben erläutert, können Sie auf sogenannten Get-Paid-To (GPT)-Seiten ganz einfach PlayStation-Geschenkkarten verdienen. Wenn Sie beispielsweise ein paar einfache Aufgaben erledigen, z. B. unterhaltsame Videos ansehen, Spiele spielen, Umfragen ausfüllen oder einfach Apps herunterladen, können Sie HypeCash-Münzen verdienen. Sobald Sie mindestens 10.000 HypeCash-Münzen verdient haben, können Sie sich einen PlayStation-Geschenkgutschein im Wert von 10 $ direkt auf unserer Plattform auszahlen lassen.",
+        "is_earning_psn": "Erhält man eine Psn-Geschenkkarte?",
+        "how_many_plastation": "Wie viele Plastation-Geschenkkarten kann ich bekommen?"
+    },
+    "ReviewBlock": {
+        "everyones_talking_about": "Alle reden über <span>HypeCash</span>"
+    },
+    "intro_block": {
+        "see_our": "Siehe unsere {amount} Bewertungen auf"
+    },
+    "ways_to_earn": {
+        "best_ways_to_earn": "beste <span>Verdienstmöglichkeiten</span>"
+    },
+    "site_to_make_money": {
+        "we_are_the_1_site_to_make_money": "Wir sind die Nummer 1 beim Geldverdienen<br/><span>Hier ist der Grund</span>",
+        "where_profitable_opportunity": "Wo gewinnbringende Möglichkeiten auf Benutzerfreundlichkeit treffen. Werden Sie noch heute Mitglied unserer führenden Plattform zum Geldverdienen!"
+    },
+    "start_earning": "jetzt anfangen zu verdienen",
+    "statistic": {
+        "avarage": {
+            "first": {
+                "title": "0h 17m 16s",
+                "description": "Durchschnittliche Zeit bis zur ersten Auszahlung durch den Nutzer"
+            },
+            "second": {
+                "title": "$25.00",
+                "description": "Durchschnittlich verdientes Geld der Nutzer gestern"
+            },
+            "third": {
+                "title": "$20,768,351.92",
+                "description": "Insgesamt verdiente USD auf HypeCash"
+            }
+        },
+        "reasons_to_make_money": {
+            "first": {
+                "title": "Höchste Auszahlungen",
+                "description": "Verdienen Sie viel mehr als auf anderen Websites. Unser Ziel ist es, Ihnen zu helfen, so viel Geld wie möglich zu verdienen."
+            },
+            "second": {
+                "title": "Sofortige Auszahlung",
+                "description": "Brauchen Sie Ihren Verdienst jetzt? Kein Problem! Sie können sie fast sofort ab $2,00 abheben."
+            },
+            "third": {
+                "title": "Tägliche Boni",
+                "description": "Erklimmen Sie die tägliche Bonusleiter, erreichen Sie die Bestenliste oder starten Sie eine Glückssträhne, um zusätzliche Belohnungen zu erhalten - und das kostenlos."
+            }
+        },
+        "ways_to_earn": {
+            "first": {
+                "title": "Spiele spielen",
+                "description": "Um mehr Spieler anzulocken, wollen die Spielfirmen dich für das Spielen ihrer Spiele bezahlen. Lasst uns spielen!",
+                "addition": "Verdienen pro App",
+                "range": "$0.50 - $120"
+            },
+            "second": {
+                "title": "Vollständige Angebote",
+                "description": "Lernen Sie neue Unternehmen kennen, indem Sie deren Apps ausprobieren und dabei Geld verdienen. Es ist Zeit, für die Nutzung von Apps bezahlt zu werden!",
+                "addition": "Verdienen pro App",
+                "range": "$1.00 - $75"
+            },
+            "third": {
+                "title": "An Umfragen teilnehmen",
+                "description": "Unternehmen brauchen Ihre Meinung, um bessere Produkte und Dienstleistungen zu entwickeln. Deshalb zahlen sie für Ihr Feedback.",
+                "addition": "Verdienen Sie pro 5-10 Minuten Umfrage",
+                "range": "$1.00"
+            }
+        }
+    },
+    "earn_money": {
+        "earn_money": "Geld verdienen mit HypeCash<br/>in den nächsten <span>15 Minuten</span>",
+        "we_have_got": "Wir haben eine unglaubliche Bandbreite an Verdienstmöglichkeiten in Form von Aufgaben, die auf Sie warten."
+    },
+    "categories": {
+        "categories": "Kategorien",
+        "discover_offer": "Entdecken Sie das perfekte Angebot, das genau auf Sie zugeschnitten ist.<br/>Stöbern Sie in den folgenden Kategorien, um Angebote zu finden, die Ihren Interessen entsprechen.",
+        "complete_simple_tasks": "Erledige einfache Aufgaben in Apps und verdiene Geld.",
+        "play_sought_after": "Spielen Sie begehrte Spiele und verdienen Sie dabei.",
+        "fill_out_different": "Füllen Sie verschiedene Online-Umfragen aus, um Geld zu verdienen.",
+        "simply_sign_up": "Melden Sie sich einfach für verschiedene Produkte an und lassen Sie sich belohnen.",
+        "get_lucky": "Holen Sie sich Ihr Glück mit Casino-Angeboten und gewinnen Sie groß!",
+        "complete_free_trial": "Schließen Sie kostenlose Testangebote ab und überweisen Sie Geld auf Ihr Konto.",
+        "complete_app_tasks": "App-Aufgaben erledigen",
+        "play_games_and_earn": "Spiele spielen und verdienen",
+        "go_to_surveys": "Gehe zu Umfragen",
+        "sign_up_to_win": "Registrieren Sie sich für den Gewinn",
+        "casino_offers": "Casino Angebote",
+        "free_trial": "Kostenloser Versuch"
+    },
+    "app": "App",
+    "games": "Spiele",
+    "surveys": "Erhebungen",
+    "casino": "Kasino",
+    "free_trial": "Kostenlose Testversion",
+    "recommended_block": {
+        "recommended_by": "Empfohlen von"
+    },
+    "profile_statistic": {
+        "total_earnings": "Gesamteinnahmen",
+        "completed_offers": "Abgeschlossene Angebote",
+        "earnings_last_30_days": "Erträge der letzten 30 Tage",
+        "users_referred": "Vermittelte Benutzer"
+    },
+    "my_profile": "Mein Profil",
+    "settings": "Einstellungen",
+    "hype_cash": "Hypecash",
+    "cashout_via": "Auszahlung über",
+    "featured_partners": "Ausgewählte Partner",
+    "profile": "Profil",
+    "profile_settings": {
+        "public": "Öffentlich",
+        "private": "Privat",
+        "show_USD": "USD anzeigen",
+        "live_stats": "Live-Statistiken",
+        "receive_promotional_offers": "Erhalten Sie Sonderangebote",
+        "referrer": "Referent",
+        "referral_earnings": "Verdienst durch Empfehlungen",
+        "date_joined": "Datum des Beitritts",
+        "refer_friends": "Freunde werben",
+        "refer_your_friends": "Empfehlen Sie Ihre Freunde und lassen Sie sich mit bis zu 30 % ihrer Einnahmen belohnen",
+        "verification_email": "Die Verifizierungs-E-Mail wurde gesendet",
+        "resend_Verification": "Verifizierung erneut senden",
+        "email_verified": "Die E-Mail wurde überprüft",
+        "username_changed": "Benutzername erfolgreich geändert",
+        "your_profile_visibility": "Die Sichtbarkeit Ihres Profils wurde eingestellt auf",
+        "promotional_emails": "Ihre Werbe-E-Mails wurden",
+        "enabled": "aktiviert",
+        "disabled": "deaktiviert"
+    },
+    "view_all": "Alle anzeigen",
+    "featured_section": {
+        "featured_offers": "Ausgewählte Angebote",
+        "not_surveys_available": "Keine Umfragen verfügbar",
+        "not_offers_available": "Keine Angebote verfügbar",
+        "not_offer_partners_available": "Keine Angebotspartner vorhanden",
+        "not_surveys_partner_available": "Keine Umfragen Partner verfügbar",
+        "sorry_there_are_no_surveys": "Im Moment sind leider keine Umfragen für Sie verfügbar.",
+        "sorry_there_are_no_offer_partners": "Leider sind im Moment keine Partnerangebote für Sie verfügbar.",
+        "sorry_there_are_no_surveys_partner": "Leider sind im Moment keine Umfragepartner für Sie verfügbar.",
+        "sorry_there_are_no_offers": "Im Moment sind leider keine Angebote für Sie verfügbar.",
+        "offers_are_locked": "Angebote sind gesperrt",
+        "featured_surveys": "Ausgewählte Umfragen",
+        "surveys_are_locked": "Umfragen sind gesperrt",
+        "complete_your_available": "Schließen Sie Ihre 1 verfügbare Umfrage ab, um alle Umfragen freizuschalten",
+        "offer_partners": "Partner anbieten",
+        "surveys_partner": "Erhebungen Partner",
+        "offer_partners_contain": "Angebotspartner enthalten Hunderte von Aufgaben, die man erfüllen muss, um Münzen zu verdienen",
+        "survey_partners_connect": "Umfragepartner verbinden Sie mit Hunderten von Umfragen, die Sie pro Teilnahme bezahlen"
+    },
+    "start_offer": "Start Offer",
+    "start_survey": "Umfrage starten",
+    "logout": "Abmeldung",
+    "delete_account": "Konto löschen",
+    "information": "Informationen",
+    "earnings_progress": {
+        "earnings_in_progress_tooltip": "Zeigt Ihren aktuellen Verdienst an",
+        "only_featured_offers": "Hier werden nur die vorgestellten Angebote angezeigt. Ihre anderen Angebote finden Sie direkt in den Popups der Angebotswand.",
+        "earnings_in_progress": "Laufende Erträge",
+        "earnings": "Ergebnis",
+        "withdrawals": "Abhebungen",
+        "surveys_in_progress": "Laufende Erhebungen",
+        "offer_name": "Angebot Name",
+        "reward": "Belohnung",
+        "device": "Gerät",
+        "offer_partner": "Offer Partner",
+        "support": "Unterstützung",
+        "view_offer": "Angebot ansehen",
+        "in_progress": "In Progress",
+        "pending": "Anhängig",
+        "no_earnings_in_progress": "Keine Einnahmen in Arbeit",
+        "complete_offers_to_see_earnings": "Angebote vervollständigen, um Ergebnisse zu sehen",
+        "blocked_offers": "Blockierte Angebote",
+        "blocked_offers_subtitle": "Sie können die blockierten Angebote hier nicht sehen. Sie können sie in den Popups der Angebotswand finden."
+    },
+    "back": "Zurück",
+    "email_updated": "E-Mail aktualisiert",
+    "amount_of_the_money": "Betrag des gestern ausgezahlten Geldes",
+    "live_cashouts": "Live-Auszahlungen",
+    "yesterday_users_cashed_out": "Gestern zahlten die Nutzer aus",
+    "acount_actions": {
+        "to_delete_account": "Um Ihr Konto zu löschen, bestätigen Sie bitte, indem Sie unten <span>'DELETE'</span> eingeben.",
+        "below_please_note": "Bitte beachten Sie, dass dieser Vorgang nicht rückgängig zu machen ist und alle Ihre Daten dauerhaft gelöscht werden.",
+        "you_are_about": "Sie sind dabei, sich von Ihrem Konto abzumelden. Sind Sie sicher, dass Sie das wollen?",
+        "delete_account": "Konto löschen",
+        "delete_your_account": "Ihr Konto löschen",
+        "account_deleted": "Konto erfolgreich gelöscht. Aktualisiere Seite..."
+    },
+    "email_instructions": {
+        "email_instruction_sent": "E-Mail-Anweisung gesendet",
+        "please_follow_the_reset_instruction": "Bitte befolgen Sie die Anweisungen zum Zurücksetzen in der E-Mail, die wir an die folgende Adresse geschickt haben:",
+        "didnt_receive_an_email": "Sie haben keine E-Mail erhalten?",
+        "resend_instructions": "Anweisungen erneut senden"
+    },
+    "password_changed": {
+        "password_changed": "Passwort geändert!",
+        "you_successfully_changed_your_password": "Sie haben Ihr Passwort erfolgreich geändert."
+    },
+    "change_password": {
+        "change_password": "Passwort ändern",
+        "please_enter_your_new_password": "Bitte geben Sie Ihr neues Passwort ein.",
+        "password_dont_match": "Passwort stimmt nicht überein",
+        "password_is_required": "Passwort ist erforderlich",
+        "confirm_new_password": "Bestätigen Sie das neue Passwort",
+        "reset_url_expired": "Die Reset-Url ist abgelaufen oder ungültig, der Code darf nicht leer sein, sondern muss ein String sein",
+        "invalid_code": "Ungültiger oder abgelaufener Code"
+    },
+    "popularity_score": "Beliebtheitspunkte",
+    "reward": "Belohnung",
+    "earn": "Verdienen Sie",
+    "cancel": "Abbrechen",
+    "start_game": "Spiel starten",
+    "description": "Beschreibung",
+    "status": "Status",
+    "category": "Kategorie",
+    "provider": "Anbieter",
+    "more_info": "Mehr Infos",
+    "not-started": "Nicht begonnen",
+    "in-progress": "In Progress",
+    "completed": "Abgeschlossen",
+    "steps": "Schritte",
+    "go_back": "Zurückgehen",
+    "qr_offer": {
+        "scan_the_qr_code": "Scannen Sie den QR-Code mit Ihrem Handy.",
+        "available_devices": "Verfügbare Geräte"
+    },
+    "authentication_failed": "Authentifizierung fehlgeschlagen",
+    "minutes": "minuten",
+    "your_referral_link": "Ihr Empfehlungslink",
+    "share_your_referral_link": "Teilen Sie Ihren Empfehlungslink",
+    "referral": {
+        "i_earning_money": "Ich verdiene Geld, indem ich Aufgaben wie das Testen von Apps und das Spielen von Spielen auf {referralLink} erledige.",
+        "if_you_sign": "Wenn Sie sich über meinen Link anmelden, können Sie einen kostenlosen Fall eröffnen und bis zu 250 $ gewinnen."
+    },
+    "free": "Kostenlos",
+    "success": "Erfolg",
+    "incorrect_value": "Falscher Wert",
+    "copied": "Kopiert",
+    "cashout_earnings": {
+        "sign_up_and_cashout": "Anmelden und abkassieren<br/><span>Ihren Verdienst</span>",
+        "use_your_earned_coins": "Verwenden Sie Ihre verdienten Münzen auf HypeCash.com, um PayPal, Bitcoin, VISA, Amazon und vieles mehr abzuheben! Krypto-Abhebungen beginnen bei $0,50"
+    },
+    "ways_to_earn_block": {
+        "paypal": {
+            "title": "Methoden, um <span>PayPal-Geld</span> zu verdienen",
+            "first": {
+                "title": "HypeCash verwenden",
+                "description": "Der schnellste und einfachste Weg, um PayPal-Geld zu verdienen, ist die Nutzung von HypeCash, denn wir bieten PayPal-Geldbeträge schon ab $5 an! Sie sind nur drei Schritte davon entfernt, hier bei HypeCash PayPal-Geld zu verdienen, denn Sie müssen nur ein neues Konto erstellen, Aufgaben Ihrer Wahl erfüllen (wir haben verschiedene Aufgaben für jeden Geschmack) und die verdienten HypeCash-Münzen verwenden, um eine PayPal-Geschenkkarte zu erhalten. Es ist so einfach wie das ABC!"
+            },
+            "second": {
+                "title": "Mit Rakuten",
+                "description": "Eine weitere einfache, aber technisch nicht 100% kostenlose Methode, um PayPal-Geld zu verdienen, ist die Nutzung von Rakuten - dem Cashback-Service, den Sie für Ihre Lieblings-Online-Shops nutzen, Punkte sammeln und Cashback verdienen können. Diese Website unterstützt mehr als 2500 Geschäfte, und je mehr Einkäufe Sie tätigen, desto mehr PayPal-Geld erhalten Sie. Leider müssen Sie ziemlich lange warten, bis Sie das Geld tatsächlich erhalten - bis zu drei Monate. Wenn Sie also nicht geduldig sind, gibt es schnellere Optionen."
+            },
+            "third": {
+                "title": "Verwendung von Honey",
+                "description": "Ähnlich wie bei Rakuten können Sie auch mit Honey Gold PayPal-Geld verdienen. Honey Gold ist ein Cashback-Service, der zu PayPal gehört und über Gutscheinoptionen verfügt, sodass Sie auch bei Online-Einkäufen Geld sparen können. Im Gegensatz zum vorherigen Dienst zahlt Honey tatsächlich sofort aus, und der Mindestbetrag, den Sie abheben können, beträgt 10 $."
+            }
+        },
+        "bitcoin": {
+            "title": "Wie man <span>Bitcoin</span> leicht verdienen kann",
+            "first": {
+                "title": "Bitcoin verdienen mit Hypecash",
+                "description": "Der beste Weg, Bitcoin zu verdienen, ist die Nutzung unserer Plattform - HypeCash. Wir bieten eine riesige Auswahl an Online-Aufgaben, die Sie erledigen können, um HypeCash-Münzen zu erhalten, die Sie sofort in Bitcoin eintauschen können - denn unsere Auszahlungen erfolgen sofort! Sie können diese Aufgaben auch unterwegs erledigen, denn wir haben auch eine einfach zu bedienende Android-App, mit der Sie alles rund um HypeCash erledigen können. Darüber hinaus haben wir niedrige Auszahlungsbeträge, so dass Sie Bitcoin abheben können, selbst wenn Sie nur 5 $ in BTC verdient haben. Wenn Sie uns also ausprobieren möchten, registrieren Sie sich bei HypeCash und beginnen Sie sofort, Bitcoin zu verdienen!"
+            },
+            "second": {
+                "title": "Bitcoin Cashback Dienste",
+                "description": "Wenn Sie viel online einkaufen, können Bitcoin auch eine Ihrer unglaublichen Belohnungen werden. Schlagen Sie zwei Fliegen mit einer Klappe, wie die meisten Leute sagen würden: Kaufen Sie noch heute ein und beginnen Sie sofort mit dem Sammeln von Bitcoin über verschiedene Apps oder Websites. Im Vergleich zu regulären Cashback-Diensten haben diejenigen, die Bitcoin unterstützen, eine viel kleinere Liste von unterstützten Händlern - meist die beliebten. Einige der besten Krypto-Cashback-Belohnungsdienste da draußen sind The Bitcoin Company, Foldapp und Donut."
+            },
+            "third": {
+                "title": "Prämien für Empfehlungs- und Partnerprogramme",
+                "description": "Ob du es glaubst oder nicht, du kannst auch sofort Krypto verdienen, indem du Leute in bestimmte Apps oder Software einführst, die dich dafür belohnen. Einige der besseren Programme belohnen Sie sogar mit Bitcoin für die Anmeldung, so dass Sie einen Bitcoin-Bonus erhalten, wenn Sie andere Personen für eine Anmeldung werben. Derzeit haben Sie die Wahl zwischen zahlreichen Partnerprogrammen, von denen Sie durch den Traffic auf Ihrer Website profitieren können. Natürlich können Sie umso mehr Bitcoin verdienen, je mehr Besucher und Anmeldungen über Ihren Partnerlink erfolgen. Eine andere Möglichkeit ist, mit jedem Krypto-Handel, den Sie tätigen, Bitcoin zu verdienen."
+            }
+        },
+        "ethereum": {
+            "title": "Wege zu <span>Ethereum verdienen</span>",
+            "first": {
+                "description": "Sie müssen keine Hürden überwinden, um Ethereum zu verdienen - Sie können es ganz einfach hier bei HypeCash verdienen! Alles, was Sie tun müssen, ist, sich auf unserer Plattform zu registrieren und beliebige Online-Aufgaben Ihrer Wahl zu erfüllen, um HypeCash-Münzen zu verdienen. Danach können Sie sie gegen Ethereum eintauschen - direkt auf unserer Plattform, ohne Umtauschaktionen und dergleichen. Darüber hinaus sind Abhebungen fast sofort möglich, und Sie können sehr niedrige Beträge von ETH abheben - sogar $2! Wenn Sie also auf der Suche nach einer einfachen, schnellen und effektiven Möglichkeit sind, Ethereum zu verdienen, sollten Sie sich bei HypeCash registrieren und sofort anfangen, Ethereum zu verdienen."
+            },
+            "second": {
+                "title": "Krypto-Spiele spielen"
+            },
+            "third": {
+                "title": "Empfehlungsprogramme/Partnerprogramme",
+                "description": "Die Empfehlungsprogramme sind auch eine einfache und problemlose Möglichkeit, einen kleinen Betrag an ETH zu verdienen. Es gibt verschiedene Websites, die diese Empfehlungsprogramme anbieten, aber das größte Angebot wird von Krypto-Börsen bereitgestellt. Alles, was Sie tun müssen, ist, sich bei den Börsen zu registrieren, Ihre KYC-Daten anzugeben und jemanden zu empfehlen. Sie können jedes Mal Ethereum verdienen, wenn Sie der Börse ein neues Mitglied hinzufügen. Außerdem verdienen Sie Ethereum bei jedem Kauf/Verkauf als Prozentsatz der Vermittlungsgebühren. Dies ist eine der einfachsten Methoden, um Ethereum zu verdienen. Allerdings ist der Betrag ein wenig niedrig, aber es gibt keine Begrenzung, wie viele neue Konten Sie bei verschiedenen Brokern eröffnen können."
+            }
+        },
+        "litecoin": {
+            "title": "Wie man <span>Litecoin</span> leicht verdienen kann",
+            "first": {
+                "title": "Mit HypeCash Litecoin verdienen",
+                "description": "HypeCash ist die ultimative Online-Plattform, mit der Sie Litecoin verdienen können, indem Sie einfache, schnelle Aufgaben erledigen. Litecoin gehört zu den profitabelsten Kryptowährungen, die heute auf dem Markt gehandelt werden. Melden Sie sich also bei HypeCash an und beginnen Sie sofort mit dem Sammeln dieser wertvollen Litecoins! Mit HypeCash ist es ganz einfach, Ihre ersten Litecoin zu verdienen. Sie müssen sich nur registrieren, Online-Aufgaben erfüllen, um HypeCash-Münzen zu verdienen, und diese direkt auf unserer Website gegen Litecoin eintauschen! Im Grunde können Sie Litecoin in nur drei einfachen Schritten verdienen. Wenn das also interessant klingt, zögern Sie nicht, sich jetzt bei HypeCash zu registrieren!"
+            },
+            "second": {
+                "title": "Mit Freeward Litecoin verdienen",
+                "description": "reward ist eine GPT-Website, auf der Sie ebenfalls Litecoin verdienen können, indem Sie Aufgaben erfüllen. Wenn Sie damit keine Probleme haben, können Sie sich registrieren und Aufgaben erfüllen, die von Angebotswänden, Umfragewänden und täglichen Verlosungen auf ihrer Website angeboten werden. Eine weitere Möglichkeit, Freeward-Münzen zu verdienen, besteht darin, Videos anzuschauen und Ihre Freunde über den persönlichen Empfehlungslink zur Teilnahme einzuladen. Denken Sie daran, dass Sie 1000 Münzen für 1 $ verdienen müssen, und bei den meisten Angeboten erhalten Sie nur 20-50 Münzen."
+            },
+            "third": {
+                "title": "Spielen Sie Spiele zum Verdienen",
+                "description": "Die wahrscheinlich interessanteste, wenn auch nicht die beste Möglichkeit, Litecoin zu verdienen, ist das Spielen von P2E-Online-Spielen (Play-to-Earn), bei denen die Spieler mit digitalen Werten belohnt werden - in diesem Fall mit Litecoin. Diese Spiele ähneln allen anderen Online-Spielen da draußen, mit dem Unterschied, dass die Spieler statt virtueller Währungen tatsächlich Litecoin (und andere Kryptowährungen) verdienen können. Dies geschieht hauptsächlich durch das Erfüllen von Aufgaben im Spiel, die je nach Spiel Quests, Punkte, Ziele usw. sein können. Es gibt Spiele für jeden Geschmack, von Sammelkartenspielen bis hin zu Strategiespielen, so dass Sie sich das Spiel aussuchen können, das am besten zu Ihnen passt. Einige der beliebtesten Spiele sind Axie Infinity, Blankos Block Party, Thetan Arena, CryptoKitties, Plant VS Undead und viele mehr."
+            }
+        },
+        "dogecoin": {
+            "title": "Wie man <span>Dogecoin leicht verdienen kann</span>",
+            "first": {
+                "description": "Alles, was Sie tun müssen, um Dogecoin zu verdienen, ist, ein Konto auf HypeCash zu erstellen, gesponserte Umfragen auszufüllen, Videos anzusehen oder an Angeboten teilzunehmen und Ihre Punkte schnell in Dogecoin einzutauschen. Unser Team wird Ihnen Ihre Dogecoin sofort nach Abschluss des Kaufs an die Wallet-Adresse Ihrer Wahl schicken. Es fallen keine Gebühren an, wenn Sie bei uns kaufen, und Ihre Transaktion erfolgt sofort. Sie können die Dogecoin auf Ihrem Coinbase-Konto behalten oder sie an eine andere Wallet senden, wenn Sie möchten."
+            },
+            "second": {
+                "title": "Mit Spiel-zum-Verdienen-Spielen",
+                "description": "Eine großartige Möglichkeit, Dogecoin zu verdienen, sind Play-to-Earn-Spiele, die Sie auf Ihrem mobilen Gerät oder einem PC spielen können. Diese Spiele unterscheiden sich zwar in Bezug auf Stil, Genre, Qualität und viele andere Faktoren, aber sie basieren alle auf der Blockchain, was bedeutet, dass sie die Spieler mit Krypto oder NFTs belohnen. Um eine Belohnung zu erhalten, müssen Sie alle möglichen Herausforderungen im Spiel bewältigen, es lohnt sich also, sich weiterzubilden."
+            },
+            "third": {
+                "title": "Durch Doge Armaturen Websites",
+                "description": "Neben den GPT-Websites können Sie Dogecoins auch über PTC (Paid-to-click) und verschiedene andere Krypto-Faucet-Websites verdienen. Diese Faucet-Websites sind vollständig auf Kryptowährungen ausgerichtet, und Sie werden nicht in der Lage sein, andere Belohnungen dort zu verdienen. Einige der empfehlenswertesten Optionen da draußen sind Faucetoshi, Dutchycorp, Cointiply, Althub und mehr."
+            }
+        },
+        "amazon": {
+            "title": "Wie <span>Amazon-Geschenkkarten</span> einfach erhalten"
+        },
+        "visa": {
+            "title": "Wie man <span>Geschenkkarten von Visa leicht erhält</span>"
+        },
+        "google_play": {
+            "title": "Wie man <span>Geschenkkarten für Google Play</span> ganz einfach verdient"
+        },
+        "xbox": {
+            "title": "Wie man <span>Xbox Geschenk</span> Karten leicht verdient"
+        },
+        "blizzard": {
+            "title": "Wie man <span>Blizzard Geschenk</span> Karten leicht verdient"
+        },
+        "doordash": {
+            "title": "Wege zu <span>Doordash-Geschenkkarten verdienen</span> "
+        },
+        "just_eat": {
+            "title": "Möglichkeiten <span>Just Eat Geschenkkarten verdienen</span> "
+        },
+        "cs2": {
+            "title": "Wege zu <span>Verdienen Sie CS 2 Skins</span> ganz einfach"
+        },
+        "fortnite": {
+            "title": "Wege, um <span>Fortnite V-Bucks</span> leicht zu verdienen"
+        },
+        "roblox": {
+            "title": "Möglichkeiten, <span>Roblox-Geschenkkarten zu verdienen</span> "
+        },
+        "lol": {
+            "title": "Wege zum <span>Verdienen von League of Legends Geschenk</span> Karten"
+        },
+        "valorant": {
+            "title": "Wege zu <span>Verdienen Sie Valorant-Geschenkkarten</span> "
+        }
+    },
+    "withdraw": {
+        "withdraw_giftcards": "Geschenkgutscheine abheben",
+        "withdraw_cash": "Bargeld abheben",
+        "withdraw_skins": "Skins zurückziehen"
+    },
+    "withdraw_intro_block": {
+        "how_to_earn_paypal_money_easily": "So verdienen Sie <span>PayPal</span> Geld ganz einfach",
+        "PayPal_is_one_of_the_most": "PayPal ist eine der bequemsten Zahlungsmethoden, da Sie damit im Handumdrehen verschiedene Produkte oder Dienstleistungen kaufen oder sogar Geld an jemanden schicken können. Leider gibt es viele Artikel, in denen behauptet wird, dass man kostenloses PayPal-Geld erhalten kann, aber die meisten dieser Methoden sind nicht legal. Wenn Sie nach einer Möglichkeit suchen, PayPal-Geld zu verdienen, ohne Ihr hart verdientes Geld auszugeben, erfahren Sie hier, wie Sie das ganz einfach tun können... <br/> Um Ihre verdienten Münzen abzuheben, melden Sie sich einfach an.",
+        "cashout_with_bank_transfer": "Auszahlung mit <span>Banküberweisung</span>",
+        "you_have_the_option_to_withdraw": "Sie haben die Möglichkeit, sich Ihre verdienten Coins per Banküberweisung auszahlen zu lassen. So können Sie sich Ihre Gewinne direkt auf Ihr Bankkonto überweisen lassen, was einen zuverlässigen und traditionellen Weg darstellt, um auf Ihre Gewinne zuzugreifen. Es ist wichtig zu beachten, dass Banküberweisungen mit einer Pauschalgebühr von 5 % verbunden sind, um einen unkomplizierten und transparenten Prozess für die Umwandlung Ihrer digitalen Gewinne in reale Währung zu gewährleisten.<br/> Um Ihre verdienten Münzen abzuheben, melden Sie sich einfach an.",
+        "cashout_with_stake": "Auszahlung mit <span>Stake</span>",
+        "stake_crypto_withdrawals": "Stake-Krypto-Auszahlungen werden innerhalb weniger Minuten gesendet. Der Mindestauszahlungsbetrag für Stake-Abhebungen beträgt 250 Münzen. Der Mindestauszahlungsbetrag für Stake beträgt 3.000 Münzen für \"Empfohlene\" Währungen und mehr für \"Andere\" Währungen. Es werden nur STAKE.COM-Abhebungen bearbeitet. STAKE.US funktioniert zur Zeit leider nicht.<br/> Um Ihre verdienten Münzen abzuheben, melden Sie sich einfach an.",
+        "cashout_with_airtm": "Auszahlung mit <span>Airtm</span>",
+        "receive_up_to_bonus": "Erhalten Sie einen Bonus von bis zu $5 bei Auszahlungen auf Airtm, lesen Sie die Allgemeinen Geschäftsbedingungen. Eröffnen Sie Ihr Airtm-Konto hier. Abhebungen haben 0% Gebühr.<br/> Um Ihre verdienten Münzen abzuheben, melden Sie sich einfach an.",
+        "how_to_earn_bitcoin": "Wie man <span>Bitcoin verdient</span>",
+        "you_no_longer_need_to_mine": "Sie müssen nicht mehr nach Bitcoins schürfen oder Ihr hart verdientes Geld ausgeben, um sie zu bekommen. Heutzutage gibt es viele alternative Methoden, um Bitcoins zu verdienen, und wir werden Ihnen jetzt drei der besten Möglichkeiten zeigen, wie Sie Bitcoin verdienen können. Wenn Sie daran interessiert sind, mehr über diese Methoden zu erfahren, sollten Sie unbedingt weiterlesen.<br/> Um Ihre verdienten Münzen abzuheben, melden Sie sich einfach an.",
+        "how_to_earn_ethereum_easily": "Wie man <span>Ethereum</span> leicht verdient",
+        "ethereum_mining_is_a_thing_of_the_past": "Wie man Ethereum leicht verdient<br/>Ethereum-Mining gehört der Vergangenheit an, denn es ist nicht mehr so profitabel, und heutzutage gibt es mehrere andere Möglichkeiten, Ethereum zu verdienen. Im Folgenden werden wir verschiedene Methoden vorstellen, mit denen Sie Ethereum verdienen können, also lesen Sie unbedingt weiter!<br/> Um Ihre verdienten Münzen abzuheben, melden Sie sich einfach an.",
+        "how_to_earn_litecoin_easily": "Wie man <span>Leicht Litecoin</span> verdient",
+        "unlike_more_popular_cryptocurrencies": "Im Gegensatz zu beliebteren Kryptowährungen wie Bitcoin und Ethereum ist es viel schwieriger, Litecoin zu verdienen, da es nicht viele Möglichkeiten gibt, dies zu tun. Trotzdem haben wir es geschafft, drei legale Methoden zu finden, um Litecoin zu verdienen und haben beschlossen, sie mit Ihnen zu teilen.<br/> Um Ihre verdienten Münzen abzuheben, melden Sie sich einfach an.",
+        "how_to_earn_dogecoin_easily": "Wie man <span>Dogecoin</span> ganz einfach verdient",
+        "compared_to_other_popular_cryptocurrencies": "Im Vergleich zu anderen beliebten Kryptowährungen gibt es nicht viele Möglichkeiten, Dogecoin zu verdienen. Dennoch haben wir die besten Methoden entdeckt, um Dogecoin zu bekommen, ohne etwas anderes als Ihre Zeit zu investieren. Deshalb haben wir für unsere Leser einen kurzen Leitfaden erstellt, wie man Dogecoin bekommt, ohne Geld zu bezahlen.<br/> Um Ihre verdienten Münzen abzuheben, melden Sie sich einfach an.",
+        "how_to_get_amazon_gift_cards_easily": "Wie man <span>Amazon-Geschenk</span>-Karten ganz einfach erhält",
+        "amazon_gift_cards": "Amazon-Geschenkkarten sind eine Komplettlösung für praktisch jeden Amazon-Einkauf. Sie können sie für Millionen von Artikeln sowie für alle von Amazon oder seinen Partnern angebotenen Dienstleistungen einlösen. Bleiben Sie bei uns, um herauszufinden, wie Sie mit drei legalen und benutzerfreundlichen Methoden Amazon-Geschenkkarten verdienen können.<br/> Um Ihre verdienten Münzen abzuheben, melden Sie sich einfach an.",
+        "how_to_get_visa_gift_cards_easily": "Wie man <span>Geschenkkarten von Visa leicht erhält</span>",
+        "paypal_is_one_of_the_most_convenient": "PayPal ist eine der bequemsten Zahlungsmethoden, da Sie damit im Handumdrehen verschiedene Produkte oder Dienstleistungen kaufen oder sogar Geld an jemanden schicken können. Leider gibt es viele Artikel, in denen behauptet wird, dass man kostenloses PayPal-Geld erhalten kann, aber die meisten dieser Methoden sind nicht legal. Wenn Sie nach einer Möglichkeit suchen, PayPal-Geld zu verdienen, ohne Ihr hart verdientes Geld auszugeben, erfahren Sie hier, wie Sie das ganz einfach tun können... <br/> Um Ihre verdienten Münzen abzuheben, melden Sie sich einfach an.",
+        "how_to_earn_google_play_gift_cards_easily": "Wie man <span>Geschenkkarten für Google Play</span> ganz einfach verdient",
+        "google_play_gift_codes": "Google Play-Geschenkcodes werden verwendet, um Ihr Google-Konto mit Guthaben aufzuladen, das Sie dann im Google Play Store für alles Mögliche verwenden können - ohne jegliche Einschränkungen. Sie können diese Codes entweder durch digitale und physische Google-Geschenkkarten oder in Form eines Google Play-Promo-Codes erhalten. Heute zeigen wir Ihnen, wie Sie Google Play-Geschenkcodes verdienen können.<br/> Um Ihre verdienten Coins abzuheben, melden Sie sich einfach an.",
+        "how_to_earn_apple_gift": "Wie man <span>Apple-Geschenkkarten</span> ganz einfach verdient",
+        "apple_gift_cards": "Mit Apple-Geschenkkarten können Sie wirklich alles bekommen, was mit Apple zu tun hat - sei es digital oder physisch. Von Apple-Produkten wie iPhones, iPads, Mac-Laptops und Zubehör bis hin zu Apps, Musik oder Abonnements - Apple-Geschenkkarten sind voller Potenzial, auch wenn sie nur auf Apple-Produkte beschränkt sind. Natürlich müssen Sie normalerweise Apple-Geschenkkarten kaufen, um in den Genuss dieser Vergünstigungen zu kommen, aber wir möchten Ihnen einen alternativen Weg zeigen, wie Sie sie bekommen können. Wenn Sie also herausfinden möchten, wie Sie Apple-Geschenkkarten kostenlos erhalten können, sollten Sie diese Seite lesen.<br/> Um Ihre verdienten Münzen abzuheben, melden Sie sich einfach an.",
+        "how_to_earn_netflix_gift": "Wie man <span>Netflix-Geschenk</span>-Karten auf einfache Weise verdient",
+        "one_of_the_ways_to_get_netflix": "Eine der Möglichkeiten, Netflix zu nutzen, ohne für ein Abonnement zu bezahlen, ist die Einlösung eines Netflix-Codes. Mit diesen Codes können Sie Netflix einige Monate lang uneingeschränkt nutzen, und Sie können sie als neuer oder bestehender Nutzer einlösen. Normalerweise kosten Netflix-Codes Geld, aber heute haben Sie Glück - denn wir zeigen Ihnen, wie Sie Netflix-Codes ganz einfach bekommen.<br/> Um Ihre verdienten Coins abzuheben, melden Sie sich einfach an.",
+        "how_to_get_spotify_premium_easily": "Wie man <span>Spotify</span> Premium ganz einfach bekommt",
+        "there_are_no_ways_of_getting_spotify": "Es gibt keine Möglichkeit, Spotify Premium zu bekommen, ohne etwas dafür zu tun. Sie müssen entweder bestimmte Anforderungen erfüllen oder es verdienen. Hier erfährst du, wie du Spotify Premium verdienen kannst, also los geht's!<br/> Um deine verdienten Münzen abzuheben, melde dich einfach an.",
+        "how_to_get_zalando_gift": "Wie man <span>Zalando Geschenk</span> Karten ganz einfach bekommt",
+        "gift_cards_are_a_very_convenient": "Geschenkkarten sind eine sehr bequeme Möglichkeit, etwas zu kaufen, egal ob online oder offline. Wenn Sie gerne Schuhe und Outfits einkaufen, ist Zalando eine beliebte Option. Lesen Sie weiter, um zu erfahren, wie Sie Zalando-Geschenkkarten mit bewährten Methoden verdienen können.<br/> Um Ihre verdienten Münzen abzuheben, melden Sie sich einfach an.",
+        "how_to_earn_steam_gift": "Wie <span>verdiene ich Steam-Geschenkkarten</span>?",
+        "steam_gift_cards": "Wie verdiene ich Steam-Geschenkkarten?<br/> Steam-Geschenkkarten sind eine ziemlich bequeme Möglichkeit, alle deine Lieblingsspiele auf dieser Plattform zu bekommen. Egal, ob du sie für dich selbst kaufen oder jemandem den Tag verschönern willst, in diesem Artikel erfährst du, wie du Steam Wallet-Codes bekommst, ohne einen Cent dafür auszugeben.<br/> Um deine verdienten Münzen abzuheben, melde dich einfach an.",
+        "how_to_get_playStation_gift": "So erhalten Sie ganz einfach PlayStation-Geschenkkarten",
+        "to_earn_PlayStation_gift_cards": "Um PlayStation-Geschenkkarten zu erhalten, musst du sie entweder für echtes Geld kaufen oder Websites von Drittanbietern nutzen, um sie als Belohnung zu erhalten. Das bedeutet, dass es keine völlig kostenlosen Möglichkeiten gibt, PlayStation-Geschenkkarten zu erhalten, da du eine Gegenleistung erbringen musst, egal ob es sich dabei um dein Geld oder deine Zeit handelt. Wie auch immer, hier erfährst du, wie du PlayStation-Karten verdienen kannst, ohne dein hart verdientes Geld zu investieren.<br/> Um deine verdienten Münzen abzuheben, musst du dich nur anmelden.",
+        "how_to_earn_xbox_gift": "Wie <span>erhalte ich Xbox-Geschenkkarten</span>?",
+        "xbox_gift_cards": "Xbox-Geschenkkarten sind eine bequeme Möglichkeit, in wenigen Schritten alles aus dem Microsoft Store oder Xbox Store zu erhalten. Allerdings kann ihr Preis für einige Leute zu hoch sein, die immer auf der Suche nach alternativen Möglichkeiten sind, um sie zu erwerben, ohne ihr hart verdientes Geld auszugeben. Wenn Sie zu diesen Leuten gehören, sind Sie hier genau richtig, denn in diesem Leitfaden erfahren Sie alles, was Sie über das Sammeln von Xbox-Geschenkkarten wissen müssen.<br/> Um Ihre verdienten Münzen abzuheben, melden Sie sich einfach an.",
+        "how_to_earn_nintendo_gift": "So verdienen Sie <span>ganz einfach Nintendo-Geschenkkarten</span> ",
+        "nintendo_eshop_cards": "Nintendo eShop-Karten sind eine großartige Möglichkeit, alle Ihre Lieblingsspiele, DLCs und Ingame-Gegenstände von Nintendo zu erhalten. Sie können den Nintendo eShop-Code einfach auf Ihr Nintendo-Konto anwenden und es in Sekundenschnelle aufladen und dann das Guthaben verwenden, um Ihre Lieblingsspiele und In-Game-Gegenstände zu kaufen. Im Folgenden erfahren Sie, wie Sie Nintendo eShop-Codes verdienen können.<br/> Um Ihre verdienten Münzen abzuheben, melden Sie sich einfach an.",
+        "how_to_earn_blizzard_gift": "Wie kann man <span>Blizzard-Geschenkkarten</span> verdienen?",
+        "blizzard_gift_cards": "Blizzard-Geschenkkarten sind eine bequeme All-in-One-Lösung für Spieler, die Spiele, Merchandise und Abonnements von Blizzard kaufen möchten. Sie können verwendet werden, um alles von World of Warcraft-Abonnements bis hin zu Overwatch 2-Artikeln zu kaufen - und vieles mehr! Lest weiter, um herauszufinden, wie ihr euch Blizzard-Geschenkkarten mit legalen Methoden verdienen könnt.<br/> Um eure verdienten Münzen abzuheben, meldet euch einfach an.",
+        "how_to_earn_uber_eats_gift": "Wie man <span>Uber Eats Geschenk</span> Karten leicht verdient",
+        "uber_eats_has_risen": "Uber Eats ist als Plattform für Essenslieferungen sehr beliebt und bietet eine bequeme und vielfältige Auswahl an köstlichen Mahlzeiten. Eine großartige Möglichkeit, Ihr Uber Eats-Erlebnis zu verbessern, ist die Verwendung von Geschenkkarten. Auf dieser Seite erfahren Sie, wie Sie Uber Eats-Geschenkkarten mit drei legalen Methoden verdienen können. Also, lass uns ohne weiteres eintauchen und diese Methoden entdecken, die dir helfen, Uber Eats-Geschenkkarten zu bekommen!<br/> Um Ihre verdienten Münzen abzuheben, melden Sie sich einfach an",
+        "how_to_earn_doordash_gift": "Wie man <span>Doordash Geschenk</span> Karten leicht verdient",
+        "if_you_are_a_foodie_who_loves": "Wenn Sie ein Feinschmecker sind, der es liebt, sich seine Mahlzeiten bequem nach Hause liefern zu lassen, haben Sie wahrscheinlich schon von Doordash gehört. Aber wussten Sie, dass Sie auch Doordash-Geschenkkarten verdienen können? In diesem Artikel stellen wir Ihnen einige bewährte Methoden vor, mit denen Sie sich diese leckeren Geschenkkarten sichern können, ohne einen Cent auszugeben. Egal, ob Sie ein treuer Doordash-Kunde sind oder Doordash zum ersten Mal ausprobieren, mit diesen Tipps und Tricks können Sie Ihre Lieblingsgerichte von Doordash völlig kostenlos genießen!<br/> Um Ihre verdienten Münzen abzuheben, melden Sie sich einfach an.",
+        "how_to_earn_just_eat_gift": "Wie Sie <span>verdienen Just Eat Geschenk</span> Karten leicht",
+        "are_you_a_passionate_foodie": "Sind Sie ein leidenschaftlicher Feinschmecker, der den Komfort von Lebensmittel-Lieferdiensten wie JustEat zu schätzen weiß? Stellen Sie sich vor, Sie genießen köstliche Gerichte aus Ihren Lieblingsrestaurants, ohne einen einzigen Cent ausgeben zu müssen. Ob Sie es glauben oder nicht, es ist durchaus möglich! In diesem Artikel werden wir uns mit den Methoden befassen, mit denen Sie JustEat-Geschenkkarten erhalten können. Darüber hinaus werden wir legale Methoden aufzeigen, um JustEat-Geschenkkarten ohne jegliche Kosten zu erhalten. Machen Sie sich also bereit, bei Ihren Essensbestellungen Geld zu sparen, kostenlose Mahlzeiten zu genießen und neue Wege zu entdecken, um das Beste aus JustEat herauszuholen.<br/> Um Ihre verdienten Münzen abzuheben, melden Sie sich einfach an.",
+        "how_to_get_minecraft": "Wie man <span>Minecraft Java Edition</span> PC-Schlüssel ganz einfach erhält",
+        "despite_being_relatively": "Obwohl Minecraft im Vergleich zu anderen Spielen relativ billig ist, ist es für viele Menschen, vor allem für Jugendliche und Kinder, immer noch sehr teuer. Zum Glück gibt es Möglichkeiten, wie du dir einen Minecraft Java Edition PC-Account verdienen kannst, ohne dein hart verdientes Geld auszugeben. Lies weiter, um zu erfahren, wie du das ganz einfach schaffst, und fang an zu spielen, bevor du es merkst!<br/> Um deine verdienten Münzen abzuheben, melde dich einfach an.",
+        "how_to_earn_cs_2_skins": "Wie man <span>Skins für CS 2 leicht verdient</span>",
+        "even_though_cs_2_skins": "Auch wenn CS 2-Skins ziemlich teuer sein können (sogar mehr als 1000 Dollar), gibt es immer noch Möglichkeiten, sie legal zu verdienen - sogar die teuersten, ohne dein hart verdientes Geld zu investieren. Bleiben Sie dran, wenn Sie erfahren möchten, wie Sie das mit drei legitimen Methoden erreichen können.<br/> Um Ihre verdienten Münzen abzuheben, melden Sie sich einfach an.",
+        "how_to_earn_fortnite": "Wie man <span>Fortnite V-Bucks</span> ganz einfach verdient",
+        "getting_the_newest": "Die neuesten und schrillsten Fortnite-Skins zu bekommen, ist für alle Fortnite-Spieler reizvoll. Allerdings können die Kosten für Fortnite V Bucks die Spieler davon abhalten, ihre Lieblings-Fortnite-Skins zu bekommen. Zum Glück müssen Sie sich nicht länger abhalten lassen, denn Spielentwickler wie Blizzard, Riot und Epic Games bieten Wege zu kostenloser Ingame-Währung an.<br/> Um Ihre verdienten Münzen abzuheben, melden Sie sich einfach an.",
+        "how_to_earn_roblox_gift": "Wie man <span>Roblox-Geschenk</span>-Karten ganz einfach verdient",
+        "roblox_gift_cards": "Roblox-Geschenkkarten können verwendet werden, um für eine Roblox-Premium-Mitgliedschaft zu bezahlen, Robux zu kaufen oder virtuelle Gegenstände zu erwerben. Aber genau wie bei anderen Geschenkkarten müssen Sie echtes Geld bezahlen, wenn Sie eine bekommen wollen. Zum Glück gibt es einen Weg, das zu umgehen: Wir sagen Ihnen, wie Sie Roblox-Geschenkkarten verdienen können.<br/> Um Ihre verdienten Münzen abzuheben, melden Sie sich einfach an.",
+        "how_to_earn_league": "Wie man <span>League of Legends Geschenk</span> Karten leicht verdient",
+        "if_you_want_to_stand_out": "Wenn du in League of Legends herausstechen und verschiedene kosmetische Gegenstände erhalten möchtest, die das Aussehen von Champions deutlich verbessern, hast du zwei Möglichkeiten: endloses Grinden oder verschwenderische Ausgaben. Es gibt jedoch noch eine dritte, weniger bekannte Möglichkeit - einen League of Legends-Geschenkgutschein zu erwerben und damit deine Lieblingskosmetika zu kaufen. Lies weiter, um herauszufinden, wie das möglich ist!<br/> Um deine verdienten Münzen abzuheben, melde dich einfach an.",
+        "how_to_earn_valorant_gift": "Wie man <span>Valorant Gift</span> Karten leicht verdient",
+        "how_to_earn_valorant": "Wie man ganz einfach Valorant-Geschenkkarten verdient<br/> Valorant-Punkte sind der einzige Weg, um Valorant-Skins und andere Kosmetika im Spiel zu erhalten. Sie können sie mit echtem Geld kaufen, aber wir haben drei Wege gefunden, wie Sie sie verdienen können. Lesen Sie also weiter, um herauszufinden, wie Sie Valorant-Punkte bekommen, ohne einen Cent auszugeben.<br/> Um Ihre verdienten Münzen abzuheben, melden Sie sich einfach an."
+    },
+    "available_ways": {
+        "currently_available_ways": "Derzeit verfügbare Abhebungsmöglichkeiten",
+        "bitcoin_address": "Bitcoin-Adresse",
+        "crypto_withdrawals": "Krypto-Abhebungen werden innerhalb weniger Minuten verschickt. Neue Benutzer müssen $2.00 verdienen, um ihre erste Abhebung zu machen.",
+        "stake_account": "Pfandkonto",
+        "stake_crypto_withdrawals": "Stake-Krypto-Auszahlungen werden innerhalb weniger Minuten gesendet. Der Mindestauszahlungsbetrag für Stake-Abhebungen beträgt . Die Mindestauszahlungsbeträge bei Stake sind für \"empfohlene\" Währungen und höher für \"andere\" Währungen. Es werden nur STAKE.COM Auszahlungen bearbeitet. STAKE.US funktioniert zur Zeit leider nicht.",
+        "ether_address": "Ether-Adresse",
+        "litecoin_address": "Litecoin-Adresse",
+        "dogecoin_address": "Dogecoin-Adresse"
+    },
+    "edit": "Bearbeiten",
+    "many_more": "Viele Mehr",
+    "year": "jahr",
+    "month": "monat",
+    "day": "tag",
+    "hour": "stunde",
+    "minute": "minute",
+    "min": "min",
+    "sec": "sec",
+    "second": "zweite",
+    "ago": "vor",
+    "offers": "Angebote",
+    "cashout": "Auszahlung",
+    "leaderboard": "bestenliste",
+    "rewards": "Belohnungen",
+    "affiliates": "Partnerprogramm",
+    "my_offers": "meine Angebote",
+    "all": "alle",
+    "game": "spiel",
+    "other": "andere",
+    "cookie_policy": "Cookie-Politik",
+    "privacy_policy": "Datenschutzbestimmungen",
+    "terms_of_services": "Bedingungen für Dienstleistungen",
+    "policies": "Politiken",
+    "privacy_and_terms": {
+        "policy_text": "<section><h2 id=\"acceptance\">1. Acceptance of the Terms of Services\"</h2>    <p>These Website Terms of Services      are entered into by and between you and Almedia GmbH (\"Almedia\", \"we\", or \"us\"). The following terms and conditions, together with      any documents they expressly incorporate by reference (collectively,      \"Terms of Services\"), govern your access to participate in certain market      activities and use of hypecash.com to earn Rewards (as defined below),      including any content, features, Internet browser, emails, text (SMS) messages,      online services, functionality, services, and mobile applications offered on or      through hypecash.com (collectively, \"Website\"), whether as a guest or a registered user.</p>    <p><span>PLEASE READ THE TERMS OF SERVICES CAREFULLY BEFORE YOU START TO USE      THE WEBSITE. BY USING THE WEBSITE OR BY CLICKING TO ACCEPT OR AGREE TO      THE TERMS OF SERVICES WHEN THIS OPTION IS MADE AVAILABLE TO YOU, YOU      ACCEPT AND AGREE TO BE BOUND AND ABIDE BY THESE TERMS OF SERVICES AND      OUR PRIVACY POLICY, FOUND AT</span> www.hypecash.com/policies/privacy,      <span>INCORPORATED HEREIN BY REFERENCE</span>. If you do not want to agree      to these Terms of Services or the Privacy Policy, you must not access or use the Website.    </p>    <ol>      <li><a href=\"#acceptance\">Acceptance of the Terms of Services</a></li>      <li><a href=\"#eligibility\">Eligibility</a></li>      <li><a href=\"#changes\">Changes to the Terms of Services</a></li>      <li><a href=\"#access\">Access to Use of Our Website</a></li>      <li><a href=\"#rewards-programs\">Rewards Programs</a></li>      <li><a href=\"#rewards-value\">Rewards Have No Monetary Value and Are Nontransferable</a></li>      <li><a href=\"#rewards\">Rewards</a></li>      <li><a href=\"#redeeming\">Redeeming Rewards</a></li>      <li><a href=\"#verifying\">Verifying Identity and Eligibility</a></li>      <li><a href=\"#redemption\">Redemption Prizes</a></li>      <li><a href=\"#inactive-accounts\">Inactive Accounts</a></li>      <li><a href=\"#rewards-expiration\">Rewards Expiration</a></li>      <li><a href=\"#sweepstakes\">Sweepstakes, Contests and Promotions</a></li>      <li><a href=\"#taxes\">Taxes</a></li>      <li><a href=\"#account\">Your Account</a></li>      <li><a href=\"#website-use\">Use of the Website</a></li>      <li><a href=\"#restrictions\">Restrictions and Prohibited Uses</a></li>      <li><a href=\"#user-contributions\">User Contributions</a></li>      <li><a href=\"#monitoring\">Monitoring and Enforcement; Termination</a></li>      <li><a href=\"#content-standards\">Content Standards</a></li>      <li><a href=\"#intellectual-property\">Intellectual Property Rights</a></li>      <li><a href=\"#copyright\">Copyright Policy</a></li>      <li><a href=\"#reliance\">Reliance on Information Posted</a></li>      <li><a href=\"#changes-website\">Changes to the Website</a></li>      <li><a href=\"#linking\">Linking to the Website and Social Media Features</a></li>      <li><a href=\"#external-links\">Links from the Website</a></li>      <li><a href=\"#disclaimer\">Disclaimer of Warranties</a></li>      <li><a href=\"#liability\">Limitation on Liability</a></li>      <li><a href=\"#indemnification\">Indemnification</a></li>      <li><a href=\"#governing-law\">Governing Law and Jurisdiction</a></li>      <li><a href=\"#arbitration\">Arbitration</a></li>      <li><a href=\"#claims\">Limitation on Time to File Claims</a></li>      <li><a href=\"#waiver\">Waiver and Severability</a></li>      <li><a href=\"#agreement\">Entire Agreement</a></li>      <li><a href=\"#comments\">Your Comments and Concerns</a></li>    </ol>  </section>  <section>    <h2 id=\"eligibility\">      2. Eligibility    </h2>    <p>      This Website is offered and available to users who are at least 16 years of age      or older. By using this Website, you represent and warrant that you are at least      16 years old and of legal age to form a binding contract with Almedia and meet all      of the foregoing eligibility requirements. <span>IF YOU DO NOT MEET ALL OF THESE REQUIREMENTS,        YOU MUST NOT ACCESS OR USE THE WEBSITE.</span>      Participation on the Website is limited to only one (1) account per person and only (1) account per household.    </p>  </section>  <section>    <h2 id=\"changes\">      3. Changes to the Terms of Services    </h2>    <p>      We may revise and update these Terms of Services from time to      time in our sole discretion. All changes are effective immediately      when we post them and apply to all access to and use of the Website      thereafter. <span>HOWEVER, ANY CHANGES TO THE DISPUTE RESOLUTION PROVISIONS        SET FORTH IN GOVERNING LAW AND JURISDICTION WILL NOT APPLY TO ANY DISPUTES        FOR WHICH THE PARTIES HAVE ACTUAL NOTICE ON OR PRIOR TO THE DATE THE CHANGE        IS POSTED ON THE WEBSITE.</span> Your continued use of the Website following      the posting of revised Terms of Services means that you accept and agree to the      changes. You are expected to check this page from time to time so you are aware      of any changes, as they are binding on you.    </p>  </section>  <section>    <h2 id=\"access\">      4. Access to Use of Our Website    </h2>    <p>      Subject to all of the provisions of these Terms of Services,      Almedia hereby grants you a limited, terminable, non-transferable,      personal, non-exclusive right to access and use the Website solely      as provided herein. You agree to use our Website only for purposes      that are permitted by these Terms of Services and any applicable law,      regulation, or generally accepted practices in the relevant jurisdictions.      You also agree that all information you provide to register with this      Website or otherwise, including, but not limited to, through the use      of any interactive features on the Website, is governed by our Privacy      Policy, and you consent to all actions we take with respect to your      information consistent with our Privacy Policy. For more details about      the use of the Website, please see Section 16 (Use of the Website) and      Section 17 (Restrictions and Prohibitions).    </p>  </section>  <section>    <h2 id=\"rewards-programs\">      5. Rewards Programs    </h2>    <ol>      <li>Almedia may offer one or more rewards programs (“Rewards Programs”) under        which you may have the opportunity to receive points that are also referred        to as coins, dollar amounts, points, and other credits/rewards (collectively, “Rewards”)        related to your participation in or interaction with various game offers, advertising,        content, shopping opportunities, special offers, surveys, coupons, location-based deals,        and other Rewards opportunities (collectively, “Offers”).</li>      <li>Regardless of whether they are expressed as points or        dollar amounts, Rewards have no cash, monetary, or other        value and are only redeemable for gift cards or other prizes        or redemption methods as may be offered by the Rewards Program        from time to time (collectively, “Redemption Prizes”), subject        to these Terms of Services and the Rewards Program redemption requirements at the time of redemption.</li>    </ol>  </section>  <section>    <h2 id=\"rewards-value\">      6. Rewards Have No Monetary Value and Are Nontransferable    </h2>    <p>      You agree and acknowledge that unredeemed Rewards in your Account have no cash,      monetary, or other value, remain the sole property of Almedia, and are only      redeemable for such Redemption Prizes as Almedia may elect to offer in the Rewards      Program from time to time, subject to these Terms of Services and the Rewards Program      redemption requirements at the time of redemption.    </p>  </section>  <section>    <h2 id=\"rewards\">      7. Rewards    </h2>    <ol>      <li>You may receive Rewards in a Rewards Program by participating in various Offers,        as described in the applicable Rewards Program. Subject to the other provisions of        these Terms of Services, Almedia will deposit any Rewards for Offers that you choose        to participate in and successfully complete into the account that you established when        you joined the Rewards Program (the “Account”).</li>      <li>Rewards are deemed successfully completed once you have fully and properly        satisfied all of the requirements of the Offer in the manner specified in the        Offer (including any time limitations or waiting periods for acceptance or completion of the Offer)        and in compliance with these Terms of Services, and Almedia and/or its third-party Rewards Program        partners are able to properly validate, track and your record.</li>      <li>For avoidance of doubt, Almedia shall not be responsible for, nor shall Almedia be obligated to award Rewards to you for, any Offer that is not properly recorded, tracked, validated and/or deemed a successfully completed Reward under Almedia’s and/or its third-party Rewards Program affiliates’ policies, procedures and systems. In some instances, Almedia’s third-party Rewards Program affiliates, rather than Almedia, may make the final determination of whether an Offer has been successfully completed and thereby should result in a Reward.</li>      <li>Please be sure to review all applicable terms of Offers and Rewards before deciding whether or not you would like to participate. We also reserve the right to: (i) change or limit the Offers or Rewards available or your ability to participate in certain Offers or the Rewards Program itself, (ii) change or limit the eligibility for or allowable frequency of Offers, and (iii) change or limit the number or type of Rewards you can receive for a given Offer or during a given time period. All such changes or limitations shall apply to all past, present, or future Rewards, unless otherwise expressly stated.</li>    </ol>  </section>  <section>    <h2 id=\"redeeming\">8. Redeeming Rewards</h2>    <ol>      <li>Subject to the other provisions of these Terms of Services, you may redeem accumulated Rewards in your Account for Redemption Prizes pursuant to the applicable Rewards Program redemption requirements at the time of redemption.</li>      <li>Supplies of Redemption Prizes may be limited. Redemption Prizes may be awarded or redeemed on a first come, first serve and while-supplies-last basis. If you attempt to redeem Rewards for a Redemption Prize and Almedia determines that the Redemption Prize is unavailable, out of stock, or for whatever reason cannot be provided to you, Almedia may, in its sole and absolute discretion, provide you with a Redemption Prize of equal or greater value.</li>      <li>All redemptions are final, and rewards may not be returned for credit except as otherwise provided in these Terms of Services or as otherwise agreed to in writing by an authorized representative of Almedia.</li>      <li>No re-crediting, reversal, or refund of Rewards will be issued for any reason after Rewards have been successfully redeemed. Once you order and receive a Redemption Prize, you may not reverse or cancel the Redemption Prize transaction or return the Redemption Prize for a refund or re-crediting of Rewards to your Account.</li>      <li>We have a right temporarily to hold any offer credits up to 90 days after an Offer has been completed.</li>    </ol>  </section>  <section>    <h2 id=\"verifying\">9. Verifying Identity and Eligibility</h2>    <p>Almedia also reserves the right to verify your identity to our complete satisfaction prior to crediting or allowing redemption of any Rewards, issuing or delivering any Redemption Prizes in any Rewards Program, or otherwise providing you with access to or any benefit associated with the Website and features, or your Account. We may do so by requesting—either directly or indirectly via a third-party verification service—that you provide a photocopy of your passport, driver’s license, or state ID card, by requiring you to verify the mobile phone number associated with your Account, or by such other proof of identity or eligibility as we may require. Some of our services or Redemption Prizes may have additional eligibility requirements and, in that case, Almedia also reserves the right to determine or verify your eligibility using such methods as it deems appropriate. Failure or refusal to provide requested documentation or proof of identity or eligibility is grounds for denying access to or any benefit associated with the Website or your Account.</p>  </section>  <section>    <h2 id=\"redemption\">10. Redemption Prizes</h2>    <ol>      <li>Redemption Prizes are digital and delivered electronically to the email address then associated with your Account or as otherwise provided in the applicable Rewards Program.</li>      <li>Where we are unable to deliver a Redemption Prize or it goes unclaimed for whatever reason, you hereby direct and authorize us, where possible, to cancel or reverse the redemption for that Redemption Prize and restore the associated Rewards to your Account in the applicable Rewards Program, so that you can attempt to redeem such Rewards again in the future; provided, however, that we shall not be liable to you for any inability or failure to cancel or reverse the redemption and restore the associated Rewards to your Account.</li>    </ol>  </section>  <section>    <h2 id=\"inactive-accounts\">11. Inactive Accounts</h2>    <p>Any Account that has not been logged into and Rewards either received or redeemed for one (1) year or more may be deemed inactive and the Account closed. We may also modify our inactive Account rules and policies in our Rewards Programs from time to time, and if your Account becomes inactive pursuant to such then-current rules or policies, we may close your Account accordingly, without any compensation or further obligation to you regarding the closed Account. If you have any questions or concerns regarding these actions or wish to request Account reactivation (subject to such terms, limitations and requirements as we may impose from time to time), please contact us at support@hypecash.com.</p>  </section>  <section>    <h2 id=\"rewards-expiration\">12. Rewards Expiration</h2>    <p>We may also adopt or modify our Rewards expiration rules and policies for any past, present, or future Rewards from time to time, and if your Rewards expire pursuant to such then-current rules or policies, we may remove such Rewards from your Account, without any compensation or further obligation to you regarding the expired Rewards. If you have any questions or concerns regarding these actions or wish to request re-crediting of the expired points to your Account (subject to such terms, limitations and requirements as we may impose from time to time), please contact us at support@hypecash.com.</p>  </section>  <section>    <h2 id=\"sweepstakes\">13. Sweepstakes, Contests and Promotions</h2>    <ol>      <li>Any sweepstakes, contests, or promotions (collectively, “Promotions”) that may be offered via any of the Website and features or our services may be governed by additional promotional terms of Services (“Additional Promotional Terms”), including but not limited to official rules, which may set out eligibility requirements, such as certain age or geographic area restrictions, terms and conditions, and details governing how your personal information may be used. In the event there is a conflict between these Terms of Services and Additional Promotional Terms, the Additional Promotional Terms shall prevail.</li>      <li>It is your responsibility to read any applicable Additional Promotional Terms to determine whether or not you want to or are eligible to participate, enter or register in or for the Promotions. By participating in a Promotion, you agree to comply with and abide by such Additional Promotional Terms and the decisions of the sponsor(s) of the Promotions you select.</li>      <li>You understand and agree that the sponsors or partners of the Promotions may have their own terms and conditions. Please review their terms and conditions carefully.</li>    </ol>  </section>  <section>    <h2 id=\"taxes\">14. Taxes</h2>    <p>You acknowledge and agree that we do not have the ability, in every instance, to determine whether or not the Rewards you received or redeemed in any Rewards Program are considered reportable income or taxable earnings in your jurisdiction. You are therefore responsible for any and all tax liability arising from or associated with your use of the Website and/or participating in the Rewards Program, including liability arising from your accrual of Rewards or your redemption of such Rewards. As a condition of your continued use of the Website and our services, we reserve the right to require you to provide necessary tax reporting information if our records show that you are or may be required to report the value of your redeemed Rewards to an appropriate tax authority. We encourage you, and it is your responsibility, to seek the advice of a tax expert in order to determine the tax consequences of your use of the Website and the Rewards Program, and any associated Rewards received or redeemed.</p>  </section>  <section>    <h2 id=\"account\">15. Your Account</h2>    <ol>      <li>To access the Website or some of the resources it offers, you may be asked to provide certain registration details or other information. It is a condition of your use of the Website that all the information you provide on the Website is correct, current, and complete.</li>      <li>If you choose, or are provided with, a username, password or any other piece of information as part of our security procedures, you must treat such information as confidential, and you must not disclose it to any other person or entity. You also acknowledge that your account is personal to you and agree not to provide any other person with access to this Website or portions of it using your username, password or other security information. You agree to notify us immediately of any unauthorized access to or use of your username or password or any other breach of security. You also agree to ensure that you exit your account at the end of each session. You should use particular caution when accessing your account from a public or shared computer so that others are not able to view or record your password or other personal information.</li>      <li>disable any username, password or other identifier, whether chosen by you or provided by us, at any time in our sole discretion for any or no reason, including if, in our opinion, you have violated any provision of these Terms of Services. We also reserve the right to withdraw or amend this Website, including any features, services or materials we provide on the Website, in our sole discretion without notice.</li>      <li>From time to time, we may restrict access to some parts of the Website, or the entire Website, to users, including registered users. We will not be liable if, under any circumstances (i) all or any part of the Website is unavailable at any time or for any period or (ii) we prevent you from using the site.</li>    </ol>  </section>  <section>    <h2 id=\"website-use\">16. Use of the Website</h2>    <ol>      <li>These Terms of Services permit you to use the Website for your personal, non-commercial use only. You must not reproduce, distribute, modify, create derivative works of, publicly display, publicly perform, republish, download, store or transmit any of the material on our Website, except as follows:        <ul>          <li>Your computer may temporarily store copies of such materials in RAM incidental to your accessing and viewing those materials.</li>          <li>You may store files that are automatically cached by your Web browser for display enhancement purposes.</li>          <li>You may print or download one copy of a reasonable number of pages of the Website for your own personal, non-commercial use and not for further reproduction, publication or distribution.</li>          <li>If we provide desktop, mobile or other applications for download, you may download a single copy to your computer or mobile device solely for your own personal, non-commercial use, provided you agree to be bound by our end user license agreement for such applications.</li>        </ul>      </li>      <li>You must not:        <ul>          <li>Modify copies of any materials from this site.</li>          <li>Use any illustrations, photographs, video or audio sequences or any graphics separately from the accompanying text.</li>          <li>Delete or alter any copyright, trademark or other proprietary rights notices from copies of materials from this site.</li>        </ul>      </li>      <li>You must not access or use for any commercial purposes any part of the Website or any features, services, or materials available through the Website.</li>      <li>If you print, copy, modify, download or otherwise use or provide any other person with access to any part of the Website in breach of the Terms of Services, your right to use the Website will cease immediately and you must, at our option, return or destroy any copies of the materials you have made. No right, title or interest in or to the Website or any content on the Website is transferred to you, and all rights not expressly granted are reserved by Almedia. Any use of the Website not expressly permitted by these Terms of Services is a breach of these Terms of Services and may violate copyright, trademark and other laws.</li>    </ol>  </section>  <section>    <h2 id=\"restrictions\">      17. Restrictions and Prohibited Uses    </h2>    <ol>      <li>You may use the Website only for lawful purposes and in accordance with these Terms of Services. You agree not to use the Website:        <ul>          <li>In any way that violates any applicable federal, state, local or international law or regulation (including, without limitation, any laws regarding the export of data or software to and from the US or other countries).</li>          <li>For the purpose of exploiting, harming or attempting to exploit or harm minors in any way by exposing them to inappropriate content, asking for personally identifiable information or otherwise.</li>          <li>To send, knowingly receive, upload, download, use or re-use any material which does not comply with the Content Standards set out in these Terms of Services.</li>          <li>To transmit, or procure the sending of, any advertising or promotional material, including any \"junk mail\", \"chain letter\", \"spam\", or any other similar solicitation.</li>          <li>To impersonate or attempt to impersonate Almedia, an Almedia employee, another user or any other person or entity (including, without limitation, by using e-mail addresses or screen names associated with any of the foregoing).</li>          <li>To engage in any other conduct that restricts or inhibits anyone's use or enjoyment of the Website, or which, as determined by us, may harm Almedia or users of the Website, or expose them to liability.</li>          <li>To engage in any fraudulent activity. Such activities may include, but is not limited to, masking or forging your identity, submitting false information during the registration process, submitting false or untrue data, redeeming or attempting to redeem Rewards through false or fraudulent means, and tampering with surveys or Offers.</li>        </ul>      </li>      <li>Additionally, you agree not to:        <ul>          <li>Use the Website in any manner that could disable, overburden, damage, or impair the site or interfere with any other party's use of the Website, including their ability to engage in real time activities through the Website.</li>          <li>Use any robot, spider or other automatic device, process or means to access the Website for any purpose, including monitoring or copying any of the material on the Website.</li>          <li>Use any manual process to monitor or copy any of the material on the Website, or for any other purpose not expressly authorized in these Terms of Services, without our prior written consent.</li>          <li>Use any device, software or routine that interferes with the proper working of the Website.</li>          <li>Use the Website via fraudulent means. Therefore, you agree not to use VPN, proxy, emulator software on our Website and you will not use fake SMS numbers, Google Voice or VOIP when verifying your phone number.</li>          <li>Introduce any viruses, trojan horses, worms, logic bombs or other material which is malicious or technologically harmful.</li>          <li>Attempt to gain unauthorized access to, interfere with, damage or disrupt any parts of the Website, the server on which the Website is stored, or any server, computer or database connected to the Website.</li>          <li>Attack the Website via a denial-of-service attack or a distributed denial-of-service attack.</li>          <li>Otherwise attempt to interfere with the proper working of the Website.</li>        </ul>      </li>    </ol>  </section>  <section>    <h2 id=\"user-contributions\">18. User Contributions</h2>    <ol>      <li>The Website may contain message boards, chat rooms, personal web pages or profiles, forums, bulletin boards, and other interactive features (collectively, \"Interactive Services\") that allow users to post, submit, publish, display or transmit to other users or other persons (hereinafter, \"post\") content or materials (collectively, \"User Contributions\") on or through the Website.</li>      <li>All User Contributions must comply with the Content Standards set out in these Terms of Services.</li>      <li>Any User Contribution you post to the site will be considered non-confidential and non-proprietary. By providing any User Contribution on the Website, you grant us and our affiliates and service providers, and each of their and our respective licensees, successors and assigns the right to use, reproduce, modify, perform, display, distribute and otherwise disclose to third parties any such material according to your account settings.</li>      <li>You represent and warrant that:        <ul>          <li>You own or control all rights in and to the User Contributions and have the right to grant the license granted above to us and our affiliates and service providers, and each of their and our respective licensees, successors and assigns.</li>          <li>All of your User Contributions do and will comply with these Terms of Services.</li>          <li>You understand and acknowledge that you are responsible for any User Contributions you submit or contribute, and you, not Almedia, have full responsibility for such content, including its legality, reliability, accuracy and appropriateness.</li>          <li>We are not responsible or liable to any third party for the content or accuracy of any User Contributions posted by you or any other user of the Website.</li>        </ul>      </li>    </ol>  </section>  <section>    <h2 id=\"monitoring\">19. Monitoring and Enforcement; Termination</h2>    <ol>      <li>We have the right to:        <ul>          <li>Remove or refuse to post any User Contributions for any or no reason in our sole discretion.</li>          <li>Take any action with respect to any User Contribution that we deem necessary or appropriate in our sole discretion, including if we believe that such User Contribution violates the Terms of Services, including the Content Standards, infringes any intellectual property right or other right of any person or entity, threatens the personal safety of users of the Website or the public or could create liability for Almedia.</li>          <li>Disclose your identity or other information about you to any third party who claims that material posted by you violates their rights, including their intellectual property rights or their right to privacy.</li>          <li>Take appropriate legal action, including without limitation, referral to law enforcement, for any illegal or unauthorized use of the Website.</li>          <li>Terminate or suspend your access to all or part of the Website for any or no reason, including without limitation, any violation of these Terms of Services.</li>          <li>Limit, suspend, or terminate your ability to participate in a Rewards Program in its sole and absolute discretion, and may suspend or void any Rewards or potential Rewards you may have received or accumulated in a Rewards Program but not yet successfully redeemed if we determine in our sole and absolute discretion that you have not complied with these Terms of Services.</li>          <li>Change, suspend, or cancel all or a portion of a Rewards Program, including any unredeemed Rewards, at any time, without prior notice or compensation to you.</li>        </ul>      </li>      <li>Without limiting the foregoing, we have the right to fully cooperate with any law enforcement authorities or court order requesting or directing us to disclose the identity or other information of anyone posting any materials on or through the Website. <span>YOU WAIVE AND HOLD HARMLESS THE ALMEDIA AND ITS AFFILIATES, LICENSEES AND SERVICE PROVIDERS FROM ANY CLAIMS RESULTING FROM ANY ACTION TAKEN BY ANY OF THE FOREGOING PARTIES DURING OR AS A RESULT OF ITS INVESTIGATIONS AND FROM ANY ACTIONS TAKEN AS A CONSEQUENCE OF INVESTIGATIONS BY EITHER SUCH PARTIES OR LAW ENFORCEMENT AUTHORITIES.</span></li>      <li>We cannot review all material before it is posted on the Website and cannot ensure prompt removal of objectionable material after it has been posted. Accordingly, we assume no liability for any action or inaction regarding transmissions, communications or content provided by any user or third party. We have no liability or responsibility to anyone for performance or nonperformance of the activities described in this section.</li>    </ol>  </section>  <section>    <h2 id=\"content-standards\">20. Content Standards</h2>    <p>These content standards apply to any and all User Contributions and use of Interactive Services. User Contributions must in their entirety comply with all applicable federal, state, local and international laws and regulations. Without limiting the foregoing, Your User Contributions must not:</p>    <ul>      <li>Contain any material which is defamatory, obscene, indecent, abusive, offensive, harassing, violent, hateful, inflammatory or otherwise objectionable.</li>      <li>Promote sexually explicit or pornographic material, violence, or discrimination based on race, sex, religion, nationality, disability, sexual orientation or age.</li>      <li>Infringe any patent, trademark, trade secret, copyright or other intellectual property or other rights of any other person.</li>      <li>Violate the legal rights (including the rights of publicity and privacy) of others or contain any material that could give rise to any civil or criminal liability under applicable laws or regulations or that otherwise may be in conflict with these Terms of Services and our Privacy Policy.</li>      <li>Be likely to deceive any person.</li>      <li>Manipulate the results of any survey, prize draw or contest.</li>      <li>Promote any illegal activity, or advocate, promote or assist any unlawful act.</li>      <li>Cause annoyance, inconvenience or needless anxiety or be likely to upset, embarrass, alarm or annoy any other person.</li>      <li>Impersonate any person or misrepresent your identity or affiliation with any person or organization.</li>      <li>Involve commercial activities or sales, such as contests, sweepstakes and other sales promotions, barter or advertising.</li>      <li>Give the impression that they emanate from or are endorsed by us or any other person or entity if this is not the case.</li>    </ul>  </section>  <section>    <h2 id=\"intellectual-property\">21. Intellectual Property Rights</h2>    <ol>      <li>The Website and its entire contents, features and functionality (including but not limited to all information, software, text, displays, images, video and audio, and the design, selection and arrangement thereof), are owned by Almedia, its licensors or other providers of such material and are protected by United States and international copyright, trademark, patent, trade secret and other intellectual property or proprietary rights laws.</li>      <li>The Almedia name, the Almedia trademarks, Almedia logo and all related names, logos, product and service names, designs and slogans are trademarks of Almedia or its affiliates or licensors. You must not use such marks without the prior written permission of Almedia. All other names, logos, product and service names, designs and slogans on this Website are the trademarks of their respective owners.</li>    </ol>  </section>  <section>    <h2 id=\"copyright\">22. Copyright Policy</h2>    <p>If you believe that any User Contributions violate your copyright, please see our Copyright Policy for instructions on sending us a notice of copyright infringement. It is the policy of Almedia to terminate the user accounts of repeat infringers.</p>  </section>  <section>    <h2 id=\"reliance\">23. Reliance on Information Posted</h2>    <ol>      <li>The information presented on or through the Website is made available solely for general information purposes. We do not guarantee the accuracy, completeness or usefulness of this information. Any reliance you place on such information is strictly at your own risk. We disclaim all liability and responsibility arising from any reliance placed on such materials by you or any other visitor to the Website, or by anyone who may be informed of any of its contents.</li>      <li>This Website includes content provided by third parties, including materials provided by other users, bloggers and third-party licensors, syndicators, aggregators and/or reporting services. All statements and/or opinions expressed in these materials, and all articles and responses to questions and other content, other than the content provided by Almedia, are solely the opinions and the responsibility of the person or entity providing those materials. These materials do not necessarily reflect the opinion of Almedia. We are not responsible, or liable to you or any third party, for the content or accuracy of any materials provided by any third parties.</li>    </ol>  </section>  <section>    <h2 id=\"changes-website\">24. Changes to the Website</h2>    <p>We may update the content on this Website from time to time, but its content is not necessarily complete or up to date. Any of the material on the Website may be out of date at any given time, and we are under no obligation to update such material.</p>  </section>  <section>    <h2 id=\"linking\">25. Linking to the Website and Social Media Features</h2>    <ol>      <li>You may link to our homepage, provided, you do so in a way that is fair and legal and does not damage our reputation or take advantage of it, but you must not establish a link in such a way as to suggest any form of association, approval or endorsement on our part.</li>      <li>You may share a link to this Website by using our Affiliate feature to invite a family member or friend; however, you are responsible for getting their consent to use their personal information to send the invitation from our Website.</li>      <li>This Website may provide certain social media features that enable you to:        <ul>          <li>Link from your own or certain third-party websites to certain content on this Website.</li>          <li>Send e-mails or other communications with certain content, or links to certain content, on this Website.</li>          <li>Cause limited portions of content on this Website to be displayed or appear to be displayed on your own or certain third-party websites.</li>        </ul>      </li>      <li>You may use these features solely as they are provided by us and solely with respect to the content they are displayed with. Subject to the foregoing, you must not:        <ul>          <li>Establish a link from any website that is not owned by you.</li>          <li>Cause the Website or portions of it to be displayed, or appear to be displayed by, for example, framing, deep linking or in-line linking, on any other site.</li>          <li>Otherwise take any action with respect to the materials on this Website that is inconsistent with any other provision of these Terms of Services.</li>        </ul>      </li>      <li>The website to which you are linking, or on which you make certain content accessible, must comply in all respects with the Content Standards set out in these Terms of Services.</li>      <li>You agree to cooperate with us in causing any unauthorized framing or linking immediately to cease. We reserve the right to withdraw linking permission without notice.</li>      <li>We may disable all or any social media features and any links at any time without notice in our discretion.</li>    </ol>  </section>  <section>    <h2 id=\"external-links\">26. Links from the Website</h2>    <p>If the Website contains links to other sites and resources provided by third parties, these links are provided for your convenience only. This includes links contained in advertisements, including banner advertisements and sponsored links. We have no control over the contents of those sites or resources and accept no responsibility for them or for any loss or damage that may arise from your use of them. If you decide to access any of the third-party websites linked to this Website, you do so entirely at your own risk and subject to the terms and conditions of use for such websites.</p>  </section>  <section>    <h2 id=\"disclaimer\">27. Disclaimer of Warranties</h2>    <ol>      <li>You understand that we cannot and do not guarantee or warrant that files available for downloading from the internet or the Website will be free of viruses or other destructive code. You are responsible for implementing sufficient procedures and checkpoints to satisfy your particular requirements for anti-virus protection and accuracy of data input and output, and for maintaining a means external to our site for any reconstruction of any lost data. <span>WE WILL NOT BE LIABLE FOR ANY LOSS OR DAMAGE CAUSED BY A DISTRIBUTED DENIAL-OF-SERVICE ATTACK, VIRUSES OR OTHER TECHNOLOGICALLY HARMFUL MATERIAL THAT MAY INFECT YOUR COMPUTER EQUIPMENT, COMPUTER PROGRAMS, DATA OR OTHER PROPRIETARY MATERIAL DUE TO YOUR USE OF THE WEBSITE OR ANY SERVICES OR ITEMS OBTAINED THROUGH THE WEBSITE OR TO YOUR DOWNLOADING OF ANY MATERIAL POSTED ON IT, OR ON ANY WEBSITE LINKED TO IT.</span></li>      <li><span>YOUR USE OF THE WEBSITE, ITS CONTENT AND ANY SERVICES OR ITEMS OBTAINED THROUGH THE WEBSITE IS AT YOUR OWN RISK. THE WEBSITE, ITS CONTENT AND ANY SERVICES OR ITEMS OBTAINED THROUGH THE WEBSITE ARE PROVIDED ON AN \"AS IS\" AND \"AS AVAILABLE\" BASIS, WITHOUT ANY WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED. NEITHER ALMEDIA NOR ANY PERSON ASSOCIATED WITH ALMEDIA MAKES ANY WARRANTY OR REPRESENTATION WITH RESPECT TO THE COMPLETENESS, SECURITY, RELIABILITY, QUALITY, ACCURACY OR AVAILABILITY OF THE WEBSITE. WITHOUT LIMITING THE FOREGOING, NEITHER ALMEDIA NOR ANYONE ASSOCIATED WITH ALMEDIA REPRESENTS OR WARRANTS THAT THE WEBSITE, ITS CONTENT OR ANY SERVICES OR ITEMS OBTAINED THROUGH THE WEBSITE WILL BE ACCURATE, RELIABLE, ERROR-FREE OR UNINTERRUPTED, THAT DEFECTS WILL BE CORRECTED, THAT OUR SITE OR THE SERVER THAT MAKES IT AVAILABLE ARE FREE OF VIRUSES OR OTHER HARMFUL COMPONENTS OR THAT THE WEBSITE OR ANY SERVICES OR ITEMS OBTAINED THROUGH THE WEBSITE WILL OTHERWISE MEET YOUR NEEDS OR EXPECTATIONS.</span></li>      <li><span>ALMEDIA HEREBY DISCLAIMS ALL WARRANTIES OF ANY KIND, WHETHER EXPRESS OR IMPLIED, STATUTORY OR OTHERWISE, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, NON-INFRINGEMENT AND FITNESS FOR PARTICULAR PURPOSE.</span></li>      <li><span>THE FOREGOING DOES NOT AFFECT ANY WARRANTIES WHICH CANNOT BE EXCLUDED OR LIMITED UNDER APPLICABLE LAW.</span></li>    </ol>  </section>  <section>    <h2 id=\"liability\">28. Limitation on Liability</h2>    <p><span>TO THE FULLEST EXTENT PROVIDED BY LAW, IN NO EVENT WILL ALMEDIA, ITS AFFILIATES OR THEIR LICENSORS, SERVICE PROVIDERS, EMPLOYEES, AGENTS, OFFICERS OR DIRECTORS BE LIABLE FOR DAMAGES OF ANY KIND, UNDER ANY LEGAL THEORY, ARISING OUT OF OR IN CONNECTION WITH YOUR USE, OR INABILITY TO USE, THE WEBSITE, ANY WEBSITES LINKED TO IT, ANY CONTENT ON THE WEBSITE OR SUCH OTHER WEBSITES OR ANY SERVICES OR ITEMS OBTAINED THROUGH THE WEBSITE OR SUCH OTHER WEBSITES, INCLUDING ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, INCLUDING BUT NOT LIMITED TO, PERSONAL INJURY, PAIN AND SUFFERING, EMOTIONAL DISTRESS, LOSS OF REVENUE, LOSS OF PROFITS, LOSS OF BUSINESS OR ANTICIPATED SAVINGS, LOSS OF USE, LOSS OF GOODWILL, LOSS OF DATA, AND WHETHER CAUSED BY TORT (INCLUDING NEGLIGENCE), BREACH OF CONTRACT OR OTHERWISE, EVEN IF FORESEEABLE.</span></p>    <p><span>THE FOREGOING DOES NOT AFFECT ANY LIABILITY WHICH CANNOT BE EXCLUDED OR LIMITED UNDER APPLICABLE LAW.</span></p>  </section>  <section>    <h2 id=\"indemnification\">29. Indemnification</h2>    <p>You agree to defend, indemnify and hold harmless Almedia, its affiliates, licensors and service providers, and its and their respective officers, directors, employees, contractors, agents, licensors, suppliers, successors and assigns from and against any claims, liabilities, damages, judgments, awards, losses, costs, expenses or fees (including reasonable attorneys' fees) arising out of or relating to your violation of these Terms of Services or your use of the Website, including, but not limited to, your User Contributions, any use of the Website's content, services and products other than as expressly authorized in these Terms of Services, or your use of any information obtained from the Website.</p>  </section>  <section>    <h2 id=\"governing-law\">30. Governing Law and Jurisdiction</h2>    <p>If you are a consumer, please note that these Terms of Services, their subject matter and their formation, are governed by the State law of New York. You and we both agree that the courts of the City of New York will have exclusive jurisdiction.</p>  </section>  <section>    <h2 id=\"arbitration\">31. Arbitration</h2>    <p>You agree: (i) that any and all disputes arising out of or connected in any way with (a) the Promotions and sweepstakes, (b) the awarding or redemption of any prize, (c) the Website, (d) earning, awarding, or redeeming Coins, and/or (d) the determination of the scope or applicability of these Terms of Services to arbitrate, will be resolved exclusively by final and binding arbitration administered by JAMS or another mutually-acceptable administrator and conducted before a sole arbitrator in accordance with the rules of the arbitration provider; (ii) these arbitration terms are made pursuant to a transaction involving interstate commerce, and shall be governed by the Federal Arbitration Act (“FAA”),    9 U.S.C. §§ 1-16; (iii) the arbitration shall be held in New York, NY; (iv) the arbitrator’s decision shall be controlled by the terms and conditions of these Terms of Services and any of the other agreements or additional terms referenced herein that you may have entered into in connection with our Website and Promotions; (v) the arbitrator shall apply New York law consistent with the FAA and applicable statutes of limitations, and shall honor claims of privilege recognized at law; (vi) there shall be no authority for any claims to be arbitrated on a class or representative basis, arbitration can decide only individual claims; the arbitrator may not consolidate or join the claims of other persons or parties who may be similarly situated; (vii) the arbitrator shall not have the power to award punitive damages against the entrant or Sponsor; and (viii) with the exception of subpart (vi) above, if any part of this arbitration provision is deemed to be invalid, unenforceable or illegal, or otherwise conflicts with the rules of JAMS, then the balance of this arbitration provision shall remain in effect and shall be construed in accordance with its terms as if the invalid, unenforceable, illegal or conflicting provision were not contained herein. If, however, subpart (vi) is found to be invalid, unenforceable, or illegal, then the entirety of this arbitration provision shall be null and void, and you shall not be entitled to arbitrate your dispute. For more information on JAMS and/or the rules of JAMS, visit their website at www.jamsadr.com.</p>  </section>  <section>    <h2 id=\"claims\">32. Limitation on Time to File Claims</h2>    <p><span>UNLESS PROHIBITED BY LAW, ANY CAUSE OF ACTION OR CLAIM YOU MAY HAVE ARISING OUT OF OR RELATING TO THESE TERMS OF SERVICES OR THE WEBSITE MUST BE COMMENCED WITHIN ONE (1) YEAR AFTER THE CAUSE OF ACTION ACCRUES; OTHERWISE, SUCH CAUSE OF ACTION OR CLAIM IS PERMANENTLY BARRED.</span></p>  </section>  <section>    <h2 id=\"waiver\">33. Waiver and Severability</h2>    <p>No waiver of by Almedia of any term or condition set forth in these Terms of Services shall be deemed a further or continuing waiver of such term or condition or a waiver of any other term or condition, and any failure of Almedia to assert a right or provision under these Terms of Services shall not constitute a waiver of such right or provision. If any provision of these Terms of Services is held by a court or other tribunal of competent jurisdiction to be invalid, illegal or unenforceable for any reason, such provision shall be eliminated or limited to the minimum extent such that the remaining provisions of the Terms of Services will continue in full force and effect.</p>  </section>  <section>    <h2 id=\"agreement\">34. Entire Agreement</h2>    <p>The Terms of Services, our Privacy Policy, any Additional Promotional Terms, and Copyright Policy constitute the sole and entire agreement between you and Almedia GmbH with respect to the Website and supersede all prior and contemporaneous understandings, agreements, representations and warranties, both written and oral, with respect to the Website.</p>  </section>  <section>    <h2 id=\"comments\">35. Your Comments and Concerns</h2>    <p>This Website is operated by Almedia GmbH with an address at:</p>    <p>Krausenstr. 9-10<br />10117 Berlin, Germany</p>    <p>All notices of copyright infringement claims should be sent to the copyright agent designated in our Copyright Policy in the manner and by the means set forth therein.</p>    <p>All other feedback, comments, requests for technical support and other communications relating to the Website should be directed to: support@hypecash.com.</p>  </section>"
+    },
+    "you_not_started": "Sie haben noch keine Angebote gestartet",
+    "reward_details": "Details zur Belohnung",
+    "cashout_popup": {
+        "insufficient_balance_to_withdraw": "Unzureichendes Guthaben zum Abheben",
+        "select_an_amount": "Wählen Sie einen Betrag",
+        "currency": "Währung",
+        "note": "Hinweis",
+        "withdrawal_fee": "Gebühr für die Rücknahme",
+        "amount": "Betrag",
+        "you_will_receive": "Sie erhalten",
+        "i_understand_my_order": "Ich verstehe, dass meine Bestellung nicht zurückgewiesen werden kann",
+        "withdrawal": "Rücknahme",
+        "paypal_account": "PayPal-Konto",
+        "this_item_is_only_available": "Dieser Artikel ist nur für RU-Einwohner verfügbar",
+        "i_confirm_this_paypal": "Ich bestätige, dass dieses PayPal-Konto Zahlungen empfangen kann",
+        "your_reward_will_be_sent": "Ihre Prämie wird an diese Adresse gesendet. Stellen Sie sicher, dass diese E-Mail mit Ihrem PayPal-Konto verknüpft ist.",
+        "the_merchants_represented_are_not_sponsors": "Die vertretenen Händler sind keine Sponsoren der Prämien oder anderweitig mit Tango Card, Inc. verbunden. Die beigefügten Logos und anderen Erkennungszeichen sind Marken und Eigentum der vertretenen Unternehmen und/oder ihrer Tochtergesellschaften. Bitte besuchen Sie die Website des jeweiligen Unternehmens, um weitere Bedingungen zu erfahren.",
+        "paypal_is_not_a_sponsor": "PayPal ist kein Sponsor der Rewards oder anderweitig mit diesem Unternehmen verbunden. Die beigefügten Logos und anderen Erkennungszeichen sind Marken der vertretenen Unternehmen und/oder ihrer Tochtergesellschaften und deren Eigentum.  Bitte besuchen Sie die Website des jeweiligen Unternehmens, um weitere Bedingungen zu erfahren."
+    },
+    "minimum": "Minimum",
+    "withdrawal_now": "Rückzug jetzt!",
+    "most_popular": "Am beliebtesten",
+    "my_withdrawals": "Meine Rückzüge",
+    "redeem_your_earnings": "Lösen Sie Ihre Hypecash-Einnahmen direkt bei PayPal, Amazon, Bitcoin und mehr ein! Ziehen Sie schon ab $0,50 auf Ihr Krypto-Wallet und ab $0,25 auf Ihren Einsatz ab!",
+    "something_went_wrong": " Etwas ist schief gelaufen",
+    "you_not_have_enough": "Sie haben nicht genug Gleichgewicht!",
+    "the_task_was_successfully_completed": "Die Aufgabe wurde erfolgreich abgeschlossen und die Belohnung wurde erhalten.",
+    "the_task_is_completed_awaiting_reward": "Die Aufgabe ist abgeschlossen und wartet auf die Gutschrift der Belohnung",
+    "expired": "Abgelaufen",
+    "the_task_is_completed_but_fraud_was_detected": "Die Aufgabe ist abgeschlossen, aber bei der Überprüfung wurde ein Betrug festgestellt. Ein Prozentsatz der Belohnung kann abgezogen werden.",
+    "type": "Typ",
+    "address": "Adresse",
+    "transaction_id": "Transaktions-ID",
+    "date": "Date",
+    "all_your_withdrawls": "Hier werden alle Ihre Abhebungen, auch die ausstehenden, angezeigt",
+    "paid": "Bezahlt",
+    "reconciled": "Abgestimmt",
+    "pending": "Anhängig",
+    "offer_name": "Offer Name",
+    "offer_partner": "Offer Partner",
+    "reward_status": "Belohnungsstatus",
+    "withdrawals": "Abhebungen",
+    "unclaimed": "Nicht beanspruchte",
+    "onhold": "In der Warteschleife",
+    "failed": "Gescheitert",
+    "returned": "Zurückgeschickt",
+    "blocked": "Blockiert",
+    "refunded": "Erstattet",
+    "denied": "Verweigert",
+    "canceled": "Abgesagt",
+    "offers_have_been_completed": "die Angebote sind abgeschlossen",
+    "successfully": "Erfolgreich",
+    "copy": "Kopieren",
+    "requirements": "Anforderungen",
+    "tier": "Tier",
+    "commission": "provision",
+    "active": "Aktiv",
+    "affiliate_earnings": "partnereinkommen",
+    "affiliate_earnings_last_30": "partnereinnahmen der letzten 30 Tage",
+    "tiers": "Tiers",
+    "affiliates_title": "Partnerprogramm",
+    "available": "Verfügbar",
+    "claim": "Anspruch",
+    "statistics": "Statistik",
+    "this_is_how_much_earned": "Dies ist der Betrag, den Sie in den letzten 30 Tagen mit Ihren Partnern verdient haben.",
+    "last_30_days": "Letzte 30 Tage",
+    "share_referral_link": "Empfehlungslink teilen",
+    "these_are_our_top_affiliate_earners": "Dies sind unsere Top-Affiliate-Verdiener.",
+    "reach_the_next_tier": "Erreichen Sie die nächste Stufe, um eine höhere Provision von Ihren Partnern zu erhalten.",
+    "referrals": "verweise",
+    "earned": "verdient",
+    "your_commission": "Ihre Provision",
+    "completed_offers": "Abgeschlossene Angebote",
+    "this_is_a_private": "Dies ist ein privates Profil",
+    "referral_user": "Verweis",
+    "people_that_used_your_referral_code": "Personen, die Ihren Empfehlungscode zur Anmeldung verwendet haben, werden hier aufgelistet. Sie erhalten jedes Mal einen Anteil, wenn sie ein Angebot abschließen.",
+    "send": "Senden",
+    "chat": "chat",
+    "earnings": "einnahmen",
+    "on": "auf",
+    "close": "schließen",
+    "change_name": "Name ändern",
+    "save": "Speichern Sie",
+    "clear_all": "Alle löschen",
+    "more_details": "Mehr Details",
+    "open_on_your_device": "Auf Ihrem Gerät öffnen",
+    "hide_details": "Details ausblenden",
+    "time": {
+        "years_ago": "vor {count} jahr{count, plural, one {} other {en}}",
+        "days_ago": "vor {count} Tag{count, plural, one {} other {en}}"
+    }
+}

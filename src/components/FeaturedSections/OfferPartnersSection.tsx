@@ -23,6 +23,7 @@ const OfferPartnersSection: React.FC<BoxProps> = ({ ...props }) => {
         nothingTitle={nothingTitle}
         nothingSubtitile={nothingSubtitile}
         hideNavButtonsOnTablet={true}
+        hideViewAll={true}
         tooltip={tooltip}
       >
         {

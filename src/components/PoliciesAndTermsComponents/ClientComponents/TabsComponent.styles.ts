@@ -19,7 +19,7 @@ export const StyledTabsButton = styled(HypeButton)<{ active: boolean }>(({ activ
     padding: '10px',
     fontSize: '16px',
   },
-}));
+})); 
 
 export const StyledTabsContainer = styled(Box)<BoxProps>(() => ({
   display: 'flex',

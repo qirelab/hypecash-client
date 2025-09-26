@@ -6,7 +6,7 @@ import HypeListButton from '@/components/Common/HypeList/HypeList';
 import { HypeDropdownCollapse } from '@/components/Common/HypeList/HypeList.styles';
 import Icon from '@/components/Common/Icon/Icon';
 import { setOpenTabletMenu } from '@/store/slice/LeftTabletMenu';
-import { StyledDrawer, StyledHypeListButton } from './LeftNavBar.styles';
+import { StyledDrawer, StyledHypeListButton, StyledListItemText } from './LeftNavBar.styles';
 import { useNavBarLogic } from './useNavBarLogic';
 
 const LeftNavBar: React.FC<DrawerProps> = ({ ...props }) => {
@@ -48,7 +48,7 @@ const LeftNavBar: React.FC<DrawerProps> = ({ ...props }) => {
             <ListItemIcon>
               <Icon name={icon} />
             </ListItemIcon>
-            <ListItemText primary={t(title)} />
+            <StyledListItemText primary={t(title)} />
             {links.length > 0 && !isTablet && (openMenus[id] ? <CaretUp /> : <CaretDown />)}
           </StyledHypeListButton>
           {links.length > 0 && (

@@ -17,7 +17,7 @@ import {
 export default function AffiliatesPage() {
   const { user } = useAuthStore();
   const t = useTranslations();
-
+  
   if (!user) {
     return (
       <Box display="flex" alignItems="center" justifyContent="center" height="50vh">
@@ -40,7 +40,7 @@ export default function AffiliatesPage() {
           <AffiliatesProfileBlock />
         </StyledWrapper>
       </HeaderSection>
-      <StyledReferralSection component="section">
+      <StyledReferralSection component="section"> 
         <StyledWrapper>
           <ReferralLinkBlock />
         </StyledWrapper>

@@ -1,5 +1,4 @@
 'use client';
-import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { Box } from '@mui/material';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -25,7 +24,6 @@ export interface OffersResponse {
 
 export default function OffersPage() {
   const PAGE_SIZE = 10;
-  const t = useTranslations('');
   const [displayloading, setDisplayLoading] = useState(false);
   const [listOffers, setListOffers] = useState<OfferCardProps[]>([]);
   const searchParams = useSearchParams();
@@ -107,7 +105,7 @@ export default function OffersPage() {
       />
       <FilterSection
         updateFilters={updateFilters}
-        titleText={t('filter_offer.all_offers')}
+        titleText="filter_offer.all_offers"
         includeSearch={true}
         includeSort={true}
         atLeastOnePlatform={true}

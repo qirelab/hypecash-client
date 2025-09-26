@@ -17,7 +17,6 @@ import {
 } from './Footer.styles';
 
 const Footer: React.FC<BoxProps> = ({ ...props }) => {
-  const tAppBar = useTranslations('app_bar');
   const tAuth = useTranslations('auth_block');
   const tFooter = useTranslations('footer');
   const hidden = ['/how-it-works', '/faq', '/business-inquiries', '/support', '/blog'];
@@ -33,8 +32,9 @@ const Footer: React.FC<BoxProps> = ({ ...props }) => {
               src="/images/logo-new.svg"
               alt="logo"
             />
-            <StyledTextLogo
-              dangerouslySetInnerHTML={{ __html: tAppBar.raw('brand.hypecash') }} />
+            <StyledTextLogo>
+              Hype<span>Cash</span>
+            </StyledTextLogo>
           </StyledBoxLogoContainerFooter>
         </Box>
         <StyledLinksContainer>

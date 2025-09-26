@@ -1,0 +1,714 @@
+{
+    "get_paid": "앱, 게임 및 설문조사 테스트에 대한 대가 받기",
+    "auth_block": {
+        "sign_in_with_google": "Google로 로그인",
+        "sign_in_with_facebook": "Facebook으로 로그인",
+        "sign_in_with_steam": "Steam으로 로그인",
+        "sign_up_for_free": "<span>무료로 가입하기</span>",
+        "sign_up": "가입하기",
+        "sign_up_with_span": "서명 <span>업</span>",
+        "sign_up_now": "지금 가입하기",
+        "sign_in": "로그인",
+        "sign_in_with_span": "로그인 <span>로그인</span>",
+        "subtitle": "무료 케이스에 최대 $250달러를 받을 수 있습니다",
+        "start_button": "지금 적립 시작하기",
+        "email": "이메일",
+        "password": "비밀번호",
+        "forgot_your_password": "비밀번호를 잊으셨나요?",
+        "enter_your_email": "비밀번호 재설정 안내를 받으려면 아래에 등록된 이메일을 입력하세요.",
+        "send_instructions": "지침 보내기",
+        "email_placeholder": "이메일 주소",
+        "password_placeholder": "비밀번호 입력",
+        "or": "또는",
+        "no_account": "계정이 없으신가요?",
+        "get_an_account": "계정을 만들었나요?",
+        "sign_up_with_google": "Google에 가입하기",
+        "sign_up_with_facebook": "Facebook에 가입하기",
+        "sign_up_with_steam": "Steam에 가입하기",
+        "error_unknown": "알 수 없는 오류가 발생했습니다",
+        "error_incorrect": "잘못된 비밀번호 또는 이메일",
+        "error_please_wait": "잠시 기다렸다가 이 작업을 다시 시도하세요",
+        "account_already_exist": "이미 사용 중인 메일",
+        "terms_of_service": "서비스 약관",
+        "privacy_policy": "개인정보 보호정책",
+        "error_agreement_privacy_and_terms_checkbox": "개인정보처리방침 및 서비스 약관에 동의해야 합니다",
+        "personal_data_info": "개인정보 처리에 대한 자세한 내용은 <a href='/privacy-policy'>개인정보처리방침</a>에서 확인할 수 있습니다",
+        "checkbox_agreement_policy_and_terms_part": "<a href='/terms-of-service'>서비스 약관</a> 및 <a href='/privacy-policy'>개인정보처리방침</a>에 동의합니다",
+        "by_signing_in": "로그인하면 <a href='/terms-of-service'>이용약관</a> 및 <a href='/privacy-policy'>개인정보처리방침</a>에 동의하는 것으로 간주됩니다.",
+        "general_prohibited": "일반적으로 여러 계정을 사용하거나, 다른 사용자의 계정으로 오퍼를 완료하거나, 모든 유형의 VPN, VPS 또는 에뮬레이터 소프트웨어를 사용하는 것은 금지되어 있습니다.",
+        "users_are_prohibited": "사용자는 여러 계정을 사용하거나 다른 사용자의 계정에서 오퍼를 완료하거나 모든 유형의 VPN, VPS 또는 에뮬레이터 소프트웨어를 사용하는 것이 금지됩니다.",
+        "email_validation": {
+            "required": "이메일 필수 입력",
+            "invalid": "유효한 이메일 주소를 입력하세요",
+            "incorrect": "이메일이 올바르지 않습니다"
+        },
+        "password_validation": {
+            "min_length": "8자 이상이어야 합니다",
+            "number": "숫자 1개 이상 있어야 합니다",
+            "uppercase": "대문자 1개 이상 포함해야 합니다",
+            "lowercase": "소문자 1개 이상 있어야 합니다"
+        }
+    },
+    "ui": {
+        "sign_in": "로그인",
+        "input_amount_button": "최대 금액",
+        "input_amount_placeholder": "이메일 입력",
+        "list_button_games": "게임",
+        "vision_button_off": "덜 보기",
+        "vision_button_on": "자세히 보기",
+        "tooltip": {
+            "reach_level_100_to_unlock": "이 채팅방을 잠금 해제하려면 레벨 100에 도달하세요.",
+            "survey_partners_connect": "설문조사 파트너는 완료할 때마다 수익을 지급하는 수백 개의 설문조사에 연결해 드립니다"
+        }
+    },
+    "filter_offer": {
+        "earn": "벌기 <span>에서</span>",
+        "all_offers": "모든 제안 <span>에서</span>",
+        "on": "on",
+        "sort_by": "정렬 기준",
+        "search": "검색",
+        "highest_reward": "최고 보상",
+        "lowest_reward": "최저 보상",
+        "most_popular": "가장 인기 있는",
+        "filter": "필터",
+        "device": "장치",
+        "what_are_you_looking_for": "무엇을 찾고 계신가요?"
+    },
+    "offer_list": {
+        "no_offers_found": "오퍼가 없습니다"
+    },
+    "footer": {
+        "language": "언어",
+        "about": {
+            "title": "정보",
+            "blog": "블로그",
+            "cookie_policy": "쿠키 정책"
+        },
+        "support": {
+            "title": "지원",
+            "how_does_hypecash_work": "하이프캐시는 어떻게 작동하나요?",
+            "faq": "자주 묻는 질문",
+            "business_inquiries": "비즈니스 문의"
+        }
+    },
+    "get_paid_for_testing_apps_block": {
+        "title": {
+            "get_paid": "<span>앱, 게임 및 설문조사 테스트 비용</span> 받기",
+            "earn_up_to": "오퍼당 최대 <bold>{amount}</bold> 적립",
+            "available_offers_now": "지금 이용 가능한 혜택"
+        }
+    },
+    "want_to_earn_free_cash": {
+        "want_to_earn_here_how": "몇 분 안에 무료 현금을 적립하고 싶으신가요? <br/><span>방법은 다음과 같습니다</span>"
+    },
+    "start_earning_block": {
+        "choose_an_offer": "오퍼 선택",
+        "complete_the_offer": "오퍼 완료",
+        "get_paid": "결제 받기",
+        "take_your_pick": "수익 창출 페이지에서 원하는 작업을 선택하세요. 앱, 설문조사, 제품을 광고하고자 하는 회사에서 제공하는 최고의 제안을 나열합니다.",
+        "most_offers": "대부분의 오퍼는 매우 간단하며 이미 수천 명의 사람들이 수익을 얻었습니다. 대부분의 오퍼는 완료하는 데 5~10분 정도 걸립니다.",
+        "for_each_task": "각 작업을 완료할 때마다 코인이 보상으로 지급됩니다(1000코인 = $1,00). 코인을 현금화하여 무료 현금을 손에 넣으세요!"
+    },
+    "how_it_works_block": {
+        "how_it_works": "작동 방식",
+        "to_withdraw_your_earned_coins": "적립한 코인을 출금하려면 가입하기만 하면 됩니다.",
+        "you_are_just_three_easy_steps": "세 단계만 거치면 좋아하는 기프트 카드를 받을 수 있습니다! 아래의 빠르고 쉬운 튜토리얼을 따라 방법을 알아보세요.",
+        "select_an_offer": "오퍼 선택",
+        "earn_hypecash_coins": "하이프캐시 코인 획득",
+        "get_rewarded": "보상 받기",
+        "explore_our_earn_page": "<a href='/earn'>적립 페이지(</a> )를 살펴보고 다양한 혜택 중에서 선택하여 완료할 수 있습니다.",
+        "explore_our": "적립 페이지를 살펴보고 다양한 혜택 중에서 선택하여 완료하세요.",
+        "watch_entertaining_videos": "재미있는 동영상을 시청하고, 게임을 플레이하고, 설문조사에 참여하거나 앱을 다운로드하세요.",
+        "for_every_completed_task": "과제를 완료할 때마다 Hype 캐시 코인을 지급합니다.",
+        "once_you_reach": "출금 한도에 도달하면 현금 지급 페이지에서 보상을 선택합니다."
+    },
+    "faq": {
+        "frequently_asked_questions": "자주 묻는 <span>질문</span>",
+        "how_to_make": "하이프캐시로 수익을 창출하는 방법은 무엇인가요?",
+        "how_much_money": "하이프캐시에서 실제로 얼마나 많은 돈을 벌 수 있나요?",
+        "how_long": "돈을 현금화하는 데 얼마나 걸리나요?",
+        "hypecashcom_works": "하이프캐시닷컴은 앱, 설문조사 및 제품을 광고하고자 하는 회사와 협력합니다. 작업은 다음과 같습니다: 앱을 다운로드하고 2일 이내에 레벨 5에 도달하여 4000코인을 적립하세요. 시작하려면 오퍼 또는 설문조사를 선택하세요. 적립 페이지 상단에서 추천 오퍼를 확인할 수 있습니다. 이러한 작업은 매우 간단하며 이미 많은 사람들이 과거에 성공적으로 완료한 바 있습니다. 과제를 완료하면 코인을 받게 됩니다. 1000코인은 $1.00입니다. 코인은 PayPal, VISA 카드, 비트코인, CS:GO 스킨, Amazon 기프트 카드 및 기타 여러 유형의 기프트 카드로 현금화할 수 있습니다.",
+        "how_to_earn_paypal": "PayPal 기프트 카드는 어떻게 받나요?",
+        "the_easiest_way_to_earn_paypal": "페이팔 기프트카드를 가장 쉽게 받을 수 있는 방법은 바로 하이프캐시에서 플랫폼에 등록하고 몇 가지 간단한 작업을 완료하는 것입니다. 재미있는 동영상 시청, 게임 플레이, 설문조사 작성, 앱 다운로드 등 다양한 작업을 수행할 수 있습니다. 하이프캐시 코인 적립 방법은 자유롭게 선택할 수 있으며, 10,000개 이상의 하이프캐시 코인을 적립하면 플랫폼에서 바로 페이팔 기프트 카드를 인출할 수 있습니다.",
+        "is_earning_paypal": "PayPal 기프트 카드 적립은 합법적인가요?",
+        "how_many_paypal_gift": "페이팔 기프트카드는 몇 개까지 받을 수 있나요?",
+        "how_to_earn_bitcoin": "비트코인은 어떻게 얻나요?",
+        "the_best_way_to_earn": "비트코인을 얻는 가장 좋은 방법은 저희 플랫폼인 하이프캐시를 이용하는 것입니다. 저희는 다양한 온라인 작업을 완료하여 HypeCash 코인을 획득할 수 있는 기회를 제공하며, 즉시 비트코인으로 교환할 수 있습니다(즉시 현금화 가능) HypeCash와 관련된 모든 작업을 완료할 수 있는 사용하기 쉬운 안드로이드 앱도 있기 때문에 이동 중에도 이러한 작업을 수행할 수 있습니다. 또한 현금 인출 한도가 낮기 때문에 5달러 상당의 비트코인만 적립해도 비트코인을 인출할 수 있습니다. 하이프캐시를 사용해보고 싶으시다면 지금 바로 하이프캐시에 등록하고 비트코인을 적립해 보세요!",
+        "is_earning_bitcoin_legit": "비트코인 수익은 합법적인가요?",
+        "how_many_bitcoin_can_i_get": "얼마나 많은 비트코인을 받을 수 있나요?",
+        "how_to_earn_ethereum": "이더리움은 어떻게 얻나요?",
+        "the_easiest_way_to_earn_ethereum": "하이프캐시 플랫폼에 등록하고 몇 가지 간단한 작업을 완료하기만 하면 이더리움을 획득하는 가장 쉬운 방법이 바로 여기 있습니다. 재미있는 동영상 시청, 게임 플레이, 설문조사 작성, 앱 다운로드 등 다양한 작업을 수행할 수 있습니다. 하이프캐시 코인 적립 방법은 완전히 자유롭게 선택할 수 있으며, 최소 10,000개의 하이프캐시 코인을 적립하면 플랫폼에서 직접 이더리움을 인출할 수 있습니다.",
+        "is_earning_ethereum_legit": "이더리움 수익은 합법적인가요?",
+        "how_many_Ethereum_can_i_get": "얼마나 많은 이더리움을 받을 수 있나요?",
+        "how_to_earn_litecoin": "라이트코인은 어떻게 적립하나요?",
+        "in_2023_cryptocurrency": "2023년에도 암호화폐 채굴은 전년도에 비해 보상이 줄어들긴 했지만 여전히 실행 가능한 수익원이 될 것입니다. 여기에는 2022년 대부분과 2023년 초에 걸쳐 상대적으로 낮은 암호화폐 가격 등 몇 가지 요인이 영향을 미쳤습니다.",
+        "is_earning_Litecoin_legit": "라이트코인 수익은 합법적인가요?",
+        "how_many_litecoin_can": "얼마나 많은 라이트코인을 받을 수 있나요?",
+        "how_to_earn_dogecoin": "도지코인은 어떻게 얻나요?",
+        "is_earning_dogecoin_legit": "도지코인 적립은 합법적인가요?",
+        "how_many_dogecoin_can_i_get": "도지코인은 몇 개나 받을 수 있나요?",
+        "how_to_earn_amazon_gift": "아마존 기프트 카드는 어떻게 적립하나요?",
+        "the_easiest_way_to_earn": "아마존 기프트 카드를 적립하는 가장 쉬운 방법은 하이프캐시 플랫폼에 등록하고 몇 가지 간단한 작업을 완료하는 것입니다. 재미있는 동영상 시청, 게임 플레이, 설문조사 작성, 앱 다운로드 등 다양한 작업을 수행할 수 있습니다. 하이프캐시 코인 적립 방법은 완전히 자유롭게 선택할 수 있으며, 최소 10,000개의 하이프캐시를 적립하면 플랫폼에서 직접 아마존 기프트 카드를 인출할 수 있습니다.",
+        "is_earning_amazon_gift_cards_legit": "아마존 기프트 카드 적립은 합법적인가요?",
+        "how_many_amazon_gift": "아마존 기프트카드는 몇 장까지 받을 수 있나요?",
+        "can_i_use_visa_gift_card": "전 세계에서 Visa 기프트 카드를 사용할 수 있나요?",
+        "the_visa_gift_card": "비자 기프트 카드는 비자 카드가 허용되는 전 세계 어디에서나 사용할 수 있습니다. 비자 기프트 카드를 받은 사람은 비자 카드를 받는 모든 상점에서 원하는 선물을 구매하는 데 사용할 수 있습니다.",
+        "how_can_i_check_my_visa": "비자 기프트 카드 잔액은 어떻게 확인하나요?",
+        "can_visa_cards": "비자 카드는 만료될 수 있나요?",
+        "can_you_really_earn_apple": "정말 Apple 기프트 카드를 받을 수 있나요?",
+        "yes_earning_apple": "예, Apple 기프트 카드 적립은 완전히 합법적이며 실제로 원하는 작업을 완료하면 HypeCash에서 바로 쉽게 적립할 수 있습니다. 특별한 요령 없이 적립 페이지를 확인하고 완료할 수 있는 다양한 혜택 중에서 선택하기만 하면 됩니다. 모든 과제를 완료할 때마다 HypeCash 코인이 지급됩니다. 10,000 하이프캐시 코인을 모으면 현금 지급 페이지에서 바로 Apple 기프트 카드를 받을 수 있습니다",
+        "how_to_earn_apple": "Apple 기프트 카드는 어떻게 적립하나요?",
+        "how_can_you_load": "기프트 카드를 iTunes에 로드하려면 어떻게 해야 하나요?",
+        "how_to_earn_netflix": "Netflix 카드 코드를 얻는 방법은 무엇입니까?",
+        "the_easiest_way_to_earn_netflix": "넷플릭스 기프트 카드 코드를 얻는 가장 쉬운 방법은 바로 여기 HypeCash에서 플랫폼에 등록하고 몇 가지 간단한 작업을 완료하는 것입니다. 재미있는 동영상 시청, 게임 플레이, 설문조사 작성, 앱 다운로드 등 다양한 작업을 수행할 수 있습니다. HypeCash 코인을 적립하는 방법은 완전히 자유롭게 선택할 수 있으며, 최소 10,000개의 HypeCash 코인을 적립하면 플랫폼에서 직접 넷플릭스 코드를 인출할 수 있습니다.",
+        "is_earning_netflix": "Netflix 기프트 카드 코드를 적립하는 것이 합법적인가요?",
+        "how_many_netflix": "Netflix 코드는 몇 개나 받을 수 있나요?",
+        "how_do_people_earn_zalando": "사람들은 어떻게 Zalando 기프트 카드를 얻나요?",
+        "the_easiest_way_to_earn_zalando": "Zalando 기프트 카드를 얻는 가장 쉬운 방법은 바로 여기 HypeCash에서 플랫폼에 등록하고 몇 가지 간단한 작업을 완료하는 것입니다. 작업에는 재미있는 비디오 시청, 게임 플레이, 설문조사 작성 또는 단순히 앱 다운로드가 포함될 수 있습니다. HypeCash 코인을 획득하는 방법을 완전히 자유롭게 선택할 수 있으며 최소 10,000 HypeCash 코인을 적립하면 플랫폼에서 직접 $10 Zalando 기프트 카드를 인출할 수 있습니다.",
+        "how_to_redeem_zalando": "Zalando 기프트 카드를 사용하는 방법은 무엇입니까?",
+        "do_zalando_gift_cards": "Zalando 기프트 카드에 만료일이 있나요?",
+        "how_to_earn_plastation": "플라스테이션 기프트카드는 어떻게 적립하나요?",
+        "as_explained_above": "위에서 설명한 바와 같이, 이른바 GPT(Get-Paid-To) 사이트에서 PlayStation 기프트 카드를 쉽게 획득할 수 있습니다. 예를 들어, 재미있는 동영상 시청, 게임 플레이, 설문조사 작성, 앱 다운로드 등 몇 가지 간단한 작업을 완료하면 HypeCash 코인을 획득할 수 있습니다. 최소 10,000개의 HypeCash 코인을 적립하면 플랫폼에서 바로 $10 PlayStation 기프트 카드를 인출할 수 있습니다.",
+        "is_earning_psn": "Psn 기프트 카드를 적립할 수 있나요?",
+        "how_many_plastation": "Plastation 기프트 카드는 몇 개나 받을 수 있나요?"
+    },
+    "ReviewBlock": {
+        "everyones_talking_about": "모두가 <span>HypeCash</span>에 대해 이야기하고 있습니다"
+    },
+    "intro_block": {
+        "see_our": "{amount} 리뷰 보기"
+    },
+    "ways_to_earn": {
+        "best_ways_to_earn": "최고의 <span>수익 창출 방법</span>"
+    },
+    "site_to_make_money": {
+        "we_are_the_1_site_to_make_money": "수익 창출 1위 사이트<br/><span>그 이유는 다음과 같습니다</span>",
+        "where_profitable_opportunity": "수익성 있는 기회와 사용 편의성이 만나는 곳. 지금 바로 최고의 수익 창출 플랫폼에 가입하세요!"
+    },
+    "start_earning": "지금 적립 시작하기",
+    "statistic": {
+        "avarage": {
+            "first": {
+                "title": "0시간 17분 16초",
+                "description": "사용자가 첫 현금 인출을 할 때까지 걸리는 평균 시간"
+            },
+            "second": {
+                "title": "$25.00",
+                "description": "어제 사용자가 벌어들인 평균 수익"
+            },
+            "third": {
+                "title": "$20,768,351.92",
+                "description": "하이프캐시로 벌어들인 총 USD"
+            }
+        },
+        "reasons_to_make_money": {
+            "first": {
+                "title": "최고 지급액",
+                "description": "다른 사이트보다 훨씬 더 많은 수익을 올리세요. 최대한 많은 돈을 벌 수 있도록 도와드리는 것이 저희의 목표입니다."
+            },
+            "second": {
+                "title": "즉시 현금 인출",
+                "description": "지금 수입이 필요하신가요? 문제없습니다. 2.00달러부터 거의 즉시 인출할 수 있습니다."
+            },
+            "third": {
+                "title": "일일 보너스",
+                "description": "일일 보너스 사다리를 오르거나 순위표에 도달하거나 연승을 시작하면 무료로 추가 보상을 받을 수 있습니다."
+            }
+        },
+        "ways_to_earn": {
+            "first": {
+                "title": "게임 플레이",
+                "description": "더 많은 플레이어를 유치하기 위해 게임 회사는 게임 플레이에 돈을 지불하고 싶어합니다. 게임을 즐겨보세요!",
+                "addition": "앱당 수익 창출",
+                "range": "$0.50 - $120"
+            },
+            "second": {
+                "title": "전체 오퍼",
+                "description": "돈을 벌면서 앱을 사용해보고 새로운 회사에 대해 알아보세요. 이제 앱 사용에 대한 대가를 받을 시간입니다!",
+                "addition": "앱당 수익 창출",
+                "range": "$1.00 - $75"
+            },
+            "third": {
+                "title": "설문조사 참여",
+                "description": "기업은 더 나은 제품과 서비스를 만들기 위해 여러분의 의견이 필요합니다. 그렇기 때문에 피드백에 대한 비용을 지불하는 것입니다.",
+                "addition": "5~10분 설문 조사당 적립",
+                "range": "$1.00"
+            }
+        }
+    },
+    "earn_money": {
+        "earn_money": "HypeCash로 수익 창출<br/>다음에서 <span>15분</span>",
+        "we_have_got": "다양한 형태의 작업으로 수익을 창출할 수 있는 놀라운 기회가 여러분을 기다리고 있습니다."
+    },
+    "categories": {
+        "categories": "카테고리",
+        "discover_offer": "나만을 위한 완벽한 오퍼를 찾아보세요.<br/>아래 카테고리를 탐색하여 관심사에 맞는 오퍼를 찾아보세요.",
+        "complete_simple_tasks": "앱에서 간단한 작업을 완료하고 돈을 벌 수 있습니다.",
+        "play_sought_after": "인기 게임을 플레이하면서 수익을 올리세요.",
+        "fill_out_different": "온라인에서 다양한 설문조사에 참여하여 현금을 적립하세요.",
+        "simply_sign_up": "다양한 상품에 가입하고 보상을 받기만 하면 됩니다.",
+        "get_lucky": "카지노 혜택으로 행운을 잡고 큰 상금을 획득하세요!",
+        "complete_free_trial": "무료 체험을 완료하고 계정으로 자금을 인출하세요.",
+        "complete_app_tasks": "앱 작업 완료",
+        "play_games_and_earn": "게임 플레이 및 적립",
+        "go_to_surveys": "설문조사로 이동",
+        "sign_up_to_win": "가입하여 당첨되기",
+        "casino_offers": "카지노 혜택",
+        "free_trial": "무료 평가판"
+    },
+    "app": "앱",
+    "games": "게임",
+    "surveys": "설문 조사",
+    "casino": "카지노",
+    "free_trial": "무료 평가판",
+    "recommended_block": {
+        "recommended_by": "추천인"
+    },
+    "profile_statistic": {
+        "total_earnings": "총 수익",
+        "completed_offers": "완료된 오퍼",
+        "earnings_last_30_days": "지난 30일간의 수익",
+        "users_referred": "추천 사용자"
+    },
+    "my_profile": "내 프로필",
+    "settings": "설정",
+    "hype_cash": "Hypecash",
+    "cashout_via": "다음을 통한 현금 지급",
+    "featured_partners": "주요 파트너",
+    "profile": "프로필",
+    "profile_settings": {
+        "public": "공개",
+        "private": "비공개",
+        "show_USD": "USD 표시",
+        "live_stats": "실시간 통계",
+        "receive_promotional_offers": "프로모션 혜택 받기",
+        "referrer": "리퍼러",
+        "referral_earnings": "추천 수익",
+        "date_joined": "가입 날짜",
+        "refer_friends": "친구 추천",
+        "refer_your_friends": "친구를 추천하고 수익의 최대 30%를 보상으로 받으세요",
+        "verification_email": "확인 이메일이 전송되었습니다",
+        "resend_Verification": "인증 다시 보내기",
+        "email_verified": "이메일이 확인되었습니다",
+        "username_changed": "사용자 아이디가 성공적으로 변경되었습니다",
+        "your_profile_visibility": "프로필 공개 범위가 다음과 같이 설정되었습니다",
+        "promotional_emails": "프로모션 이메일은 다음과 같습니다",
+        "enabled": "활성화",
+        "disabled": "disabled"
+    },
+    "view_all": "모두 보기",
+    "featured_section": {
+        "featured_offers": "주요 혜택",
+        "not_surveys_available": "설문조사 사용 불가",
+        "not_offers_available": "사용 가능한 오퍼 없음",
+        "not_offer_partners_available": "파트너를 제공하지 않음",
+        "not_surveys_partner_available": "사용 가능한 설문조사 파트너 없음",
+        "sorry_there_are_no_surveys": "현재 이용 가능한 설문조사가 없어 죄송합니다.",
+        "sorry_there_are_no_offer_partners": "현재 사용 가능한 오퍼 파트너가 없어서 죄송합니다.",
+        "sorry_there_are_no_surveys_partner": "현재 사용 가능한 설문조사 파트너가 없어서 죄송합니다.",
+        "sorry_there_are_no_offers": "현재 이용할 수 있는 혜택이 없습니다.",
+        "offers_are_locked": "오퍼가 잠겨 있습니다",
+        "featured_surveys": "주요 설문조사",
+        "surveys_are_locked": "설문 조사가 잠겨 있습니다",
+        "complete_your_available": "사용 가능한 설문조사 1개를 완료하면 모든 설문조사가 잠금 해제됩니다",
+        "offer_partners": "오퍼 파트너",
+        "surveys_partner": "설문조사 파트너",
+        "offer_partners_contain": "오퍼 파트너에는 코인을 획득하기 위해 완료해야 하는 수백 가지 작업이 포함되어 있습니다",
+        "survey_partners_connect": "설문조사 파트너는 완료할 때마다 수익을 지급하는 수백 개의 설문조사에 연결해 드립니다"
+    },
+    "start_offer": "오퍼 시작",
+    "start_survey": "설문조사 시작",
+    "logout": "로그아웃",
+    "delete_account": "계정 삭제",
+    "information": "정보",
+    "earnings_progress": {
+        "earnings_in_progress_tooltip": "현재 수입을 표시합니다",
+        "only_featured_offers": "여기에는 추천 오퍼만 표시됩니다. 다른 오퍼는 오퍼 월 팝업에서 바로 확인할 수 있습니다.",
+        "earnings_in_progress": "수익 창출 진행 중",
+        "earnings": "수익",
+        "withdrawals": "인출",
+        "surveys_in_progress": "진행 중인 설문조사",
+        "offer_name": "오퍼 이름",
+        "reward": "보상",
+        "device": "장치",
+        "offer_partner": "오퍼 파트너",
+        "support": "지원",
+        "view_offer": "오퍼 보기",
+        "in_progress": "진행 중",
+        "pending": "보류 중",
+        "no_earnings_in_progress": "진행 중인 수익이 없습니다",
+        "complete_offers_to_see_earnings": "오퍼를 완료하여 수익 확인",
+        "blocked_offers": "차단된 오퍼",
+        "blocked_offers_subtitle": "차단된 오퍼는 여기에서 볼 수 없습니다. 차단된 오퍼는 오퍼 담벼락 팝업에서 확인할 수 있습니다."
+    },
+    "back": "뒤로",
+    "email_updated": "이메일 업데이트",
+    "amount_of_the_money": "어제 현금으로 인출된 금액",
+    "live_cashouts": "실시간 현금 인출",
+    "yesterday_users_cashed_out": "어제 현금화한 사용자",
+    "acount_actions": {
+        "to_delete_account": "계정을 삭제하려면 아래에 <span>'DELETE'</span> 를 입력하여 확인하시기 바랍니다.",
+        "below_please_note": "이 작업은 되돌릴 수 없으며 모든 데이터가 영구적으로 삭제된다는 점에 유의하세요.",
+        "you_are_about": "계정에서 로그아웃하려고 하는데 정말 괜찮으시겠어요?",
+        "delete_account": "계정 삭제",
+        "delete_your_account": "계정 삭제",
+        "account_deleted": "계정이 성공적으로 삭제되었습니다. 페이지 새로 고침 중..."
+    },
+    "email_instructions": {
+        "email_instruction_sent": "이메일 지침 전송",
+        "please_follow_the_reset_instruction": "다음 주소로 보낸 이메일의 재설정 지침을 따르세요:",
+        "didnt_receive_an_email": "이메일을 받지 못하셨나요?",
+        "resend_instructions": "지침 다시 보내기"
+    },
+    "password_changed": {
+        "password_changed": "비밀번호가 변경되었습니다!",
+        "you_successfully_changed_your_password": "비밀번호를 성공적으로 변경했습니다."
+    },
+    "change_password": {
+        "change_password": "비밀번호 변경",
+        "please_enter_your_new_password": "새 비밀번호를 입력하세요.",
+        "password_dont_match": "비밀번호가 일치하지 않습니다",
+        "password_is_required": "비밀번호가 필요합니다",
+        "confirm_new_password": "새 비밀번호 확인",
+        "reset_url_expired": "재설정 URL이 만료되었거나 유효하지 않으며, 코드가 비어 있지 않아야 하고, 코드가 문자열이어야 합니다",
+        "invalid_code": "유효하지 않거나 만료된 코드"
+    },
+    "popularity_score": "인기 점수",
+    "reward": "보상",
+    "earn": "적립",
+    "cancel": "취소",
+    "start_game": "게임 시작",
+    "description": "설명",
+    "status": "상태",
+    "category": "카테고리",
+    "provider": "공급자",
+    "more_info": "자세한 정보",
+    "not-started": "시작되지 않음",
+    "in-progress": "진행 중",
+    "completed": "완료",
+    "steps": "단계",
+    "go_back": "뒤로 가기",
+    "qr_offer": {
+        "scan_the_qr_code": "휴대폰으로 QR 코드를 스캔합니다.",
+        "available_devices": "사용 가능한 장치"
+    },
+    "authentication_failed": "인증 실패",
+    "minutes": "분",
+    "your_referral_link": "추천 링크",
+    "share_your_referral_link": "추천 링크 공유",
+    "referral": {
+        "i_earning_money": "{referralLink} 에서 앱 테스트 및 게임 플레이와 같은 작업을 완료하여 수익을 창출하고 있습니다.",
+        "if_you_sign": "제 링크를 통해 가입하면 무료 케이스를 열고 최대 250달러를 받을 수 있습니다."
+    },
+    "free": "무료",
+    "success": "성공",
+    "incorrect_value": "잘못된 값",
+    "copied": "복사됨",
+    "cashout_earnings": {
+        "sign_up_and_cashout": "가입 및 현금 인출<br/><span>수익금</span>",
+        "use_your_earned_coins": "하이프캐시닷컴에서 적립한 코인을 사용해 페이팔, 비트코인, 비자, 아마존 등을 인출하세요! 암호화폐 인출은 $0.50부터 시작됩니다"
+    },
+    "ways_to_earn_block": {
+        "paypal": {
+            "title": "<span> PayPal 머니 </span> 획득 방법",
+            "first": {
+                "title": "하이프캐시 사용",
+                "description": "페이팔 머니를 가장 빠르고 간단하게 벌 수 있는 방법은 하이프캐시를 이용하는 것인데, 최저 5달러부터 시작하는 페이팔 머니 액면가를 제공하기 때문입니다! 새 계정을 만들고, 원하는 작업을 완료하고(모든 사람의 취향에 맞는 다양한 작업이 있습니다), 적립한 HypeCash 코인을 사용하여 PayPal 기프트 카드를 받기만 하면 되기 때문에 HypeCash에서 PayPal 머니를 적립하는 데 단 세 단계만 거치면 됩니다. ABC만큼이나 간단합니다!"
+            },
+            "second": {
+                "title": "라쿠텐 사용",
+                "description": "간편하지만 엄밀히 말해 100% 무료는 아닌 또 다른 페이팔 머니 적립 방법은 좋아하는 온라인 스토어에서 포인트를 적립하고 캐시백을 받을 수 있는 캐시백 서비스인 Rakuten을 이용하는 것입니다. 이 웹사이트는 2,500개 이상의 상점을 지원하며, 더 많은 구매를 할수록 더 많은 PayPal 머니를 받을 수 있습니다. 안타깝게도 실제로 캐시백을 받으려면 최대 3개월까지 꽤 오래 기다려야 하므로 인내심이 부족하다면 더 빠른 옵션이 있습니다."
+            },
+            "third": {
+                "title": "Honey 사용",
+                "description": "라쿠텐과 마찬가지로, 실제로 PayPal이 소유하고 있으며 쿠폰 옵션이 있는 캐시백 서비스인 Honey Gold를 사용하여 PayPal 머니를 적립할 수 있으므로 모든 온라인 구매에 대해서도 비용을 절약할 수 있습니다. 이전 서비스와 달리 Honey는 실제로 즉시 지급되며, 인출할 수 있는 최소 금액은 $10입니다."
+            }
+        },
+        "bitcoin": {
+            "title": "<span>비트코인</span> 쉽게 적립하는 방법",
+            "first": {
+                "title": "하이프캐시로 비트코인 획득",
+                "description": "비트코인을 얻는 가장 좋은 방법은 저희 플랫폼인 하이프캐시를 이용하는 것입니다. 저희는 다양한 온라인 작업을 완료하여 HypeCash 코인을 획득할 수 있는 기회를 제공하며, 즉시 비트코인으로 교환할 수 있습니다(즉시 현금화 가능) HypeCash와 관련된 모든 작업을 완료할 수 있는 사용하기 쉬운 안드로이드 앱도 있기 때문에 이동 중에도 이러한 작업을 수행할 수 있습니다. 또한 현금 인출 한도가 낮기 때문에 5달러 상당의 비트코인만 적립해도 비트코인을 인출할 수 있습니다. 하이프캐시를 사용해보고 싶으시다면 지금 바로 하이프캐시에 등록하고 비트코인을 적립해 보세요!"
+            },
+            "second": {
+                "title": "비트코인 캐시백 서비스",
+                "description": "온라인 쇼핑을 많이 하는 분이라면 비트코인이 놀라운 보상 중 하나가 될 수도 있습니다. 대부분의 사람들이 말하듯, 지금 바로 다양한 앱이나 웹사이트를 이용해 상품을 구매하고 비트코인을 적립하는 일석이조의 효과를 누릴 수 있습니다. 일반 캐시백 서비스에 비해 비트코인을 지원하는 서비스는 지원되는 가맹점 목록이 훨씬 적으며, 대부분 인기 있는 가맹점입니다. 최고의 암호화폐 캐시백 보상 서비스로는 비트코인 컴퍼니, 폴드앱, 도넛 등이 있습니다."
+            },
+            "third": {
+                "title": "추천 및 제휴 프로그램 보상",
+                "description": "믿기 어렵겠지만, 보상을 제공하는 특정 앱이나 소프트웨어를 사람들에게 소개하는 것만으로도 즉시 암호화폐를 얻을 수 있습니다. 또한, 더 좋은 프로그램 중 일부는 가입 시 비트코인으로 보상을 제공하기도 하므로 나중에 가입할 사람을 추천하는 것만으로도 보너스 비트코인을 받을 수 있습니다. 현재 웹사이트 트래픽을 통해 활용할 수 있는 수많은 제휴 프로그램 중에서 선택할 수 있습니다. 물론 제휴 링크를 통해 더 많은 트래픽과 가입이 발생할수록 더 많은 비트코인을 얻을 수 있습니다. 또 다른 옵션은 암호화폐를 거래할 때마다 비트코인을 획득하는 것입니다."
+            }
+        },
+        "ethereum": {
+            "title": "<span> 이더리움 </span> 을 획득하는 방법",
+            "first": {
+                "description": "이더리움을 적립하기 위해 복잡한 과정을 거칠 필요 없이 바로 여기 HypeCash에서 쉽게 적립할 수 있습니다! 플랫폼에 등록하고 원하는 온라인 작업을 수행하기만 하면 하이프캐시 코인을 획득할 수 있습니다. 그 후에는 거래소 등을 거칠 필요 없이 플랫폼에서 바로 이더리움으로 교환할 수 있습니다. 또한 인출은 거의 즉시 이루어지며, 2달러와 같은 매우 적은 금액의 이더리움도 인출할 수 있습니다! 따라서 간단하고 빠르며 효과적인 이더리움 적립 방법을 찾고 계신다면 HypeCash에 등록하고 바로 적립을 시작하세요."
+            },
+            "second": {
+                "title": "암호화 게임 플레이"
+            },
+            "third": {
+                "title": "추천/제휴 프로그램",
+                "description": "추천 프로그램은 소량의 이더를 간편하고 번거로움 없이 얻을 수 있는 방법이기도 합니다. 이러한 추천 프로그램을 운영하는 웹사이트는 다양하지만, 가장 많은 추천 프로그램을 제공하는 곳은 암호화폐 거래소입니다. 거래소에 등록하고 KYC 정보를 제공한 다음 누군가를 추천하기만 하면 됩니다. 거래소에 새 회원을 추가할 때마다 이더리움을 받을 수 있습니다. 또한, 회원이 매수/매도를 할 때마다 중개 수수료의 일정 비율로 이더리움을 획득할 수 있습니다. 이는 이더리움을 얻는 가장 쉬운 방법 중 하나입니다. 그러나 금액은 약간 낮지만 다른 브로커에서 개설할 수 있는 신규 계좌 수에는 제한이 없습니다."
+            }
+        },
+        "litecoin": {
+            "title": "<span>라이트코인</span> 쉽게 적립하는 방법",
+            "first": {
+                "title": "HypeCash를 사용하여 라이트코인 획득",
+                "description": "하이프캐시는 간단하고 빠른 작업을 통해 라이트코인을 획득할 수 있는 최고의 온라인 플랫폼입니다. 라이트코인은 현재 시장에서 거래되고 있는 암호화폐 중 가장 수익성이 높은 암호화폐 중 하나이므로, 지금 바로 하이프캐시에 가입하여 귀중한 라이트코인을 모으기 시작하세요! 하이프캐시를 사용하면 첫 번째 라이트코인을 얻는 것은 매우 간단합니다. 등록하고 온라인 작업을 완료하여 하이프캐시 코인을 획득한 다음 웹사이트에서 직접 라이트코인으로 교환하기만 하면 됩니다! 기본적으로 간단한 3단계만 거치면 라이트코인을 획득할 수 있으므로 흥미롭다면 주저하지 말고 지금 바로 하이프캐시에 등록하세요!"
+            },
+            "second": {
+                "title": "프리워드를 사용하여 라이트코인 적립하기",
+                "description": "리워드는 작업을 완료하여 라이트코인을 획득할 수 있는 GPT 웹사이트이지만, 보상이 적고 모바일 앱이 없습니다. 문제가 없다면 웹사이트에서 오퍼 월, 설문조사 월, 일일 추첨에서 제공하는 작업을 등록하고 수행할 수 있습니다. 프리워드 코인을 획득하는 또 다른 방법은 동영상을 시청하고 개인 추천 링크를 사용하여 친구를 초대하는 것입니다. 1달러에 1000코인을 적립해야 하며, 대부분의 오퍼는 20~50코인만 지급한다는 점에 유의하세요."
+            },
+            "third": {
+                "title": "플레이 투 적립 게임 플레이",
+                "description": "라이트코인을 얻는 가장 좋은 방법은 아니지만 가장 흥미로운 방법은 플레이어에게 디지털 자산(이 경우 라이트코인)을 보상으로 제공하는 P2E(플레이 투 적립) 온라인 게임을 플레이하는 것입니다. 이러한 게임은 다른 온라인 게임과 비슷하지만, 가상 화폐 대신 라이트코인(및 기타 암호화폐)을 실제로 획득할 수 있다는 점이 다릅니다. 이는 주로 게임 내 작업을 완료하는 방식으로 이루어지며, 게임에 따라 퀘스트, 포인트, 목표 등이 될 수 있습니다. 트레이딩 카드 게임부터 전략 게임까지 모든 사람을 위한 게임이 있으므로 자신에게 가장 적합한 게임을 선택할 수 있습니다. 가장 인기 있는 게임으로는 Axie Infinity, 블랑코스 블록 파티, 테탄 아레나, 크립토키티, 플랜트 VS 언데드 등이 있습니다."
+            }
+        },
+        "dogecoin": {
+            "title": "<span>도지코인을 쉽게 획득하는 방법</span>",
+            "first": {
+                "description": "도지코인을 얻으려면 HypeCash에서 계정을 만들고, 스폰서 설문조사를 완료하고, 동영상을 시청하거나, 이벤트에 참여하여 포인트를 도지코인으로 빠르게 교환하기만 하면 됩니다. 구매가 완료되는 즉시 선택한 지갑 주소로 도지코인을 보내드립니다. 구매 시 수수료는 없으며 거래는 즉시 완료됩니다. 원하는 경우 도지코인을 코인베이스 계정에 보관하거나 다른 지갑으로 보낼 수 있습니다."
+            },
+            "second": {
+                "title": "플레이 투 적립 게임으로",
+                "description": "도지코인을 획득하는 가장 좋은 방법은 모바일 기기나 PC에서 플레이할 수 있는 플레이 투 적립 게임을 이용하는 것입니다. 이러한 게임은 스타일, 장르, 품질, 기타 여러 요소 측면에서 다양하지만 모두 블록체인을 기반으로 하며, 이는 플레이어에게 암호화폐 또는 대체 불가능한 토큰을 지급한다는 의미입니다. 보상을 받으려면 게임 내 모든 종류의 도전을 완료해야 하므로 숙련도가 높아질수록 보상이 커집니다."
+            },
+            "third": {
+                "title": "도지 수도꼭지 사이트를 통해",
+                "description": "GPT 웹사이트를 사용하여 도지코인을 획득하는 것 외에도 PTC(유료 클릭) 및 기타 다양한 암호화폐 수도꼭지 웹사이트를 사용할 수 있습니다. 이러한 수도꼭지 사이트는 완전히 암호화폐 전용 사이트이며, 다른 보상을 받을 수 없습니다. 가장 권장되는 옵션으로는 Faucetoshi, Dutchycorp, Cointiply, Althub 등이 있습니다."
+            }
+        },
+        "amazon": {
+            "title": "방법 <span>아마존 선물</span> 카드 쉽게 받기"
+        },
+        "visa": {
+            "title": "방법 <span>비자 선물</span> 카드 쉽게 받기"
+        },
+        "google_play": {
+            "title": "방법 <span>Google Play</span> 기프트 카드를 쉽게 적립하는 방법"
+        },
+        "xbox": {
+            "title": "어떻게 <span>Xbox 선물 받기</span> 쉽게 카드"
+        },
+        "blizzard": {
+            "title": "<span>블리자드 선물</span> 카드 쉽게 받는 방법"
+        },
+        "doordash": {
+            "title": "<span>Doordash 선물</span> 카드 적립 방법"
+        },
+        "just_eat": {
+            "title": "방법 <span>Just Eat 선물 획득</span> 카드"
+        },
+        "cs2": {
+            "title": "방법 <span>CS 2 스킨 획득하기</span> 쉽게 하기"
+        },
+        "fortnite": {
+            "title": "<span>포트나이트 V-Bucks 획득 방법</span> 쉽게 하기"
+        },
+        "roblox": {
+            "title": "방법 <span>로블록스 선물</span> 카드 받기"
+        },
+        "lol": {
+            "title": "방법 <span>리그 오브 레전드 선물</span> 카드 받기"
+        },
+        "valorant": {
+            "title": "<span>용맹한 선물</span> 카드 적립 방법"
+        }
+    },
+    "withdraw": {
+        "withdraw_giftcards": "기프트카드 인출",
+        "withdraw_cash": "현금 인출",
+        "withdraw_skins": "스킨 인출"
+    },
+    "withdraw_intro_block": {
+        "how_to_earn_paypal_money_easily": "방법 <span>페이팔</span> 돈을 쉽게 벌기",
+        "PayPal_is_one_of_the_most": "페이팔은 다양한 제품이나 서비스를 간편하게 구매하거나 다른 사람에게 송금할 수 있는 가장 편리한 결제 수단 중 하나입니다. 안타깝게도 무료 PayPal 머니를 얻을 수 있다고 주장하는 글이 많이 있지만, 이러한 방법은 대부분 합법적이지 않습니다. 힘들게 번 현금을 사용하지 않고 PayPal 머니를 벌 수 있는 방법을 찾고 있다면 여기에서 쉽게 방법을 알아보세요!<br/> 적립한 코인을 인출하려면 간단히 가입하세요.",
+        "cashout_with_bank_transfer": "<span>은행 송금으로 현금화</span>",
+        "you_have_the_option_to_withdraw": "은행 송금을 통해 획득한 코인을 인출할 수 있는 옵션이 있으며, 은행 송금은 은행 계좌로 직접 이체할 수 있어 안정적이고 전통적인 방법으로 수익에 접근할 수 있습니다. 은행 송금에는 5%의 고정 수수료가 부과되므로 디지털 수익을 실제 통화로 전환하는 과정이 간단하고 투명하다는 점을 명심하세요.<br/> 적립한 코인을 인출하려면 가입만 하면 됩니다.",
+        "cashout_with_stake": "<span>스테이크</span>로 현금화하기",
+        "stake_crypto_withdrawals": "스테이크 암호화폐 출금은 몇 분 이내에 전송됩니다. 스테이크 출금의 최소 현금 인출량은 250코인입니다. 스테이크에서 최소 인출 가능 금액은 \"권장\" 통화의 경우 3,000코인, \"기타\" 통화의 경우 그 이상입니다. STAKE.COM 출금만 처리됩니다. STAKE.US는 안타깝게도 현재 작동하지 않습니다.<br/> 적립 코인을 출금하려면 간단히 가입하세요.",
+        "cashout_with_airtm": "<span>Airtm</span>을 통한 현금 결제",
+        "receive_up_to_bonus": "에어티머니로 현금화할 때 최대 $5의 보너스를 받고 이용약관을 읽어보세요. 여기에서 Airtm 계정을 개설하세요. 인출 수수료는 0%입니다.<br/> 적립된 코인을 인출하려면 간단히 가입하세요.",
+        "how_to_earn_bitcoin": "<span>비트코인 적립 방법</span>",
+        "you_no_longer_need_to_mine": "더 이상 비트코인을 얻기 위해 채굴을 하거나 힘들게 번 돈을 쓸 필요가 없습니다. 요즘에는 비트코인을 벌 수 있는 다양한 대체 방법이 있으며, 이제 비트코인을 벌 수 있는 가장 좋은 방법 세 가지를 소개해드리겠습니다. 이러한 방법에 대해 자세히 알아보고 싶다면 계속 읽어보세요.<br/> 적립한 코인을 인출하려면 가입하기만 하면 됩니다.",
+        "how_to_earn_ethereum_easily": "방법 <span>이더리움</span> 쉽게 획득하기",
+        "ethereum_mining_is_a_thing_of_the_past": "이더리움을 쉽게 얻는 방법<br/>이더리움 채굴은 더 이상 수익성이 높지 않기 때문에 과거의 일이며, 요즘에는 이더리움을 얻는 여러 가지 다른 방법이 있습니다. 아래에서 이더리움을 획득할 수 있는 다양한 방법을 살펴볼 테니 꼭 읽어보세요!<br/> 획득한 코인을 인출하려면 가입하기만 하면 됩니다.",
+        "how_to_earn_litecoin_easily": "방법 <span>라이트코인</span> 쉽게 적립하기",
+        "unlike_more_popular_cryptocurrencies": "비트코인이나 이더리움과 같은 인기 있는 암호화폐와 달리 라이트코인을 획득하는 방법은 많지 않기 때문에 훨씬 더 어렵습니다. 그럼에도 불구하고 저희는 라이트코인을 획득할 수 있는 세 가지 합법적인 방법을 찾아내어 여러분과 공유하기로 결정했으니, 계속 지켜봐 주세요.<br/> 획득한 코인을 인출하려면 간단히 가입하기만 하면 됩니다.",
+        "how_to_earn_dogecoin_easily": "방법 <span>도지코인</span> 쉽게 획득하기",
+        "compared_to_other_popular_cryptocurrencies": "다른 인기 암호화폐에 비해 도지코인을 획득할 수 있는 방법은 많지 않습니다. 하지만, 저희는 여러분의 시간을 들이지 않고도 도지코인을 얻을 수 있는 최고의 방법을 발견했습니다. 그래서 저희는 독자들을 위해 돈을 지불하지 않고 도지코인을 얻는 방법에 대한 간단한 가이드를 만들었습니다.<br/> 획득한 코인을 인출하려면 간단히 가입하기만 하면 됩니다.",
+        "how_to_get_amazon_gift_cards_easily": "방법 <span>아마존 선물</span> 카드 쉽게 받기",
+        "amazon_gift_cards": "아마존 기프트 카드는 거의 모든 아마존 구매를 위한 원스톱 솔루션입니다. 수백만 개의 상품뿐만 아니라 Amazon 또는 계열사에서 제공하는 모든 서비스를 이용할 수 있습니다. 합법적이고 사용자 친화적인 세 가지 방법을 사용하여 Amazon 기프트 카드를 적립하는 방법을 알아보세요.<br/> 적립한 코인을 인출하려면 가입하기만 하면 됩니다.",
+        "how_to_get_visa_gift_cards_easily": "방법 <span>비자 선물</span> 카드 쉽게 받기",
+        "paypal_is_one_of_the_most_convenient": "페이팔은 다양한 제품이나 서비스를 간편하게 구매하거나 다른 사람에게 송금할 수 있는 가장 편리한 결제 수단 중 하나입니다. 안타깝게도 무료 PayPal 머니를 얻을 수 있다고 주장하는 글이 많이 있지만, 이러한 방법은 대부분 합법적이지 않습니다. 힘들게 번 현금을 사용하지 않고 PayPal 머니를 벌 수 있는 방법을 찾고 있다면 여기에서 쉽게 방법을 알아보세요!<br/> 적립한 코인을 인출하려면 간단히 가입하세요.",
+        "how_to_earn_google_play_gift_cards_easily": "방법 <span>Google Play</span> 기프트 카드를 쉽게 적립하는 방법",
+        "google_play_gift_codes": "Google Play 기프트 코드는 Google 계정에 자금을 충전하는 데 사용되며, 이 자금은 제한 없이 Google Play 스토어에서 무엇이든 사용할 수 있습니다. 이 코드는 디지털 및 실물 Google 기프트 카드 또는 Google Play 프로모션 코드의 형태로 받을 수 있습니다. 오늘은 Google Play 기프트 코드를 받는 방법을 알려드리겠습니다!<br/> 적립한 코인을 인출하려면 가입하기만 하면 됩니다.",
+        "how_to_earn_apple_gift": "방법 <span>애플 선물</span> 카드 쉽게 받기",
+        "apple_gift_cards": "Apple 기프트 카드는 디지털 또는 실물 등 Apple과 관련된 모든 것을 구입할 수 있습니다. IPhone, iPad, Mac 노트북 및 액세서리와 같은 제품부터 앱, 음악 또는 구독에 이르기까지 Apple 기프트 카드는 그 잠재력이 무궁무진하지만 제품에 국한되어 있습니다. 물론 이러한 혜택을 누리려면 일반적으로 Apple 기프트 카드를 구매해야 하지만, 다른 방법으로도 기프트 카드를 받을 수 있는 방법을 공유하고자 합니다. Apple 기프트 카드를 무료로 받는 방법을 알아보려면 이 페이지를 읽어보세요.<br/> 적립된 코인을 인출하려면 가입만 하면 됩니다.",
+        "how_to_earn_netflix_gift": "<span>넷플릭스 선물하기 카드</span>를 쉽게 받는 방법",
+        "one_of_the_ways_to_get_netflix": "구독료를 지불하지 않고 넷플릭스를 이용할 수 있는 방법 중 하나는 넷플릭스 코드를 교환하는 것입니다. 이 코드를 사용하면 몇 달 동안 넷플릭스를 완전히 이용할 수 있으며, 신규 또는 기존 사용자로 코드를 사용할 수 있습니다. 일반적으로 넷플릭스 코드는 비용이 들지만, 오늘은 넷플릭스 코드를 완전히 무료로 받는 방법을 보여드리겠습니다.<br/> 적립한 코인을 인출하려면 간단히 가입하기만 하면 됩니다.",
+        "how_to_get_spotify_premium_easily": "<span>Spotify</span> 프리미엄을 쉽게 얻는 방법",
+        "there_are_no_ways_of_getting_spotify": "아무 대가 없이 Spotify 프리미엄을 받을 수 있는 방법은 없으며, 특정 요건을 충족하거나 적립해야 합니다. 지금부터 Spotify 프리미엄을 적립하는 방법을 알아보세요!<br/> 적립한 코인을 인출하려면 가입하기만 하면 됩니다.",
+        "how_to_get_zalando_gift": "<span>잘란도 선물</span> 카드를 쉽게 받는 방법",
+        "gift_cards_are_a_very_convenient": "기프트 카드는 온라인이든 오프라인이든 매우 편리하게 물건을 구매할 수 있는 방법입니다. 신발과 의상 쇼핑을 좋아하신다면 Zalando가 인기 있는 옵션입니다. 검증된 방법을 사용하여 잘란도 기프트 카드를 적립하는 방법을 알아보세요.<br/> 적립한 코인을 인출하려면 가입하기만 하면 됩니다.",
+        "how_to_earn_steam_gift": "어떻게 <span>Steam 선물</span> 카드를 받나요?",
+        "steam_gift_cards": "Steam 기프트 카드는 어떻게 받나요? <br/> Steam 기프트 카드는 이 플랫폼에서 좋아하는 게임 타이틀을 모두 얻을 수 있는 매우 편리한 방법입니다. 자신을 위해 선물하거나 다른 사람의 하루를 더 즐겁게 만들어주고 싶으시다면, 이 글에서 한 푼도 들이지 않고 Steam 지갑 코드를 얻는 방법을 알려드립니다.<br/> 획득한 코인을 인출하려면 가입만 하면 됩니다.",
+        "how_to_get_playStation_gift": "<span>플레이스테이션 선물</span> 카드를 쉽게 받는 방법",
+        "to_earn_PlayStation_gift_cards": "PlayStation 기프트 카드를 받으려면 실제 돈으로 구매하거나 타사 웹사이트를 통해 보상으로 받아야 합니다. 즉, 돈이나 시간 등 무언가를 대가로 제공해야 하므로 PlayStation 기프트 카드를 완전히 무료로 얻을 수 있는 방법은 없습니다. 어쨌든, 힘들게 번 돈을 투자하지 않고 PlayStation 카드를 얻는 방법은 다음과 같습니다.<br/> 적립한 코인을 인출하려면 간단히 가입하면 됩니다.",
+        "how_to_earn_xbox_gift": "Xbox 기프트 카드는 어떻게 얻나요?",
+        "xbox_gift_cards": "Xbox 기프트 카드는 Microsoft Store 또는 Xbox Store에서 몇 단계만 거치면 무엇이든 얻을 수 있는 매우 편리한 방법입니다. 하지만 힘들게 번 현금을 사용하지 않고도 얻을 수 있는 다른 방법을 항상 찾고 있는 일부 사람들에게는 가격이 너무 높을 수 있습니다. 이 가이드는 Xbox 기프트 카드 획득에 대해 알아야 할 모든 것을 보여줄 것이므로 이러한 분이라면 제대로 찾아 오셨습니다.<br/> 획득한 코인을 인출하려면 간단히 가입하기만 하면 됩니다.",
+        "how_to_earn_nintendo_gift": "<span>닌텐도 기프트 카드</span>를 쉽게 획득하는 방법",
+        "nintendo_eshop_cards": "닌텐도 e숍 카드는 좋아하는 닌텐도 게임, DLC, 게임 내 아이템을 모두 얻을 수 있는 좋은 방법입니다. 닌텐도 e숍 코드를 닌텐도 계정에 적용하고 몇 초 만에 충전한 다음, 그 금액으로 좋아하는 게임과 게임 내 아이템을 구매할 수 있습니다. 아래에서 닌텐도 e숍 코드를 얻는 방법을 확인하세요. <br/> 적립한 코인을 인출하려면 간단히 가입하세요.",
+        "how_to_earn_blizzard_gift": "<span>블리자드 선물</span> 카드는 어떻게 받나요?",
+        "blizzard_gift_cards": "블리자드 기프트 카드는 블리자드에서 게임, 상품, 정기구독권을 구매하고자 하는 게이머를 위한 편리한 올인원 솔루션입니다. 월드 오브 워크래프트 정기구독권부터 오버워치 2 아이템 등 다양한 상품을 구매할 수 있습니다! 합법적인 방법으로 블리자드 기프트 카드를 획득하는 방법을 알아보세요.<br/> 획득한 코인을 인출하려면 가입하기만 하면 됩니다.",
+        "how_to_earn_uber_eats_gift": "어떻게 <span>Uber Eats 선물 받기</span> 쉽게 카드",
+        "uber_eats_has_risen": "Uber Eats는 편리하고 다양한 종류의 맛있는 음식을 제공하는 음식 배달 플랫폼으로 큰 인기를 얻고 있습니다. 이 페이지에서는 세 가지 합법적인 방법으로 Uber Eats 기프트 카드를 적립하는 방법을 소개합니다. 이제 더 이상 고민하지 마시고 Uber Eats 기프트 카드를 손에 넣는 데 도움이 되는 방법을 알아보세요! <br/> 적립된 코인을 인출하려면 간단히 가입하세요",
+        "how_to_earn_doordash_gift": "<span>Doordash 선물</span> 카드를 쉽게 받는 방법",
+        "if_you_are_a_foodie_who_loves": "집 앞까지 음식을 배달해주는 편리함을 좋아하는 미식가라면 Doordash에 대해 들어본 적이 있을 것입니다. 하지만 실제로 도어대시 기프트 카드를 적립할 수 있다는 사실을 알고 계셨나요? 이 글에서는 한 푼도 들이지 않고도 맛있는 기프트 카드를 받을 수 있는 몇 가지 검증된 방법을 소개합니다. 충성도가 높은 두대시 고객이든 처음 이용하시는 분이든, 이 팁과 요령을 통해 두대시에서 좋아하는 요리를 완전히 무료로 즐길 수 있습니다!<br/> 적립된 코인을 인출하려면 가입만 하면 됩니다.",
+        "how_to_earn_just_eat_gift": "어떻게 <span>Just Eat 선물 획득</span> 쉽게 카드",
+        "are_you_a_passionate_foodie": "저스트잇과 같은 음식 배달 서비스의 편리함을 높이 평가하는 열정적인 미식가이신가요? 단돈 1센트도 들이지 않고도 좋아하는 레스토랑의 맛있는 요리를 즐기는 모습을 상상해 보세요. 믿거나 말거나, 실제로 가능합니다! 이 글에서는 저스트잇 기프트 카드를 적립하는 방법에 대해 자세히 알아보겠습니다. 또한, 비용 부담 없이 저스트잇 기프트 카드를 받을 수 있는 합법적인 방법도 공개합니다. 이제 음식 주문 비용을 절약하고, 무료 식사를 즐기고, 저스트잇을 최대한 활용할 수 있는 새로운 방법을 알아보세요.<br/> 적립한 코인을 인출하려면 간단히 가입하세요.",
+        "how_to_get_minecraft": "<span>마인크래프트 자바 에디션</span> PC 키를 쉽게 얻는 방법",
+        "despite_being_relatively": "다른 게임에 비해 상대적으로 저렴하지만, 마인크래프트는 여전히 많은 사람, 특히 청소년과 어린이에게 비싼 게임입니다. 다행히도 힘들게 번 돈을 쓰지 않고도 마인크래프트 자바 에디션 PC 계정을 얻을 수 있는 방법이 있습니다. 이 글을 계속 읽으면서 쉽게 획득하는 방법을 알아보고 게임을 시작해보세요!<br/> 획득한 코인을 인출하려면 가입만 하면 됩니다.",
+        "how_to_earn_cs_2_skins": "<span>CS 2 스킨</span>을 쉽게 획득하는 방법",
+        "even_though_cs_2_skins": "CS 2 스킨은 상당히 비쌀 수 있지만(심지어 1000달러 이상), 힘들게 번 현금을 투자하지 않고도 합법적으로 스킨을 획득할 수 있는 방법이 여전히 있습니다. 세 가지 합법적인 방법을 통해 코인을 획득하는 방법을 알아보세요.<br/> 획득한 코인을 인출하려면 가입만 하면 됩니다.",
+        "how_to_earn_fortnite": "<span>포트나이트 V-Bucks</span>를 쉽게 획득하는 방법",
+        "getting_the_newest": "가장 최신의 멋진 포트나이트 스킨을 얻는 것은 모든 포트나이트 플레이어에게 매력적인 일입니다. 하지만, 포트나이트 V 벅스 비용 때문에 좋아하는 포트나이트 스킨을 구입하지 못하는 플레이어도 있습니다. 다행히도 블리자드, 라이엇, 에픽게임즈와 같은 게임 개발사가 게임 내 화폐를 무료로 제공하는 방법을 제공하기 때문에 더 이상 외면할 필요가 없습니다.<br/> 획득한 코인을 인출하려면 간단히 가입하기만 하면 됩니다.",
+        "how_to_earn_roblox_gift": "<span>로블록스 선물</span> 카드를 쉽게 획득하는 방법",
+        "roblox_gift_cards": "Roblox 기프트 카드는 Roblox 프리미엄 멤버십을 결제하거나 Robux를 구매하거나 가상 아이템을 구매하는 데 사용할 수 있습니다. 하지만 다른 기프트 카드와 마찬가지로 실제 돈을 지불해야 합니다. 다행히도 이 문제를 해결할 수 있는 방법이 있습니다. Roblox 기프트 카드를 획득하는 방법을 알려드리겠습니다.<br/> 획득한 코인을 인출하려면 간단히 가입하기만 하면 됩니다.",
+        "how_to_earn_league": "<span>리그 오브 레전드 선물 카드</span>를 쉽게 획득하는 방법",
+        "if_you_want_to_stand_out": "리그 오브 레전드에서 눈에 띄고 챔피언의 외모를 크게 향상시킬 수 있는 다양한 꾸미기 아이템을 얻고 싶다면 끝없이 갈거나 아낌없이 소비하는 두 가지 방법이 있습니다. 하지만 잘 알려지지 않은 세 번째 옵션이 있는데, 바로 리그 오브 레전드 기프트 카드를 획득하여 좋아하는 화장품을 구매하는 것입니다. 어떻게 가능한지 자세히 알아보세요!<br/> 획득한 코인을 인출하려면 가입만 하면 됩니다.",
+        "how_to_earn_valorant_gift": "<span>용맹한 선물</span> 카드를 쉽게 획득하는 방법",
+        "how_to_earn_valorant": "발로란트 기프트 카드를 쉽게 획득하는 방법<br/> 발로란트 포인트는 발로란트 스킨과 기타 게임 내 화장품을 얻을 수 있는 유일한 방법입니다. 실제 돈으로 구매할 수도 있지만, 한 푼도 쓰지 않고도 밸로란트 포인트를 획득할 수 있는 세 가지 방법이 있으니 계속 읽어보세요.<br/> 획득한 코인을 인출하려면 가입하기만 하면 됩니다."
+    },
+    "available_ways": {
+        "currently_available_ways": "현재 사용 가능한 출금 방법",
+        "bitcoin_address": "비트코인 주소",
+        "crypto_withdrawals": "암호화폐 출금은 송금하는 데 몇 분 정도 걸립니다. 신규 사용자가 첫 출금을 하려면 $2.00를 적립해야 합니다.",
+        "stake_account": "스테이크 계정",
+        "stake_crypto_withdrawals": "스테이크 암호화폐 출금은 몇 분 이내에 전송됩니다. 스테이크 출금의 최소 현금 인출 금액은 입니다. 스테이크의 최소 출금 금액은 '권장' 통화의 경우이며 '기타' 통화의 경우 그 이상입니다. STAKE.COM 출금만 처리됩니다. STAKE.US는 안타깝게도 현재 작동하지 않습니다.",
+        "ether_address": "이더 주소",
+        "litecoin_address": "라이트코인 주소",
+        "dogecoin_address": "도지코인 주소"
+    },
+    "edit": "편집",
+    "many_more": "더 많은 정보",
+    "year": "년",
+    "month": "월",
+    "day": "일",
+    "hour": "시간",
+    "minute": "분",
+    "min": "분",
+    "sec": "초",
+    "second": "second",
+    "ago": "전",
+    "offers": "오퍼",
+    "cashout": "캐시아웃",
+    "leaderboard": "리더보드",
+    "rewards": "보상",
+    "affiliates": "제휴사",
+    "my_offers": "내 제안",
+    "all": "모두",
+    "game": "게임",
+    "other": "기타",
+    "cookie_policy": "쿠키 정책",
+    "privacy_policy": "개인정보 보호정책",
+    "terms_of_services": "서비스 약관",
+    "policies": "정책",
+    "privacy_and_terms": {
+        "policy_text": "<section><h2 id=\"acceptance\">1. Acceptance of the Terms of Services\"</h2>    <p>These Website Terms of Services      are entered into by and between you and Almedia GmbH (\"Almedia\", \"we\", or \"us\"). The following terms and conditions, together with      any documents they expressly incorporate by reference (collectively,      \"Terms of Services\"), govern your access to participate in certain market      activities and use of hypecash.com to earn Rewards (as defined below),      including any content, features, Internet browser, emails, text (SMS) messages,      online services, functionality, services, and mobile applications offered on or      through hypecash.com (collectively, \"Website\"), whether as a guest or a registered user.</p>    <p><span>PLEASE READ THE TERMS OF SERVICES CAREFULLY BEFORE YOU START TO USE      THE WEBSITE. BY USING THE WEBSITE OR BY CLICKING TO ACCEPT OR AGREE TO      THE TERMS OF SERVICES WHEN THIS OPTION IS MADE AVAILABLE TO YOU, YOU      ACCEPT AND AGREE TO BE BOUND AND ABIDE BY THESE TERMS OF SERVICES AND      OUR PRIVACY POLICY, FOUND AT</span> www.hypecash.com/policies/privacy,      <span>INCORPORATED HEREIN BY REFERENCE</span>. If you do not want to agree      to these Terms of Services or the Privacy Policy, you must not access or use the Website.    </p>    <ol>      <li><a href=\"#acceptance\">Acceptance of the Terms of Services</a></li>      <li><a href=\"#eligibility\">Eligibility</a></li>      <li><a href=\"#changes\">Changes to the Terms of Services</a></li>      <li><a href=\"#access\">Access to Use of Our Website</a></li>      <li><a href=\"#rewards-programs\">Rewards Programs</a></li>      <li><a href=\"#rewards-value\">Rewards Have No Monetary Value and Are Nontransferable</a></li>      <li><a href=\"#rewards\">Rewards</a></li>      <li><a href=\"#redeeming\">Redeeming Rewards</a></li>      <li><a href=\"#verifying\">Verifying Identity and Eligibility</a></li>      <li><a href=\"#redemption\">Redemption Prizes</a></li>      <li><a href=\"#inactive-accounts\">Inactive Accounts</a></li>      <li><a href=\"#rewards-expiration\">Rewards Expiration</a></li>      <li><a href=\"#sweepstakes\">Sweepstakes, Contests and Promotions</a></li>      <li><a href=\"#taxes\">Taxes</a></li>      <li><a href=\"#account\">Your Account</a></li>      <li><a href=\"#website-use\">Use of the Website</a></li>      <li><a href=\"#restrictions\">Restrictions and Prohibited Uses</a></li>      <li><a href=\"#user-contributions\">User Contributions</a></li>      <li><a href=\"#monitoring\">Monitoring and Enforcement; Termination</a></li>      <li><a href=\"#content-standards\">Content Standards</a></li>      <li><a href=\"#intellectual-property\">Intellectual Property Rights</a></li>      <li><a href=\"#copyright\">Copyright Policy</a></li>      <li><a href=\"#reliance\">Reliance on Information Posted</a></li>      <li><a href=\"#changes-website\">Changes to the Website</a></li>      <li><a href=\"#linking\">Linking to the Website and Social Media Features</a></li>      <li><a href=\"#external-links\">Links from the Website</a></li>      <li><a href=\"#disclaimer\">Disclaimer of Warranties</a></li>      <li><a href=\"#liability\">Limitation on Liability</a></li>      <li><a href=\"#indemnification\">Indemnification</a></li>      <li><a href=\"#governing-law\">Governing Law and Jurisdiction</a></li>      <li><a href=\"#arbitration\">Arbitration</a></li>      <li><a href=\"#claims\">Limitation on Time to File Claims</a></li>      <li><a href=\"#waiver\">Waiver and Severability</a></li>      <li><a href=\"#agreement\">Entire Agreement</a></li>      <li><a href=\"#comments\">Your Comments and Concerns</a></li>    </ol>  </section>  <section>    <h2 id=\"eligibility\">      2. Eligibility    </h2>    <p>      This Website is offered and available to users who are at least 16 years of age      or older. By using this Website, you represent and warrant that you are at least      16 years old and of legal age to form a binding contract with Almedia and meet all      of the foregoing eligibility requirements. <span>IF YOU DO NOT MEET ALL OF THESE REQUIREMENTS,        YOU MUST NOT ACCESS OR USE THE WEBSITE.</span>      Participation on the Website is limited to only one (1) account per person and only (1) account per household.    </p>  </section>  <section>    <h2 id=\"changes\">      3. Changes to the Terms of Services    </h2>    <p>      We may revise and update these Terms of Services from time to      time in our sole discretion. All changes are effective immediately      when we post them and apply to all access to and use of the Website      thereafter. <span>HOWEVER, ANY CHANGES TO THE DISPUTE RESOLUTION PROVISIONS        SET FORTH IN GOVERNING LAW AND JURISDICTION WILL NOT APPLY TO ANY DISPUTES        FOR WHICH THE PARTIES HAVE ACTUAL NOTICE ON OR PRIOR TO THE DATE THE CHANGE        IS POSTED ON THE WEBSITE.</span> Your continued use of the Website following      the posting of revised Terms of Services means that you accept and agree to the      changes. You are expected to check this page from time to time so you are aware      of any changes, as they are binding on you.    </p>  </section>  <section>    <h2 id=\"access\">      4. Access to Use of Our Website    </h2>    <p>      Subject to all of the provisions of these Terms of Services,      Almedia hereby grants you a limited, terminable, non-transferable,      personal, non-exclusive right to access and use the Website solely      as provided herein. You agree to use our Website only for purposes      that are permitted by these Terms of Services and any applicable law,      regulation, or generally accepted practices in the relevant jurisdictions.      You also agree that all information you provide to register with this      Website or otherwise, including, but not limited to, through the use      of any interactive features on the Website, is governed by our Privacy      Policy, and you consent to all actions we take with respect to your      information consistent with our Privacy Policy. For more details about      the use of the Website, please see Section 16 (Use of the Website) and      Section 17 (Restrictions and Prohibitions).    </p>  </section>  <section>    <h2 id=\"rewards-programs\">      5. Rewards Programs    </h2>    <ol>      <li>Almedia may offer one or more rewards programs (“Rewards Programs”) under        which you may have the opportunity to receive points that are also referred        to as coins, dollar amounts, points, and other credits/rewards (collectively, “Rewards”)        related to your participation in or interaction with various game offers, advertising,        content, shopping opportunities, special offers, surveys, coupons, location-based deals,        and other Rewards opportunities (collectively, “Offers”).</li>      <li>Regardless of whether they are expressed as points or        dollar amounts, Rewards have no cash, monetary, or other        value and are only redeemable for gift cards or other prizes        or redemption methods as may be offered by the Rewards Program        from time to time (collectively, “Redemption Prizes”), subject        to these Terms of Services and the Rewards Program redemption requirements at the time of redemption.</li>    </ol>  </section>  <section>    <h2 id=\"rewards-value\">      6. Rewards Have No Monetary Value and Are Nontransferable    </h2>    <p>      You agree and acknowledge that unredeemed Rewards in your Account have no cash,      monetary, or other value, remain the sole property of Almedia, and are only      redeemable for such Redemption Prizes as Almedia may elect to offer in the Rewards      Program from time to time, subject to these Terms of Services and the Rewards Program      redemption requirements at the time of redemption.    </p>  </section>  <section>    <h2 id=\"rewards\">      7. Rewards    </h2>    <ol>      <li>You may receive Rewards in a Rewards Program by participating in various Offers,        as described in the applicable Rewards Program. Subject to the other provisions of        these Terms of Services, Almedia will deposit any Rewards for Offers that you choose        to participate in and successfully complete into the account that you established when        you joined the Rewards Program (the “Account”).</li>      <li>Rewards are deemed successfully completed once you have fully and properly        satisfied all of the requirements of the Offer in the manner specified in the        Offer (including any time limitations or waiting periods for acceptance or completion of the Offer)        and in compliance with these Terms of Services, and Almedia and/or its third-party Rewards Program        partners are able to properly validate, track and your record.</li>      <li>For avoidance of doubt, Almedia shall not be responsible for, nor shall Almedia be obligated to award Rewards to you for, any Offer that is not properly recorded, tracked, validated and/or deemed a successfully completed Reward under Almedia’s and/or its third-party Rewards Program affiliates’ policies, procedures and systems. In some instances, Almedia’s third-party Rewards Program affiliates, rather than Almedia, may make the final determination of whether an Offer has been successfully completed and thereby should result in a Reward.</li>      <li>Please be sure to review all applicable terms of Offers and Rewards before deciding whether or not you would like to participate. We also reserve the right to: (i) change or limit the Offers or Rewards available or your ability to participate in certain Offers or the Rewards Program itself, (ii) change or limit the eligibility for or allowable frequency of Offers, and (iii) change or limit the number or type of Rewards you can receive for a given Offer or during a given time period. All such changes or limitations shall apply to all past, present, or future Rewards, unless otherwise expressly stated.</li>    </ol>  </section>  <section>    <h2 id=\"redeeming\">8. Redeeming Rewards</h2>    <ol>      <li>Subject to the other provisions of these Terms of Services, you may redeem accumulated Rewards in your Account for Redemption Prizes pursuant to the applicable Rewards Program redemption requirements at the time of redemption.</li>      <li>Supplies of Redemption Prizes may be limited. Redemption Prizes may be awarded or redeemed on a first come, first serve and while-supplies-last basis. If you attempt to redeem Rewards for a Redemption Prize and Almedia determines that the Redemption Prize is unavailable, out of stock, or for whatever reason cannot be provided to you, Almedia may, in its sole and absolute discretion, provide you with a Redemption Prize of equal or greater value.</li>      <li>All redemptions are final, and rewards may not be returned for credit except as otherwise provided in these Terms of Services or as otherwise agreed to in writing by an authorized representative of Almedia.</li>      <li>No re-crediting, reversal, or refund of Rewards will be issued for any reason after Rewards have been successfully redeemed. Once you order and receive a Redemption Prize, you may not reverse or cancel the Redemption Prize transaction or return the Redemption Prize for a refund or re-crediting of Rewards to your Account.</li>      <li>We have a right temporarily to hold any offer credits up to 90 days after an Offer has been completed.</li>    </ol>  </section>  <section>    <h2 id=\"verifying\">9. Verifying Identity and Eligibility</h2>    <p>Almedia also reserves the right to verify your identity to our complete satisfaction prior to crediting or allowing redemption of any Rewards, issuing or delivering any Redemption Prizes in any Rewards Program, or otherwise providing you with access to or any benefit associated with the Website and features, or your Account. We may do so by requesting—either directly or indirectly via a third-party verification service—that you provide a photocopy of your passport, driver’s license, or state ID card, by requiring you to verify the mobile phone number associated with your Account, or by such other proof of identity or eligibility as we may require. Some of our services or Redemption Prizes may have additional eligibility requirements and, in that case, Almedia also reserves the right to determine or verify your eligibility using such methods as it deems appropriate. Failure or refusal to provide requested documentation or proof of identity or eligibility is grounds for denying access to or any benefit associated with the Website or your Account.</p>  </section>  <section>    <h2 id=\"redemption\">10. Redemption Prizes</h2>    <ol>      <li>Redemption Prizes are digital and delivered electronically to the email address then associated with your Account or as otherwise provided in the applicable Rewards Program.</li>      <li>Where we are unable to deliver a Redemption Prize or it goes unclaimed for whatever reason, you hereby direct and authorize us, where possible, to cancel or reverse the redemption for that Redemption Prize and restore the associated Rewards to your Account in the applicable Rewards Program, so that you can attempt to redeem such Rewards again in the future; provided, however, that we shall not be liable to you for any inability or failure to cancel or reverse the redemption and restore the associated Rewards to your Account.</li>    </ol>  </section>  <section>    <h2 id=\"inactive-accounts\">11. Inactive Accounts</h2>    <p>Any Account that has not been logged into and Rewards either received or redeemed for one (1) year or more may be deemed inactive and the Account closed. We may also modify our inactive Account rules and policies in our Rewards Programs from time to time, and if your Account becomes inactive pursuant to such then-current rules or policies, we may close your Account accordingly, without any compensation or further obligation to you regarding the closed Account. If you have any questions or concerns regarding these actions or wish to request Account reactivation (subject to such terms, limitations and requirements as we may impose from time to time), please contact us at support@hypecash.com.</p>  </section>  <section>    <h2 id=\"rewards-expiration\">12. Rewards Expiration</h2>    <p>We may also adopt or modify our Rewards expiration rules and policies for any past, present, or future Rewards from time to time, and if your Rewards expire pursuant to such then-current rules or policies, we may remove such Rewards from your Account, without any compensation or further obligation to you regarding the expired Rewards. If you have any questions or concerns regarding these actions or wish to request re-crediting of the expired points to your Account (subject to such terms, limitations and requirements as we may impose from time to time), please contact us at support@hypecash.com.</p>  </section>  <section>    <h2 id=\"sweepstakes\">13. Sweepstakes, Contests and Promotions</h2>    <ol>      <li>Any sweepstakes, contests, or promotions (collectively, “Promotions”) that may be offered via any of the Website and features or our services may be governed by additional promotional terms of Services (“Additional Promotional Terms”), including but not limited to official rules, which may set out eligibility requirements, such as certain age or geographic area restrictions, terms and conditions, and details governing how your personal information may be used. In the event there is a conflict between these Terms of Services and Additional Promotional Terms, the Additional Promotional Terms shall prevail.</li>      <li>It is your responsibility to read any applicable Additional Promotional Terms to determine whether or not you want to or are eligible to participate, enter or register in or for the Promotions. By participating in a Promotion, you agree to comply with and abide by such Additional Promotional Terms and the decisions of the sponsor(s) of the Promotions you select.</li>      <li>You understand and agree that the sponsors or partners of the Promotions may have their own terms and conditions. Please review their terms and conditions carefully.</li>    </ol>  </section>  <section>    <h2 id=\"taxes\">14. Taxes</h2>    <p>You acknowledge and agree that we do not have the ability, in every instance, to determine whether or not the Rewards you received or redeemed in any Rewards Program are considered reportable income or taxable earnings in your jurisdiction. You are therefore responsible for any and all tax liability arising from or associated with your use of the Website and/or participating in the Rewards Program, including liability arising from your accrual of Rewards or your redemption of such Rewards. As a condition of your continued use of the Website and our services, we reserve the right to require you to provide necessary tax reporting information if our records show that you are or may be required to report the value of your redeemed Rewards to an appropriate tax authority. We encourage you, and it is your responsibility, to seek the advice of a tax expert in order to determine the tax consequences of your use of the Website and the Rewards Program, and any associated Rewards received or redeemed.</p>  </section>  <section>    <h2 id=\"account\">15. Your Account</h2>    <ol>      <li>To access the Website or some of the resources it offers, you may be asked to provide certain registration details or other information. It is a condition of your use of the Website that all the information you provide on the Website is correct, current, and complete.</li>      <li>If you choose, or are provided with, a username, password or any other piece of information as part of our security procedures, you must treat such information as confidential, and you must not disclose it to any other person or entity. You also acknowledge that your account is personal to you and agree not to provide any other person with access to this Website or portions of it using your username, password or other security information. You agree to notify us immediately of any unauthorized access to or use of your username or password or any other breach of security. You also agree to ensure that you exit your account at the end of each session. You should use particular caution when accessing your account from a public or shared computer so that others are not able to view or record your password or other personal information.</li>      <li>disable any username, password or other identifier, whether chosen by you or provided by us, at any time in our sole discretion for any or no reason, including if, in our opinion, you have violated any provision of these Terms of Services. We also reserve the right to withdraw or amend this Website, including any features, services or materials we provide on the Website, in our sole discretion without notice.</li>      <li>From time to time, we may restrict access to some parts of the Website, or the entire Website, to users, including registered users. We will not be liable if, under any circumstances (i) all or any part of the Website is unavailable at any time or for any period or (ii) we prevent you from using the site.</li>    </ol>  </section>  <section>    <h2 id=\"website-use\">16. Use of the Website</h2>    <ol>      <li>These Terms of Services permit you to use the Website for your personal, non-commercial use only. You must not reproduce, distribute, modify, create derivative works of, publicly display, publicly perform, republish, download, store or transmit any of the material on our Website, except as follows:        <ul>          <li>Your computer may temporarily store copies of such materials in RAM incidental to your accessing and viewing those materials.</li>          <li>You may store files that are automatically cached by your Web browser for display enhancement purposes.</li>          <li>You may print or download one copy of a reasonable number of pages of the Website for your own personal, non-commercial use and not for further reproduction, publication or distribution.</li>          <li>If we provide desktop, mobile or other applications for download, you may download a single copy to your computer or mobile device solely for your own personal, non-commercial use, provided you agree to be bound by our end user license agreement for such applications.</li>        </ul>      </li>      <li>You must not:        <ul>          <li>Modify copies of any materials from this site.</li>          <li>Use any illustrations, photographs, video or audio sequences or any graphics separately from the accompanying text.</li>          <li>Delete or alter any copyright, trademark or other proprietary rights notices from copies of materials from this site.</li>        </ul>      </li>      <li>You must not access or use for any commercial purposes any part of the Website or any features, services, or materials available through the Website.</li>      <li>If you print, copy, modify, download or otherwise use or provide any other person with access to any part of the Website in breach of the Terms of Services, your right to use the Website will cease immediately and you must, at our option, return or destroy any copies of the materials you have made. No right, title or interest in or to the Website or any content on the Website is transferred to you, and all rights not expressly granted are reserved by Almedia. Any use of the Website not expressly permitted by these Terms of Services is a breach of these Terms of Services and may violate copyright, trademark and other laws.</li>    </ol>  </section>  <section>    <h2 id=\"restrictions\">      17. Restrictions and Prohibited Uses    </h2>    <ol>      <li>You may use the Website only for lawful purposes and in accordance with these Terms of Services. You agree not to use the Website:        <ul>          <li>In any way that violates any applicable federal, state, local or international law or regulation (including, without limitation, any laws regarding the export of data or software to and from the US or other countries).</li>          <li>For the purpose of exploiting, harming or attempting to exploit or harm minors in any way by exposing them to inappropriate content, asking for personally identifiable information or otherwise.</li>          <li>To send, knowingly receive, upload, download, use or re-use any material which does not comply with the Content Standards set out in these Terms of Services.</li>          <li>To transmit, or procure the sending of, any advertising or promotional material, including any \"junk mail\", \"chain letter\", \"spam\", or any other similar solicitation.</li>          <li>To impersonate or attempt to impersonate Almedia, an Almedia employee, another user or any other person or entity (including, without limitation, by using e-mail addresses or screen names associated with any of the foregoing).</li>          <li>To engage in any other conduct that restricts or inhibits anyone's use or enjoyment of the Website, or which, as determined by us, may harm Almedia or users of the Website, or expose them to liability.</li>          <li>To engage in any fraudulent activity. Such activities may include, but is not limited to, masking or forging your identity, submitting false information during the registration process, submitting false or untrue data, redeeming or attempting to redeem Rewards through false or fraudulent means, and tampering with surveys or Offers.</li>        </ul>      </li>      <li>Additionally, you agree not to:        <ul>          <li>Use the Website in any manner that could disable, overburden, damage, or impair the site or interfere with any other party's use of the Website, including their ability to engage in real time activities through the Website.</li>          <li>Use any robot, spider or other automatic device, process or means to access the Website for any purpose, including monitoring or copying any of the material on the Website.</li>          <li>Use any manual process to monitor or copy any of the material on the Website, or for any other purpose not expressly authorized in these Terms of Services, without our prior written consent.</li>          <li>Use any device, software or routine that interferes with the proper working of the Website.</li>          <li>Use the Website via fraudulent means. Therefore, you agree not to use VPN, proxy, emulator software on our Website and you will not use fake SMS numbers, Google Voice or VOIP when verifying your phone number.</li>          <li>Introduce any viruses, trojan horses, worms, logic bombs or other material which is malicious or technologically harmful.</li>          <li>Attempt to gain unauthorized access to, interfere with, damage or disrupt any parts of the Website, the server on which the Website is stored, or any server, computer or database connected to the Website.</li>          <li>Attack the Website via a denial-of-service attack or a distributed denial-of-service attack.</li>          <li>Otherwise attempt to interfere with the proper working of the Website.</li>        </ul>      </li>    </ol>  </section>  <section>    <h2 id=\"user-contributions\">18. User Contributions</h2>    <ol>      <li>The Website may contain message boards, chat rooms, personal web pages or profiles, forums, bulletin boards, and other interactive features (collectively, \"Interactive Services\") that allow users to post, submit, publish, display or transmit to other users or other persons (hereinafter, \"post\") content or materials (collectively, \"User Contributions\") on or through the Website.</li>      <li>All User Contributions must comply with the Content Standards set out in these Terms of Services.</li>      <li>Any User Contribution you post to the site will be considered non-confidential and non-proprietary. By providing any User Contribution on the Website, you grant us and our affiliates and service providers, and each of their and our respective licensees, successors and assigns the right to use, reproduce, modify, perform, display, distribute and otherwise disclose to third parties any such material according to your account settings.</li>      <li>You represent and warrant that:        <ul>          <li>You own or control all rights in and to the User Contributions and have the right to grant the license granted above to us and our affiliates and service providers, and each of their and our respective licensees, successors and assigns.</li>          <li>All of your User Contributions do and will comply with these Terms of Services.</li>          <li>You understand and acknowledge that you are responsible for any User Contributions you submit or contribute, and you, not Almedia, have full responsibility for such content, including its legality, reliability, accuracy and appropriateness.</li>          <li>We are not responsible or liable to any third party for the content or accuracy of any User Contributions posted by you or any other user of the Website.</li>        </ul>      </li>    </ol>  </section>  <section>    <h2 id=\"monitoring\">19. Monitoring and Enforcement; Termination</h2>    <ol>      <li>We have the right to:        <ul>          <li>Remove or refuse to post any User Contributions for any or no reason in our sole discretion.</li>          <li>Take any action with respect to any User Contribution that we deem necessary or appropriate in our sole discretion, including if we believe that such User Contribution violates the Terms of Services, including the Content Standards, infringes any intellectual property right or other right of any person or entity, threatens the personal safety of users of the Website or the public or could create liability for Almedia.</li>          <li>Disclose your identity or other information about you to any third party who claims that material posted by you violates their rights, including their intellectual property rights or their right to privacy.</li>          <li>Take appropriate legal action, including without limitation, referral to law enforcement, for any illegal or unauthorized use of the Website.</li>          <li>Terminate or suspend your access to all or part of the Website for any or no reason, including without limitation, any violation of these Terms of Services.</li>          <li>Limit, suspend, or terminate your ability to participate in a Rewards Program in its sole and absolute discretion, and may suspend or void any Rewards or potential Rewards you may have received or accumulated in a Rewards Program but not yet successfully redeemed if we determine in our sole and absolute discretion that you have not complied with these Terms of Services.</li>          <li>Change, suspend, or cancel all or a portion of a Rewards Program, including any unredeemed Rewards, at any time, without prior notice or compensation to you.</li>        </ul>      </li>      <li>Without limiting the foregoing, we have the right to fully cooperate with any law enforcement authorities or court order requesting or directing us to disclose the identity or other information of anyone posting any materials on or through the Website. <span>YOU WAIVE AND HOLD HARMLESS THE ALMEDIA AND ITS AFFILIATES, LICENSEES AND SERVICE PROVIDERS FROM ANY CLAIMS RESULTING FROM ANY ACTION TAKEN BY ANY OF THE FOREGOING PARTIES DURING OR AS A RESULT OF ITS INVESTIGATIONS AND FROM ANY ACTIONS TAKEN AS A CONSEQUENCE OF INVESTIGATIONS BY EITHER SUCH PARTIES OR LAW ENFORCEMENT AUTHORITIES.</span></li>      <li>We cannot review all material before it is posted on the Website and cannot ensure prompt removal of objectionable material after it has been posted. Accordingly, we assume no liability for any action or inaction regarding transmissions, communications or content provided by any user or third party. We have no liability or responsibility to anyone for performance or nonperformance of the activities described in this section.</li>    </ol>  </section>  <section>    <h2 id=\"content-standards\">20. Content Standards</h2>    <p>These content standards apply to any and all User Contributions and use of Interactive Services. User Contributions must in their entirety comply with all applicable federal, state, local and international laws and regulations. Without limiting the foregoing, Your User Contributions must not:</p>    <ul>      <li>Contain any material which is defamatory, obscene, indecent, abusive, offensive, harassing, violent, hateful, inflammatory or otherwise objectionable.</li>      <li>Promote sexually explicit or pornographic material, violence, or discrimination based on race, sex, religion, nationality, disability, sexual orientation or age.</li>      <li>Infringe any patent, trademark, trade secret, copyright or other intellectual property or other rights of any other person.</li>      <li>Violate the legal rights (including the rights of publicity and privacy) of others or contain any material that could give rise to any civil or criminal liability under applicable laws or regulations or that otherwise may be in conflict with these Terms of Services and our Privacy Policy.</li>      <li>Be likely to deceive any person.</li>      <li>Manipulate the results of any survey, prize draw or contest.</li>      <li>Promote any illegal activity, or advocate, promote or assist any unlawful act.</li>      <li>Cause annoyance, inconvenience or needless anxiety or be likely to upset, embarrass, alarm or annoy any other person.</li>      <li>Impersonate any person or misrepresent your identity or affiliation with any person or organization.</li>      <li>Involve commercial activities or sales, such as contests, sweepstakes and other sales promotions, barter or advertising.</li>      <li>Give the impression that they emanate from or are endorsed by us or any other person or entity if this is not the case.</li>    </ul>  </section>  <section>    <h2 id=\"intellectual-property\">21. Intellectual Property Rights</h2>    <ol>      <li>The Website and its entire contents, features and functionality (including but not limited to all information, software, text, displays, images, video and audio, and the design, selection and arrangement thereof), are owned by Almedia, its licensors or other providers of such material and are protected by United States and international copyright, trademark, patent, trade secret and other intellectual property or proprietary rights laws.</li>      <li>The Almedia name, the Almedia trademarks, Almedia logo and all related names, logos, product and service names, designs and slogans are trademarks of Almedia or its affiliates or licensors. You must not use such marks without the prior written permission of Almedia. All other names, logos, product and service names, designs and slogans on this Website are the trademarks of their respective owners.</li>    </ol>  </section>  <section>    <h2 id=\"copyright\">22. Copyright Policy</h2>    <p>If you believe that any User Contributions violate your copyright, please see our Copyright Policy for instructions on sending us a notice of copyright infringement. It is the policy of Almedia to terminate the user accounts of repeat infringers.</p>  </section>  <section>    <h2 id=\"reliance\">23. Reliance on Information Posted</h2>    <ol>      <li>The information presented on or through the Website is made available solely for general information purposes. We do not guarantee the accuracy, completeness or usefulness of this information. Any reliance you place on such information is strictly at your own risk. We disclaim all liability and responsibility arising from any reliance placed on such materials by you or any other visitor to the Website, or by anyone who may be informed of any of its contents.</li>      <li>This Website includes content provided by third parties, including materials provided by other users, bloggers and third-party licensors, syndicators, aggregators and/or reporting services. All statements and/or opinions expressed in these materials, and all articles and responses to questions and other content, other than the content provided by Almedia, are solely the opinions and the responsibility of the person or entity providing those materials. These materials do not necessarily reflect the opinion of Almedia. We are not responsible, or liable to you or any third party, for the content or accuracy of any materials provided by any third parties.</li>    </ol>  </section>  <section>    <h2 id=\"changes-website\">24. Changes to the Website</h2>    <p>We may update the content on this Website from time to time, but its content is not necessarily complete or up to date. Any of the material on the Website may be out of date at any given time, and we are under no obligation to update such material.</p>  </section>  <section>    <h2 id=\"linking\">25. Linking to the Website and Social Media Features</h2>    <ol>      <li>You may link to our homepage, provided, you do so in a way that is fair and legal and does not damage our reputation or take advantage of it, but you must not establish a link in such a way as to suggest any form of association, approval or endorsement on our part.</li>      <li>You may share a link to this Website by using our Affiliate feature to invite a family member or friend; however, you are responsible for getting their consent to use their personal information to send the invitation from our Website.</li>      <li>This Website may provide certain social media features that enable you to:        <ul>          <li>Link from your own or certain third-party websites to certain content on this Website.</li>          <li>Send e-mails or other communications with certain content, or links to certain content, on this Website.</li>          <li>Cause limited portions of content on this Website to be displayed or appear to be displayed on your own or certain third-party websites.</li>        </ul>      </li>      <li>You may use these features solely as they are provided by us and solely with respect to the content they are displayed with. Subject to the foregoing, you must not:        <ul>          <li>Establish a link from any website that is not owned by you.</li>          <li>Cause the Website or portions of it to be displayed, or appear to be displayed by, for example, framing, deep linking or in-line linking, on any other site.</li>          <li>Otherwise take any action with respect to the materials on this Website that is inconsistent with any other provision of these Terms of Services.</li>        </ul>      </li>      <li>The website to which you are linking, or on which you make certain content accessible, must comply in all respects with the Content Standards set out in these Terms of Services.</li>      <li>You agree to cooperate with us in causing any unauthorized framing or linking immediately to cease. We reserve the right to withdraw linking permission without notice.</li>      <li>We may disable all or any social media features and any links at any time without notice in our discretion.</li>    </ol>  </section>  <section>    <h2 id=\"external-links\">26. Links from the Website</h2>    <p>If the Website contains links to other sites and resources provided by third parties, these links are provided for your convenience only. This includes links contained in advertisements, including banner advertisements and sponsored links. We have no control over the contents of those sites or resources and accept no responsibility for them or for any loss or damage that may arise from your use of them. If you decide to access any of the third-party websites linked to this Website, you do so entirely at your own risk and subject to the terms and conditions of use for such websites.</p>  </section>  <section>    <h2 id=\"disclaimer\">27. Disclaimer of Warranties</h2>    <ol>      <li>You understand that we cannot and do not guarantee or warrant that files available for downloading from the internet or the Website will be free of viruses or other destructive code. You are responsible for implementing sufficient procedures and checkpoints to satisfy your particular requirements for anti-virus protection and accuracy of data input and output, and for maintaining a means external to our site for any reconstruction of any lost data. <span>WE WILL NOT BE LIABLE FOR ANY LOSS OR DAMAGE CAUSED BY A DISTRIBUTED DENIAL-OF-SERVICE ATTACK, VIRUSES OR OTHER TECHNOLOGICALLY HARMFUL MATERIAL THAT MAY INFECT YOUR COMPUTER EQUIPMENT, COMPUTER PROGRAMS, DATA OR OTHER PROPRIETARY MATERIAL DUE TO YOUR USE OF THE WEBSITE OR ANY SERVICES OR ITEMS OBTAINED THROUGH THE WEBSITE OR TO YOUR DOWNLOADING OF ANY MATERIAL POSTED ON IT, OR ON ANY WEBSITE LINKED TO IT.</span></li>      <li><span>YOUR USE OF THE WEBSITE, ITS CONTENT AND ANY SERVICES OR ITEMS OBTAINED THROUGH THE WEBSITE IS AT YOUR OWN RISK. THE WEBSITE, ITS CONTENT AND ANY SERVICES OR ITEMS OBTAINED THROUGH THE WEBSITE ARE PROVIDED ON AN \"AS IS\" AND \"AS AVAILABLE\" BASIS, WITHOUT ANY WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED. NEITHER ALMEDIA NOR ANY PERSON ASSOCIATED WITH ALMEDIA MAKES ANY WARRANTY OR REPRESENTATION WITH RESPECT TO THE COMPLETENESS, SECURITY, RELIABILITY, QUALITY, ACCURACY OR AVAILABILITY OF THE WEBSITE. WITHOUT LIMITING THE FOREGOING, NEITHER ALMEDIA NOR ANYONE ASSOCIATED WITH ALMEDIA REPRESENTS OR WARRANTS THAT THE WEBSITE, ITS CONTENT OR ANY SERVICES OR ITEMS OBTAINED THROUGH THE WEBSITE WILL BE ACCURATE, RELIABLE, ERROR-FREE OR UNINTERRUPTED, THAT DEFECTS WILL BE CORRECTED, THAT OUR SITE OR THE SERVER THAT MAKES IT AVAILABLE ARE FREE OF VIRUSES OR OTHER HARMFUL COMPONENTS OR THAT THE WEBSITE OR ANY SERVICES OR ITEMS OBTAINED THROUGH THE WEBSITE WILL OTHERWISE MEET YOUR NEEDS OR EXPECTATIONS.</span></li>      <li><span>ALMEDIA HEREBY DISCLAIMS ALL WARRANTIES OF ANY KIND, WHETHER EXPRESS OR IMPLIED, STATUTORY OR OTHERWISE, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, NON-INFRINGEMENT AND FITNESS FOR PARTICULAR PURPOSE.</span></li>      <li><span>THE FOREGOING DOES NOT AFFECT ANY WARRANTIES WHICH CANNOT BE EXCLUDED OR LIMITED UNDER APPLICABLE LAW.</span></li>    </ol>  </section>  <section>    <h2 id=\"liability\">28. Limitation on Liability</h2>    <p><span>TO THE FULLEST EXTENT PROVIDED BY LAW, IN NO EVENT WILL ALMEDIA, ITS AFFILIATES OR THEIR LICENSORS, SERVICE PROVIDERS, EMPLOYEES, AGENTS, OFFICERS OR DIRECTORS BE LIABLE FOR DAMAGES OF ANY KIND, UNDER ANY LEGAL THEORY, ARISING OUT OF OR IN CONNECTION WITH YOUR USE, OR INABILITY TO USE, THE WEBSITE, ANY WEBSITES LINKED TO IT, ANY CONTENT ON THE WEBSITE OR SUCH OTHER WEBSITES OR ANY SERVICES OR ITEMS OBTAINED THROUGH THE WEBSITE OR SUCH OTHER WEBSITES, INCLUDING ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, INCLUDING BUT NOT LIMITED TO, PERSONAL INJURY, PAIN AND SUFFERING, EMOTIONAL DISTRESS, LOSS OF REVENUE, LOSS OF PROFITS, LOSS OF BUSINESS OR ANTICIPATED SAVINGS, LOSS OF USE, LOSS OF GOODWILL, LOSS OF DATA, AND WHETHER CAUSED BY TORT (INCLUDING NEGLIGENCE), BREACH OF CONTRACT OR OTHERWISE, EVEN IF FORESEEABLE.</span></p>    <p><span>THE FOREGOING DOES NOT AFFECT ANY LIABILITY WHICH CANNOT BE EXCLUDED OR LIMITED UNDER APPLICABLE LAW.</span></p>  </section>  <section>    <h2 id=\"indemnification\">29. Indemnification</h2>    <p>You agree to defend, indemnify and hold harmless Almedia, its affiliates, licensors and service providers, and its and their respective officers, directors, employees, contractors, agents, licensors, suppliers, successors and assigns from and against any claims, liabilities, damages, judgments, awards, losses, costs, expenses or fees (including reasonable attorneys' fees) arising out of or relating to your violation of these Terms of Services or your use of the Website, including, but not limited to, your User Contributions, any use of the Website's content, services and products other than as expressly authorized in these Terms of Services, or your use of any information obtained from the Website.</p>  </section>  <section>    <h2 id=\"governing-law\">30. Governing Law and Jurisdiction</h2>    <p>If you are a consumer, please note that these Terms of Services, their subject matter and their formation, are governed by the State law of New York. You and we both agree that the courts of the City of New York will have exclusive jurisdiction.</p>  </section>  <section>    <h2 id=\"arbitration\">31. Arbitration</h2>    <p>You agree: (i) that any and all disputes arising out of or connected in any way with (a) the Promotions and sweepstakes, (b) the awarding or redemption of any prize, (c) the Website, (d) earning, awarding, or redeeming Coins, and/or (d) the determination of the scope or applicability of these Terms of Services to arbitrate, will be resolved exclusively by final and binding arbitration administered by JAMS or another mutually-acceptable administrator and conducted before a sole arbitrator in accordance with the rules of the arbitration provider; (ii) these arbitration terms are made pursuant to a transaction involving interstate commerce, and shall be governed by the Federal Arbitration Act (“FAA”),    9 U.S.C. §§ 1-16; (iii) the arbitration shall be held in New York, NY; (iv) the arbitrator’s decision shall be controlled by the terms and conditions of these Terms of Services and any of the other agreements or additional terms referenced herein that you may have entered into in connection with our Website and Promotions; (v) the arbitrator shall apply New York law consistent with the FAA and applicable statutes of limitations, and shall honor claims of privilege recognized at law; (vi) there shall be no authority for any claims to be arbitrated on a class or representative basis, arbitration can decide only individual claims; the arbitrator may not consolidate or join the claims of other persons or parties who may be similarly situated; (vii) the arbitrator shall not have the power to award punitive damages against the entrant or Sponsor; and (viii) with the exception of subpart (vi) above, if any part of this arbitration provision is deemed to be invalid, unenforceable or illegal, or otherwise conflicts with the rules of JAMS, then the balance of this arbitration provision shall remain in effect and shall be construed in accordance with its terms as if the invalid, unenforceable, illegal or conflicting provision were not contained herein. If, however, subpart (vi) is found to be invalid, unenforceable, or illegal, then the entirety of this arbitration provision shall be null and void, and you shall not be entitled to arbitrate your dispute. For more information on JAMS and/or the rules of JAMS, visit their website at www.jamsadr.com.</p>  </section>  <section>    <h2 id=\"claims\">32. Limitation on Time to File Claims</h2>    <p><span>UNLESS PROHIBITED BY LAW, ANY CAUSE OF ACTION OR CLAIM YOU MAY HAVE ARISING OUT OF OR RELATING TO THESE TERMS OF SERVICES OR THE WEBSITE MUST BE COMMENCED WITHIN ONE (1) YEAR AFTER THE CAUSE OF ACTION ACCRUES; OTHERWISE, SUCH CAUSE OF ACTION OR CLAIM IS PERMANENTLY BARRED.</span></p>  </section>  <section>    <h2 id=\"waiver\">33. Waiver and Severability</h2>    <p>No waiver of by Almedia of any term or condition set forth in these Terms of Services shall be deemed a further or continuing waiver of such term or condition or a waiver of any other term or condition, and any failure of Almedia to assert a right or provision under these Terms of Services shall not constitute a waiver of such right or provision. If any provision of these Terms of Services is held by a court or other tribunal of competent jurisdiction to be invalid, illegal or unenforceable for any reason, such provision shall be eliminated or limited to the minimum extent such that the remaining provisions of the Terms of Services will continue in full force and effect.</p>  </section>  <section>    <h2 id=\"agreement\">34. Entire Agreement</h2>    <p>The Terms of Services, our Privacy Policy, any Additional Promotional Terms, and Copyright Policy constitute the sole and entire agreement between you and Almedia GmbH with respect to the Website and supersede all prior and contemporaneous understandings, agreements, representations and warranties, both written and oral, with respect to the Website.</p>  </section>  <section>    <h2 id=\"comments\">35. Your Comments and Concerns</h2>    <p>This Website is operated by Almedia GmbH with an address at:</p>    <p>Krausenstr. 9-10<br />10117 Berlin, Germany</p>    <p>All notices of copyright infringement claims should be sent to the copyright agent designated in our Copyright Policy in the manner and by the means set forth therein.</p>    <p>All other feedback, comments, requests for technical support and other communications relating to the Website should be directed to: support@hypecash.com.</p>  </section>"
+    },
+    "you_not_started": "아직 오퍼를 시작하지 않았습니다",
+    "reward_details": "보상 세부 정보",
+    "cashout_popup": {
+        "insufficient_balance_to_withdraw": "인출할 잔액이 부족합니다",
+        "select_an_amount": "금액 선택",
+        "currency": "통화",
+        "note": "참고",
+        "withdrawal_fee": "출금 수수료",
+        "amount": "금액",
+        "you_will_receive": "다음이 제공됩니다",
+        "i_understand_my_order": "내 주문은 취소할 수 없다는 것을 이해합니다",
+        "withdrawal": "출금",
+        "paypal_account": "PayPal 계정",
+        "this_item_is_only_available": "이 항목은 러시아 거주자만 사용할 수 있습니다",
+        "i_confirm_this_paypal": "본인은 이 PayPal 계정으로 결제를 받을 수 있음을 확인합니다",
+        "your_reward_will_be_sent": "보상은 이 주소로 발송됩니다. 이 이메일이 PayPal 계정에 연결되어 있는지 확인하세요.",
+        "the_merchants_represented_are_not_sponsors": "표시된 가맹점은 리워드의 스폰서가 아니며 탱고 카드와 다른 방식으로 제휴하지 않습니다. 첨부된 로고 및 기타 식별 마크는 각 대표 회사 및/또는 그 계열사의 상표이며 소유권입니다. 자세한 이용약관은 각 회사의 웹사이트를 방문하시기 바랍니다.",
+        "paypal_is_not_a_sponsor": "PayPal은 리워드의 스폰서가 아니며 이 회사와 다른 방식으로 제휴하지 않습니다. 첨부된 로고 및 기타 식별 마크는 각 대표 회사 및/또는 그 계열사의 상표이며 소유권입니다.  자세한 이용약관은 각 회사의 웹사이트를 방문하시기 바랍니다."
+    },
+    "minimum": "최소",
+    "withdrawal_now": "지금 출금하세요!",
+    "most_popular": "가장 인기 있는",
+    "my_withdrawals": "내 출금",
+    "redeem_your_earnings": "하이퍼캐시 수입을 페이팔, 아마존, 비트코인 등으로 바로 사용하세요! 단 $0.50부터 시작하여 암호화폐 지갑으로 출금하고, $0.25부터 시작하여 스테이크로 출금하세요!",
+    "something_went_wrong": " 문제가 발생했습니다",
+    "you_not_have_enough": "잔액이 충분하지 않습니다!",
+    "the_task_was_successfully_completed": "작업이 성공적으로 완료되었으며 보상을 받았습니다.",
+    "the_task_is_completed_awaiting_reward": "작업이 완료되어 보상 적립을 기다리는 중입니다",
+    "expired": "만료됨",
+    "the_task_is_completed_but_fraud_was_detected": "작업이 완료되었지만 검토 중에 사기가 감지되었습니다. 리워드의 일정 비율이 차감될 수 있습니다.",
+    "type": "유형",
+    "address": "주소",
+    "transaction_id": "거래 ID",
+    "date": "날짜",
+    "all_your_withdrawls": "보류 중인 인출을 포함한 모든 인출이 여기에 표시됩니다",
+    "paid": "유료",
+    "reconciled": "조정됨",
+    "pending": "보류 중",
+    "offer_name": "오퍼 이름",
+    "offer_partner": "오퍼 파트너",
+    "reward_status": "보상 상태",
+    "withdrawals": "인출",
+    "unclaimed": "미청구",
+    "onhold": "보류 중",
+    "failed": "실패",
+    "returned": "반환됨",
+    "blocked": "차단됨",
+    "refunded": "환불",
+    "denied": "거부됨",
+    "canceled": "취소됨",
+    "offers_have_been_completed": "오퍼가 완료되었습니다",
+    "successfully": "성공적",
+    "copy": "복사",
+    "requirements": "요구 사항",
+    "tier": "동물",
+    "commission": "수수료",
+    "active": "활성",
+    "affiliate_earnings": "제휴사 수익",
+    "affiliate_earnings_last_30": "지난 30일간 제휴사 수익",
+    "tiers": "계층",
+    "affiliates_title": "제휴사",
+    "available": "사용 가능",
+    "claim": "클레임",
+    "statistics": "통계",
+    "this_is_how_much_earned": "지난 30일 동안 제휴사로부터 벌어들인 수익입니다.",
+    "last_30_days": "지난 30일",
+    "share_referral_link": "추천 링크 공유",
+    "these_are_our_top_affiliate_earners": "최고의 제휴사 수익자입니다.",
+    "reach_the_next_tier": "다음 티어에 도달하면 제휴사로부터 더 높은 수수료를 받을 수 있습니다.",
+    "referrals": "추천",
+    "earned": "획득",
+    "your_commission": "커미션",
+    "completed_offers": "완료된 오퍼",
+    "this_is_a_private": "이 프로필은 비공개 프로필입니다",
+    "referral_user": "추천",
+    "people_that_used_your_referral_code": "추천 코드를 사용하여 가입한 사람들이 여기에 나열됩니다. 이들이 오퍼를 완료할 때마다 커밋을 받습니다.",
+    "send": "보내기",
+    "chat": "채팅",
+    "earnings": "수익",
+    "on": "on",
+    "close": "닫기",
+    "change_name": "이름 변경",
+    "save": "저장",
+    "clear_all": "모두 지우기",
+    "more_details": "자세한 내용",
+    "open_on_your_device": "기기에서 열기",
+    "hide_details": "세부 정보 숨기기",
+    "time": {
+        "years_ago": "{count}년 전",
+        "days_ago": "{count}일 전"
+    }
+}

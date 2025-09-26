@@ -26,10 +26,7 @@ const IntroBlock: React.FC<IntroBlockProps> = ({ reviews, offers }) => {
       </StyledOffersContainer>
       <StyledRaiting>
         <Typography variant="subtitle1" color="primary.light" fontWeight={700}>
-          {t('see_our')} {reviews ?
-            reviews.total.toLocaleString('en-US') :
-            <HypeCircularProgress width="14px" height="14px" />
-          } {t('reviews_on')}
+          {t('see_our', { amount: reviews ? reviews.total.toLocaleString('en-US') : 0 })}
         </Typography>
         <StyledRaitingContainer />
       </StyledRaiting>

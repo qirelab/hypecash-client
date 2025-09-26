@@ -19,7 +19,6 @@ import FAQ from '@/store/static/FAQ.json';
 import HowItWorksData from '@/store/static/HowItWorksEarn.json';
 import StartEarningBlock from '@/components/StartEarningBlock/StartEarningBlock';
 import { FeedBack } from '@/components/FeedbacksBlock/FeedbacksBlock.styles';
-import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
 import { SignUpButton } from './EarnComponents/ClientComponents';
 import {
   StyledCategoriesSection,
@@ -65,10 +64,7 @@ export default async function UnauthenticatedEarnPage() {
             dangerouslySetInnerHTML={{ __html: t.raw('earn_money.earn_money') }} />
           <Box>
             <Typography variant="subtitle1" color="primary.light" fontWeight={700} textAlign="center">
-              {t('intro_block.see_our')} {reviews ?
-                reviews.total :
-                <HypeCircularProgress width="14px" height="14px" />
-              } {t('intro_block.reviews_on')}
+              {t('intro_block.see_our', { amount: reviews ? reviews.total.toLocaleString('en-US') : 0 })}
             </Typography>
             <StyledRaitingContainer />
           </Box>
@@ -140,9 +136,7 @@ export default async function UnauthenticatedEarnPage() {
           <StyledSignUpButtonSection>
             <StyledRaitingSection>
               <Typography variant="subtitle1" color="primary.light" fontWeight={700} textAlign="center">
-                {t('intro_block.see_our')}{' '}
-                {reviews ? reviews.total : <HypeCircularProgress width="14px" height="14px" />} {' '}
-                {t('intro_block.reviews_on')}
+                {t('intro_block.see_our', { amount: reviews ? reviews.total.toLocaleString('en-US') : 0 })}
               </Typography>
               <StyledRaitingContainer />
             </StyledRaitingSection>

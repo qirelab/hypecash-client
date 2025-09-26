@@ -17,7 +17,7 @@ const LeftTabletMenu: React.FC<DrawerProps> = ({ ...props }) => {
     handleMenuItemClick,
     buttonColors, status, t,
     isOpenMenu, isTablet, dispatch,
-    getFilteredNavBarData, appBarT,
+    getFilteredNavBarData,
   } = useNavBarLogic();
 
   const filteredData = useMemo(() => {
@@ -32,8 +32,9 @@ const LeftTabletMenu: React.FC<DrawerProps> = ({ ...props }) => {
             <img src="/images/logo-new.svg" alt="logo" />
             <Typography
               fontWeight={900}
-              fontSize="24px" color="#FFF"
-              dangerouslySetInnerHTML={{ __html: appBarT.raw('brand.hypecash') }} />
+              fontSize="24px" color="#FFF">
+              Hype<span>Cash</span>
+            </Typography>
           </StyledLink>
           {filteredData.map(({ id, title, url, icon }) => (
             <StyledHypeListButton

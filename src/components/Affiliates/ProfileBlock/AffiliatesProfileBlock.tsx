@@ -42,7 +42,7 @@ export default function AffiliatesProfileBlock() {
         <HypeCircularProgress width="30px" height="30px" />
       </Box>
     );
-  return (
+  return ( 
     <StyleddAffiliatesProfile>
       <AffiliateUserInfoBlock setRefresh={setRefresh} commission={stats.earnings.commission} />
       <AffiliateStatsBlock

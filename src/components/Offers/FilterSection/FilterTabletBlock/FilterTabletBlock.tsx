@@ -35,7 +35,8 @@ const FilterTabletBlock: React.FC<FilterTabletBlockProps> = ({
   return (
     <StyledTabletFilterContainer {...props}>
       <StyledHeadButtonsContainer>
-        <StyledHeading variant="h5">{titleText}</StyledHeading>
+        <StyledHeading variant="h5"
+          dangerouslySetInnerHTML={{ __html: t.raw(titleText) }} />
         <Box display="flex" alignItems="center" gap="15px">
           {countFilters > 0 && !isOpenFilter && (
             <StyledClearAllButton onClick={handleClearAll}>

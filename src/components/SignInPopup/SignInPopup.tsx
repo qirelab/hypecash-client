@@ -156,7 +156,7 @@ const SignInPopup: React.FC<{ disableClose?: boolean }> = ({
               color="success"
               fontWeight="600"
               fontSize="14px"
-              width="150px"
+              width="auto"
               onClick={() => {
                 dispatch(openModal({ content: <ForgetPasswordPopup />, id: 'forget-password-popup', fullScreenOnMobile: true }));
               }}
@@ -183,7 +183,7 @@ const SignInPopup: React.FC<{ disableClose?: boolean }> = ({
               color="success"
               fontWeight="500"
               fontSize="14px"
-              width="50px"
+              width="auto"
               onClick={handleSignUp}
             >
               {t('auth_block.sign_up')}

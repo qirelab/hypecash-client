@@ -1,5 +1,6 @@
 import { Box, Typography } from '@mui/material';
 import React, { useCallback, useMemo } from 'react';
+import { useTranslations } from 'next-intl';
 import {
   StyledContainer, StyledHypeAvatar,
   StyledHypeAvatarTablet, StyledHypeLinearProgress,
@@ -15,6 +16,7 @@ const ProfileOverviewBlock: React.FC<ProfileOverviewBlockProps> = ({
   coinsToLevelUp,
   progress,
 }) => {
+  const t = useTranslations();
   const calculateJoinedTime = useCallback((date: Date): string => {
     const now = new Date();
     const createDate = new Date(date);
@@ -23,9 +25,9 @@ const ProfileOverviewBlock: React.FC<ProfileOverviewBlockProps> = ({
     const years = Math.floor(diffInDays / 365);
     const days = diffInDays % 365;
     if (years > 0) {
-      return `${years} year${years > 1 ? 's' : ''} ago`;
+      return t('time.years_ago', { count: years });
     } else {
-      return `${days} day${days > 1 ? 's' : ''} ago`;
+      return t('time.days_ago', { count: days });
     }
   }, []);
 

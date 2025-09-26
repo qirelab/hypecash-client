@@ -5,7 +5,7 @@ import { FiltersOffers } from './useFilterLogic';
 
 export const StyledFilterTabletBlock = styled(FilterTabletBlock)(() => ({
   display: 'none',
-  '@media (width <= 1380px)': {
+  '@media (width <= 1530px)': {
     display: 'flex',
   },
 }));
@@ -15,7 +15,7 @@ export const StyledFilterDesktopBlock = styled(FilterDesktopBlock)<{ showTabletV
 }) => ({
   display: 'flex',
   ...(showTabletView && {
-    '@media (width <= 1380px)': {
+    '@media (width <= 1530px)': {
       display: 'none',
     },
   }),

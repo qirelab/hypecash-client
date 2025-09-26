@@ -31,6 +31,15 @@ export const StyledLinkItemFooter = styled(Box)(() => ({
   fontWeight: 500,
   fontSize: 16,
   color: '#A7B1F4',
+  '@media (width <= 1300px)': {
+    fontSize: '13px',
+  },
+  '@media (width <= 780px)': {
+    fontSize: '11px',
+  },
+  '@media (width <= 690px)': {
+    fontSize: '16px',
+  },
 }));
 
 export const StyledLinkTitle = styled(Typography)<TypographyProps>(() => ({
@@ -44,13 +53,7 @@ export const StyledLinkTitle = styled(Typography)<TypographyProps>(() => ({
 export const StyledTextLogo = styled(Typography)(() => ({
   fontWeight: 900,
   fontSize: '40px',
-  '@media (width <= 1120px)': {
-    fontSize: '30px',
-  },
-  '@media (width <= 1040px)': {
-    fontSize: '25px',
-  },
-  '@media (width <= 1024px)': {
+  '@media (width <= 1220px)': {
     fontSize: '20px',
   },
   '@media (width <= 690px)': {
@@ -107,7 +110,7 @@ export const StyledBoxLogoContainerFooter = styled(Box)(() => ({
   '& span': {
     color: '#91FF4D',
   },
-  '@media (width <= 1120px)': {
+  '@media (width <= 1220px)': {
     gap: '10px',
     'img': {
       width: '30px',

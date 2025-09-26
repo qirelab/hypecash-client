@@ -1,7 +1,6 @@
 
 'use client';
 import React, { useCallback, useEffect, useState } from 'react';
-import { useTranslations } from 'next-intl';
 import { AxiosError, AxiosResponse } from 'axios';
 import FeaturedOffersSection from '@/components/FeaturedSections/FeaturedOffersSection';
 import FeaturedSurveysSection from '@/components/FeaturedSections/FeaturedSurveysSection';
@@ -15,7 +14,6 @@ import { OffersResponse } from '../offers/page';
 import { FiltersOffers, StyledBackgroundContainer, StyledFilterSection } from './page.styles';
 
 export default function AuthenticatedEarnPage() {
-  const t = useTranslations('');
   const [listOffers, setListOffers] = useState<OfferCardProps[]>([]);
   const [fetching, setFetching] = useState(false);
   const [filterAttributes, setFilterAttributes] = useState({
@@ -75,7 +73,7 @@ export default function AuthenticatedEarnPage() {
         includeSearch={false}
         includeSort={false}
         showTabletView={false}
-        titleText={t('filter_offer.earn')}
+        titleText="filter_offer.earn"
       />
       <StyledBackgroundContainer>
         <FeaturedOffersSection

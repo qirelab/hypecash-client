@@ -2,10 +2,9 @@
 import { useTranslations } from 'next-intl';
 import { Box } from '@mui/material';
 import { useRouter } from '@/i18n/routing';
-import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import cashouts from '@/store/static/Cashout.json';
 import CashoutBlock from '@/components/Cashout/CashoutBlock/CashoutBlock';
-import { StyledContainer, StyledDescription, StyledTitle } from './page.styles';
+import { StyledButton, StyledContainer, StyledDescription, StyledTitle } from './page.styles';
 
 export default function CashoutPage() {
   const t = useTranslations();
@@ -18,14 +17,14 @@ export default function CashoutPage() {
           <StyledDescription>
             {t('redeem_your_earnings')}
           </StyledDescription>
-          <HypeButton
+          <StyledButton
             color="success"
             fontWeight="700"
-            width="120px"
+            width="auto"
             onClick={() => router.push('/dashboard/profile#withdrawals')}
           >
             {t('my_withdrawals')}
-          </HypeButton>
+          </StyledButton>
         </Box>
       </Box>
       {cashouts.map(({ title, cashouts }) => (

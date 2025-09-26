@@ -26,8 +26,8 @@ const ReferralLinkBlock: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
   const [newReferralLink, setNewReferralLink] = useState(referralLink);
+  const AllReferralLink = `${baseUrl}?r=${referralLink}`;
   const handleCopy = async () => {
-    const AllReferralLink = `${baseUrl}?r=${referralLink}`;
     await navigator.clipboard.writeText(AllReferralLink);
     showSnackbar(`${t('copied')} ${AllReferralLink}`, 'success');
   };
@@ -69,11 +69,11 @@ const ReferralLinkBlock: React.FC = () => {
   const openSocialMediaShare = (platform: string) => {
     let url = '';
     const title = 'HypeCash';
-    const description = `${t('referral.i_earning_money')} ${referralLink}. ${t('referral.if_you_sign')}`;
+    const description = `${t('referral.i_earning_money', { referralLink: AllReferralLink })} ${t('referral.if_you_sign')}`;
     const metaData = {
       title: encodeURIComponent(title),
       description: encodeURIComponent(description),
-      url: encodeURIComponent(referralLink),
+      url: encodeURIComponent(AllReferralLink),
     };
     switch (platform) {
       case 'whatsapp':
@@ -99,12 +99,12 @@ const ReferralLinkBlock: React.FC = () => {
 
   const handleMobileShare = async () => {
     const title = 'HypeCash';
-    const text = `${t('referral.i_earning_money')} ${referralLink}. ${t('referral.if_you_sign')}`;
+    const text = `${t('referral.i_earning_money', { referralLink: AllReferralLink })} ${t('referral.if_you_sign')}`;
     if (navigator.share) {
       await navigator.share({
         title,
         text,
-        url: referralLink,
+        url: AllReferralLink,
       });
     } else {
       await handleCopy();

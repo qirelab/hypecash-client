@@ -4,7 +4,6 @@ import { useDispatch } from 'react-redux';
 import { useSearchParams } from 'next/navigation';
 import { Box } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { Gear } from '@/icons';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import SettingsPopup from '@/components/Profile/SettingsPopup/SettingsPopup';
@@ -15,7 +14,7 @@ import ProfileBlock from '@/components/Profile/ProfileBlock/ProfileBlock';
 import EarningsProgressSection from '@/components/Profile/EarningsProgressSection/EarningsProgressSection';
 import {
   HeaderSection, ProfileInfoSection, ProfileTabSection,
-  StyledHeaderContainer, StyledProfileContainer, StyledTypography,
+  StyledHeaderContainer, StyledProfileContainer, StyledSettingsButton, StyledTypography,
   StyledWrapper,
 } from './page.styles';
 
@@ -52,19 +51,16 @@ export default function ProfilePage() {
             <StyledTypography variant="h1" fontWeight={700}>
               {t('my_profile')}
             </StyledTypography>
-            <HypeButton
+            <StyledSettingsButton
               onClick={() => dispatch(openModal({ content: <SettingsPopup />, id: 'settings_popup' }))}
               color="success"
               variant="contained"
-              width="116px"
-              height="44px"
               startIcon={<Gear />}
               textcolor="#91FF4D"
               backgroundcolor="#91FF4D33"
-              fontWeight="700"
             >
               {t('settings')}
-            </HypeButton>
+            </StyledSettingsButton>
           </StyledHeaderContainer>
         </StyledWrapper>
       </HeaderSection>

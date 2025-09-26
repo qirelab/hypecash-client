@@ -59,6 +59,7 @@ export const StyledBackgroundWithdraw = styled(Box)<{ url: string }>(({
   backgroundPosition: 'left',
   backgroundSize: 'cover',
   display: 'flex',
+  flex: 1,
   flexDirection: 'column',
   width: '100%',
   '@media (width <= 768px)': {
@@ -91,7 +92,6 @@ export const StyledContentContainer = styled(Box)(() => ({
   padding: '120px 40px 75px 40px',
   '@media (width <= 1024px)': {
     padding: '70px 0px 40px 16px',
-    minHeight: 'calc(100vh - 250px)',
     gap: '40px',
     maxWidth: '650px',
   },

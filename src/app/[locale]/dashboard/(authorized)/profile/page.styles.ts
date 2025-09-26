@@ -1,4 +1,6 @@
 import { Box, BoxProps, styled, Typography } from '@mui/material';
+import HypeButton from '@/components/Common/HypeButton/HypeButton';
+import { HypeButtonProps } from '@/components/Common/HypeButton/HypeButton.styles';
 
 export const StyledProfileContainer = styled(Box)<BoxProps>(() => ({
   backgroundColor: '#4D54924D',
@@ -70,4 +72,12 @@ export const ProfileTabSection = styled(Box)<BoxProps>(() => ({
   '@media (width <= 1024px)': {
     padding: '0 0 0 20px',
   },
+}));
+
+export const StyledSettingsButton = styled(HypeButton)<HypeButtonProps>(() => ({
+  width: 'auto',
+  height: '44px',
+  fontWeight: '700',
+  paddingLeft: '5px',
+  paddingRight: '5px',
 }));

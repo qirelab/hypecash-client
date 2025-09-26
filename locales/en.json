@@ -54,7 +54,6 @@
     "input_amount_button": "Max amount",
     "input_amount_placeholder": "Enter email",
     "list_button_games": "games",
-    "checkbox_agreement": "I agree",
     "vision_button_off": "Show less",
     "vision_button_on": "Show more",
     "tooltip": {
@@ -63,8 +62,8 @@
     }
   },
   "filter_offer": {
-    "earn": "EARN",
-    "all_offers": "All offers",
+    "earn": "EARN <span>on</span>",
+    "all_offers": "All offers <span>on</span>",
     "on": "on",
     "sort_by": "Sort by",
     "search": "Search",
@@ -74,11 +73,6 @@
     "filter": "Filter",
     "device": "Device",
     "what_are_you_looking_for": "What are you looking for?"
-  },
-  "app_bar": {
-    "brand": {
-      "hypecash": "Hype<span>Cash</span>"
-    }
   },
   "offer_list": {
     "no_offers_found": "No offers found"
@@ -100,8 +94,7 @@
   "get_paid_for_testing_apps_block": {
     "title": {
       "get_paid": "<span>Get paid</span> for testing apps, games & surveys",
-      "earn_up_to": "Earn up to",
-      "per_offer": "per offer",
+      "earn_up_to": "Earn up to <bold>{amount}</bold> per offer",
       "available_offers_now": "available offers now"
     }
   },
@@ -183,8 +176,7 @@
     "everyones_talking_about": "Everyone’s talking about <span>HypeCash</span>"
   },
   "intro_block": {
-    "see_our": "See our",
-    "reviews_on": "reviews on"
+    "see_our": "See our {amount} reviews on"
   },
   "ways_to_earn": {
     "best_ways_to_earn": "best <span>ways to earn</span>"
@@ -355,8 +347,8 @@
   "live_cashouts": "Live cashouts",
   "yesterday_users_cashed_out": "Yesterday users cashed out",
   "acount_actions": {
-    "to_delete_account": "To delete your account, please confirm by typing",
-    "below_please_note": "below. Please note that this action is irreversible, and all your data will be permanently removed.",
+    "to_delete_account": "To delete your account, please confirm by typing <span>'DELETE'</span> below.",
+    "below_please_note": "Please note that this action is irreversible, and all your data will be permanently removed.",
     "you_are_about": "You are about log out of your account, are sure you sure about this?",
     "delete_account": "Delete account",
     "delete_your_account": "Delete your account",
@@ -405,9 +397,10 @@
   "your_referral_link": "Your referral link",
   "share_your_referral_link": "Share your referral link",
   "referral": {
-    "i_earning_money": "I’m earning money by completing tasks such as testing apps and playing games on",
+    "i_earning_money": "I’m earning money by completing tasks such as testing apps and playing games on {referralLink}.",
     "if_you_sign": "If you sign up through my link you can open a free case and win up to $250."
   },
+  "free": "Free",
   "success": "Success",
   "incorrect_value": "Incorrect value",
   "copied": "Copied",
@@ -600,6 +593,7 @@
     "litecoin_address": "Litecoin Address",
     "dogecoin_address": "Dogecoin Address"
   },
+  "edit": "Edit",
   "many_more": "Many More",
   "year": "year",
   "month": "month",
@@ -712,5 +706,9 @@
   "clear_all": "Clear all",
   "more_details": "More details",
   "open_on_your_device": "Open on your device",
-  "hide_details": "Hide details"
+  "hide_details": "Hide details",
+  "time": {
+    "years_ago": "{count} year{count, plural, one {} other {s}} ago",
+    "days_ago": "{count} day{count, plural, one {} other {s}} ago"
+  }
 }

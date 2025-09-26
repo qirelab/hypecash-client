@@ -17,6 +17,9 @@ export const StyledHeading = styled(Typography)(() => ({
   textTransform: 'uppercase',
   whiteSpace: 'nowrap',
   fontWeight: 900,
+  '& > span': {
+    display: 'none',
+  },
   '@media (max-width: 1024px)': {
     textTransform: 'capitalize',
     fontWeight: 700,

@@ -27,6 +27,7 @@ const FeaturedSurveysSection: React.FC<BoxProps> = ({ ...props }) => {
         hideNavButtonsOnTablet={true}
         blocked={true}
         tooltip={tooltip}
+        hideViewAll={true}
         countBlocked={30}
       >
         {

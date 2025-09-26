@@ -92,11 +92,14 @@ export default async function HomePage() {
               dangerouslySetInnerHTML={{ __html: tPaid.raw('title.get_paid') }} />
             <MainSubtitleBox>
               <StyledSubTitle>
-                {tPaid('title.earn_up_to')}{' '}
-                <Typography component="span" variant="inherit" color="white">
-                  ${offerEarning.toFixed(2)}
-                </Typography>{' '}
-                {tPaid('title.per_offer')}
+                {tPaid.rich('title.earn_up_to', {
+                  amount: `$${offerEarning.toFixed(2)}`,
+                  bold: (chunks) => (
+                    <Typography component="span" variant="inherit" color="white">
+                      {chunks}
+                    </Typography>
+                  ),
+                })}
               </StyledSubTitle>
               <Box display="flex" flexDirection="row" alignItems="center" gap="8px">
                 <Box borderRadius="50%" width="6px" height="6px" sx={{ backgroundColor: 'success.main' }} />
@@ -135,10 +138,7 @@ export default async function HomePage() {
           </SignUpButton>
           <Box>
             <Typography variant="subtitle1" color="primary.light" fontWeight={700} textAlign="center">
-              {tInroBlock('see_our')} {reviews ?
-                reviews.total :
-                <HypeCircularProgress width="14px" height="14px" />
-              } {tInroBlock('reviews_on')}
+              {tInroBlock('see_our', { amount: reviews ? reviews.total.toLocaleString('en-US') : 0 })}
             </Typography>
             <StyledRaitingContainer />
           </Box>

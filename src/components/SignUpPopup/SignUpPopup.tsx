@@ -219,7 +219,7 @@ const SignUpPopup: React.FC<{ disableClose?: boolean }> = ({
               color="success"
               fontWeight="500"
               fontSize="14px"
-              width="50px"
+              width="auto"
               onClick={handleSignIn}
             >
               {t('auth_block.sign_in')}

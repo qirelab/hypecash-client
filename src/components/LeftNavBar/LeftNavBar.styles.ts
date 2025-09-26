@@ -1,4 +1,4 @@
-import { Drawer, styled } from '@mui/material';
+import { Drawer, ListItemText, styled } from '@mui/material';
 import HypeListButton from '../Common/HypeList/HypeList';
 
 export const StyledDrawer = styled(Drawer)<{isOpenMenu: boolean}>(({isOpenMenu}) => ({
@@ -67,5 +67,13 @@ export const StyledHypeListButton = styled(HypeListButton)<{ isLoggedIn?: boolea
         display: 'none',
       },
     }),
+  },
+}));
+
+export const StyledListItemText = styled(ListItemText)(() => ({
+  '@media (width <= 470px)': {
+    '& .MuiTypography-root': {
+      fontSize: '8px !important',
+    },
   },
 }));

@@ -18,7 +18,7 @@ export const StyledFilterSectionContainer = styled(Box)(() => ({
     padding: '15px 0 15px 15px',
     height: 'auto',
   },
-  '@media (width < 540px)': {
+  '@media (width < 580px)': {
     display: 'none',
   },
 }));
@@ -76,6 +76,10 @@ export const StyledHeading = styled(Typography)(() => ({
   textTransform: 'uppercase',
   whiteSpace: 'nowrap',
   fontWeight: 900,
+  '& > span': {
+    textTransform: 'lowercase',
+    color: '#A7B1F4',
+  },
   '@media (max-width: 1024px)': {
     textTransform: 'capitalize',
     fontWeight: 700,

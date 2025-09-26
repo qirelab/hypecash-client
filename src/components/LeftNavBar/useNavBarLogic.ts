@@ -15,7 +15,6 @@ export function useNavBarLogic() {
   const pathname = usePathname();
   const { status } = useAuthStore();
   const t = useTranslations();
-  const appBarT = useTranslations('app_bar');
   const dispatch = useDispatch();
   const [openMenus, setOpenMenus] = useState<{ [key: string]: boolean }>({});
   const { section, sectionElement } = useSelector((state: RootState) => state.leftNavBarSliceMode);
@@ -170,7 +169,7 @@ export function useNavBarLogic() {
     buttonColors,
     pathname,
     status,
-    t, appBarT,
+    t,
     openMenus,
     isOpenMenu,
     isTablet,
