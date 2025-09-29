@@ -16,7 +16,7 @@ const CashoutBlock: React.FC<CashoutBlockProps> = ({
   const t = useTranslations();
   const dispatch = useDispatch();
   const { user } = useAuthStore();
-
+  const hidden = ['paypal'];
   return (
     <StyledCashoutBlock>
       <StyledTitle>
@@ -28,34 +28,39 @@ const CashoutBlock: React.FC<CashoutBlockProps> = ({
         </Box>
       ) : (
         <CashoutCardsContainer>
-          {cashouts.map(({ name, image, minAmount, withdrawalFee, backgroundImageMethod, note, cards }) => (
-            <CashoutCard
-              key={name}
-              name={name}
-              image={image}
-              currentAmount={user.balance / 1000}
-              minAmount={minAmount}
-              onClick={() =>
-                dispatch(
-                  openModal({
-                    id: 'cashout-popup',
-                    fullScreenOnMobile: true,
-                    withoutBackButton: true,
-                    content: (
-                      <CashoutPopup
-                        imageMethod={image}
-                        withdrawalFee={withdrawalFee}
-                        backgroundImageMethod={backgroundImageMethod}
-                        note={note}
-                        cards={cards}
-                        title={name}
-                      />
-                    ),
-                  })
-                )
-              }
-            />
-          ))}
+          {cashouts
+            .filter(({ name }) => {
+              const isFeatureEnabled = process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true';
+              return isFeatureEnabled || !hidden.includes(name.toLowerCase());
+            })
+            .map(({ name, image, minAmount, withdrawalFee, backgroundImageMethod, note, cards }) => (
+              <CashoutCard
+                key={name}
+                name={name}
+                image={image}
+                currentAmount={user.balance / 1000}
+                minAmount={minAmount}
+                onClick={() =>
+                  dispatch(
+                    openModal({
+                      id: 'cashout-popup',
+                      fullScreenOnMobile: true,
+                      withoutBackButton: true,
+                      content: (
+                        <CashoutPopup
+                          imageMethod={image}
+                          withdrawalFee={withdrawalFee}
+                          backgroundImageMethod={backgroundImageMethod}
+                          note={note}
+                          cards={cards}
+                          title={name}
+                        />
+                      ),
+                    })
+                  )
+                }
+              />
+            ))}
         </CashoutCardsContainer>
       )}
     </StyledCashoutBlock>

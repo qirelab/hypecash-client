@@ -3,7 +3,7 @@ import { Grid2, Grid2Props } from '@mui/material';
 
 export const StyledGridMakeMoney = styled(Grid2)({
   '& > .MuiBox-root': {
-    height: '100%',
+    height: 'auto',
   },
 });
 

@@ -232,7 +232,7 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
           texttransform="uppercase"
           variant="contained"
           color="success"
-          disabled={!isWithdrawEnabled}
+          disabled={!isWithdrawEnabled || isLoading}
           onClick={handleWithdraw}
           isLoading={isLoading}
         >
