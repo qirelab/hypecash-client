@@ -2,7 +2,7 @@ import { Box, BoxProps } from '@mui/material';
 import * as React from 'react';
 import ListOffersBlock from '@/components/ListOffersBlock/ListOffersBlock';
 import featuedSection from '@/store/static/FeaturedSectionData.json';
-import offerPartnersCards from '@/store/static/OfferPartnersCards.json';
+import { partners } from '@/store/static/OfferPartnersCards';
 import { StyledCardWithRating } from './FeaturedSections.styles';
 
 const OfferPartnersSection: React.FC<BoxProps> = ({ ...props }) => {
@@ -27,7 +27,7 @@ const OfferPartnersSection: React.FC<BoxProps> = ({ ...props }) => {
         tooltip={tooltip}
       >
         {
-          offerPartnersCards.map(({ id, title, image, rating, bonus, linkHref, partnerUrl }) => (
+          partners.map(({ id, title, image, rating, bonus, linkHref, partnerUrl }) => (
             <StyledCardWithRating
               key={id}
               title={title}
