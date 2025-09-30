@@ -11,6 +11,11 @@ export interface Task {
 
 export interface OfferDetailsProps {
   id: string;
+  hiddenDetails?: boolean;
+}
+
+export interface OfferDetailsProps1 {
+  id: string;
   name: string;
   image: string;
   price: number;
@@ -27,6 +32,16 @@ export interface OfferDetailsProps {
   tasks: Task[];
   hiddenDetails?: boolean;
 }
+
+export const StyledLoadingContainer = styled(Box)(() => ({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  width: '520px',
+  maxWidth: '100%',
+  height: '500px',
+  maxHeight: '100%',
+}));
 
 export const StyledContainer = styled(Box)(() => ({
   width: '520px',

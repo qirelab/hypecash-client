@@ -4,13 +4,9 @@ import React from 'react';
 import { Box, Typography } from '@mui/material';
 import { useDispatch } from 'react-redux';
 import { useTranslations } from 'next-intl';
-import { AxiosResponse, AxiosError } from 'axios';
 import { ArrowSquareOut, AndroidLogo, AppleLogo, Desktop, Offer as OfferIcon } from '@/icons';
 import { openModal } from '@/store/slice/modal';
-import { OfferWithTasks } from '@/components/Offers/OfferCard/OfferCard.styles';
-import { handleOfferFetch } from '@/api/offer';
 import OfferDetailsPopup from '@/components/Offers/OfferDetailsPopup/OfferDetailsPopup';
-import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import {
   EarningDetailsProps,
   StyledButton,
@@ -44,46 +40,17 @@ const EarningDetailsPopup: React.FC<EarningDetailsProps> = ({
   const t = useTranslations();
 
   const handleOpenOfferDetails = async () => {
-    try {
-      const { data }: AxiosResponse<OfferWithTasks> = await handleOfferFetch(id);
-      if (!data) {
-        return;
-      }
-      const {
-        name, image, price, popularity, gameUrl, tasks,
-        description, requirements, type,
-        status, partner, isAndroid, isIos, isDesktop, id: offerId,
-      } = data;
-      dispatch(openModal({
-        content: <OfferDetailsPopup
-          id={offerId}
-          name={name}
-          image={image}
-          price={price}
-          popularity={popularity}
-          gameUrl={gameUrl}
-          tasks={tasks}
-          description={description}
-          requirements={requirements}
-          type={type}
-          status={status}
-          provider={partner}
-          isAndroid={isAndroid}
-          isDesktop={isDesktop}
-          isIos={isIos}
-          hiddenDetails={false}
-        />,
-        id: 'offer-details-popup',
-        fullScreenOnMobile: true,
-        withoutBackButton: true,
-      }));
-    } catch (error) {
-      if (error instanceof AxiosError) {
-        showSnackbar(error.response?.data?.message || error.message, 'error');
-      }
-    }
+    dispatch(openModal({
+      content: <OfferDetailsPopup
+        id={id}
+        hiddenDetails={false}
+      />,
+      id: 'offer-details-popup',
+      fullScreenOnMobile: true,
+      withoutBackButton: true,
+    }));
   };
-  
+
   return (
     <StyledContainer>
       <StyledContent>
