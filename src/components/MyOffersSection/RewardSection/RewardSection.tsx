@@ -129,8 +129,9 @@ const RewardSection: React.FC<OfferDetailsProps> = ({
       <Box display="flex" flexDirection="column" gap="20px" width="100%">
         <Typography fontSize="20px" fontWeight={900}>{t('rewards')}</Typography>
         <StyledTasksContainer>
-          {tasks.slice(0, 3).map(({ id, price, description, status: taskStatus }) => (
+          {tasks.slice(0, 3).map(({ id, price, description, status: taskStatus, taskId }) => (
             <TaskSection
+              taskId={taskId}
               key={id}
               price={price}
               offerStatus={status}
@@ -140,8 +141,9 @@ const RewardSection: React.FC<OfferDetailsProps> = ({
             />
           ))}
           <AnimatedTasksContainer expanded={showAllTasks || hideMoreButton}>
-            {tasks.slice(3).map(({ id, price, description, status: taskStatus }) => (
+            {tasks.slice(3).map(({ id, price, description, status: taskStatus, taskId }) => (
               <TaskSection
+                taskId={taskId}
                 key={id}
                 price={price}
                 offerStatus={status}
