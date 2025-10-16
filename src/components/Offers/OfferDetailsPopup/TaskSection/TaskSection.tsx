@@ -39,14 +39,14 @@ const TaskSection: React.FC<Task> = ({
       console.error(`❌ Failed to update task ${taskId}`, err);
     }
   };
-
+  
   return (
     <StyledContainer isOpacityBlock={isExpiredStatus}>
       <StyledHypeChip label={`$${price / 1000}`} />
       <Box display="flex" width="100%" alignItems="center" justifyContent="space-between">
         <StyledTaskName color="primary.light" isStrikethrough={isExpiredStatus}>{description}</StyledTaskName>
         {/* Box must deleted, only for test  */}
-        {gameId &&
+        {(gameId && process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true')  &&
           <Box display="flex" justifyContent="right" gap="10px" flex={1} paddingRight="10px">
             <HypeButton variant="contained" color="warning" onClick={() => handleStatusChange('pending')}>
               pending
