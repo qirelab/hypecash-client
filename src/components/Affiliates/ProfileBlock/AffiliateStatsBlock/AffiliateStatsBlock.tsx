@@ -1,11 +1,12 @@
 'use client';
 import { useTranslations } from 'next-intl';
-import { Box, CircularProgress, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { ChartBar } from '@/icons';
 import Icon from '@/components/Common/Icon/Icon';
 import Statistic from '@/store/static/Affiliates/Statistic.json';
 import { useUtils } from '@/utils/utils';
 import { useAuthStore } from '@/hooks/use-auth-store';
+import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
 import {
   AffiliateStatsBlockProps,
   StyledBackgroundStatistic, StyledStatisticCard,
@@ -30,7 +31,7 @@ const AffiliateStatsBlock: React.FC<AffiliateStatsBlockProps> = ({ ...props }) =
   if (!user) {
     return (
       <Box display="flex" alignItems="center" justifyContent="center" height="50vh">
-        <CircularProgress />
+        <HypeCircularProgress width="50px" height="50px" />
       </Box>
     );
   }

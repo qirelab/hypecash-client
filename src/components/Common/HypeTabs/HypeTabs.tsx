@@ -3,11 +3,17 @@ import TabContext from '@mui/lab/TabContext';
 import { Tab } from '@mui/material';
 import { HypeTabsProps, StyledTabList } from './HypeTabs.styles';
 
-export default function HypeTabs({ tabs, children, ...props }: HypeTabsProps) {
-  const [value, setValue] = React.useState('1');
+export default function HypeTabs({ tabs, children, value: controlledValue, onTabChange, ...props }: HypeTabsProps) {
+  const [internalValue, setInternalValue] = React.useState('1');
+
+  const isControlled = controlledValue !== undefined;
+  const value = isControlled ? controlledValue : internalValue;
 
   const handleChange = (newValue: string) => {
-    setValue(newValue);
+    if (!isControlled) {
+      setInternalValue(newValue);
+    }
+    onTabChange?.(newValue);
   };
 
   return (

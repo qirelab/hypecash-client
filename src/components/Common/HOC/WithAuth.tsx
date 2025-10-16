@@ -1,8 +1,9 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { Box, BoxProps, CircularProgress } from '@mui/material';
+import { Box, BoxProps } from '@mui/material';
 import { usePathname, useRouter } from '@/i18n/routing';
 import { useSession } from '@/hooks/use-session';
+import HypeCircularProgress from '../HypeCircularProgress/HypeCircularProgress';
 
 const WithAuth: React.FC<BoxProps> = ({ children }) => {
   const [loading, setLoading] = useState(true);
@@ -25,7 +26,7 @@ const WithAuth: React.FC<BoxProps> = ({ children }) => {
   return (
     loading ? (
       <Box display="flex" alignItems="center" justifyContent="center" width="100vw" height="100vh">
-        <CircularProgress />
+        <HypeCircularProgress width="50px" height="50px" />
       </Box>
     ) : (
       <>{children}</>

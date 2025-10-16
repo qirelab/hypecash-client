@@ -6,15 +6,16 @@ import { Link } from '@/i18n/routing';
 import HypeButton from '../Common/HypeButton/HypeButton';
 import Icon from '../Common/Icon/Icon';
 
-export const StyledListOffersBlockContainer = styled(Box)(() => ({
+export const StyledListOffersBlockContainer = styled(Box)<{ isEmpty?: boolean }>(({ isEmpty }) => ({
   minHeight: '250px',
   width: '100%',
   display: 'flex',
   flexDirection: 'column',
   gap: '15px',
+  paddingRight: isEmpty ? '40px' : '0',
   '@media (max-width: 1024px)': {
     minHeight: '140px',
-    paddingRight: '0',
+    paddingRight: isEmpty ? '15px' : '0',
   },
 }));
 
@@ -31,32 +32,48 @@ export const StyledIcon = styled(Icon)(() => ({
   },
 }));
 
-export const StyledNavContainer = styled(Box)(() => ({
+export const StyledNavContainer = styled(Box)<{ isEmpty?: boolean }>(({ isEmpty }) => ({
   display: 'flex',
   alignItems: 'center',
   gap: '17px',
-  paddingRight: '40px',
+  paddingRight: isEmpty ? '0' : '40px',
   '@media (width < 1024px)': {
-    display: 'none',
+    paddingRight: '16px',
   },
 }));
 
-export const StyledTitle = styled(Typography)(() => ({
+export const StyledTitle = styled(Typography)<{ capitalizeBoldMobileHeading?: boolean }>(({ capitalizeBoldMobileHeading }) => ({
   fontWeight: '700',
   fontSize: '29px',
   '@media (width < 1024px)': {
     fontSize: '20px',
   },
+  ...(capitalizeBoldMobileHeading && {
+    display: 'none',
+    textTransform: 'capitalize',
+    whiteSpace: 'nowrap',
+    fontWeight: 700,
+    '@media (max-width: 1024px)': {
+      display: 'block',
+      fontSize: '24px',
+    },
+  }),
 }));
 
-export const StyledLink = styled(Link)(() => ({
-  fontWeight: '700',
-  fontSize: '16px',
-  color: '#A7B1F4',
-  '&:hover': {
-    filter: 'brightness(0.8)',
-  },
-}));
+export const StyledLink = styled(Link)<{ variant?: 'primary' | 'secondary', hideViewAllOnTablet?: boolean }>(
+  ({ variant, hideViewAllOnTablet }) => ({
+    fontWeight: variant === 'primary' ? '700' : '500',
+    fontSize: '16px',
+    color: variant === 'primary' ? '#A7B1F4' : '#91FF4D',
+    '&:hover': {
+      filter: 'brightness(0.8)',
+    },
+    ...(hideViewAllOnTablet && {
+      '@media (width <= 1024px)': {
+        display: 'none',
+      },
+    }),
+  }));
 
 export const StyledButton = styled(HypeButton)(() => ({
   width: '40px',
@@ -82,8 +99,20 @@ export const StyledIconContainer = styled(Box)(() => ({
 export const StyledBlockedItemsContainer = styled(Box)<{ blocked: boolean }>(({ blocked }) => ({
   display: 'flex',
   gap: '10px',
+  flex: 1,
   position: 'relative',
   overflow: blocked ? 'hidden' : 'unset',
+}));
+
+export const StyledNavButtonsContainer = styled(Box)<{ hideNavButtonsOnTablet?: boolean }>(({ hideNavButtonsOnTablet }) => ({
+  display: 'flex',
+  alignItems: 'center',
+  gap: '7px',
+  ...(hideNavButtonsOnTablet && {
+    '@media (width <= 1024px)': {
+      display: 'none',
+    },
+  }),
 }));
 
 export const StyledBlockedBoxContainer = styled(Box)(() => ({
@@ -141,9 +170,15 @@ export interface ListOffersBlockProps extends BoxProps {
   nothingSubtitile?: string,
   children?: ReactNode[] | ReactNode;
   blocked?: boolean,
+  hideNavButtons?: boolean,
+  hideNavButtonsOnTablet?: boolean,
+  hideViewAll?: boolean,
+  hideViewAllOnTablet?: boolean,
+  viewAllButtonVariant?: 'primary' | 'secondary',
   blockedTitle?: string | null,
   blockedSubtitle?: string | null,
   countBlocked?: number | null,
   tooltip?: string | null,
+  capitalizeBoldMobileHeading?: boolean;
   onScrollEnd?: () => void,
 }

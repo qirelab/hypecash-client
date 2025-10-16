@@ -17,7 +17,7 @@ const LeftTabletMenu: React.FC<DrawerProps> = ({ ...props }) => {
     handleMenuItemClick,
     buttonColors, status, t,
     isOpenMenu, isTablet, dispatch,
-    getFilteredNavBarData, appBarT,
+    getFilteredNavBarData,
   } = useNavBarLogic();
 
   const filteredData = useMemo(() => {
@@ -33,7 +33,7 @@ const LeftTabletMenu: React.FC<DrawerProps> = ({ ...props }) => {
             <Typography
               fontWeight={900}
               fontSize="24px" color="#FFF">
-              {appBarT('brand.hype')}<span>{appBarT('brand.cash')}</span>
+              Hype<span>Cash</span>
             </Typography>
           </StyledLink>
           {filteredData.map(({ id, title, url, icon }) => (
@@ -50,9 +50,11 @@ const LeftTabletMenu: React.FC<DrawerProps> = ({ ...props }) => {
               <ListItemText primary={t(title)} />
             </StyledHypeListButton>
           ))}
-          <StyledLanguageDropdownContainer>
-            <HypeLanguageDropdown size="small" isTabletMenu={true} langs={languagesData} />
-          </StyledLanguageDropdownContainer>
+          {isOpenMenu &&
+            <StyledLanguageDropdownContainer>
+              <HypeLanguageDropdown size="small" isTabletMenu={true} langs={languagesData} />
+            </StyledLanguageDropdownContainer>
+          }
         </Box>
       </StyledDrawer>
       <StyledBackground isOpenMenu={isOpenMenu} onClick={() => dispatch(setOpenTabletMenu(false))} />

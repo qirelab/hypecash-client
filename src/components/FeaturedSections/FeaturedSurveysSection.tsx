@@ -24,8 +24,10 @@ const FeaturedSurveysSection: React.FC<BoxProps> = ({ ...props }) => {
         nothingSubtitile={nothingSubtitile}
         blockedTitle={blockedTitle}
         blockedSubtitle={blockedSubtitle}
+        hideNavButtonsOnTablet={true}
         blocked={true}
         tooltip={tooltip}
+        hideViewAll={true}
         countBlocked={30}
       >
         {

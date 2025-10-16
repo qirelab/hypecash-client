@@ -62,6 +62,22 @@ export const authContract = c.router({
       500: c.type<{ message: string }>(),
     },
   },
+  mobileLogin: {
+    method: 'POST',
+    path: '/mobile/login',
+    body: z.object({
+      referral: z.string().nullable(),
+    }),
+    headers: z.object({
+      authorization: z.string().startsWith('Bearer '),
+    }),
+    strictStatusCodes: true,
+    responses: {
+      200: c.type<{ redirectUrl: string }>(),
+      401: c.type<{ message: string }>(),
+      500: c.type<{ message: string }>(),
+    },
+  },
   me: {
     method: 'GET',
     path: '/me',

@@ -25,31 +25,47 @@ const extractBasePath = (pathname: string) => {
 
 const checkAuth = async (req: NextRequest) => {
   const currentPath = extractBasePath(req.nextUrl.pathname);
+  console.log(`currentPath: ${currentPath}`);
   const isProtectedRoute = /\/dashboard/.test(currentPath);
+  console.log(`isProtectedRoute: ${isProtectedRoute}`);
   const isUnauthorizedRoute = unauthorizedRoutes.includes(currentPath);
+  console.log(`isUnauthorizedRoute: ${isUnauthorizedRoute}`);
   if (isProtectedRoute || isUnauthorizedRoute) {
     const cookie = (await cookies()).get('session')?.value;
     if (!cookie && isProtectedRoute) {
+      console.log(`no cookie and isProtectedRoute: redirect to /`);
       return NextResponse.redirect(new URL('/', req.url));
     }
     if (cookie) {
-      if (isUnauthorizedRoute)
-        return NextResponse.redirect(new URL('/dashboard/earn', req.url));
-      if (isProtectedRoute) {
-        try {
+      try {
+        if (isUnauthorizedRoute) {
           const decodedToken: { exp: number } = jwtDecode(cookie);
           const now = Math.floor(Date.now() / 1000);
           if (decodedToken.exp < now) {
+            console.log(`cookie old and isUnauthorizedRoute: no redirect and delete cookie`);
+            const response = NextResponse.next();
+            response.cookies.delete('session');
+            return response;
+          }
+          console.log(`with cookie and isUnauthorizedRoute: redirect to dashboard/earn`);
+          return NextResponse.redirect(new URL('/dashboard/earn', req.url));
+        }
+        if (isProtectedRoute) {
+          const decodedToken: { exp: number } = jwtDecode(cookie);
+          const now = Math.floor(Date.now() / 1000);
+          if (decodedToken.exp < now) {
+            console.log(`cookie old and isProtectedRoute: redirect to / and delete cookie`);
             const response = NextResponse.redirect(new URL('/', req.url));
             response.cookies.delete('session');
             return response;
           }
         }
-        catch {
-          const response = NextResponse.redirect(new URL('/', req.url));
-          response.cookies.delete('session');
-          return response;
-        }
+      }
+      catch (e) {
+        console.error(e);
+        const response = NextResponse.redirect(new URL('/', req.url));
+        response.cookies.delete('session');
+        return response;
       }
     }
   }
@@ -65,5 +81,5 @@ export default async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next|favicon.ico|api|images|manifest.webmanifest).*)'],
+  matcher: ['/((?!_next|favicon.ico|api|images|.well-known|manifest.webmanifest).*)'],
 };

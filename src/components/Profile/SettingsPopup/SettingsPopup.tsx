@@ -1,38 +1,47 @@
+import React, { useCallback, useEffect, useMemo } from 'react';
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useDispatch } from 'react-redux';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useRouter } from '@/i18n/routing';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
-import { ArrowRight, Check, Close, Copy, PencilSimpleLine, SealCheck, Warning } from '@/icons';
+import { ArrowRight, Check, Close, Copy, PencilSimpleLine } from '@/icons';
 import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
 import HypeSwitch from '@/components/Common/HypeSwitch/HypeSwitch';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import countries from '@/store/static/countries.json';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
-import { closeModal, openModal } from '@/store/slice/modal';
+import { closeAllModals, closeModal, openModal } from '@/store/slice/modal';
 import { useSettingsLogic } from '@/components/Profile/SettingsPopup/useSettingsLogic';
+import { RootState } from '@/store/store';
+import { setNameEdit as setNameEditAction } from '@/store/slice/settings';
 import ActionsAccountPopup from '../ActionsAccountPopup/ActionsAccountPopup';
 import EditNamePopup from '../EditNamePopup/EditNamePopup';
 import {
   StyledBackgroundContainer, StyledButton, StyledContainer,
   StyledFlagContainer,
   StyledIconContainer, StyledIdTypography, StyledInfoContainer,
+  StyledSealCheck,
   StyledSettingsContainer,
   StyledTypography,
+  StyledWarning,
 } from './SettingsPopup.styles';
 import SettingsSection from './SettingsSection/SettingsSection';
 import { SettingsItem, StyledHypeButton } from './SettingsSection/SettingsSection.styles';
 
 const SettingsPopup: React.FC = () => {
   const t = useTranslations();
+  const router = useRouter();
   const dispatch = useDispatch();
   const tSettings = useTranslations('profile_settings');
-  const [isTablet, setIsTablet] = useState(false);
+  const nameEdit = useSelector((state: RootState) => state.settings.nameEdit);
+  const setNameEdit = useCallback((value: string) => {
+    dispatch(setNameEditAction(value));
+  }, [dispatch]);
 
   const {
     openEmailEdit, setOpenEmailEdit,
     openNameEdit, setOpenNameEdit,
-    loading, nameEdit, setNameEdit,
+    loading, isTablet,
     isPrivate, isPromoEmailsOn, referral, settingsData,
     handleUpdate, handleClose, handleCopy,
     handleToggle, handlePromoOffersChange,
@@ -46,27 +55,29 @@ const SettingsPopup: React.FC = () => {
     avatarUrl, createdAt, emailVerified,
   } = user!;
 
-  useEffect(() => {
-    const handleResize = () => {
-      setIsTablet(window.innerWidth <= 1024);
-    };
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => {
-      window.removeEventListener('resize', handleResize);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (isTablet && !isEditNamePopupOpen && openNameEdit) {
-      setIsEditNameInputOpen(false);
+  const handleOpenNameEdit = useCallback(() => {
+    setOpenNameEdit(true);
+    if (isTablet) {
       setIsEditNamePopupOpen(true);
       dispatch(openModal({ content: <EditNamePopup />, id: 'edit_name_popup', onClose: handleClose }));
-    }
+    } else setIsEditNameInputOpen(true);
+  }, [dispatch, isTablet, setIsEditNamePopupOpen, setIsEditNameInputOpen, setOpenNameEdit, handleClose]);
+
+  useEffect(() => {
     if (!isTablet && isEditNamePopupOpen && openNameEdit) {
       setIsEditNameInputOpen(true);
       setIsEditNamePopupOpen(false);
       dispatch(closeModal('edit_name_popup'));
+    }
+    if (!openNameEdit) {
+      setIsEditNameInputOpen(false);
+      setIsEditNamePopupOpen(false);
+      dispatch(closeModal('edit_name_popup'));
+    }
+    if (isTablet && !isEditNamePopupOpen && openNameEdit) {
+      setIsEditNameInputOpen(false);
+      setIsEditNamePopupOpen(true);
+      dispatch(openModal({ content: <EditNamePopup />, id: 'edit_name_popup', onClose: handleClose }));
     }
   }, [isTablet, isEditNamePopupOpen, openNameEdit, isEditNameInputOpen]);
 
@@ -104,19 +115,19 @@ const SettingsPopup: React.FC = () => {
       label: 'Email',
       type: 'email',
       content: (
-        <>
-          <Typography fontWeight={700}>{email}</Typography>
+        <Box display="flex" flexWrap="nowrap" overflow="hidden" alignItems="center" gap="10px">
+          <Typography whiteSpace="nowrap" overflow="hidden" textOverflow="ellipsis" fontWeight={700}>{email}</Typography>
           {emailVerified ? (
-            <SealCheck size="20px" fill="#91FF4D" />
+            <StyledSealCheck fill="#91FF4D" />
           ) : (
             <>
               <>
-                <Warning fill="#EFC045" />
+                <StyledWarning fill="#EFC045" />
                 <HypeButton startIcon={<PencilSimpleLine size="20px" fill="#91FF4D" />} onClick={() => setOpenEmailEdit(true)} />
               </>
             </>
           )}
-        </>
+        </Box>
       ),
     },
     {
@@ -195,13 +206,7 @@ const SettingsPopup: React.FC = () => {
                 <StyledTypography variant="h5" fontWeight={700}>{name}</StyledTypography>
               </Box>
               <HypeButton
-                startIcon={<PencilSimpleLine size="24px" fill="#91FF4D" onClick={() => {
-                  setOpenNameEdit(true);
-                  if (isTablet) {
-                    setIsEditNamePopupOpen(true);
-                    dispatch(openModal({ content: <EditNamePopup />, id: 'edit_name_popup', onClose: handleClose }));
-                  } else setIsEditNameInputOpen(true);
-                }} />}
+                startIcon={<PencilSimpleLine size="24px" fill="#91FF4D" onClick={handleOpenNameEdit} />}
               />
             </StyledIconContainer>
           )}
@@ -236,6 +241,10 @@ const SettingsPopup: React.FC = () => {
             height="48px"
             variant="contained"
             startIcon={<ArrowRight size="24px" />}
+            onClick={() => {
+              dispatch(closeAllModals());
+              router.push('affiliates#referral-section');
+            }}
           />
         </StyledInfoContainer>
       </StyledBackgroundContainer>

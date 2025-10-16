@@ -3,7 +3,6 @@ import { Box, Typography } from '@mui/material';
 import React, { useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/routing';
 import { Facebook, Google, Lock, Message, RocketLaunch } from '@/icons';
 import ValidationItem from '@/components/Common/HypeValidationItem/HypeValidationItem';
 import HypeCheckbox from '@/components/Common/HypeCheckbox/HypeCheckbox';
@@ -13,7 +12,7 @@ import {
   StyledAuthAnimatedBox, StyledAuthAnimatedInput,
   StyledAuthButton, StyledAuthBoxContainer, StyledAuthForm,
   StyledAuthList, StyledOAuthFacebook, StyledOAuthGoogle,
-  StyledAuthSpan,
+  StyledAuthTitle,
 } from './AuthBlock.styles';
 import { useAuthLogic } from './useAuthLogic';
 
@@ -62,15 +61,9 @@ const AuthBlock: React.FC = () => {
         justifyContent="center"
         alignItems="center"
       >
-        <Typography
+        <StyledAuthTitle
           variant="h5"
-          fontWeight={900}
-          textTransform="uppercase"
-          textAlign="center"
-        >
-          <StyledAuthSpan color="#91FF4D">{t('sign_up')} </StyledAuthSpan>
-          <StyledAuthSpan>{t('for_free')}</StyledAuthSpan>
-        </Typography>
+          dangerouslySetInnerHTML={{ __html: t.raw('sign_up_for_free') }} />
       </Box>
 
       <StyledAuthForm>
@@ -121,16 +114,7 @@ const AuthBlock: React.FC = () => {
                 variant="body2"
                 textAlign="left"
                 lineHeight="1.5"
-              >
-                {t('checkbox_agreement_policy_and_terms_part')}{' '}
-                <Link color="success" href="/terms-of-service">
-                  {t('terms_of_service')}
-                </Link>{' '}
-                {t('and')}{' '}
-                <Link color="success" href="/privacy-policy">
-                  {t('privacy_policy')}
-                </Link>
-              </Typography>
+                dangerouslySetInnerHTML={{ __html: t.raw('checkbox_agreement_policy_and_terms_part') }} />
             }
           />
           {showCheckBoxError && (
@@ -144,12 +128,7 @@ const AuthBlock: React.FC = () => {
             textAlign="left"
             lineHeight="1.5"
             marginTop="10px"
-          >
-            {t('personal_data_info')}{' '}
-            <Link color="success" href="/privacy-policy">
-              {t('privacy_policy')}
-            </Link>
-          </Typography>
+            dangerouslySetInnerHTML={{ __html: t.raw('personal_data_info') }} />
         </StyledAuthAnimatedBox>
         <StyledAuthButton
           width="100%"

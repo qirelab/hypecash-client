@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.hypecash",
+    "sha256_cert_fingerprints": [
+      "70:8B:9D:A2:0F:0B:76:6C:C8:15:B9:BD:BD:5E:88:5B:82:54:85:D4:C3:0E:F8:82:CA:4E:65:A4:E5:F0:AF:8F"
+    ]
+  }
+}]

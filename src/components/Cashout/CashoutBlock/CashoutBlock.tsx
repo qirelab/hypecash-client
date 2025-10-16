@@ -2,12 +2,13 @@
 import React from 'react';
 import { useTranslations } from 'next-intl';
 import { useDispatch } from 'react-redux';
-import { Box, CircularProgress } from '@mui/material';
+import { Box } from '@mui/material';
 import CashoutCard from '@/components/Cashout/CashoutCard/CashoutCard';
 import { openModal } from '@/store/slice/modal';
 import CashoutPopup from '@/components/CashoutPopup/CashoutPopup';
 import { useAuthStore } from '@/hooks/use-auth-store';
-import { CashoutBlockProps, CashoutCardsContainer, StyledTitle } from './CashoutBlock.styles';
+import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
+import { CashoutBlockProps, CashoutCardsContainer, StyledCashoutBlock, StyledTitle } from './CashoutBlock.styles';
 
 const CashoutBlock: React.FC<CashoutBlockProps> = ({
   title, cashouts,
@@ -15,49 +16,54 @@ const CashoutBlock: React.FC<CashoutBlockProps> = ({
   const t = useTranslations();
   const dispatch = useDispatch();
   const { user } = useAuthStore();
-
+  const hidden = ['paypal'];
   return (
-    <Box display="flex" flexDirection="column" gap="20px">
+    <StyledCashoutBlock>
       <StyledTitle>
         {t(title)}
       </StyledTitle>
       {!user ? (
         <Box display="flex" alignItems="center" justifyContent="center" height="33vh">
-          <CircularProgress />
+          <HypeCircularProgress width="50px" height="50px" />
         </Box>
       ) : (
         <CashoutCardsContainer>
-          {cashouts.map(({ name, image, minAmount, withdrawalFee, backgroundImageMethod, note, cards }) => (
-            <CashoutCard
-              key={name}
-              name={name}
-              image={image}
-              currentAmount={user.balance / 1000}
-              minAmount={minAmount}
-              onClick={() =>
-                dispatch(
-                  openModal({
-                    id: 'cashout-popup',
-                    fullScreenOnMobile: true,
-                    withoutBackButton: true,
-                    content: (
-                      <CashoutPopup
-                        imageMethod={image}
-                        withdrawalFee={withdrawalFee}
-                        backgroundImageMethod={backgroundImageMethod}
-                        note={note}
-                        cards={cards}
-                        title={name}
-                      />
-                    ),
-                  })
-                )
-              }
-            />
-          ))}
+          {cashouts
+            .filter(({ name }) => {
+              const isFeatureEnabled = process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true';
+              return isFeatureEnabled || !hidden.includes(name.toLowerCase());
+            })
+            .map(({ name, image, minAmount, withdrawalFee, backgroundImageMethod, note, cards }) => (
+              <CashoutCard
+                key={name}
+                name={name}
+                image={image}
+                currentAmount={user.balance / 1000}
+                minAmount={minAmount}
+                onClick={() =>
+                  dispatch(
+                    openModal({
+                      id: 'cashout-popup',
+                      fullScreenOnMobile: true,
+                      withoutBackButton: true,
+                      content: (
+                        <CashoutPopup
+                          imageMethod={image}
+                          withdrawalFee={withdrawalFee}
+                          backgroundImageMethod={backgroundImageMethod}
+                          note={note}
+                          cards={cards}
+                          title={name}
+                        />
+                      ),
+                    })
+                  )
+                }
+              />
+            ))}
         </CashoutCardsContainer>
       )}
-    </Box>
+    </StyledCashoutBlock>
   );
 };
 

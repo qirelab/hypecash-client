@@ -11,6 +11,7 @@ import {
   StyledIconContainer, StyledLink, StyledList,
   StyledListOffersBlockContainer,
   StyledListOffersBlockContainerInner,
+  StyledNavButtonsContainer,
   StyledNavContainer,
   StyledNoItemsContainer,
   StyledTitle,
@@ -19,12 +20,17 @@ import {
 const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
   children, tooltip, href, countBlocked,
   title, icon, nothingTitle, nothingSubtitile,
-  blockedTitle, blockedSubtitle, blocked = false, onScrollEnd, ...props
+  blockedTitle, blockedSubtitle, blocked = false,
+  onScrollEnd, hideNavButtonsOnTablet = false,
+  hideViewAllOnTablet = true, viewAllButtonVariant = 'primary',
+  hideViewAll = false, hideNavButtons = false,
+  capitalizeBoldMobileHeading = false, ...props
 }) => {
   const [disableLeftButton, setDisableLeftButton] = useState(blocked);
   const [disableRightButton, setDisableRightButton] = useState(blocked);
   const t = useTranslations();
   const listRef = useRef<HTMLDivElement>(null);
+  const hasChildren = React.Children.count(children) > 0;
 
   const scroll = (direction: 'left' | 'right') => {
     if (!listRef.current) return;
@@ -73,7 +79,8 @@ const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
         handleScroll();
       }, 0);
     }
-    if (React.Children.toArray(children).length === 0) {
+    window.addEventListener('resize', handleScroll);
+    if (!hasChildren) {
       setDisableLeftButton(true);
       setDisableRightButton(true);
     }
@@ -86,41 +93,55 @@ const ListOffersBlock: React.FC<ListOffersBlockProps> = ({
   }, [children]);
 
   return (
-    <StyledListOffersBlockContainer {...props}>
+    <StyledListOffersBlockContainer
+      {...props}
+      isEmpty={!hasChildren}
+    >
       <StyledListOffersBlockContainerInner
-        justifyContent={title && icon ? 'space-between' : 'flex-end'}>
-        {title && icon && (<Box display="flex" gap="10px" alignItems="center">
-          <StyledIcon name={icon} size={32} fill="#91FF4D" />
-          <StyledTitle>
-            {t(title)}
-          </StyledTitle>
+        justifyContent={(title || icon) ? 'space-between' : 'flex-end'}>
+        {(title || icon) && (<Box display="flex" gap="10px" alignItems="center">
+          {icon && <StyledIcon name={icon} size={32} fill="#91FF4D" />}
+          {title &&
+            <StyledTitle
+              capitalizeBoldMobileHeading={capitalizeBoldMobileHeading}>
+              {t(title)}
+            </StyledTitle>
+          }
           {tooltip &&
             <HypeTooltip variant="light" placement="top" title={t(tooltip)}>
               <Question size="24px" fill="#A7B1F4" />
             </HypeTooltip>
           }
         </Box>)}
-        <StyledNavContainer>
-          {href && (<StyledLink href={href}>
-            {t('view_all')}
-          </StyledLink>)}
-          <Box display="flex" alignItems="center" gap="7px">
-            <StyledButton
-              variant="contained"
-              startIcon={<CaretLeft fill="#91FF4D" width="6px" height="12px" />}
-              onClick={() => scroll('left')}
-              disabled={disableLeftButton}
-            />
-            <StyledButton
-              variant="contained"
-              startIcon={<CaretRight fill="#91FF4D" width="6px" height="12px" />}
-              onClick={() => scroll('right')}
-              disabled={disableRightButton}
-            />
-          </Box>
+        <StyledNavContainer
+          isEmpty={!hasChildren}
+        >
+          {href && !hideViewAll &&
+            <StyledLink href={href}
+              variant={viewAllButtonVariant}
+              hideViewAllOnTablet={hideViewAllOnTablet}>
+              {t('view_all')}
+            </StyledLink>
+          }
+          {!hideNavButtons && hasChildren &&
+            <StyledNavButtonsContainer hideNavButtonsOnTablet={hideNavButtonsOnTablet}>
+              <StyledButton
+                variant="contained"
+                startIcon={<CaretLeft fill="#91FF4D" width="6px" height="12px" />}
+                onClick={() => scroll('left')}
+                disabled={disableLeftButton}
+              />
+              <StyledButton
+                variant="contained"
+                startIcon={<CaretRight fill="#91FF4D" width="6px" height="12px" />}
+                onClick={() => scroll('right')}
+                disabled={disableRightButton}
+              />
+            </StyledNavButtonsContainer>
+          }
         </StyledNavContainer>
       </StyledListOffersBlockContainerInner>
-      {React.Children.toArray(children).length > 0 ?
+      {hasChildren ?
         <Box width="100%" height="100%">
           <StyledList ref={listRef}>
             {React.Children.toArray(children)[0]}

@@ -6,6 +6,7 @@ import backgroundSliceReducer from './slice/background';
 import cashoutSliceReducer from './slice/cashout';
 import statisticSliceReducer from './slice/statistic';
 import leftTabletMenuSliceReducer from './slice/LeftTabletMenu';
+import settingsSliceReducer from './slice/settings';
 
 const store = configureStore({
   reducer: {
@@ -16,6 +17,7 @@ const store = configureStore({
     cashouts: cashoutSliceReducer,
     statisticSliceMode: statisticSliceReducer,
     leftTabletMenuSliceMode: leftTabletMenuSliceReducer,
+    settings: settingsSliceReducer,
   },
   middleware: (getDefaultMiddleware) => getDefaultMiddleware({
     serializableCheck: false,

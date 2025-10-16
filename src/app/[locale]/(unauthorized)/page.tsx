@@ -1,5 +1,5 @@
 import { getTranslations } from 'next-intl/server';
-import { Box, CircularProgress, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import languagesData from '@/store/static/Languages.json';
 import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
 import AuthBlock from '@/components/Auth/AuthBlock';
@@ -20,6 +20,7 @@ import CashoutsViaBlock from '@/components/CashoutsViaBlock/CashoutsViaBlock';
 import LiveCashoutsBlock from '@/components/LiveСashoutsBlock/LiveСashoutsBlock';
 import ReviewBlock from '@/components/ReviewBlock/ReviewBlock';
 import HypeLiveAccounts from '@/components/Common/HypeLiveAccounts/HypeLiveAccounts';
+import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
 import { getFormatedEarnings } from '@/utils/serverUtils';
 import SteamAuth from './HomePageComponents/SteamAuth';
 import {
@@ -31,6 +32,7 @@ import {
 import { SignUpButton } from './HomePageComponents/ClientComponents';
 import Cashouts from './HomePageComponents/Cashouts';
 import OpenPopup from './HomePageComponents/OpenModal';
+import OpenSignInPopup from './HomePageComponents/OpenSignInPopup';
 
 export interface Earning {
   averageTime: number | string;
@@ -75,6 +77,7 @@ export default async function HomePage() {
       <SteamAuth />
       <Cashouts />
       <OpenPopup />
+      <OpenSignInPopup />
       <StyledLiveAccountsSection component="section">
         {process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true' &&
           <HypeLanguageDropdown size="small" langs={languagesData} />
@@ -84,25 +87,25 @@ export default async function HomePage() {
       <StyledAuthSection component="section">
         <StyledWrapper gap="91px">
           <Box>
-            <StyledHeaderTitle variant="h1">
-              <span>
-                {tPaid('title.get_paid')}
-              </span>{' '}
-              {tPaid('title.for_testing')}
-            </StyledHeaderTitle>
+            <StyledHeaderTitle
+              variant="h1"
+              dangerouslySetInnerHTML={{ __html: tPaid.raw('title.get_paid') }} />
             <MainSubtitleBox>
               <StyledSubTitle>
-                {tPaid('title.earn_up_to')}{' '}
-                <Typography component="span" variant="inherit" color="white">
-                  ${offerEarning.toFixed(2)}
-                </Typography>{' '}
-                {tPaid('title.per_offer')}
+                {tPaid.rich('title.earn_up_to', {
+                  amount: `$${offerEarning.toFixed(2)}`,
+                  bold: (chunks) => (
+                    <Typography component="span" variant="inherit" color="white">
+                      {chunks}
+                    </Typography>
+                  ),
+                })}
               </StyledSubTitle>
               <Box display="flex" flexDirection="row" alignItems="center" gap="8px">
                 <Box borderRadius="50%" width="6px" height="6px" sx={{ backgroundColor: 'success.main' }} />
                 <StyledSubTitle>
                   <Typography component="span" variant="inherit" color="white">
-                    {offers ? offers.meta.total : <CircularProgress size={14} />}
+                    {offers ? offers.meta.total : <HypeCircularProgress width="14px" height="14px" />}
                   </Typography>{' '}
                   {tPaid('title.available_offers_now')}
                 </StyledSubTitle>
@@ -119,26 +122,23 @@ export default async function HomePage() {
         <StyledWrapper>
           {earnings ? <StatisticsBlock cards={getFormatedEarnings(earnings)} /> :
             <Box display="flex" alignItems="center" justifyContent="center" width="100%" height="100%">
-              <CircularProgress />
+              <HypeCircularProgress width="50px" height="50px" />
             </Box>
           }
         </StyledWrapper>
       </StatisticBlockSection>
       <WantToEarnSection component="section">
         <StyledWrapper>
-          <HeaderTitle variant="h2">
-            {tWantToEarn('want_to_earn')}<br />
-            <span>
-              {tWantToEarn('here_how')}
-            </span>
-          </HeaderTitle>
+          <HeaderTitle
+            variant="h2"
+            dangerouslySetInnerHTML={{ __html: tWantToEarn.raw('want_to_earn_here_how') }} />
           <StartEarningBlock cards={StartEarning} />
           <SignUpButton>
             {t('start_earning')}
           </SignUpButton>
           <Box>
             <Typography variant="subtitle1" color="primary.light" fontWeight={700} textAlign="center">
-              {tInroBlock('see_our')} {reviews ? reviews.total : <CircularProgress size={14} />} {tInroBlock('reviews_on')}
+              {tInroBlock('see_our', { amount: reviews ? reviews.total.toLocaleString('en-US') : 0 })}
             </Typography>
             <StyledRaitingContainer />
           </Box>
@@ -149,24 +149,15 @@ export default async function HomePage() {
       </Box>
       <BestWaysEarnSection component="section">
         <StyledWrapper gap="38px">
-          <HeaderTitle variant="h1">
-            {tWaysToEarn('best')}
-            <span>{' '}
-              {tWaysToEarn('ways_to_earn')}
-            </span>
-          </HeaderTitle>
+          <HeaderTitle variant="h1"
+            dangerouslySetInnerHTML={{ __html: tWaysToEarn.raw('best_ways_to_earn') }} />
           <StatisticsBlock typographyWidth="300px" cards={WaysToEarn} />
         </StyledWrapper>
       </BestWaysEarnSection>
       <MakeMoneySection component="section">
         <StyledWrapper gap="38px">
-          <HeaderTitle variant="h1">
-            {tSiteToMakeMoney('we_are_the_1_site_to_make_money')}
-            <span>
-              <br />
-              {tSiteToMakeMoney('here_is_why')}
-            </span>
-          </HeaderTitle>
+          <HeaderTitle variant="h1"
+            dangerouslySetInnerHTML={{ __html: tSiteToMakeMoney.raw('we_are_the_1_site_to_make_money') }} />
           <StatisticsBlock typographyWidth="300px" cards={ReasonsToMakeMoney} />
         </StyledWrapper>
       </MakeMoneySection>
@@ -175,12 +166,8 @@ export default async function HomePage() {
       </Box>
       <AboutHypecashSection component="section">
         <StyledWrapper gap="38px">
-          <HeaderTitle variant="h1">
-            {tReviewBlock('everyones_talking_about')}{' '}
-            <span>
-              {t('hype_cash')}
-            </span>
-          </HeaderTitle>
+          <HeaderTitle variant="h1"
+            dangerouslySetInnerHTML={{ __html: tReviewBlock.raw('everyones_talking_about') }} />
           <ReviewBlock reviews={reviews} maxWidth="1105px" />
         </StyledWrapper>
       </AboutHypecashSection>

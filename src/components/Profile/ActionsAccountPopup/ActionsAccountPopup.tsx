@@ -9,7 +9,7 @@ import { handleUserDelete } from '@/api/user';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import { closeAllModals, closeModal } from '@/store/slice/modal';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
-import { ActionsAccountProps, StyledButton, StyledContainer } from './ActionsAccountPopup.styles';
+import { ActionsAccountProps, StyledButton, StyledContainer, StyledTypography } from './ActionsAccountPopup.styles';
 
 const codeWorld = 'DELETE';
 
@@ -51,21 +51,14 @@ const ActionsAccountPopup: React.FC<ActionsAccountProps> = ({ type }) => {
         <Typography variant="h5" fontWeight={700} textAlign="center">
           {type === 'delete' ? t('acount_actions.delete_your_account') : t('logout')}
         </Typography>
-        <Typography fontWeight={700} color="primary.light" textAlign="center">
-          {type === 'delete' ? (
-            <>
-              {t('acount_actions.to_delete_account')}{' '}
-              <Typography component="span" variant="inherit" color="#FF8D8D">
-                &apos;{codeWorld}&apos;
-              </Typography>{' '}
-              {t('acount_actions.below_please_note')}
-            </>
-          ) : (
-            <>
-              {t('acount_actions.you_are_about')}
-            </>
-          )}
-        </Typography>
+        <StyledTypography fontWeight={700} color="primary.light" textAlign="center"
+          dangerouslySetInnerHTML={{
+            __html:
+              type === 'delete'
+                ? `${t.raw('acount_actions.to_delete_account')} ${t('acount_actions.below_please_note')}`
+                : t('acount_actions.you_are_about'),
+          }}
+        />
       </Box>
       {type === 'delete' && (
         <HypeInput backgroundcolor="#1C2147" placeholder="Delete" onChange={handleInputChange} />

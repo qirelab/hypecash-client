@@ -7,22 +7,24 @@ import { useTranslations } from 'next-intl';
 import { CaretLeft, MoneyFlat } from '@/icons';
 import Icon from '@/components/Common/Icon/Icon';
 import { closeModal } from '@/store/slice/modal';
-import { useSession } from '@/hooks/use-session';
 import {
   QROfferPopupProps,
   StyledBackButtonPopup,
   StyledBackgroundContainerPopup,
+  StyledContainer,
   StyledDeviceBoxPopup,
   StyledMoneyContainerPopup,
+  StyledOfferContainer,
   StyledOfferImagePopup,
   StyledQRContainerPopup,
+  StyledTitlePopup,
 } from './QROfferPopup.styles';
 
 const QROfferPopup: React.FC<QROfferPopupProps> = ({
   isDesktop = false,
   isAndroid = false,
   isIos = false,
-  id,
+  apiUrl,
   name,
   image,
   price,
@@ -35,23 +37,13 @@ const QROfferPopup: React.FC<QROfferPopupProps> = ({
   ].filter(device => device.available);
   const dispatch = useDispatch();
   const t = useTranslations();
-  const { user } = useSession();
-  const apiUrl = `${process.env.NEXT_PUBLIC_SERVER}/offers`;
 
   const handleCloseModal = async () => {
     dispatch(closeModal('qr-offer'));
   };
 
   return (
-    <Box
-      width="520px"
-      height="491px"
-      display="flex"
-      alignItems="center"
-      flexDirection="column"
-      padding="20px"
-      gap="20px"
-    >
+    <StyledContainer>
       <Box
         display="flex"
         width="100%"
@@ -68,21 +60,12 @@ const QROfferPopup: React.FC<QROfferPopupProps> = ({
         </StyledBackButtonPopup>
       </Box>
       <StyledBackgroundContainerPopup>
-        <Typography
-          component="h1"
-          textTransform="uppercase"
-          fontWeight={700}
-          fontSize={20}
-          textAlign="center"
-          lineHeight="10px"
-        >
+        <StyledTitlePopup component="h1">
           {t('qr_offer.scan_the_qr_code')}
-        </Typography>
-        {user &&
-          <StyledQRContainerPopup>
-            <QRCodeCanvas value={`${apiUrl}/${id}/redirect/users/${user.uid}`} size={105} />
-          </StyledQRContainerPopup>
-        }
+        </StyledTitlePopup>
+        <StyledQRContainerPopup>
+          <QRCodeCanvas value={apiUrl} size={105} />
+        </StyledQRContainerPopup>
         <Typography
           component="p"
           fontWeight={700}
@@ -106,12 +89,7 @@ const QROfferPopup: React.FC<QROfferPopupProps> = ({
           ))}
         </Box>
       </StyledBackgroundContainerPopup>
-      <Box
-        display="flex"
-        alignItems="center"
-        justifyContent="space-between"
-        width="100%"
-      >
+      <StyledOfferContainer>
         <StyledOfferImagePopup backgroundimage={image} />
         <Box
           display="flex"
@@ -150,8 +128,8 @@ const QROfferPopup: React.FC<QROfferPopupProps> = ({
             ${price / 1000}
           </Typography>
         </StyledMoneyContainerPopup>
-      </Box>
-    </Box>
+      </StyledOfferContainer>
+    </StyledContainer>
   );
 };
 

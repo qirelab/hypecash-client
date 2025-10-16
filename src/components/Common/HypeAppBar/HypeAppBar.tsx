@@ -30,9 +30,7 @@ interface Notification {
 }
 
 const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification, ...props }) => {
-  const appBarT = useTranslations('app_bar');
   const authT = useTranslations('auth_block');
-
   const [isTablet, setIsTablet] = useState(false);
 
   const {
@@ -110,7 +108,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
               <Typography
                 fontWeight={900}
                 fontSize={64} color="#FFF">
-                {appBarT('brand.hype')}<span>{appBarT('brand.cash')}</span>
+                Hype<span>Cash</span>
               </Typography>
             </StyledBoxLogo>
           </Link>
@@ -173,12 +171,12 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
             <HypeIconToogleButton
               isActive={activeButton === 'notification'}
               icon={notificationIcon}
-              onClick={handleNotificationClick} 
+              onClick={handleNotificationClick}
             />
             <HypeIconToogleButton
               isActive={activeButton === 'chat'}
               icon={Chat}
-              onClick={handleChatClick} 
+              onClick={handleChatClick}
             />
           </Box>
         }
@@ -188,7 +186,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
             <HypeIconToogleButton
               isActive={activeButton === 'notification'}
               icon={notificationIcon}
-              onClick={handleNotificationClick} 
+              onClick={handleNotificationClick}
             />
           </>
         }

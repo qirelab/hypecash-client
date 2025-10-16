@@ -41,3 +41,9 @@ export const StyledTitle = styled(Typography)(() => ({
     fontSize: '20px',
   },
 }));
+
+export const StyledCashoutBlock = styled(Box)(() => ({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '20px',
+}));

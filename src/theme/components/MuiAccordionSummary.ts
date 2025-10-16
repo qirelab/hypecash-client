@@ -11,8 +11,13 @@ const MuiAccordionSummary = {
         position: 'absolute',
         bottom: '0px',
         left: '20px',
-        right: '20px',
+        right: '0px',
         borderBottom: '1px solid #2d3362',
+      },
+      '&[aria-expanded="true"]': {
+        '&::before': {
+          borderBottom: 'none',
+        },
       },
       padding: '0 20px',
       [`& .${accordionSummaryClasses.expandIconWrapper}.${accordionSummaryClasses.expanded}`]: {

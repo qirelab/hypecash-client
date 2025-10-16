@@ -1,7 +1,8 @@
 import React from 'react';
 import { useTranslations } from 'next-intl';
-import { Box, CircularProgress, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import OfferCard from '@/components/Offers/OfferCard/OfferCard';
+import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
 import {
   IntroBlockProps, StyledContainer,
   StyledOffersContainer, StyledRaiting, StyledRaitingContainer,
@@ -19,13 +20,13 @@ const IntroBlock: React.FC<IntroBlockProps> = ({ reviews, offers }) => {
           </Box>
         )) : (
           <Box display="flex" alignItems="center" justifyContent="center" width="100%" height="100%">
-            <CircularProgress />
+            <HypeCircularProgress width="50px" height="50px" />
           </Box>
         )}
       </StyledOffersContainer>
       <StyledRaiting>
         <Typography variant="subtitle1" color="primary.light" fontWeight={700}>
-          {t('see_our')} {reviews ? reviews.total.toLocaleString('en-US') : <CircularProgress size={14} />} {t('reviews_on')}
+          {t('see_our', { amount: reviews ? reviews.total.toLocaleString('en-US') : 0 })}
         </Typography>
         <StyledRaitingContainer />
       </StyledRaiting>

@@ -36,6 +36,7 @@ export const StyledWithdrawCardContainer = styled(Box)<{ hashover?: boolean, sel
 export const StyledBackgroundCashout = styled(Box)(() => ({
   background: 'rgba(77, 84, 146, 0.3)',
   display: 'flex',
+  flex: 1,
   flexDirection: 'column',
   width: '100%',
   borderRadius: '20px 20px 0 0',

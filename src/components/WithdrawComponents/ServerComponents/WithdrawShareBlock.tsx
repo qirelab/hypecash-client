@@ -39,7 +39,7 @@ const WithdrawShareBlock: React.FC<{ children: React.ReactNode; pathname: string
   const selectedCards = defaultCards || descriptionCards || skinsCards || null;
 
   return (
-    <Box component="main" display="flex" flexDirection="column" width="100%" position="relative">
+    <Box component="main" display="flex" flex={1} flexDirection="column" width="100%" position="relative">
       {pageData &&
         <StyledBackgroundWithdraw url={pageData.bg}>
           <BackHypeButton

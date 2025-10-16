@@ -1,20 +1,17 @@
 'use client';
 import React from 'react';
 import { useTranslations } from 'next-intl';
-import { AxiosError, AxiosResponse } from 'axios';
 import { Typography, Box } from '@mui/material';
 import { useDispatch } from 'react-redux';
 import { AndroidLogo, AppleLogo, ArrowRight, Desktop, Play, Star } from '@/icons';
-import { handleOfferFetch } from '@/api/offer';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import HypeChip from '@/components/Common/HypeChip/HypeChip';
 import { openModal } from '@/store/slice/modal';
-import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import OfferDetailsPopup from '@/components/Offers/OfferDetailsPopup/OfferDetailsPopup';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import SignUpPopup from '@/components/SignUpPopup/SignUpPopup';
 import {
-  OfferCardProps, OfferWithTasks, StyledCardContainer, StyledCardMedia, StyledHoverContainer,
+  OfferCardProps, StyledCardContainer, StyledCardMedia, StyledHoverContainer,
   StyledIconContainer, StyledPlayButton,
   StyledStartPlayText,
   StyledTypography,
@@ -26,48 +23,21 @@ const OfferCard: React.FC<OfferCardProps> = ({
   const t = useTranslations();
   const dispatch = useDispatch();
   const { user } = useAuthStore();
-  const handleCardClick = async () => {
-    try {
-      if (!user) {
-        dispatch(openModal({ content: <SignUpPopup />, id: 'signup-popup', withoutBackButton: true, fullScreenOnMobile: true }));
-        return;
-      }
-      const { data }: AxiosResponse<OfferWithTasks> = await handleOfferFetch(id);
-      if (!data) {
-        return;
-      }
-      const {
-        name, image, price, popularity, gameUrl, tasks,
-        description, requirements, type,
-        status, partner, isAndroid, isIos, isDesktop, id: offerId,
-      } = data;
-      dispatch(openModal({
-        content: <OfferDetailsPopup
-          id={offerId}
-          name={name}
-          image={image}
-          price={price}
-          popularity={popularity}
-          gameUrl={gameUrl}
-          tasks={tasks}
-          description={description}
-          requirements={requirements}
-          type={type}
-          status={status}
-          provider={partner}
-          isAndroid={isAndroid}
-          isDesktop={isDesktop}
-          isIos={isIos}
-          hiddenDetails={false}
-        />,
-        id: 'offer-details-popup',
-        fullScreenOnMobile: true,
-      }));
-    } catch (error) {
-      if (error instanceof AxiosError) {
-        showSnackbar(error.response?.data?.message || error.message, 'error');
-      }
+  const handleCardClick = () => {
+    if (!user) {
+      dispatch(openModal({ content: <SignUpPopup />, id: 'signup-popup', withoutBackButton: true, fullScreenOnMobile: true }));
+      return;
     }
+
+    dispatch(openModal({
+      content: <OfferDetailsPopup
+        id={id}
+        hiddenDetails={false}
+      />,
+      id: 'offer-details-popup',
+      fullScreenOnMobile: true,
+      withoutBackButton: true,
+    }));
   };
   return (
     <StyledCardContainer onClick={handleCardClick} withbutton={withbutton} {...props}>
@@ -81,7 +51,7 @@ const OfferCard: React.FC<OfferCardProps> = ({
         )}
         {!withbutton && (
           <StyledHoverContainer>
-            <StyledPlayButton>
+            <StyledPlayButton className="play-button">
               <Play size="24px" fill="#91FF4D" />
             </StyledPlayButton>
             <StyledStartPlayText color="success" variant="subtitle1" fontWeight={500}>

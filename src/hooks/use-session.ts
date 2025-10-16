@@ -17,6 +17,9 @@ export function useSession(): UseSessionReturn {
 
   const signOutMutation = api.logout.useMutation({
     onSuccess() {
+      if (window?.ReactNativeWebView?.postMessage) {
+        window.ReactNativeWebView.postMessage('logout');
+      }
       authStore.clear();
       router.push('/');
     },
@@ -55,7 +58,7 @@ export function useSession(): UseSessionReturn {
     user: authStore.user,
     status: authStore.status,
     refresh: async () => {
-      await meQuery.refetch(); 
+      await meQuery.refetch();
     },
     async signOut() {
       await signOutMutation.mutateAsync({

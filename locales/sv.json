@@ -1,0 +1,714 @@
+{
+    "get_paid": "Få betalt för att testa appar, spel och enkäter",
+    "auth_block": {
+        "sign_in_with_google": "Logga in med Google",
+        "sign_in_with_facebook": "Logga in med Facebook",
+        "sign_in_with_steam": "Logga in med Steam",
+        "sign_up_for_free": "<span>Anmäl dig</span> gratis",
+        "sign_up": "Registrera dig",
+        "sign_up_with_span": "registrera <span>dig på</span>",
+        "sign_up_now": "registrera dig nu",
+        "sign_in": "Registrera dig",
+        "sign_in_with_span": "Skriv in <span>in</span>",
+        "subtitle": "och vinn upp till $ 250 i gratisfallet",
+        "start_button": "börja tjäna pengar nu",
+        "email": "E-post",
+        "password": "Lösenord",
+        "forgot_your_password": "Har du glömt ditt lösenord?",
+        "enter_your_email": "Ange din registrerade e-postadress nedan för att få instruktioner för återställning av lösenord.",
+        "send_instructions": "Skicka instruktioner",
+        "email_placeholder": "E-postadress",
+        "password_placeholder": "Ange lösenord",
+        "or": "ELLER",
+        "no_account": "Inget konto?",
+        "get_an_account": "Skaffa ett konto?",
+        "sign_up_with_google": "Registrera dig med Google",
+        "sign_up_with_facebook": "Registrera dig med Facebook",
+        "sign_up_with_steam": "Registrera dig med Steam",
+        "error_unknown": "Ett okänt fel har inträffat",
+        "error_incorrect": "Felaktigt lösenord eller e-post",
+        "error_please_wait": "Vänta en minut innan du försöker utföra åtgärden igen",
+        "account_already_exist": "Mail redan i bruk",
+        "terms_of_service": "Villkor för tjänsten",
+        "privacy_policy": "Integritetspolicy",
+        "error_agreement_privacy_and_terms_checkbox": "Du måste godkänna sekretesspolicyn och användarvillkoren",
+        "personal_data_info": "Ytterligare information om behandlingen av dina personuppgifter finns i <a href='/privacy-policy'>Privacy Policy</a>",
+        "checkbox_agreement_policy_and_terms_part": "Jag samtycker till <a href='/terms-of-service'>Terms of Service</a> och <a href='/privacy-policy'>Privacy Policy</a>",
+        "by_signing_in": "Genom att logga in samtycker du till våra <a href='/terms-of-service'>Terms of Service</a> och <a href='/privacy-policy'>Privacy Policy</a>.",
+        "general_prohibited": "General förbjöd användare att använda flera konton, slutföra erbjudanden på en annan användares konto eller använda någon typ av VPN-, VPS- eller Emulator-programvara.",
+        "users_are_prohibited": "Användare är förbjudna att använda flera konton, slutföra erbjudanden på en annan användares konto eller använda någon typ av VPN-, VPS- eller Emulator-programvara.",
+        "email_validation": {
+            "required": "E-post krävs",
+            "invalid": "Vänligen ange en giltig e-postadress",
+            "incorrect": "E-postadressen är felaktig"
+        },
+        "password_validation": {
+            "min_length": "Måste ha minst 8 tecken",
+            "number": "Måste ha minst 1 nummer",
+            "uppercase": "Måste ha minst 1 stor bokstav",
+            "lowercase": "Måste ha minst 1 brev med små bokstäver"
+        }
+    },
+    "ui": {
+        "sign_in": "Registrera dig",
+        "input_amount_button": "Max belopp",
+        "input_amount_placeholder": "Ange e-post",
+        "list_button_games": "spel",
+        "vision_button_off": "Visa mindre",
+        "vision_button_on": "Visa mer",
+        "tooltip": {
+            "reach_level_100_to_unlock": "Nå nivå 100 för att låsa upp detta chattrum.",
+            "survey_partners_connect": "Undersökningspartners kopplar dig till hundratals undersökningar som ger dig betalt per slutförd undersökning"
+        }
+    },
+    "filter_offer": {
+        "earn": "TJÄNA <span>på</span>",
+        "all_offers": "Alla erbjudanden <span>på</span>",
+        "on": "på",
+        "sort_by": "Sortera efter",
+        "search": "Sök",
+        "highest_reward": "Högsta belöning",
+        "lowest_reward": "Lägsta belöning",
+        "most_popular": "Mest populära",
+        "filter": "Filter",
+        "device": "Enhet",
+        "what_are_you_looking_for": "Vad är det du letar efter?"
+    },
+    "offer_list": {
+        "no_offers_found": "Inga erbjudanden hittades"
+    },
+    "footer": {
+        "language": "Språk",
+        "about": {
+            "title": "Om",
+            "blog": "Blogg",
+            "cookie_policy": "Policy för cookies"
+        },
+        "support": {
+            "title": "Stöd",
+            "how_does_hypecash_work": "Hur fungerar HypeCash?",
+            "faq": "VANLIGA FRÅGOR",
+            "business_inquiries": "Förfrågningar från företag"
+        }
+    },
+    "get_paid_for_testing_apps_block": {
+        "title": {
+            "get_paid": "<span>Få betalt</span> för att testa appar, spel och enkäter",
+            "earn_up_to": "Tjäna upp till <bold>{amount}</bold> per erbjudande",
+            "available_offers_now": "tillgängliga erbjudanden nu"
+        }
+    },
+    "want_to_earn_free_cash": {
+        "want_to_earn_here_how": "Vill du tjäna gratis pengar inom några minuter? <br/><span>Här är hur</span>"
+    },
+    "start_earning_block": {
+        "choose_an_offer": "Välj ett erbjudande",
+        "complete_the_offer": "Slutför erbjudandet",
+        "get_paid": "Få betalt",
+        "take_your_pick": "Välj bland uppgifterna på intjäningssidan. Vi listar de bästa erbjudandena från företag som vill göra reklam för sina appar, undersökningar och produkter.",
+        "most_offers": "De flesta erbjudanden är mycket enkla och har redan tjänat pengar för tusentals människor. De flesta erbjudanden tar cirka 5-10 minuter att slutföra.",
+        "for_each_task": "För varje uppgift du slutför belönas du med mynt: 1000 mynt = $1,00. Ta ut mynten och få tag på dina gratis kontanter!"
+    },
+    "how_it_works_block": {
+        "how_it_works": "Så här fungerar det",
+        "to_withdraw_your_earned_coins": "För att ta ut dina intjänade mynt behöver du bara registrera dig.",
+        "you_are_just_three_easy_steps": "Du är bara tre enkla steg från att få dina favoritpresentkort! Följ vår snabba och enkla handledning nedan för att lära dig hur du gör det.",
+        "select_an_offer": "Välj ett erbjudande",
+        "earn_hypecash_coins": "Tjäna Hypecash-mynt",
+        "get_rewarded": "Få belöning",
+        "explore_our_earn_page": "Utforska vår <a href='/earn'>Intjäningssida</a> och välj bland vårt stora utbud av erbjudanden som du kan fullfölja.",
+        "explore_our": "Utforska vår earn-sida och välj bland vårt breda utbud av erbjudanden att genomföra.",
+        "watch_entertaining_videos": "Titta på underhållande videor, spela spel, fyll i enkäter eller ladda ner appar.",
+        "for_every_completed_task": "För varje slutförd uppgift belönar vi dig med Hype cash-mynt.",
+        "once_you_reach": "När du har nått uttagströskeln väljer du din belöning på sidan Utbetalning."
+    },
+    "faq": {
+        "frequently_asked_questions": "Vanliga <span>Frågeställningar</span>",
+        "how_to_make": "Hur tjänar jag pengar på HypeCash?",
+        "how_much_money": "Hur mycket pengar kan du verkligen tjäna på HypeCash?",
+        "how_long": "Hur lång tid tar det att ta ut dina pengar?",
+        "hypecashcom_works": "HypeCash.com samarbetar med företag som vill marknadsföra sina appar, undersökningar och produkter. En uppgift kan vara: Ladda ner en app och nå nivå 5 inom 2 dagar för att tjäna 4000 mynt. För att komma igång väljer du ett erbjudande eller en undersökning. Vi kan rekommendera de utvalda erbjudandena högst upp på tjäna-sidan. Dessa uppgifter är mycket enkla och många människor har redan slutfört dem tidigare. När du har slutfört en uppgift kommer du att få mynt. 1000 mynt motsvarar $1,00. Du kan ta ut mynten för PayPal, VISA-kort, Bitcoin, CS:GO Skins, Amazon-presentkort och flera andra typer av presentkort.",
+        "how_to_earn_paypal": "Hur tjänar jag PayPal-presentkort?",
+        "the_easiest_way_to_earn_paypal": "Det enklaste sättet att tjäna PayPal-presentkort är här på HypeCash genom att helt enkelt registrera dig på vår plattform och slutföra några enkla uppgifter. Uppgifterna kan inkludera att titta på underhållande videor, spela spel, fylla i enkäter eller helt enkelt ladda ner appar. Du är helt fri att välja hur du ska tjäna HypeCash-mynt och när du har tjänat minst 10 000 HypeCash-mynt kan du ta ut dina PayPal-presentkort direkt på vår plattform.",
+        "is_earning_paypal": "Är det legitimt att tjäna PayPal-presentkort?",
+        "how_many_paypal_gift": "Hur många PayPal-presentkort kan jag få?",
+        "how_to_earn_bitcoin": "Hur tjänar man Bitcoin?",
+        "the_best_way_to_earn": "Det bästa sättet att tjäna Bitcoin är genom att använda vår plattform - HypeCash. Vi erbjuder ett enormt utbud av onlineuppgifter som du kan slutföra för att få HypeCash-mynt, som du kan byta mot Bitcoin direkt - eftersom våra utbetalningar är omedelbara! Du kan utföra dessa uppgifter även när du är på språng, eftersom vi också har en lättanvänd Android-app där du kan utföra allt som rör HypeCash. Dessutom har vi låga utbetalningar, så du kommer att kunna ta ut Bitcoin även om du har tjänat så lite som 5 dollar i BTC. Så om du vill ge oss ett försök, se till att registrera dig på HypeCash och börja tjäna Bitcoin direkt!",
+        "is_earning_bitcoin_legit": "Är det legitimt att tjäna Bitcoin?",
+        "how_many_bitcoin_can_i_get": "Hur många Bitcoin kan jag få?",
+        "how_to_earn_ethereum": "Hur tjänar man Ethereum?",
+        "the_easiest_way_to_earn_ethereum": "Det enklaste sättet att tjäna Ethereum är här på HypeCash genom att helt enkelt registrera dig på vår plattform och slutföra några enkla uppgifter. Uppgifterna kan inkludera att titta på underhållande videor, spela spel, fylla i enkäter eller helt enkelt ladda ner appar. Du kan helt fritt välja hur du vill tjäna HypeCash-mynt och när du har tjänat minst 10 000 HypeCash-mynt kan du ta ut dina Ethereum direkt på vår plattform.",
+        "is_earning_ethereum_legit": "Är det legitimt att tjäna Ethereum?",
+        "how_many_Ethereum_can_i_get": "Hur många Ethereum kan jag få?",
+        "how_to_earn_litecoin": "Hur tjänar man Litecoin?",
+        "in_2023_cryptocurrency": "Under 2023 är brytning av kryptovalutor fortfarande en lönsam källa till vinst, om än med minskade belöningar jämfört med tidigare år. Flera faktorer bidrar till detta, till exempel de relativt lägre kryptovalutapriserna under större delen av 2022 och början av 2023.",
+        "is_earning_Litecoin_legit": "Är det legitimt att tjäna Litecoin?",
+        "how_many_litecoin_can": "Hur många Litecoin kan jag få?",
+        "how_to_earn_dogecoin": "Hur tjänar man Dogecoin?",
+        "is_earning_dogecoin_legit": "Är det legitimt att tjäna Dogecoin?",
+        "how_many_dogecoin_can_i_get": "Hur många Dogecoin kan jag få?",
+        "how_to_earn_amazon_gift": "Hur tjänar jag Amazon-presentkort?",
+        "the_easiest_way_to_earn": "Det enklaste sättet att tjäna Amazon-presentkort är här på HypeCash genom att helt enkelt registrera dig på vår plattform och slutföra några enkla uppgifter. Uppgifterna kan inkludera att titta på underhållande videor, spela spel, fylla i enkäter eller helt enkelt ladda ner appar. Du är helt fri att välja hur du ska tjäna HypeCash-mynt och när du har tjänat minst 10 000 HypeCash-mynt kommer du att kunna ta ut dina Amazon-presentkort direkt på vår plattform.",
+        "is_earning_amazon_gift_cards_legit": "Är det legitimt att tjäna Amazon-presentkort?",
+        "how_many_amazon_gift": "Hur många Amazon-presentkort kan jag få?",
+        "can_i_use_visa_gift_card": "Kan jag använda Visa-presentkort globalt?",
+        "the_visa_gift_card": "Visa-presentkortet accepteras över hela världen, överallt där Visa-kort accepteras. Personer som får ett Visa-presentkort kan använda det för att köpa valfri gåva i alla butiker som accepterar Visa-kort.",
+        "how_can_i_check_my_visa": "Hur kan jag kontrollera saldot på mitt Visa-presentkort?",
+        "can_visa_cards": "Kan Visa-kort upphöra att gälla?",
+        "can_you_really_earn_apple": "Kan du verkligen tjäna Apple-presentkort?",
+        "yes_earning_apple": "Ja, att tjäna Apple-presentkort är helt legitimt och i själva verket kan du enkelt tjäna dem här på HypeCash genom att slutföra uppgifter du väljer. Inget trick, kolla bara in vår tjäna-sida och välj bland vårt stora utbud av erbjudanden som du kan slutföra. För varje slutförd uppgift belönar vi dig med HypeCash-mynt. När du har samlat 10 000 HypeCash-mynt kan du hämta ditt Apple-presentkort direkt från vår utbetalningssida - så enkelt är det!",
+        "how_to_earn_apple": "Hur tjänar jag Apple-presentkort?",
+        "how_can_you_load": "Hur kan du ladda ditt presentkort på iTunes?",
+        "how_to_earn_netflix": "Hur tjänar jag Netflix-kortkoder?",
+        "the_easiest_way_to_earn_netflix": "Det enklaste sättet att tjäna Netflix-presentkortskoder är här på HypeCash genom att helt enkelt registrera dig på vår plattform och slutföra några enkla uppgifter. Uppgifterna kan inkludera att titta på underhållande videor, spela spel, fylla i enkäter eller helt enkelt ladda ner appar. Du är helt fri att välja hur du ska tjäna HypeCash-mynt och när du har tjänat minst 10 000 HypeCash-mynt kommer du att kunna ta ut dina Netflix-koder direkt på vår plattform.",
+        "is_earning_netflix": "Är det legitimt att tjäna Netflix-presentkortskoder?",
+        "how_many_netflix": "Hur många Netflix-koder kan jag få?",
+        "how_do_people_earn_zalando": "Hur tjänar man presentkort på Zalando?",
+        "the_easiest_way_to_earn_zalando": "Det enklaste sättet att tjäna Zalando-presentkort är här på HypeCash genom att helt enkelt registrera dig på vår plattform och slutföra några enkla uppgifter. Uppgifterna kan inkludera att titta på underhållande videor, spela spel, fylla i enkäter eller helt enkelt ladda ner appar. Du kan helt fritt välja hur du vill tjäna HypeCash-mynt och när du har tjänat minst 10 000 HypeCash-mynt kan du ta ut ett Zalando-presentkort på 10 USD direkt på vår plattform.",
+        "how_to_redeem_zalando": "Hur löser jag in Zalandos presentkort?",
+        "do_zalando_gift_cards": "Har Zalandos presentkort ett utgångsdatum?",
+        "how_to_earn_plastation": "Hur tjänar jag Plastation-presentkort?",
+        "as_explained_above": "Som förklarats ovan kan du enkelt tjäna PlayStation-presentkort från så kallade GPT-webbplatser (Get-Paid-To). Genom att till exempel utföra några enkla uppgifter, som att titta på underhållande videor, spela spel, fylla i enkäter eller helt enkelt ladda ner appar, kan du tjäna HypeCash-mynt. När du har tjänat minst 10 000 HypeCash-mynt kommer du att kunna ta ut ett PlayStation-presentkort på 10 USD direkt på vår plattform.",
+        "is_earning_psn": "Är att tjäna Psn presentkort?",
+        "how_many_plastation": "Hur många Plastation presentkort kan jag få?"
+    },
+    "ReviewBlock": {
+        "everyones_talking_about": "Alla pratar om <span>HypeCash</span>"
+    },
+    "intro_block": {
+        "see_our": "Se våra recensioner på {amount} "
+    },
+    "ways_to_earn": {
+        "best_ways_to_earn": "bästa <span>sätten att tjäna pengar</span>"
+    },
+    "site_to_make_money": {
+        "we_are_the_1_site_to_make_money": "Vi är den främsta webbplatsen för att tjäna pengar<br/><span>Här är varför</span>",
+        "where_profitable_opportunity": "Där lönsamma möjligheter möter användarvänlighet. Gå med i vår ledande plattform för att tjäna pengar idag!"
+    },
+    "start_earning": "börja tjäna pengar nu",
+    "statistic": {
+        "avarage": {
+            "first": {
+                "title": "0h 17m 16s",
+                "description": "Genomsnittlig tid tills användaren gör sin första utbetalning"
+            },
+            "second": {
+                "title": "$25.00",
+                "description": "Genomsnittliga pengar som användarna tjänade igår"
+            },
+            "third": {
+                "title": "$20,768,351.92",
+                "description": "Totalt intjänade USD på HypeCash"
+            }
+        },
+        "reasons_to_make_money": {
+            "first": {
+                "title": "Högsta utbetalningar",
+                "description": "Tjäna mycket mer än på andra webbplatser. Det är vårt mål att hjälpa dig att tjäna så mycket pengar som möjligt."
+            },
+            "second": {
+                "title": "Omedelbar utbetalning",
+                "description": "Behöver du dina intäkter nu? Det är inget problem. Du kan ta ut dem nästan direkt från 2,00 USD."
+            },
+            "third": {
+                "title": "Dagliga bonusar",
+                "description": "Klättra på den dagliga bonusstegen, nå topplistan eller starta en streak för att tjäna extra belöningar, helt gratis."
+            }
+        },
+        "ways_to_earn": {
+            "first": {
+                "title": "Spela spel",
+                "description": "För att locka till sig fler spelare vill spelbolagen betala dig för att spela deras spel. Låt oss spela!",
+                "addition": "Tjäna per app",
+                "range": "$0.50 - $120"
+            },
+            "second": {
+                "title": "Kompletta erbjudanden",
+                "description": "Lär känna nya företag genom att prova deras appar samtidigt som du tjänar pengar. Det är dags att få betalt för att använda appar!",
+                "addition": "Tjäna per app",
+                "range": "$1.00 - $75"
+            },
+            "third": {
+                "title": "Delta i undersökningar",
+                "description": "Företagen behöver din åsikt för att skapa bättre produkter och tjänster. Det är därför de betalar för din feedback.",
+                "addition": "Tjäna per 5-10 minuters undersökning",
+                "range": "$1.00"
+            }
+        }
+    },
+    "earn_money": {
+        "earn_money": "Tjäna pengar med HypeCash<br/> inom de närmaste <span>15 minuterna</span>",
+        "we_have_got": "Vi har ett otroligt utbud av möjligheter att tjäna pengar i form av uppdrag som väntar på dig."
+    },
+    "categories": {
+        "categories": "Kategorier",
+        "discover_offer": "Upptäck det perfekta erbjudandet som är skräddarsytt just för dig.<br/>Utforska våra kategorier nedan för att hitta erbjudanden som matchar dina intressen.",
+        "complete_simple_tasks": "Utför enkla uppgifter i appar och tjäna pengar.",
+        "play_sought_after": "Spela eftertraktade spel och tjäna pengar samtidigt som du gör det.",
+        "fill_out_different": "Fyll i olika enkäter online för att tjäna pengar.",
+        "simply_sign_up": "Registrera dig helt enkelt för olika produkter och bli belönad.",
+        "get_lucky": "Ha tur med casinoerbjudanden och vinn stort!",
+        "complete_free_trial": "Slutför kostnadsfria testerbjudanden och ta ut pengar till ditt konto.",
+        "complete_app_tasks": "Slutföra App-uppgifter",
+        "play_games_and_earn": "Spela spel och tjäna pengar",
+        "go_to_surveys": "Gå till Enkäter",
+        "sign_up_to_win": "Registrera dig för att vinna",
+        "casino_offers": "Casinoerbjudanden",
+        "free_trial": "Gratis provperiod"
+    },
+    "app": "App",
+    "games": "Spel",
+    "surveys": "Undersökningar",
+    "casino": "Kasinot",
+    "free_trial": "Gratis provperiod",
+    "recommended_block": {
+        "recommended_by": "Rekommenderas av"
+    },
+    "profile_statistic": {
+        "total_earnings": "Total intjäning",
+        "completed_offers": "Färdigställda erbjudanden",
+        "earnings_last_30_days": "Intäkter de senaste 30 dagarna",
+        "users_referred": "Hänvisade användare"
+    },
+    "my_profile": "Min profil",
+    "settings": "Inställningar",
+    "hype_cash": "Hypecash",
+    "cashout_via": "Utbetalning via",
+    "featured_partners": "Utvalda partners",
+    "profile": "Profil",
+    "profile_settings": {
+        "public": "Allmänheten",
+        "private": "Privat",
+        "show_USD": "Visa USD",
+        "live_stats": "Statistik live",
+        "receive_promotional_offers": "Ta emot kampanjerbjudanden",
+        "referrer": "Hänvisare",
+        "referral_earnings": "Intäkter från värvning",
+        "date_joined": "Datum för anslutning",
+        "refer_friends": "Värva vänner",
+        "refer_your_friends": "Värva dina vänner och bli belönad med upp till 30% av deras intäkter",
+        "verification_email": "Verifieringsmail har skickats",
+        "resend_Verification": "Skicka om verifiering",
+        "email_verified": "E-postadressen har verifierats",
+        "username_changed": "Användarnamn har ändrats framgångsrikt",
+        "your_profile_visibility": "Din profils synlighet har ställts in på",
+        "promotional_emails": "Dina reklamutskick har blivit",
+        "enabled": "aktiverad",
+        "disabled": "funktionshindrad"
+    },
+    "view_all": "Visa alla",
+    "featured_section": {
+        "featured_offers": "Utvalda erbjudanden",
+        "not_surveys_available": "Inga undersökningar tillgängliga",
+        "not_offers_available": "Inga erbjudanden tillgängliga",
+        "not_offer_partners_available": "Inte erbjuda partners tillgängliga",
+        "not_surveys_partner_available": "Inte undersökningar partner tillgänglig",
+        "sorry_there_are_no_surveys": "Tyvärr finns det inga undersökningar tillgängliga för dig just nu.",
+        "sorry_there_are_no_offer_partners": "Tyvärr finns det inga erbjudandepartners tillgängliga för dig just nu.",
+        "sorry_there_are_no_surveys_partner": "Tyvärr finns det ingen undersökningspartner tillgänglig för dig just nu.",
+        "sorry_there_are_no_offers": "Tyvärr finns det inga erbjudanden tillgängliga för dig just nu.",
+        "offers_are_locked": "Erbjudanden är låsta",
+        "featured_surveys": "Utvalda enkäter",
+        "surveys_are_locked": "Enkäter är låsta",
+        "complete_your_available": "Fyll i din 1 tillgängliga undersökning för att låsa upp alla undersökningar",
+        "offer_partners": "Erbjuda partners",
+        "surveys_partner": "Undersökningar Partner",
+        "offer_partners_contain": "Erbjudandepartner innehåller hundratals uppgifter att slutföra för att tjäna mynt",
+        "survey_partners_connect": "Undersökningspartners kopplar dig till hundratals undersökningar som ger dig betalt per slutförd undersökning"
+    },
+    "start_offer": "Starta erbjudande",
+    "start_survey": "Starta undersökningen",
+    "logout": "Logga ut",
+    "delete_account": "Ta bort konto",
+    "information": "Information om",
+    "earnings_progress": {
+        "earnings_in_progress_tooltip": "Visar din aktuella inkomst",
+        "only_featured_offers": "Endast utvalda erbjudanden visas här. Dina andra erbjudanden kan hittas direkt i popup-fönstren för erbjudandeväggen.",
+        "earnings_in_progress": "Pågående intjäning",
+        "earnings": "Intäkter",
+        "withdrawals": "Uttag av pengar",
+        "surveys_in_progress": "Pågående undersökningar",
+        "offer_name": "Erbjudandets namn",
+        "reward": "Belöning",
+        "device": "Enhet",
+        "offer_partner": "Erbjuda partner",
+        "support": "Stöd",
+        "view_offer": "Visa erbjudande",
+        "in_progress": "Pågående",
+        "pending": "Avvaktande",
+        "no_earnings_in_progress": "Inga pågående intäkter",
+        "complete_offers_to_see_earnings": "Kompletta erbjudanden för att se intäkter",
+        "blocked_offers": "Blockerade erbjudanden",
+        "blocked_offers_subtitle": "Du kan inte se blockerade erbjudanden här. Du kan hitta dem i popup-fönstren för erbjudandeväggen."
+    },
+    "back": "Tillbaka",
+    "email_updated": "E-post uppdaterad",
+    "amount_of_the_money": "Beloppet av de pengar som utbetalades igår",
+    "live_cashouts": "Live-utbetalningar",
+    "yesterday_users_cashed_out": "Igår betalade användarna ut pengar",
+    "acount_actions": {
+        "to_delete_account": "För att radera ditt konto, vänligen bekräfta genom att skriva <span>'DELETE'</span> nedan.",
+        "below_please_note": "Observera att denna åtgärd är oåterkallelig och att alla dina uppgifter kommer att tas bort permanent.",
+        "you_are_about": "Du är på väg att logga ut från ditt konto, är du säker på att du är säker på detta?",
+        "delete_account": "Ta bort konto",
+        "delete_your_account": "Ta bort ditt konto",
+        "account_deleted": "Kontot har raderats framgångsrikt. Uppdaterar sidan..."
+    },
+    "email_instructions": {
+        "email_instruction_sent": "E-postinstruktion skickad",
+        "please_follow_the_reset_instruction": "Följ instruktionerna för återställning i det e-postmeddelande som vi skickade till följande adress:",
+        "didnt_receive_an_email": "Har du inte fått något e-postmeddelande?",
+        "resend_instructions": "Skicka instruktioner på nytt"
+    },
+    "password_changed": {
+        "password_changed": "Lösenord ändrat!",
+        "you_successfully_changed_your_password": "Du har lyckats ändra ditt lösenord."
+    },
+    "change_password": {
+        "change_password": "Ändra lösenord",
+        "please_enter_your_new_password": "Ange ditt nya lösenord.",
+        "password_dont_match": "Lösenordet stämmer inte överens",
+        "password_is_required": "Lösenord krävs",
+        "confirm_new_password": "Bekräfta nytt lösenord",
+        "reset_url_expired": "URL:en för återställning har gått ut eller är ogiltig, koden får inte vara tom, koden måste vara en sträng",
+        "invalid_code": "Ogiltig eller utgången kod"
+    },
+    "popularity_score": "Popularitetspoäng",
+    "reward": "Belöning",
+    "earn": "Tjäna",
+    "cancel": "Avbryt",
+    "start_game": "Starta spelet",
+    "description": "Beskrivning",
+    "status": "Status",
+    "category": "Kategori",
+    "provider": "Leverantör",
+    "more_info": "Mer information",
+    "not-started": "Ej påbörjat",
+    "in-progress": "Pågående",
+    "completed": "Färdigställd",
+    "steps": "Steg",
+    "go_back": "Gå tillbaka",
+    "qr_offer": {
+        "scan_the_qr_code": "Skanna QR-koden med din telefon.",
+        "available_devices": "Tillgängliga enheter"
+    },
+    "authentication_failed": "Autentiseringen misslyckades",
+    "minutes": "protokoll",
+    "your_referral_link": "Din referenslänk",
+    "share_your_referral_link": "Dela din referenslänk",
+    "referral": {
+        "i_earning_money": "Jag tjänar pengar genom att utföra uppgifter som att testa appar och spela spel på {referralLink}.",
+        "if_you_sign": "Om du registrerar dig via min länk kan du öppna ett gratis ärende och vinna upp till $ 250."
+    },
+    "free": "Gratis",
+    "success": "Framgång",
+    "incorrect_value": "Felaktigt värde",
+    "copied": "Kopierad",
+    "cashout_earnings": {
+        "sign_up_and_cashout": "Registrera dig och ta ut<br/><span>dina intäkter</span>",
+        "use_your_earned_coins": "Använd dina intjänade mynt på HypeCash.com för att ta ut PayPal, Bitcoin, VISA, Amazon & mycket mer! Kryptouttag börjar från $ 0,50"
+    },
+    "ways_to_earn_block": {
+        "paypal": {
+            "title": "Metoder för att tjäna <span>PayPal-pengar</span>",
+            "first": {
+                "title": "Använda HypeCash",
+                "description": "Det snabbaste och mest okomplicerade sättet att tjäna PayPal-pengar är att använda HypeCash, eftersom vi erbjuder PayPal-pengar från så lågt som $ 5! Du är bara tre steg bort från att tjäna PayPal-pengar här på HypeCash eftersom du bara behöver skapa ett nytt konto, slutföra valfria uppgifter (vi har olika uppgifter för allas preferenser) och använda HypeCash-mynt som du har tjänat för att få PayPal-presentkort. Det är lika enkelt som ABC!"
+            },
+            "second": {
+                "title": "Använda Rakuten",
+                "description": "En annan enkel, men inte tekniskt 100% gratis metod för att tjäna PayPal-pengar är att använda Rakuten - cashback-tjänsten som du kan använda för dina favoritbutiker på nätet, samla poäng och tjäna cashback. Denna webbplats stöder mer än 2500 butiker, och ju fler inköp du gör - desto mer PayPal-pengar får du. Tyvärr måste du vänta ganska mycket för att faktiskt få det - upp till tre månader, så om du inte är tålmodig finns det snabbare alternativ där ute."
+            },
+            "third": {
+                "title": "Användning av Honey",
+                "description": "På samma sätt som Rakuten kan du också tjäna PayPal-pengar med Honey Gold - en cashback-tjänst som faktiskt ägs av PayPal, och som har kupongalternativ, så att du också kan spara pengar på alla onlineköp. Till skillnad från den tidigare tjänsten betalar Honey faktiskt ut direkt, och det lägsta belopp du kan ta ut är $ 10."
+            }
+        },
+        "bitcoin": {
+            "title": "Hur man <span>förtjänar Bitcoin</span> enkelt",
+            "first": {
+                "title": "Tjäna Bitcoin med Hypecash",
+                "description": "Det bästa sättet att tjäna Bitcoin är genom att använda vår plattform - HypeCash. Vi erbjuder ett enormt utbud av onlineuppgifter som du kan slutföra för att få HypeCash-mynt, som du kan byta mot Bitcoin direkt - eftersom våra utbetalningar är omedelbara! Du kan utföra dessa uppgifter även när du är på språng, eftersom vi också har en lättanvänd Android-app där du kan utföra allt som rör HypeCash. Dessutom har vi låga utbetalningar, så du kommer att kunna ta ut Bitcoin även om du har tjänat så lite som 5 dollar i BTC. Så om du vill ge oss ett försök, se till att registrera dig på HypeCash och börja tjäna Bitcoin direkt!"
+            },
+            "second": {
+                "title": "Bitcoin Cashback-tjänster",
+                "description": "Om du är en stor online-shoppare kan Bitcoin också bli en av dina otroliga belöningar. Slå två flugor i en smäll, som de flesta skulle säga; köp varor idag och börja samla Bitcoin direkt med hjälp av olika appar eller webbplatser. Jämfört med vanliga cashback-tjänster har de som stöder Bitcoin mycket mindre lista över handlare som stöds - mestadels de populära. Några av de bästa crypto cashback-belöningstjänsterna där ute är The Bitcoin Company, Foldapp och Donut."
+            },
+            "third": {
+                "title": "Belöningar för värvning och affiliateprogram",
+                "description": "Tro det eller ej, du kan också tjäna krypto direkt bara genom att introducera människor till vissa appar eller programvara som belönar dig för det. Dessutom belönar några av de bättre dig till och med med Bitcoin för att registrera dig, så du får bonus Bitcoin bara genom att hänvisa människor att gå med efteråt också. För närvarande kan du välja mellan många affiliate-program som du kan dra nytta av genom din webbplats trafik. Naturligtvis, ju mer trafik och registreringar via din affiliate-länk, desto mer Bitcoin kan du tjäna. Ett annat alternativ är att tjäna Bitcoin med varje kryptohandel du gör."
+            }
+        },
+        "ethereum": {
+            "title": "Sätt att <span>Tjäna Ethereum</span>",
+            "first": {
+                "description": "Du behöver inte hoppa över några hinder för att tjäna Ethereum - du kan enkelt tjäna det här på HypeCash! Allt du behöver göra är att registrera dig på vår plattform och utföra valfria onlineuppgifter för att tjäna HypeCash-mynt. Efter det kan du byta dem mot Ethereum - direkt på vår plattform, utan att behöva göra utbyten och liknande. Dessutom är uttag nästan omedelbara, och du kommer att kunna ta ut mycket låga mängder ETH - till och med $ 2! Så om du letar efter ett enkelt, snabbt och effektivt sätt att tjäna Ethereum, registrera dig på HypeCash och börja tjäna det direkt."
+            },
+            "second": {
+                "title": "Spela kryptospel"
+            },
+            "third": {
+                "title": "Referenser/Affiliate-program",
+                "description": "Hänvisningsprogrammen är också ett enkelt och problemfritt sätt att tjäna en liten mängd ETH. Det finns olika webbplatser som driver dessa remissprogram, men det största erbjudandet tillhandahålls av kryptobörser. Allt du behöver göra är att registrera dig på börserna, tillhandahålla dina KYC-uppgifter och hänvisa någon. Du kan tjäna Ethereum varje gång du lägger till en ny medlem på börsen. Du tjänar också Ethereum när de gör ett köp / försäljning som en procentandel av mäklaravgifterna. Detta är en av de enklaste metoderna för att tjäna Ethereum. Beloppet är dock lite lågt men det finns ingen gräns för hur många nya konton du kan öppna med olika mäklare."
+            }
+        },
+        "litecoin": {
+            "title": "Sätt att tjäna <span>Litecoin</span> enkelt",
+            "first": {
+                "title": "Tjäna Litecoin med hjälp av HypeCash",
+                "description": "HypeCash är den ultimata onlineplattformen som låter dig tjäna Litecoin genom att göra enkla, snabba uppgifter. Litecoin är bland de mest lönsamma kryptokurserna som handlas på marknaden idag, så registrera dig med HypeCash för att börja samla in de värdefulla Litecoins direkt! Med HypeCash är det ganska enkelt att tjäna dina första Litecoin; allt du behöver göra är att registrera dig, slutföra onlineuppgifter för att tjäna HypeCash-mynt och byta ut dem direkt på vår webbplats för Litecoin! Du kan i princip tjäna Litecoin i bara tre enkla steg, så om detta låter spännande, tveka inte att registrera dig på HypeCash nu!"
+            },
+            "second": {
+                "title": "Tjäna Litecoin med hjälp av Freeward",
+                "description": "belöning är en GPT-webbplats där du också kan tjäna Litecoin genom att slutföra uppgifter, men den har låga belöningar och saknar en mobilapp. Om du inte har några problem med det kan du registrera dig och utföra uppgifter som erbjuds från erbjudandeväggar, undersökningsväggar och dagliga lotterier på deras webbplats. Ett annat alternativ att tjäna Freeward-mynt är att titta på videor och bjuda in dina vänner att gå med med hjälp av den personliga hänvisningslänken. Tänk på att du måste tjäna 1000 mynt för $ 1, och de flesta av erbjudandena kommer att ge dig bara 20-50 mynt."
+            },
+            "third": {
+                "title": "Spela Play-To-Earn-spel",
+                "description": "Förmodligen är det mest intressanta, men inte det bästa alternativet för att tjäna Litecoin, att spela P2E (play-to-earn) onlinespel som belönar spelare med digitala tillgångar - i det här fallet Litecoin. Dessa spel liknar alla andra onlinespel där ute, förutom det faktum att istället för virtuella valutor kan spelarna faktiskt tjäna Litecoin (och andra kryptovalutor) istället. Detta görs främst genom att slutföra uppgifter i spelet, som beroende på spelet kan vara uppdrag, poäng, mål etc. Det finns spel för alla, från samlarkortspel till strategier, så du kan välja vilket spel som fungerar bäst för dig. Några av de mest populära spelen är Axie Infinity, Blankos Block Party, Thetan Arena, CryptoKitties, Plant VS Undead med flera."
+            }
+        },
+        "dogecoin": {
+            "title": "Sätt att tjäna <span>Dogecoin enkelt</span>",
+            "first": {
+                "description": "Allt du behöver göra för att tjäna Dogecoin är att skapa ett konto på HypeCash, genomföra sponsrade undersökningar, titta på videor eller delta i erbjudanden och snabbt byta dina poäng mot Dogecoin. Vårt team kommer att skicka dina Dogecoin till den plånboksadress du väljer direkt efter att köpet har slutförts. Det finns inga avgifter när du köper med oss och din transaktion är omedelbar. Du kan behålla Dogecoinen på ditt Coinbase-konto eller skicka den till en annan plånbok om du vill."
+            },
+            "second": {
+                "title": "Med spela-för-att-vinna-spel",
+                "description": "Ett bra sätt att tjäna Dogecoin är att använda play-to-earn-spel, som du kan spela på din mobila enhet eller en PC. Även om dessa spel varierar när det gäller stil, genre, kvalitet och många andra faktorer är alla baserade på blockchain, vilket innebär att de belönar spelare med krypto eller NFT. För att bli belönad måste du slutföra alla typer av utmaningar i spelet, så det lönar sig att bli skickligare."
+            },
+            "third": {
+                "title": "Genom Doge kranar webbplatser",
+                "description": "Förutom att använda GPT-webbplatserna för att tjäna Dogecoins, kan du också använda PTC (Paid-to-click) och olika andra kryptokranwebbplatser. Dessa kranwebbplatser är helt dedikerade till kryptovalutor, och du kommer inte att kunna tjäna andra belöningar där. Några av de mest rekommenderade alternativen där ute är Faucetoshi, Dutchycorp, Cointiply, Althub och mer."
+            }
+        },
+        "amazon": {
+            "title": "Hur man <span>Få Amazon-presentkort</span> Enkelt"
+        },
+        "visa": {
+            "title": "Hur man <span>Få Visa-presentkort</span> Enkelt"
+        },
+        "google_play": {
+            "title": "Hur man <span>Tjäna Google Play</span> Presentkort enkelt"
+        },
+        "xbox": {
+            "title": "Hur man <span>Tjäna Xbox-presentkort</span> Enkelt"
+        },
+        "blizzard": {
+            "title": "Hur man <span> tjänar Blizzard Gift</span>-kort enkelt"
+        },
+        "doordash": {
+            "title": "Sätt att <span>Tjäna Doordash Gift</span> Kort"
+        },
+        "just_eat": {
+            "title": "Sätt att <span>Tjäna pengar på Just Eat Gåvokort</span> "
+        },
+        "cs2": {
+            "title": "Sätt att <span>Tjäna CS 2 Skins</span> Enkelt"
+        },
+        "fortnite": {
+            "title": "Sätt att <span>Tjäna Fortnite V-Bucks</span> enkelt"
+        },
+        "roblox": {
+            "title": "Sätt att <span>Tjäna Roblox-gåva</span> Kort"
+        },
+        "lol": {
+            "title": "Sätt att <span>Tjäna League of Legends Gift</span>-kort"
+        },
+        "valorant": {
+            "title": "Sätt att <span>Tjäna Valorant Gift</span> Kort"
+        }
+    },
+    "withdraw": {
+        "withdraw_giftcards": "Ta ut presentkort",
+        "withdraw_cash": "Uttag av kontanter",
+        "withdraw_skins": "Dra tillbaka skins"
+    },
+    "withdraw_intro_block": {
+        "how_to_earn_paypal_money_easily": "Hur man <span>Tjäna PayPal</span> Pengar enkelt",
+        "PayPal_is_one_of_the_most": "PayPal är en av de mest praktiska betalningsmetoderna eftersom du kan använda den för att köpa olika produkter eller tjänster på ett ögonblick eller till och med skicka pengar till någon. Tyvärr finns det många artiklar där ute som hävdar att du kan få gratis PayPal-pengar, men de flesta av dessa metoder är inte legitima. Om du letar efter ett sätt att tjäna PayPal-pengar utan att spendera dina hårt förvärvade kontanter lär du dig hur du enkelt gör det här!<br /> För att ta ut dina intjänade mynt, registrera dig helt enkelt.",
+        "cashout_with_bank_transfer": "Utbetalning med <span>Banköverföring</span>",
+        "you_have_the_option_to_withdraw": "Du har möjlighet att ta ut dina intjänade mynt via banköverföring, vilket gör att du kan överföra dina intäkter direkt till ditt bankkonto, vilket erbjuder ett pålitligt och traditionellt sätt att få tillgång till dina intäkter. Det är viktigt att komma ihåg att banköverföringar kommer med en fast avgift på 5%, vilket säkerställer en enkel och transparent process för att konvertera dina digitala intäkter till verklig valuta.<br /> För att ta ut dina intjänade mynt, registrera dig helt enkelt.",
+        "cashout_with_stake": "Utbetalning med <span>Stake</span>",
+        "stake_crypto_withdrawals": "Stake-kryptouttag skickas inom några minuter. Minsta utbetalning för Stake-uttag är 250 mynt. Minsta uttag på Stake är 3 000 mynt för \"Rekommenderade\" valutor och högre för \"Andra\" valutor. Endast STAKE.COM-uttag behandlas. STAKE.US fungerar tyvärr inte just nu.<br/> För att ta ut dina intjänade mynt, registrera dig helt enkelt.",
+        "cashout_with_airtm": "Utbetalning med <span>Airtm</span>",
+        "receive_up_to_bonus": "Få upp till $5 i bonus vid uttag till Airtm, läs villkor och bestämmelser. Öppna ditt Airtm-konto här. Uttag har 0% avgift.<br/> För att ta ut dina intjänade mynt, registrera dig helt enkelt.",
+        "how_to_earn_bitcoin": "Hur man <span>tjänar Bitcoin</span>",
+        "you_no_longer_need_to_mine": "Du behöver inte längre bryta efter Bitcoins eller spendera dina hårt förvärvade pengar för att få dem. Numera finns det många alternativa metoder för att tjäna Bitcoins, och vi kommer nu att visa dig tre av de bästa sätten du kan börja tjäna Bitcoin. Om du är intresserad av att ta reda på mer om dessa metoder, se till att läsa vidare.<br/> För att ta ut dina intjänade mynt, registrera dig helt enkelt.",
+        "how_to_earn_ethereum_easily": "Hur man <span>tjänar Ethereum</span> enkelt",
+        "ethereum_mining_is_a_thing_of_the_past": "Hur man tjänar Ethereum enkelt<br/>Ethereumbrytning hör till det förflutna, eftersom det inte längre är lika lönsamt, och nuförtiden finns det flera andra sätt att tjäna Ethereum. Nedan kommer vi att titta på olika metoder genom vilka du kan tjäna Ethereum, så se till att du läser vidare!<br/> För att ta ut dina intjänade mynt, registrera dig helt enkelt.",
+        "how_to_earn_litecoin_easily": "Hur man <span> tjänar Litecoin</span> enkelt",
+        "unlike_more_popular_cryptocurrencies": "Till skillnad från mer populära kryptovalutor, som Bitcoin och Ethereum, är det mycket mer utmanande att tjäna Litecoin, eftersom det inte finns många alternativ att göra det. Trots det har vi fortfarande lyckats hitta tre legitima metoder för att tjäna Litecoin och bestämde oss för att dela dem med dig, så håll dig kvar för att lära dig hur du åstadkommer det.<br /> För att ta ut dina intjänade mynt, registrera dig helt enkelt.",
+        "how_to_earn_dogecoin_easily": "Hur man <span>tjänar Dogecoin</span> enkelt",
+        "compared_to_other_popular_cryptocurrencies": "Jämfört med andra populära kryptovalutor finns det inte många sätt att tjäna Dogecoin. Ändå har vi upptäckt de bästa metoderna för att få Dogecoin utan att spendera något annat än din tid. Så för våra läsare har vi skapat en kort guide om hur man får Dogecoin utan att betala några pengar.<br /> För att ta ut dina intjänade mynt, registrera dig helt enkelt.",
+        "how_to_get_amazon_gift_cards_easily": "Hur man <span>Få Amazon-presentkort</span> Enkelt",
+        "amazon_gift_cards": "Amazon-presentkort är en helhetslösning för praktiskt taget alla Amazon-köp. Du kan lösa in dem för miljontals artiklar, liksom alla tjänster som erbjuds av Amazon eller dess dotterbolag. Håll dig till oss för att ta reda på hur du tjänar Amazon-presentkort med hjälp av tre legitima och användarvänliga metoder.<br /> För att ta ut dina intjänade mynt, registrera dig helt enkelt.",
+        "how_to_get_visa_gift_cards_easily": "Hur man <span>Få Visa-presentkort</span> Enkelt",
+        "paypal_is_one_of_the_most_convenient": "PayPal är en av de mest praktiska betalningsmetoderna eftersom du kan använda den för att köpa olika produkter eller tjänster på ett ögonblick eller till och med skicka pengar till någon. Tyvärr finns det många artiklar där ute som hävdar att du kan få gratis PayPal-pengar, men de flesta av dessa metoder är inte legitima. Om du letar efter ett sätt att tjäna PayPal-pengar utan att spendera dina hårt förvärvade kontanter lär du dig hur du enkelt gör det här!<br /> För att ta ut dina intjänade mynt, registrera dig helt enkelt.",
+        "how_to_earn_google_play_gift_cards_easily": "Hur man <span>Tjäna Google Play</span> Presentkort enkelt",
+        "google_play_gift_codes": "Google Play-presentkoder används för att fylla på ditt Google-konto med pengar, som du sedan kan använda i Google Play Store för vad som helst - utan några begränsningar. Du kan få dessa koder antingen genom digitala och fysiska Google-presentkort eller i form av en Google Play-kampanjkod. Idag ska vi visa dig hur du tjänar Google Play-presentkoder!<br/> För att ta ut dina intjänade mynt, registrera dig helt enkelt.",
+        "how_to_earn_apple_gift": "Hur man <span>Tjäna Apple Present</span> Kort enkelt",
+        "apple_gift_cards": "Apple-presentkort kan verkligen ge dig allt som är relaterat till Apple - vilket kan vara antingen digitalt eller fysiskt. Från deras produkter som iPhones, iPads, bärbara Mac-datorer och tillbehör till appar, musik eller prenumerationer, Apple-presentkort är fulla av potential, även om det bara är begränsat till deras produkter. Naturligtvis skulle du vanligtvis behöva köpa Apple-presentkort för att njuta av dessa förmåner, men vi vill dela ett alternativt sätt att få dem. Så om du vill ta reda på hur du får Apple-presentkort utan kostnad, se till att läsa igenom den här sidan.<br /> För att ta ut dina intjänade mynt, registrera dig helt enkelt.",
+        "how_to_earn_netflix_gift": "Hur man <span>Tjäna Netflix-presentkort</span> Enkelt",
+        "one_of_the_ways_to_get_netflix": "Ett av sätten att få Netflix utan att betala för en prenumeration är genom att lösa in en Netflix-kod. Dessa koder gör att du kan använda Netflix fullt ut i några månader, och du kan lösa in dem som en ny eller befintlig användare. Normalt kostar Netflix-koder pengar, men idag har du tur - för vi ska visa dig hur du får Netflix-koder helt.<br /> För att ta ut dina intjänade mynt, registrera dig helt enkelt.",
+        "how_to_get_spotify_premium_easily": "Hur man <span>får Spotify</span> Premium enkelt",
+        "there_are_no_ways_of_getting_spotify": "Det finns inga sätt att få Spotify Premium utan att göra något i gengäld, du måste antingen uppfylla vissa krav eller tjäna det. Här kommer du att upptäcka hur du kan tjäna Spotify Premium, så låt oss komma igång!<br /> För att ta ut dina intjänade mynt, registrera dig helt enkelt.",
+        "how_to_get_zalando_gift": "Hur man <span>Få Zalando Gift</span> Kort enkelt",
+        "gift_cards_are_a_very_convenient": "Presentkort är ett mycket bekvämt sätt att köpa något, oavsett om det är online eller offline. Om du gillar att shoppa skor och kläder är Zalando ett populärt alternativ. Läs vidare för att upptäcka hur du tjänar Zalando-presentkort med hjälp av beprövade metoder.<br/> För att ta ut dina intjänade mynt, registrera dig helt enkelt.",
+        "how_to_earn_steam_gift": "Hur <span>Tjäna Steam-presentkort</span>?",
+        "steam_gift_cards": "Hur man tjänar Steam-presentkort?<br/> Steam-presentkort är ett ganska bekvämt sätt att få alla dina favoritspeltitlar på den här plattformen. Oavsett om du vill skaffa dem till dig själv eller göra någons dag bättre, kommer den här artikeln att lära dig hur du får Steam Wallet-koder utan att spendera ett öre på dem.<br/> För att ta ut dina intjänade mynt, registrera dig helt enkelt.",
+        "how_to_get_playStation_gift": "Så här <span>får du enkelt PlayStation-gåvokort</span> ",
+        "to_earn_PlayStation_gift_cards": "För att tjäna PlayStation-presentkort måste du antingen köpa dem för riktiga pengar eller använda tredjepartswebbplatser för att få dem som belöning. Detta innebär i princip att det inte finns några helt gratis sätt att få PlayStation-presentkort, eftersom du måste ge något i gengäld, oavsett om det är dina pengar eller din tid. Hur som helst, här är hur du tjänar PlayStation-kort utan att investera dina hårt förvärvade pengar.<br/> För att ta ut dina intjänade mynt, registrera dig helt enkelt.",
+        "how_to_earn_xbox_gift": "Hur kan <span>tjäna Xbox-presentkort</span>?",
+        "xbox_gift_cards": "Xbox-presentkort är ett ganska bekvämt sätt att få allt från Microsoft Store eller Xbox Store i några steg. Men deras pris kan vara för högt för vissa människor, som alltid letar efter alternativa sätt att tjäna dem utan att spendera sina hårt förtjänade pengar. Om du är en av dessa människor har du kommit till rätt ställe, eftersom den här guiden visar dig allt du behöver veta om att tjäna Xbox-presentkort.<br /> För att ta ut dina intjänade mynt, registrera dig helt enkelt.",
+        "how_to_earn_nintendo_gift": "Hur man enkelt tjänar in <span>Nintendo Gift-kort</span>",
+        "nintendo_eshop_cards": "Nintendo eShop-kort är ett utmärkt sätt att få alla dina favoritspel från Nintendo, DLC:er och föremål i spelet. Du kan helt enkelt tillämpa Nintendo eShop-koden på ditt Nintendo-konto och fylla på det på några sekunder och sedan använda pengarna för att köpa dina favoritspel och spelobjekt. Kolla in nedan hur du tjänar Nintendo eShop-koder.<br/> För att ta ut dina intjänade mynt, registrera dig helt enkelt.",
+        "how_to_earn_blizzard_gift": "Hur kan <span>tjäna Blizzard-presentkort</span>?",
+        "blizzard_gift_cards": "Blizzard-presentkort är en bekväm allt-i-ett-lösning för spelare som vill köpa spel, varor och prenumerationer från Blizzard. De kan användas för att köpa allt från World of Warcraft-prenumerationer till Overwatch 2-artiklar - och mycket mer! Läs vidare för att ta reda på hur du tjänar Blizzard-presentkort med hjälp av legitima metoder.<br /> För att ta ut dina intjänade mynt, registrera dig helt enkelt.",
+        "how_to_earn_uber_eats_gift": "Så här tjänar du enkelt presentkort från Uber Eats",
+        "uber_eats_has_risen": "Uber Eats har ökat till stor popularitet som en matleveransplattform och erbjuder ett bekvämt och varierat urval av läckra måltider. Ett bra sätt att förbättra din Uber Eats-upplevelse är att använda presentkort, och den här sidan kommer att avslöja hur du tjänar Uber Eats-presentkort med tre legitima metoder. Så låt oss dyka in utan vidare och upptäcka dessa metoder för att hjälpa dig att få tag på Uber Eats-presentkort!<br /> För att ta ut dina intjänade mynt, registrera dig helt enkelt",
+        "how_to_earn_doordash_gift": "Hur man <span> tjänar Doordash Gift</span>-kort enkelt",
+        "if_you_are_a_foodie_who_loves": "Om du är en foodie som älskar bekvämligheten med att få måltider levererade direkt till din dörr, har du förmodligen hört talas om Doordash. Men visste du att du faktiskt kan tjäna Doordash presentkort? I den här artikeln kommer vi att utforska några beprövade metoder som hjälper dig att få tag på de läckra presentkorten utan att spendera en krona. Oavsett om du är en lojal Doordash-kund eller bara provar det för första gången, kommer dessa tips och tricks att se till att du kan njuta av ditt favoritkök från Doordash helt gratis!<br/> För att ta ut dina intjänade mynt, registrera dig helt enkelt.",
+        "how_to_earn_just_eat_gift": "Hur man enkelt tjänar in <span>Just Eat Gift</span>-kort",
+        "are_you_a_passionate_foodie": "Är du en passionerad matälskare som uppskattar bekvämligheten med matleveranstjänster som JustEat? Föreställ dig att du njuter av utsökta rätter från dina älskade restauranger utan att behöva spendera en enda cent. Tro det eller ej, det är fullt möjligt! I den här artikeln kommer vi att fördjupa oss i metoderna för att tjäna JustEat-presentkort. Dessutom kommer vi att avslöja legitima metoder för att få JustEat-presentkort utan någon som helst kostnad. Så gör dig redo att spara pengar på dina matbeställningar, njut av gratis måltider och upptäck nya sätt att få ut det mesta av JustEat.<br /> För att ta ut dina intjänade mynt, registrera dig helt enkelt.",
+        "how_to_get_minecraft": "Hur man <span>får Minecraft Java Edition</span> PC-nyckel enkelt",
+        "despite_being_relatively": "Trots att det är relativt billigare än andra spel där ute är Minecraft fortfarande dyrt för många människor, särskilt tonåringar och barn. Lyckligtvis finns det sätt hur man tjänar ett Minecraft Java Edition PC-konto utan att spendera dina hårt förvärvade pengar. Så fortsätt läsa för att lära dig hur du enkelt kan åstadkomma detta och börja spela innan du vet ordet av!<br/> För att ta ut dina intjänade mynt, registrera dig helt enkelt.",
+        "how_to_earn_cs_2_skins": "Så här tjänar du enkelt <span>CS 2 Skins</span>",
+        "even_though_cs_2_skins": "Även om CS 2-skins kan vara ganska dyra (till och med mer än $ 1000), finns det fortfarande sätt att legitimt tjäna dem - även de dyraste utan att investera dina hårt förtjänade pengar. Håll dig kvar om du vill lära dig hur du åstadkommer det med hjälp av tre legitima metoder.<br /> För att ta ut dina intjänade mynt, registrera dig helt enkelt.",
+        "how_to_earn_fortnite": "Hur man <span> tjänar Fortnite V-Bucks</span> enkelt",
+        "getting_the_newest": "Att få de nyaste och flashigaste Fortnite-skinnen är tilltalande för alla Fortnite-spelare. Kostnaden för Fortnite V Bucks kan dock vända spelare bort från att få sina favorit Fortnite-skinn. Tack och lov behöver du inte bli avvisad längre eftersom spelutvecklare som Blizzard, Riot och Epic Games erbjuder vägar till gratis valuta i spelet.<br/> För att ta ut dina intjänade mynt, registrera dig helt enkelt.",
+        "how_to_earn_roblox_gift": "Hur man <span> tjänar Roblox Gift</span>-kort enkelt",
+        "roblox_gift_cards": "Roblox presentkort kan användas för att betala för ett Roblox premiummedlemskap, för att köpa Robux eller för att köpa virtuella föremål. Men precis som med andra presentkort måste du betala faktiska pengar om du vill få ett. Lyckligtvis finns det en väg runt det: vi kommer att berätta hur du tjänar Roblox-presentkort.<br/> För att ta ut dina intjänade mynt, registrera dig helt enkelt.",
+        "how_to_earn_league": "Hur man <span> tjänar League of Legends Gift</span>-kort enkelt",
+        "if_you_want_to_stand_out": "Om du vill sticka ut i League of Legends och få olika kosmetiska föremål som avsevärt kommer att förbättra mästarnas utseende, har du två alternativ: grind oändligt eller spendera överdådigt. Det finns dock ett tredje, mindre känt alternativ - att tjäna ett League of Legends-presentkort och använda det för att köpa dina favoritkosmetika. Läs vidare för att ta reda på hur detta är möjligt!<br/> För att ta ut dina intjänade mynt, registrera dig helt enkelt.",
+        "how_to_earn_valorant_gift": "Hur man <span>förvärvar Valorant Gift</span>-kort enkelt",
+        "how_to_earn_valorant": "Hur man enkelt tjänar Valorant-presentkort<br/> Valorant-poäng är det enda sättet att få Valorant-skins och annan kosmetika i spelet. Du kan köpa dem med riktiga pengar, men vi har hittat tre sätt för dig att tjäna dem, så fortsätt läsa för att ta reda på hur du får Valorant-poäng utan att spendera en krona.<br /> För att ta ut dina intjänade mynt, registrera dig helt enkelt."
+    },
+    "available_ways": {
+        "currently_available_ways": "För närvarande tillgängliga sätt att ta ut",
+        "bitcoin_address": "Bitcoin-adress",
+        "crypto_withdrawals": "Crypto-uttag tar några minuter att skickas. Nya användare måste tjäna $ 2.00 för att kunna göra sitt första uttag.",
+        "stake_account": "Insatskonto",
+        "stake_crypto_withdrawals": "Stake-kryptouttag skickas inom några minuter. Minsta utbetalning för Stake-uttag är . Minsta uttag på Stake är för \"Rekommenderade\" valutor och högre för \"Andra\" valutor. Endast uttag från STAKE.COM behandlas. STAKE.US fungerar tyvärr inte just nu.",
+        "ether_address": "Ether-adress",
+        "litecoin_address": "Litecoin-adress",
+        "dogecoin_address": "Dogecoin-adress"
+    },
+    "edit": "Redigera",
+    "many_more": "Mycket mer",
+    "year": "år",
+    "month": "månad",
+    "day": "dag",
+    "hour": "timme",
+    "minute": "minut",
+    "min": "min",
+    "sec": "sek",
+    "second": "andra",
+    "ago": "för länge sedan",
+    "offers": "Erbjudanden",
+    "cashout": "Utbetalning",
+    "leaderboard": "topplista",
+    "rewards": "Belöningar",
+    "affiliates": "partners",
+    "my_offers": "mina erbjudanden",
+    "all": "alla",
+    "game": "spel",
+    "other": "andra",
+    "cookie_policy": "Policy för cookies",
+    "privacy_policy": "Integritetspolicy",
+    "terms_of_services": "Villkor för tjänster",
+    "policies": "Policys",
+    "privacy_and_terms": {
+        "policy_text": "<section><h2 id=\"acceptance\">1. Acceptance of the Terms of Services\"</h2>    <p>These Website Terms of Services      are entered into by and between you and Almedia GmbH (\"Almedia\", \"we\", or \"us\"). The following terms and conditions, together with      any documents they expressly incorporate by reference (collectively,      \"Terms of Services\"), govern your access to participate in certain market      activities and use of hypecash.com to earn Rewards (as defined below),      including any content, features, Internet browser, emails, text (SMS) messages,      online services, functionality, services, and mobile applications offered on or      through hypecash.com (collectively, \"Website\"), whether as a guest or a registered user.</p>    <p><span>PLEASE READ THE TERMS OF SERVICES CAREFULLY BEFORE YOU START TO USE      THE WEBSITE. BY USING THE WEBSITE OR BY CLICKING TO ACCEPT OR AGREE TO      THE TERMS OF SERVICES WHEN THIS OPTION IS MADE AVAILABLE TO YOU, YOU      ACCEPT AND AGREE TO BE BOUND AND ABIDE BY THESE TERMS OF SERVICES AND      OUR PRIVACY POLICY, FOUND AT</span> www.hypecash.com/policies/privacy,      <span>INCORPORATED HEREIN BY REFERENCE</span>. If you do not want to agree      to these Terms of Services or the Privacy Policy, you must not access or use the Website.    </p>    <ol>      <li><a href=\"#acceptance\">Acceptance of the Terms of Services</a></li>      <li><a href=\"#eligibility\">Eligibility</a></li>      <li><a href=\"#changes\">Changes to the Terms of Services</a></li>      <li><a href=\"#access\">Access to Use of Our Website</a></li>      <li><a href=\"#rewards-programs\">Rewards Programs</a></li>      <li><a href=\"#rewards-value\">Rewards Have No Monetary Value and Are Nontransferable</a></li>      <li><a href=\"#rewards\">Rewards</a></li>      <li><a href=\"#redeeming\">Redeeming Rewards</a></li>      <li><a href=\"#verifying\">Verifying Identity and Eligibility</a></li>      <li><a href=\"#redemption\">Redemption Prizes</a></li>      <li><a href=\"#inactive-accounts\">Inactive Accounts</a></li>      <li><a href=\"#rewards-expiration\">Rewards Expiration</a></li>      <li><a href=\"#sweepstakes\">Sweepstakes, Contests and Promotions</a></li>      <li><a href=\"#taxes\">Taxes</a></li>      <li><a href=\"#account\">Your Account</a></li>      <li><a href=\"#website-use\">Use of the Website</a></li>      <li><a href=\"#restrictions\">Restrictions and Prohibited Uses</a></li>      <li><a href=\"#user-contributions\">User Contributions</a></li>      <li><a href=\"#monitoring\">Monitoring and Enforcement; Termination</a></li>      <li><a href=\"#content-standards\">Content Standards</a></li>      <li><a href=\"#intellectual-property\">Intellectual Property Rights</a></li>      <li><a href=\"#copyright\">Copyright Policy</a></li>      <li><a href=\"#reliance\">Reliance on Information Posted</a></li>      <li><a href=\"#changes-website\">Changes to the Website</a></li>      <li><a href=\"#linking\">Linking to the Website and Social Media Features</a></li>      <li><a href=\"#external-links\">Links from the Website</a></li>      <li><a href=\"#disclaimer\">Disclaimer of Warranties</a></li>      <li><a href=\"#liability\">Limitation on Liability</a></li>      <li><a href=\"#indemnification\">Indemnification</a></li>      <li><a href=\"#governing-law\">Governing Law and Jurisdiction</a></li>      <li><a href=\"#arbitration\">Arbitration</a></li>      <li><a href=\"#claims\">Limitation on Time to File Claims</a></li>      <li><a href=\"#waiver\">Waiver and Severability</a></li>      <li><a href=\"#agreement\">Entire Agreement</a></li>      <li><a href=\"#comments\">Your Comments and Concerns</a></li>    </ol>  </section>  <section>    <h2 id=\"eligibility\">      2. Eligibility    </h2>    <p>      This Website is offered and available to users who are at least 16 years of age      or older. By using this Website, you represent and warrant that you are at least      16 years old and of legal age to form a binding contract with Almedia and meet all      of the foregoing eligibility requirements. <span>IF YOU DO NOT MEET ALL OF THESE REQUIREMENTS,        YOU MUST NOT ACCESS OR USE THE WEBSITE.</span>      Participation on the Website is limited to only one (1) account per person and only (1) account per household.    </p>  </section>  <section>    <h2 id=\"changes\">      3. Changes to the Terms of Services    </h2>    <p>      We may revise and update these Terms of Services from time to      time in our sole discretion. All changes are effective immediately      when we post them and apply to all access to and use of the Website      thereafter. <span>HOWEVER, ANY CHANGES TO THE DISPUTE RESOLUTION PROVISIONS        SET FORTH IN GOVERNING LAW AND JURISDICTION WILL NOT APPLY TO ANY DISPUTES        FOR WHICH THE PARTIES HAVE ACTUAL NOTICE ON OR PRIOR TO THE DATE THE CHANGE        IS POSTED ON THE WEBSITE.</span> Your continued use of the Website following      the posting of revised Terms of Services means that you accept and agree to the      changes. You are expected to check this page from time to time so you are aware      of any changes, as they are binding on you.    </p>  </section>  <section>    <h2 id=\"access\">      4. Access to Use of Our Website    </h2>    <p>      Subject to all of the provisions of these Terms of Services,      Almedia hereby grants you a limited, terminable, non-transferable,      personal, non-exclusive right to access and use the Website solely      as provided herein. You agree to use our Website only for purposes      that are permitted by these Terms of Services and any applicable law,      regulation, or generally accepted practices in the relevant jurisdictions.      You also agree that all information you provide to register with this      Website or otherwise, including, but not limited to, through the use      of any interactive features on the Website, is governed by our Privacy      Policy, and you consent to all actions we take with respect to your      information consistent with our Privacy Policy. For more details about      the use of the Website, please see Section 16 (Use of the Website) and      Section 17 (Restrictions and Prohibitions).    </p>  </section>  <section>    <h2 id=\"rewards-programs\">      5. Rewards Programs    </h2>    <ol>      <li>Almedia may offer one or more rewards programs (“Rewards Programs”) under        which you may have the opportunity to receive points that are also referred        to as coins, dollar amounts, points, and other credits/rewards (collectively, “Rewards”)        related to your participation in or interaction with various game offers, advertising,        content, shopping opportunities, special offers, surveys, coupons, location-based deals,        and other Rewards opportunities (collectively, “Offers”).</li>      <li>Regardless of whether they are expressed as points or        dollar amounts, Rewards have no cash, monetary, or other        value and are only redeemable for gift cards or other prizes        or redemption methods as may be offered by the Rewards Program        from time to time (collectively, “Redemption Prizes”), subject        to these Terms of Services and the Rewards Program redemption requirements at the time of redemption.</li>    </ol>  </section>  <section>    <h2 id=\"rewards-value\">      6. Rewards Have No Monetary Value and Are Nontransferable    </h2>    <p>      You agree and acknowledge that unredeemed Rewards in your Account have no cash,      monetary, or other value, remain the sole property of Almedia, and are only      redeemable for such Redemption Prizes as Almedia may elect to offer in the Rewards      Program from time to time, subject to these Terms of Services and the Rewards Program      redemption requirements at the time of redemption.    </p>  </section>  <section>    <h2 id=\"rewards\">      7. Rewards    </h2>    <ol>      <li>You may receive Rewards in a Rewards Program by participating in various Offers,        as described in the applicable Rewards Program. Subject to the other provisions of        these Terms of Services, Almedia will deposit any Rewards for Offers that you choose        to participate in and successfully complete into the account that you established when        you joined the Rewards Program (the “Account”).</li>      <li>Rewards are deemed successfully completed once you have fully and properly        satisfied all of the requirements of the Offer in the manner specified in the        Offer (including any time limitations or waiting periods for acceptance or completion of the Offer)        and in compliance with these Terms of Services, and Almedia and/or its third-party Rewards Program        partners are able to properly validate, track and your record.</li>      <li>For avoidance of doubt, Almedia shall not be responsible for, nor shall Almedia be obligated to award Rewards to you for, any Offer that is not properly recorded, tracked, validated and/or deemed a successfully completed Reward under Almedia’s and/or its third-party Rewards Program affiliates’ policies, procedures and systems. In some instances, Almedia’s third-party Rewards Program affiliates, rather than Almedia, may make the final determination of whether an Offer has been successfully completed and thereby should result in a Reward.</li>      <li>Please be sure to review all applicable terms of Offers and Rewards before deciding whether or not you would like to participate. We also reserve the right to: (i) change or limit the Offers or Rewards available or your ability to participate in certain Offers or the Rewards Program itself, (ii) change or limit the eligibility for or allowable frequency of Offers, and (iii) change or limit the number or type of Rewards you can receive for a given Offer or during a given time period. All such changes or limitations shall apply to all past, present, or future Rewards, unless otherwise expressly stated.</li>    </ol>  </section>  <section>    <h2 id=\"redeeming\">8. Redeeming Rewards</h2>    <ol>      <li>Subject to the other provisions of these Terms of Services, you may redeem accumulated Rewards in your Account for Redemption Prizes pursuant to the applicable Rewards Program redemption requirements at the time of redemption.</li>      <li>Supplies of Redemption Prizes may be limited. Redemption Prizes may be awarded or redeemed on a first come, first serve and while-supplies-last basis. If you attempt to redeem Rewards for a Redemption Prize and Almedia determines that the Redemption Prize is unavailable, out of stock, or for whatever reason cannot be provided to you, Almedia may, in its sole and absolute discretion, provide you with a Redemption Prize of equal or greater value.</li>      <li>All redemptions are final, and rewards may not be returned for credit except as otherwise provided in these Terms of Services or as otherwise agreed to in writing by an authorized representative of Almedia.</li>      <li>No re-crediting, reversal, or refund of Rewards will be issued for any reason after Rewards have been successfully redeemed. Once you order and receive a Redemption Prize, you may not reverse or cancel the Redemption Prize transaction or return the Redemption Prize for a refund or re-crediting of Rewards to your Account.</li>      <li>We have a right temporarily to hold any offer credits up to 90 days after an Offer has been completed.</li>    </ol>  </section>  <section>    <h2 id=\"verifying\">9. Verifying Identity and Eligibility</h2>    <p>Almedia also reserves the right to verify your identity to our complete satisfaction prior to crediting or allowing redemption of any Rewards, issuing or delivering any Redemption Prizes in any Rewards Program, or otherwise providing you with access to or any benefit associated with the Website and features, or your Account. We may do so by requesting—either directly or indirectly via a third-party verification service—that you provide a photocopy of your passport, driver’s license, or state ID card, by requiring you to verify the mobile phone number associated with your Account, or by such other proof of identity or eligibility as we may require. Some of our services or Redemption Prizes may have additional eligibility requirements and, in that case, Almedia also reserves the right to determine or verify your eligibility using such methods as it deems appropriate. Failure or refusal to provide requested documentation or proof of identity or eligibility is grounds for denying access to or any benefit associated with the Website or your Account.</p>  </section>  <section>    <h2 id=\"redemption\">10. Redemption Prizes</h2>    <ol>      <li>Redemption Prizes are digital and delivered electronically to the email address then associated with your Account or as otherwise provided in the applicable Rewards Program.</li>      <li>Where we are unable to deliver a Redemption Prize or it goes unclaimed for whatever reason, you hereby direct and authorize us, where possible, to cancel or reverse the redemption for that Redemption Prize and restore the associated Rewards to your Account in the applicable Rewards Program, so that you can attempt to redeem such Rewards again in the future; provided, however, that we shall not be liable to you for any inability or failure to cancel or reverse the redemption and restore the associated Rewards to your Account.</li>    </ol>  </section>  <section>    <h2 id=\"inactive-accounts\">11. Inactive Accounts</h2>    <p>Any Account that has not been logged into and Rewards either received or redeemed for one (1) year or more may be deemed inactive and the Account closed. We may also modify our inactive Account rules and policies in our Rewards Programs from time to time, and if your Account becomes inactive pursuant to such then-current rules or policies, we may close your Account accordingly, without any compensation or further obligation to you regarding the closed Account. If you have any questions or concerns regarding these actions or wish to request Account reactivation (subject to such terms, limitations and requirements as we may impose from time to time), please contact us at support@hypecash.com.</p>  </section>  <section>    <h2 id=\"rewards-expiration\">12. Rewards Expiration</h2>    <p>We may also adopt or modify our Rewards expiration rules and policies for any past, present, or future Rewards from time to time, and if your Rewards expire pursuant to such then-current rules or policies, we may remove such Rewards from your Account, without any compensation or further obligation to you regarding the expired Rewards. If you have any questions or concerns regarding these actions or wish to request re-crediting of the expired points to your Account (subject to such terms, limitations and requirements as we may impose from time to time), please contact us at support@hypecash.com.</p>  </section>  <section>    <h2 id=\"sweepstakes\">13. Sweepstakes, Contests and Promotions</h2>    <ol>      <li>Any sweepstakes, contests, or promotions (collectively, “Promotions”) that may be offered via any of the Website and features or our services may be governed by additional promotional terms of Services (“Additional Promotional Terms”), including but not limited to official rules, which may set out eligibility requirements, such as certain age or geographic area restrictions, terms and conditions, and details governing how your personal information may be used. In the event there is a conflict between these Terms of Services and Additional Promotional Terms, the Additional Promotional Terms shall prevail.</li>      <li>It is your responsibility to read any applicable Additional Promotional Terms to determine whether or not you want to or are eligible to participate, enter or register in or for the Promotions. By participating in a Promotion, you agree to comply with and abide by such Additional Promotional Terms and the decisions of the sponsor(s) of the Promotions you select.</li>      <li>You understand and agree that the sponsors or partners of the Promotions may have their own terms and conditions. Please review their terms and conditions carefully.</li>    </ol>  </section>  <section>    <h2 id=\"taxes\">14. Taxes</h2>    <p>You acknowledge and agree that we do not have the ability, in every instance, to determine whether or not the Rewards you received or redeemed in any Rewards Program are considered reportable income or taxable earnings in your jurisdiction. You are therefore responsible for any and all tax liability arising from or associated with your use of the Website and/or participating in the Rewards Program, including liability arising from your accrual of Rewards or your redemption of such Rewards. As a condition of your continued use of the Website and our services, we reserve the right to require you to provide necessary tax reporting information if our records show that you are or may be required to report the value of your redeemed Rewards to an appropriate tax authority. We encourage you, and it is your responsibility, to seek the advice of a tax expert in order to determine the tax consequences of your use of the Website and the Rewards Program, and any associated Rewards received or redeemed.</p>  </section>  <section>    <h2 id=\"account\">15. Your Account</h2>    <ol>      <li>To access the Website or some of the resources it offers, you may be asked to provide certain registration details or other information. It is a condition of your use of the Website that all the information you provide on the Website is correct, current, and complete.</li>      <li>If you choose, or are provided with, a username, password or any other piece of information as part of our security procedures, you must treat such information as confidential, and you must not disclose it to any other person or entity. You also acknowledge that your account is personal to you and agree not to provide any other person with access to this Website or portions of it using your username, password or other security information. You agree to notify us immediately of any unauthorized access to or use of your username or password or any other breach of security. You also agree to ensure that you exit your account at the end of each session. You should use particular caution when accessing your account from a public or shared computer so that others are not able to view or record your password or other personal information.</li>      <li>disable any username, password or other identifier, whether chosen by you or provided by us, at any time in our sole discretion for any or no reason, including if, in our opinion, you have violated any provision of these Terms of Services. We also reserve the right to withdraw or amend this Website, including any features, services or materials we provide on the Website, in our sole discretion without notice.</li>      <li>From time to time, we may restrict access to some parts of the Website, or the entire Website, to users, including registered users. We will not be liable if, under any circumstances (i) all or any part of the Website is unavailable at any time or for any period or (ii) we prevent you from using the site.</li>    </ol>  </section>  <section>    <h2 id=\"website-use\">16. Use of the Website</h2>    <ol>      <li>These Terms of Services permit you to use the Website for your personal, non-commercial use only. You must not reproduce, distribute, modify, create derivative works of, publicly display, publicly perform, republish, download, store or transmit any of the material on our Website, except as follows:        <ul>          <li>Your computer may temporarily store copies of such materials in RAM incidental to your accessing and viewing those materials.</li>          <li>You may store files that are automatically cached by your Web browser for display enhancement purposes.</li>          <li>You may print or download one copy of a reasonable number of pages of the Website for your own personal, non-commercial use and not for further reproduction, publication or distribution.</li>          <li>If we provide desktop, mobile or other applications for download, you may download a single copy to your computer or mobile device solely for your own personal, non-commercial use, provided you agree to be bound by our end user license agreement for such applications.</li>        </ul>      </li>      <li>You must not:        <ul>          <li>Modify copies of any materials from this site.</li>          <li>Use any illustrations, photographs, video or audio sequences or any graphics separately from the accompanying text.</li>          <li>Delete or alter any copyright, trademark or other proprietary rights notices from copies of materials from this site.</li>        </ul>      </li>      <li>You must not access or use for any commercial purposes any part of the Website or any features, services, or materials available through the Website.</li>      <li>If you print, copy, modify, download or otherwise use or provide any other person with access to any part of the Website in breach of the Terms of Services, your right to use the Website will cease immediately and you must, at our option, return or destroy any copies of the materials you have made. No right, title or interest in or to the Website or any content on the Website is transferred to you, and all rights not expressly granted are reserved by Almedia. Any use of the Website not expressly permitted by these Terms of Services is a breach of these Terms of Services and may violate copyright, trademark and other laws.</li>    </ol>  </section>  <section>    <h2 id=\"restrictions\">      17. Restrictions and Prohibited Uses    </h2>    <ol>      <li>You may use the Website only for lawful purposes and in accordance with these Terms of Services. You agree not to use the Website:        <ul>          <li>In any way that violates any applicable federal, state, local or international law or regulation (including, without limitation, any laws regarding the export of data or software to and from the US or other countries).</li>          <li>For the purpose of exploiting, harming or attempting to exploit or harm minors in any way by exposing them to inappropriate content, asking for personally identifiable information or otherwise.</li>          <li>To send, knowingly receive, upload, download, use or re-use any material which does not comply with the Content Standards set out in these Terms of Services.</li>          <li>To transmit, or procure the sending of, any advertising or promotional material, including any \"junk mail\", \"chain letter\", \"spam\", or any other similar solicitation.</li>          <li>To impersonate or attempt to impersonate Almedia, an Almedia employee, another user or any other person or entity (including, without limitation, by using e-mail addresses or screen names associated with any of the foregoing).</li>          <li>To engage in any other conduct that restricts or inhibits anyone's use or enjoyment of the Website, or which, as determined by us, may harm Almedia or users of the Website, or expose them to liability.</li>          <li>To engage in any fraudulent activity. Such activities may include, but is not limited to, masking or forging your identity, submitting false information during the registration process, submitting false or untrue data, redeeming or attempting to redeem Rewards through false or fraudulent means, and tampering with surveys or Offers.</li>        </ul>      </li>      <li>Additionally, you agree not to:        <ul>          <li>Use the Website in any manner that could disable, overburden, damage, or impair the site or interfere with any other party's use of the Website, including their ability to engage in real time activities through the Website.</li>          <li>Use any robot, spider or other automatic device, process or means to access the Website for any purpose, including monitoring or copying any of the material on the Website.</li>          <li>Use any manual process to monitor or copy any of the material on the Website, or for any other purpose not expressly authorized in these Terms of Services, without our prior written consent.</li>          <li>Use any device, software or routine that interferes with the proper working of the Website.</li>          <li>Use the Website via fraudulent means. Therefore, you agree not to use VPN, proxy, emulator software on our Website and you will not use fake SMS numbers, Google Voice or VOIP when verifying your phone number.</li>          <li>Introduce any viruses, trojan horses, worms, logic bombs or other material which is malicious or technologically harmful.</li>          <li>Attempt to gain unauthorized access to, interfere with, damage or disrupt any parts of the Website, the server on which the Website is stored, or any server, computer or database connected to the Website.</li>          <li>Attack the Website via a denial-of-service attack or a distributed denial-of-service attack.</li>          <li>Otherwise attempt to interfere with the proper working of the Website.</li>        </ul>      </li>    </ol>  </section>  <section>    <h2 id=\"user-contributions\">18. User Contributions</h2>    <ol>      <li>The Website may contain message boards, chat rooms, personal web pages or profiles, forums, bulletin boards, and other interactive features (collectively, \"Interactive Services\") that allow users to post, submit, publish, display or transmit to other users or other persons (hereinafter, \"post\") content or materials (collectively, \"User Contributions\") on or through the Website.</li>      <li>All User Contributions must comply with the Content Standards set out in these Terms of Services.</li>      <li>Any User Contribution you post to the site will be considered non-confidential and non-proprietary. By providing any User Contribution on the Website, you grant us and our affiliates and service providers, and each of their and our respective licensees, successors and assigns the right to use, reproduce, modify, perform, display, distribute and otherwise disclose to third parties any such material according to your account settings.</li>      <li>You represent and warrant that:        <ul>          <li>You own or control all rights in and to the User Contributions and have the right to grant the license granted above to us and our affiliates and service providers, and each of their and our respective licensees, successors and assigns.</li>          <li>All of your User Contributions do and will comply with these Terms of Services.</li>          <li>You understand and acknowledge that you are responsible for any User Contributions you submit or contribute, and you, not Almedia, have full responsibility for such content, including its legality, reliability, accuracy and appropriateness.</li>          <li>We are not responsible or liable to any third party for the content or accuracy of any User Contributions posted by you or any other user of the Website.</li>        </ul>      </li>    </ol>  </section>  <section>    <h2 id=\"monitoring\">19. Monitoring and Enforcement; Termination</h2>    <ol>      <li>We have the right to:        <ul>          <li>Remove or refuse to post any User Contributions for any or no reason in our sole discretion.</li>          <li>Take any action with respect to any User Contribution that we deem necessary or appropriate in our sole discretion, including if we believe that such User Contribution violates the Terms of Services, including the Content Standards, infringes any intellectual property right or other right of any person or entity, threatens the personal safety of users of the Website or the public or could create liability for Almedia.</li>          <li>Disclose your identity or other information about you to any third party who claims that material posted by you violates their rights, including their intellectual property rights or their right to privacy.</li>          <li>Take appropriate legal action, including without limitation, referral to law enforcement, for any illegal or unauthorized use of the Website.</li>          <li>Terminate or suspend your access to all or part of the Website for any or no reason, including without limitation, any violation of these Terms of Services.</li>          <li>Limit, suspend, or terminate your ability to participate in a Rewards Program in its sole and absolute discretion, and may suspend or void any Rewards or potential Rewards you may have received or accumulated in a Rewards Program but not yet successfully redeemed if we determine in our sole and absolute discretion that you have not complied with these Terms of Services.</li>          <li>Change, suspend, or cancel all or a portion of a Rewards Program, including any unredeemed Rewards, at any time, without prior notice or compensation to you.</li>        </ul>      </li>      <li>Without limiting the foregoing, we have the right to fully cooperate with any law enforcement authorities or court order requesting or directing us to disclose the identity or other information of anyone posting any materials on or through the Website. <span>YOU WAIVE AND HOLD HARMLESS THE ALMEDIA AND ITS AFFILIATES, LICENSEES AND SERVICE PROVIDERS FROM ANY CLAIMS RESULTING FROM ANY ACTION TAKEN BY ANY OF THE FOREGOING PARTIES DURING OR AS A RESULT OF ITS INVESTIGATIONS AND FROM ANY ACTIONS TAKEN AS A CONSEQUENCE OF INVESTIGATIONS BY EITHER SUCH PARTIES OR LAW ENFORCEMENT AUTHORITIES.</span></li>      <li>We cannot review all material before it is posted on the Website and cannot ensure prompt removal of objectionable material after it has been posted. Accordingly, we assume no liability for any action or inaction regarding transmissions, communications or content provided by any user or third party. We have no liability or responsibility to anyone for performance or nonperformance of the activities described in this section.</li>    </ol>  </section>  <section>    <h2 id=\"content-standards\">20. Content Standards</h2>    <p>These content standards apply to any and all User Contributions and use of Interactive Services. User Contributions must in their entirety comply with all applicable federal, state, local and international laws and regulations. Without limiting the foregoing, Your User Contributions must not:</p>    <ul>      <li>Contain any material which is defamatory, obscene, indecent, abusive, offensive, harassing, violent, hateful, inflammatory or otherwise objectionable.</li>      <li>Promote sexually explicit or pornographic material, violence, or discrimination based on race, sex, religion, nationality, disability, sexual orientation or age.</li>      <li>Infringe any patent, trademark, trade secret, copyright or other intellectual property or other rights of any other person.</li>      <li>Violate the legal rights (including the rights of publicity and privacy) of others or contain any material that could give rise to any civil or criminal liability under applicable laws or regulations or that otherwise may be in conflict with these Terms of Services and our Privacy Policy.</li>      <li>Be likely to deceive any person.</li>      <li>Manipulate the results of any survey, prize draw or contest.</li>      <li>Promote any illegal activity, or advocate, promote or assist any unlawful act.</li>      <li>Cause annoyance, inconvenience or needless anxiety or be likely to upset, embarrass, alarm or annoy any other person.</li>      <li>Impersonate any person or misrepresent your identity or affiliation with any person or organization.</li>      <li>Involve commercial activities or sales, such as contests, sweepstakes and other sales promotions, barter or advertising.</li>      <li>Give the impression that they emanate from or are endorsed by us or any other person or entity if this is not the case.</li>    </ul>  </section>  <section>    <h2 id=\"intellectual-property\">21. Intellectual Property Rights</h2>    <ol>      <li>The Website and its entire contents, features and functionality (including but not limited to all information, software, text, displays, images, video and audio, and the design, selection and arrangement thereof), are owned by Almedia, its licensors or other providers of such material and are protected by United States and international copyright, trademark, patent, trade secret and other intellectual property or proprietary rights laws.</li>      <li>The Almedia name, the Almedia trademarks, Almedia logo and all related names, logos, product and service names, designs and slogans are trademarks of Almedia or its affiliates or licensors. You must not use such marks without the prior written permission of Almedia. All other names, logos, product and service names, designs and slogans on this Website are the trademarks of their respective owners.</li>    </ol>  </section>  <section>    <h2 id=\"copyright\">22. Copyright Policy</h2>    <p>If you believe that any User Contributions violate your copyright, please see our Copyright Policy for instructions on sending us a notice of copyright infringement. It is the policy of Almedia to terminate the user accounts of repeat infringers.</p>  </section>  <section>    <h2 id=\"reliance\">23. Reliance on Information Posted</h2>    <ol>      <li>The information presented on or through the Website is made available solely for general information purposes. We do not guarantee the accuracy, completeness or usefulness of this information. Any reliance you place on such information is strictly at your own risk. We disclaim all liability and responsibility arising from any reliance placed on such materials by you or any other visitor to the Website, or by anyone who may be informed of any of its contents.</li>      <li>This Website includes content provided by third parties, including materials provided by other users, bloggers and third-party licensors, syndicators, aggregators and/or reporting services. All statements and/or opinions expressed in these materials, and all articles and responses to questions and other content, other than the content provided by Almedia, are solely the opinions and the responsibility of the person or entity providing those materials. These materials do not necessarily reflect the opinion of Almedia. We are not responsible, or liable to you or any third party, for the content or accuracy of any materials provided by any third parties.</li>    </ol>  </section>  <section>    <h2 id=\"changes-website\">24. Changes to the Website</h2>    <p>We may update the content on this Website from time to time, but its content is not necessarily complete or up to date. Any of the material on the Website may be out of date at any given time, and we are under no obligation to update such material.</p>  </section>  <section>    <h2 id=\"linking\">25. Linking to the Website and Social Media Features</h2>    <ol>      <li>You may link to our homepage, provided, you do so in a way that is fair and legal and does not damage our reputation or take advantage of it, but you must not establish a link in such a way as to suggest any form of association, approval or endorsement on our part.</li>      <li>You may share a link to this Website by using our Affiliate feature to invite a family member or friend; however, you are responsible for getting their consent to use their personal information to send the invitation from our Website.</li>      <li>This Website may provide certain social media features that enable you to:        <ul>          <li>Link from your own or certain third-party websites to certain content on this Website.</li>          <li>Send e-mails or other communications with certain content, or links to certain content, on this Website.</li>          <li>Cause limited portions of content on this Website to be displayed or appear to be displayed on your own or certain third-party websites.</li>        </ul>      </li>      <li>You may use these features solely as they are provided by us and solely with respect to the content they are displayed with. Subject to the foregoing, you must not:        <ul>          <li>Establish a link from any website that is not owned by you.</li>          <li>Cause the Website or portions of it to be displayed, or appear to be displayed by, for example, framing, deep linking or in-line linking, on any other site.</li>          <li>Otherwise take any action with respect to the materials on this Website that is inconsistent with any other provision of these Terms of Services.</li>        </ul>      </li>      <li>The website to which you are linking, or on which you make certain content accessible, must comply in all respects with the Content Standards set out in these Terms of Services.</li>      <li>You agree to cooperate with us in causing any unauthorized framing or linking immediately to cease. We reserve the right to withdraw linking permission without notice.</li>      <li>We may disable all or any social media features and any links at any time without notice in our discretion.</li>    </ol>  </section>  <section>    <h2 id=\"external-links\">26. Links from the Website</h2>    <p>If the Website contains links to other sites and resources provided by third parties, these links are provided for your convenience only. This includes links contained in advertisements, including banner advertisements and sponsored links. We have no control over the contents of those sites or resources and accept no responsibility for them or for any loss or damage that may arise from your use of them. If you decide to access any of the third-party websites linked to this Website, you do so entirely at your own risk and subject to the terms and conditions of use for such websites.</p>  </section>  <section>    <h2 id=\"disclaimer\">27. Disclaimer of Warranties</h2>    <ol>      <li>You understand that we cannot and do not guarantee or warrant that files available for downloading from the internet or the Website will be free of viruses or other destructive code. You are responsible for implementing sufficient procedures and checkpoints to satisfy your particular requirements for anti-virus protection and accuracy of data input and output, and for maintaining a means external to our site for any reconstruction of any lost data. <span>WE WILL NOT BE LIABLE FOR ANY LOSS OR DAMAGE CAUSED BY A DISTRIBUTED DENIAL-OF-SERVICE ATTACK, VIRUSES OR OTHER TECHNOLOGICALLY HARMFUL MATERIAL THAT MAY INFECT YOUR COMPUTER EQUIPMENT, COMPUTER PROGRAMS, DATA OR OTHER PROPRIETARY MATERIAL DUE TO YOUR USE OF THE WEBSITE OR ANY SERVICES OR ITEMS OBTAINED THROUGH THE WEBSITE OR TO YOUR DOWNLOADING OF ANY MATERIAL POSTED ON IT, OR ON ANY WEBSITE LINKED TO IT.</span></li>      <li><span>YOUR USE OF THE WEBSITE, ITS CONTENT AND ANY SERVICES OR ITEMS OBTAINED THROUGH THE WEBSITE IS AT YOUR OWN RISK. THE WEBSITE, ITS CONTENT AND ANY SERVICES OR ITEMS OBTAINED THROUGH THE WEBSITE ARE PROVIDED ON AN \"AS IS\" AND \"AS AVAILABLE\" BASIS, WITHOUT ANY WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED. NEITHER ALMEDIA NOR ANY PERSON ASSOCIATED WITH ALMEDIA MAKES ANY WARRANTY OR REPRESENTATION WITH RESPECT TO THE COMPLETENESS, SECURITY, RELIABILITY, QUALITY, ACCURACY OR AVAILABILITY OF THE WEBSITE. WITHOUT LIMITING THE FOREGOING, NEITHER ALMEDIA NOR ANYONE ASSOCIATED WITH ALMEDIA REPRESENTS OR WARRANTS THAT THE WEBSITE, ITS CONTENT OR ANY SERVICES OR ITEMS OBTAINED THROUGH THE WEBSITE WILL BE ACCURATE, RELIABLE, ERROR-FREE OR UNINTERRUPTED, THAT DEFECTS WILL BE CORRECTED, THAT OUR SITE OR THE SERVER THAT MAKES IT AVAILABLE ARE FREE OF VIRUSES OR OTHER HARMFUL COMPONENTS OR THAT THE WEBSITE OR ANY SERVICES OR ITEMS OBTAINED THROUGH THE WEBSITE WILL OTHERWISE MEET YOUR NEEDS OR EXPECTATIONS.</span></li>      <li><span>ALMEDIA HEREBY DISCLAIMS ALL WARRANTIES OF ANY KIND, WHETHER EXPRESS OR IMPLIED, STATUTORY OR OTHERWISE, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, NON-INFRINGEMENT AND FITNESS FOR PARTICULAR PURPOSE.</span></li>      <li><span>THE FOREGOING DOES NOT AFFECT ANY WARRANTIES WHICH CANNOT BE EXCLUDED OR LIMITED UNDER APPLICABLE LAW.</span></li>    </ol>  </section>  <section>    <h2 id=\"liability\">28. Limitation on Liability</h2>    <p><span>TO THE FULLEST EXTENT PROVIDED BY LAW, IN NO EVENT WILL ALMEDIA, ITS AFFILIATES OR THEIR LICENSORS, SERVICE PROVIDERS, EMPLOYEES, AGENTS, OFFICERS OR DIRECTORS BE LIABLE FOR DAMAGES OF ANY KIND, UNDER ANY LEGAL THEORY, ARISING OUT OF OR IN CONNECTION WITH YOUR USE, OR INABILITY TO USE, THE WEBSITE, ANY WEBSITES LINKED TO IT, ANY CONTENT ON THE WEBSITE OR SUCH OTHER WEBSITES OR ANY SERVICES OR ITEMS OBTAINED THROUGH THE WEBSITE OR SUCH OTHER WEBSITES, INCLUDING ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, INCLUDING BUT NOT LIMITED TO, PERSONAL INJURY, PAIN AND SUFFERING, EMOTIONAL DISTRESS, LOSS OF REVENUE, LOSS OF PROFITS, LOSS OF BUSINESS OR ANTICIPATED SAVINGS, LOSS OF USE, LOSS OF GOODWILL, LOSS OF DATA, AND WHETHER CAUSED BY TORT (INCLUDING NEGLIGENCE), BREACH OF CONTRACT OR OTHERWISE, EVEN IF FORESEEABLE.</span></p>    <p><span>THE FOREGOING DOES NOT AFFECT ANY LIABILITY WHICH CANNOT BE EXCLUDED OR LIMITED UNDER APPLICABLE LAW.</span></p>  </section>  <section>    <h2 id=\"indemnification\">29. Indemnification</h2>    <p>You agree to defend, indemnify and hold harmless Almedia, its affiliates, licensors and service providers, and its and their respective officers, directors, employees, contractors, agents, licensors, suppliers, successors and assigns from and against any claims, liabilities, damages, judgments, awards, losses, costs, expenses or fees (including reasonable attorneys' fees) arising out of or relating to your violation of these Terms of Services or your use of the Website, including, but not limited to, your User Contributions, any use of the Website's content, services and products other than as expressly authorized in these Terms of Services, or your use of any information obtained from the Website.</p>  </section>  <section>    <h2 id=\"governing-law\">30. Governing Law and Jurisdiction</h2>    <p>If you are a consumer, please note that these Terms of Services, their subject matter and their formation, are governed by the State law of New York. You and we both agree that the courts of the City of New York will have exclusive jurisdiction.</p>  </section>  <section>    <h2 id=\"arbitration\">31. Arbitration</h2>    <p>You agree: (i) that any and all disputes arising out of or connected in any way with (a) the Promotions and sweepstakes, (b) the awarding or redemption of any prize, (c) the Website, (d) earning, awarding, or redeeming Coins, and/or (d) the determination of the scope or applicability of these Terms of Services to arbitrate, will be resolved exclusively by final and binding arbitration administered by JAMS or another mutually-acceptable administrator and conducted before a sole arbitrator in accordance with the rules of the arbitration provider; (ii) these arbitration terms are made pursuant to a transaction involving interstate commerce, and shall be governed by the Federal Arbitration Act (“FAA”),    9 U.S.C. §§ 1-16; (iii) the arbitration shall be held in New York, NY; (iv) the arbitrator’s decision shall be controlled by the terms and conditions of these Terms of Services and any of the other agreements or additional terms referenced herein that you may have entered into in connection with our Website and Promotions; (v) the arbitrator shall apply New York law consistent with the FAA and applicable statutes of limitations, and shall honor claims of privilege recognized at law; (vi) there shall be no authority for any claims to be arbitrated on a class or representative basis, arbitration can decide only individual claims; the arbitrator may not consolidate or join the claims of other persons or parties who may be similarly situated; (vii) the arbitrator shall not have the power to award punitive damages against the entrant or Sponsor; and (viii) with the exception of subpart (vi) above, if any part of this arbitration provision is deemed to be invalid, unenforceable or illegal, or otherwise conflicts with the rules of JAMS, then the balance of this arbitration provision shall remain in effect and shall be construed in accordance with its terms as if the invalid, unenforceable, illegal or conflicting provision were not contained herein. If, however, subpart (vi) is found to be invalid, unenforceable, or illegal, then the entirety of this arbitration provision shall be null and void, and you shall not be entitled to arbitrate your dispute. For more information on JAMS and/or the rules of JAMS, visit their website at www.jamsadr.com.</p>  </section>  <section>    <h2 id=\"claims\">32. Limitation on Time to File Claims</h2>    <p><span>UNLESS PROHIBITED BY LAW, ANY CAUSE OF ACTION OR CLAIM YOU MAY HAVE ARISING OUT OF OR RELATING TO THESE TERMS OF SERVICES OR THE WEBSITE MUST BE COMMENCED WITHIN ONE (1) YEAR AFTER THE CAUSE OF ACTION ACCRUES; OTHERWISE, SUCH CAUSE OF ACTION OR CLAIM IS PERMANENTLY BARRED.</span></p>  </section>  <section>    <h2 id=\"waiver\">33. Waiver and Severability</h2>    <p>No waiver of by Almedia of any term or condition set forth in these Terms of Services shall be deemed a further or continuing waiver of such term or condition or a waiver of any other term or condition, and any failure of Almedia to assert a right or provision under these Terms of Services shall not constitute a waiver of such right or provision. If any provision of these Terms of Services is held by a court or other tribunal of competent jurisdiction to be invalid, illegal or unenforceable for any reason, such provision shall be eliminated or limited to the minimum extent such that the remaining provisions of the Terms of Services will continue in full force and effect.</p>  </section>  <section>    <h2 id=\"agreement\">34. Entire Agreement</h2>    <p>The Terms of Services, our Privacy Policy, any Additional Promotional Terms, and Copyright Policy constitute the sole and entire agreement between you and Almedia GmbH with respect to the Website and supersede all prior and contemporaneous understandings, agreements, representations and warranties, both written and oral, with respect to the Website.</p>  </section>  <section>    <h2 id=\"comments\">35. Your Comments and Concerns</h2>    <p>This Website is operated by Almedia GmbH with an address at:</p>    <p>Krausenstr. 9-10<br />10117 Berlin, Germany</p>    <p>All notices of copyright infringement claims should be sent to the copyright agent designated in our Copyright Policy in the manner and by the means set forth therein.</p>    <p>All other feedback, comments, requests for technical support and other communications relating to the Website should be directed to: support@hypecash.com.</p>  </section>"
+    },
+    "you_not_started": "Du har inte startat några erbjudanden ännu",
+    "reward_details": "Information om belöningar",
+    "cashout_popup": {
+        "insufficient_balance_to_withdraw": "Otillräckligt saldo för att göra uttag",
+        "select_an_amount": "Välj ett belopp",
+        "currency": "Valuta",
+        "note": "Notera",
+        "withdrawal_fee": "Avgift för uttag",
+        "amount": "Belopp",
+        "you_will_receive": "Du kommer att få",
+        "i_understand_my_order": "Jag förstår att min order inte är återbetalningsbar",
+        "withdrawal": "Återkallande",
+        "paypal_account": "PayPal-konto",
+        "this_item_is_only_available": "Denna artikel är endast tillgänglig för RU-boende",
+        "i_confirm_this_paypal": "Jag bekräftar att detta PayPal-konto kan ta emot betalningar",
+        "your_reward_will_be_sent": "Din belöning kommer att skickas till denna adress. Kontrollera att den här e-postadressen är kopplad till ditt PayPal-konto.",
+        "the_merchants_represented_are_not_sponsors": "De handlare som representeras är inte sponsorer av belöningarna eller på annat sätt anslutna till Tango Card, Inc. Logotyperna och andra identifieringsmärken som bifogas är varumärken som tillhör och ägs av varje representerat företag och/eller dess dotterbolag. Besök varje företags webbplats för ytterligare villkor och bestämmelser.",
+        "paypal_is_not_a_sponsor": "PayPal är inte sponsor av belöningarna eller på annat sätt anslutet till detta företag. Logotyperna och andra identifierande märken som bifogas är varumärken som tillhör och ägs av varje representerat företag och/eller dess dotterbolag.  Besök varje företags webbplats för ytterligare villkor och bestämmelser."
+    },
+    "minimum": "Minimum",
+    "withdrawal_now": "Uttag nu!",
+    "most_popular": "Mest populära",
+    "my_withdrawals": "Mina uttag",
+    "redeem_your_earnings": "Lös in dina Hypecash-intäkter direkt till PayPal, Amazon, Bitcoin och mer! Uttag till din kryptoplånbok från bara 0,50 USD och till Stake från 0,25 USD!",
+    "something_went_wrong": " Något gick fel",
+    "you_not_have_enough": "Du har inte tillräckligt med balans!",
+    "the_task_was_successfully_completed": "Uppgiften slutfördes framgångsrikt och belöningen har mottagits.",
+    "the_task_is_completed_awaiting_reward": "Uppgiften är slutförd och väntar på att belöningen ska krediteras",
+    "expired": "Utgått",
+    "the_task_is_completed_but_fraud_was_detected": "Uppdraget är slutfört, men bedrägeri upptäcktes under granskningen. En procentandel av belöningen kan komma att dras av.",
+    "type": "Typ",
+    "address": "Adress",
+    "transaction_id": "Transaktions-ID",
+    "date": "Datum",
+    "all_your_withdrawls": "Alla dina uttag, inklusive pågående uttag, kommer att visas här",
+    "paid": "Betalade",
+    "reconciled": "Avstämd",
+    "pending": "Avvaktande",
+    "offer_name": "Erbjudandets namn",
+    "offer_partner": "Erbjuda partner",
+    "reward_status": "Status för belöning",
+    "withdrawals": "Uttag av pengar",
+    "unclaimed": "Ej utkrävd",
+    "onhold": "I vänteläge",
+    "failed": "Misslyckades",
+    "returned": "Återlämnad",
+    "blocked": "Blockerad",
+    "refunded": "Återbetalade",
+    "denied": "Avslås",
+    "canceled": "Annullerad",
+    "offers_have_been_completed": "erbjudanden har slutförts",
+    "successfully": "Framgångsrikt",
+    "copy": "Kopia",
+    "requirements": "Krav och önskemål",
+    "tier": "Djur",
+    "commission": "uppdrag",
+    "active": "Aktiv",
+    "affiliate_earnings": "affiliate-intäkter",
+    "affiliate_earnings_last_30": "affiliate-intäkter de senaste 30 dagarna",
+    "tiers": "Nivåer",
+    "affiliates_title": "Partners",
+    "available": "Tillgänglig",
+    "claim": "Anspråk",
+    "statistics": "Statistik",
+    "this_is_how_much_earned": "Det här är hur mycket du har tjänat under de senaste 30 dagarna från dina dotterbolag.",
+    "last_30_days": "Senaste 30 dagarna",
+    "share_referral_link": "Dela hänvisningslänk",
+    "these_are_our_top_affiliate_earners": "Dessa är våra bästa affiliate-inkomsttagare.",
+    "reach_the_next_tier": "Nå nästa nivå för att tjäna en högre provision från dina dotterbolag.",
+    "referrals": "remisser",
+    "earned": "förtjänat",
+    "your_commission": "Ditt uppdrag",
+    "completed_offers": "Färdigställda erbjudanden",
+    "this_is_a_private": "Detta är en privat profil",
+    "referral_user": "Hänvisning",
+    "people_that_used_your_referral_code": "Personer som använde din hänvisningskod för att registrera sig listas här. Du tjänar en andel varje gång de slutför ett erbjudande.",
+    "send": "Skicka",
+    "chat": "chatt",
+    "earnings": "intäkter",
+    "on": "på",
+    "close": "stänga",
+    "change_name": "Ändra namn",
+    "save": "Spara",
+    "clear_all": "Rensa alla",
+    "more_details": "Mer information",
+    "open_on_your_device": "Öppna på din enhet",
+    "hide_details": "Dölj detaljer",
+    "time": {
+        "years_ago": "för {count} år sedan",
+        "days_ago": "för {count} dag{count, plural, one {} other {ar}} sedan"
+    }
+}

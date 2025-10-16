@@ -6,9 +6,15 @@ export interface Task {
   price: number;
   description: string;
   status: string;
+  taskId?: string; // must deleted, only for test
 }
 
 export interface OfferDetailsProps {
+  id: string;
+  hiddenDetails?: boolean;
+}
+
+export interface OfferDetailsProps1 {
   id: string;
   name: string;
   image: string;
@@ -27,16 +33,24 @@ export interface OfferDetailsProps {
   hiddenDetails?: boolean;
 }
 
+export const StyledLoadingContainer = styled(Box)(() => ({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  width: '520px',
+  maxWidth: '100%',
+  height: '500px',
+  maxHeight: '100%',
+}));
+
 export const StyledContainer = styled(Box)(() => ({
   width: '520px',
+  maxWidth: '100%',
   display: 'flex',
   flexDirection: 'column',
   padding: '20px',
   gap: '20px',
   height: '100%',
-  '@media (max-width: 562px)': {
-    width: '100%',
-  },
 }));
 
 export const StyledBackgroundContainer = styled(Box)(() => ({

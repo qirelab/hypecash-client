@@ -1,4 +1,4 @@
-import { Box } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { styled } from '@mui/system';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 
@@ -24,4 +24,13 @@ export const StyledButton = styled(HypeButton)(() => ({
   height: '68px',
   color: 'white',
   fontWeight: 700,
+}));
+
+export const StyledTypography = styled(Typography)(() => ({
+  fontWeight: 700,
+  textAlign: 'center',
+  '& > span': {
+    color: '#FF8D8D',
+    textTransform: 'uppercase',
+  },
 }));

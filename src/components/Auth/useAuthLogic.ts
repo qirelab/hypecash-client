@@ -15,6 +15,7 @@ import { closeAllModals } from '@/store/slice/modal';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import { useRouter } from '@/i18n/routing';
 import { invalidEmail } from '@/utils/serverUtils';
+import { useUtils } from '@/utils/utils';
 
 interface PasswordValidation {
   hasMinimumLength: { valid: boolean; rule: string };
@@ -39,6 +40,7 @@ export function useAuthLogic() {
   const [error, setError] = useState('');
   const [errorEmail, setErrorEmail] = useState({ invalid: false, message: '' });
   const [errorPassword, setErrorPassword] = useState(false);
+  const { getParamsFromURL } = useUtils();
 
   const [passwordValidation, setPasswordValidation] = useState<PasswordValidation>({
     hasMinimumLength: {
@@ -68,6 +70,35 @@ export function useAuthLogic() {
       LocalStorage.init(data.body.uid);
     },
   });
+
+  const mobileLoginMutation = api.mobileLogin.useMutation();
+
+  const handleLogin = async ({
+    accessToken,
+    referral,
+  }: {
+    accessToken: string;
+    referral: string | null;
+  }) => {
+    const { device } = getParamsFromURL('device');
+    if (device && device === 'AndroidApp') {
+      const res = await mobileLoginMutation.mutateAsync({
+        headers: { authorization: `Bearer ${accessToken}` },
+        body: { referral },
+      });
+      const { redirectUrl } = res.body;
+
+      if (redirectUrl) {
+        window.location.href = redirectUrl;
+      }
+      return;
+    }
+
+    await loginMutation.mutateAsync({
+      headers: { authorization: `Bearer ${accessToken}` },
+      body: { referral },
+    });
+  };
 
   const hasAnyInvalidPassword = (test: PasswordValidation): boolean => {
     return Object.values(test).some((item) => !item.valid);
@@ -101,11 +132,7 @@ export function useAuthLogic() {
       setError('');
       const userCredentials = await signInWithGoogle();
       const accessToken = await userCredentials.user.getIdToken();
-
-      await loginMutation.mutateAsync({
-        headers: { authorization: `Bearer ${accessToken}` },
-        body: { referral },
-      });
+      await handleLogin({ accessToken, referral });
       dispatch(closeAllModals());
       router.push('/dashboard/earn');
     } catch (error: unknown) {
@@ -126,10 +153,7 @@ export function useAuthLogic() {
       const userCredentials = await signInWithCustomToken(auth, token);
       const accessToken = await userCredentials.user.getIdToken();
 
-      await loginMutation.mutateAsync({
-        headers: { authorization: `Bearer ${accessToken}` },
-        body: { referral },
-      });
+      await handleLogin({ accessToken, referral });
       dispatch(closeAllModals());
       router.push('/dashboard/earn');
     } catch (error: unknown) {
@@ -145,10 +169,7 @@ export function useAuthLogic() {
       const userCredentials = await signInWithCustomToken(auth, token);
       const accessToken = await userCredentials.user.getIdToken();
 
-      await loginMutation.mutateAsync({
-        headers: { authorization: `Bearer ${accessToken}` },
-        body: { referral: null },
-      });
+      await handleLogin({ accessToken, referral: null });
       dispatch(closeAllModals());
       router.push('/dashboard/earn');
     } catch (error: unknown) {
@@ -163,10 +184,7 @@ export function useAuthLogic() {
       const userCredentials = await signInWithFacebook();
       const accessToken = await userCredentials.user.getIdToken();
 
-      await loginMutation.mutateAsync({
-        headers: { authorization: `Bearer ${accessToken}` },
-        body: { referral },
-      });
+      await handleLogin({ accessToken, referral });
       dispatch(closeAllModals());
       router.push('/dashboard/earn');
     } catch (error: unknown) {
@@ -226,10 +244,7 @@ export function useAuthLogic() {
       );
       const accessToken = await userCredentials.user.getIdToken();
 
-      await loginMutation.mutateAsync({
-        headers: { authorization: `Bearer ${accessToken}` },
-        body: { referral },
-      });
+      await handleLogin({ accessToken, referral });
       router.push('/dashboard/earn');
 
     } catch (error: unknown) {
@@ -286,10 +301,7 @@ export function useAuthLogic() {
       const userCredentials = await signInWithEmailAndPassword(auth, email, password);
       const accessToken = await userCredentials.user.getIdToken();
 
-      await loginMutation.mutateAsync({
-        headers: { authorization: `Bearer ${accessToken}` },
-        body: { referral: null },
-      });
+      await handleLogin({ accessToken, referral: null });
 
       router.push('/dashboard/earn');
     } catch (error: unknown) {

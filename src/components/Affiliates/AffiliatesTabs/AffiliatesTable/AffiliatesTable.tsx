@@ -1,7 +1,7 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import { AxiosError } from 'axios';
-import { Box, CircularProgress, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import { ColumnDefinition } from '@/components/Common/HypeTable/HypeTable.styles';
@@ -11,6 +11,7 @@ import { useUtils } from '@/utils/utils';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import { handleUserAffiliates } from '@/api/affiliates';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
+import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
 import { Row, StyledTabContainer, UserAffiliate } from './AffiliatesTable.styles';
 
 const AffiliatesTable: React.FC = () => {
@@ -63,7 +64,7 @@ const AffiliatesTable: React.FC = () => {
   if (loading) {
     return (
       <Box display="flex" justifyContent="center" alignItems="center" minHeight="300px">
-        <CircularProgress />
+        <HypeCircularProgress width="50px" height="50px" />
       </Box>
     );
   }

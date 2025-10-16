@@ -55,7 +55,7 @@ const CardWithRating: React.FC<CardWithRatingProps> = (
         }
         <img src={href} alt="icon" />
         <StyledHoverContainer>
-          <StyledPlayIconContainer>
+          <StyledPlayIconContainer className="play-button">
             <Play size="24px" fill="#91FF4D" />
           </StyledPlayIconContainer>
           <Typography fontSize="14px" fontWeight={500} color="#91FF4D">

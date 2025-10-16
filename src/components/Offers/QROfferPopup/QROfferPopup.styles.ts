@@ -1,4 +1,4 @@
-import { Box, styled } from '@mui/material';
+import { Box, styled, Typography, TypographyProps } from '@mui/material';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import { HypeButtonProps } from '@/components/Common/HypeButton/HypeButton.styles';
 
@@ -15,7 +15,6 @@ export const StyledBackgroundContainerPopup = styled(Box)(() => ({
   width: '100%',
   height: '100%',
   maxWidth: '480px',
-  maxHeight: '320px',
   backgroundImage: 'url(/images/offer-background.png)',
   backgroundSize: 'cover',
   backgroundPosition: 'center',
@@ -25,6 +24,10 @@ export const StyledBackgroundContainerPopup = styled(Box)(() => ({
   justifyContent: 'center',
   alignItems: 'center',
   gap: '25px',
+  padding: '20px 10px',
+  '@media (width <= 1024px)': {
+    maxHeight: '100%',
+  },
 }));
 
 export const StyledQRContainerPopup = styled(Box)(() => ({
@@ -67,12 +70,49 @@ export const StyledMoneyContainerPopup = styled(Box)(() => ({
   borderRadius: '8px',
 }));
 
+export const StyledContainer = styled(Box)(() => ({
+  width: '520px',
+  display: 'flex',
+  alignItems: 'center',
+  flexDirection: 'column',
+  padding: '20px',
+  gap: '20px',
+  '@media (width <= 1024px)': {
+    width: '375px',
+    padding: '20px 16px',
+  },
+  '@media (width <= 480px)': {
+    width: '100%',
+    height: '100%',
+  },
+}));
+
+export const StyledTitlePopup = styled(Typography)<TypographyProps>({
+  textTransform: 'uppercase',
+  fontWeight: 700,
+  fontSize: 20,
+  textAlign: 'center',
+  lineHeight: '10px',
+  '@media (width <= 1024px)': {
+    lineHeight: 'unset',
+  },
+});
+
+export const StyledOfferContainer = styled(Box)({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  width: '100%',
+  '@media (width <= 1024px)': {
+    display: 'none',
+  },
+});
+
 export interface QROfferPopupProps {
-  id: string;
   isAndroid?: boolean;
   isIos?: boolean;
   isDesktop?: boolean;
-  gameUrl: string;
+  apiUrl: string;
   name: string;
   image: string;
   price: number;

@@ -1,13 +1,20 @@
 import { useTranslations } from 'next-intl';
-import React from 'react';
 import { Box, Typography } from '@mui/material';
+import { useDispatch, useSelector } from 'react-redux';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
+import { RootState } from '@/store/store';
+import { setNameEdit as setNameEditAction } from '@/store/slice/settings';
 import { useSettingsLogic } from '../SettingsPopup/useSettingsLogic';
 import { StyledContainer } from './EditNamePopup.styles';
 
 const EditNamePopup: React.FC = () => {
-  const { handleUpdate, nameEdit, setNameEdit, loading } = useSettingsLogic();
+  const { handleUpdate, loading } = useSettingsLogic();
+  const dispatch = useDispatch();
+  const nameEdit = useSelector((state: RootState) => state.settings.nameEdit);
+  const setNameEdit = (value: string) => {
+    dispatch(setNameEditAction(value));
+  };
   const t = useTranslations();
   return (
     <StyledContainer>

@@ -2,6 +2,7 @@
 import { Box, BoxProps } from '@mui/material';
 import { styled } from '@mui/system';
 import { Task } from '@/components/Offers/OfferDetailsPopup/OfferDetailsPopup.styles';
+import HypeButton from '@/components/Common/HypeButton/HypeButton';
 
 export interface OfferDetailsProps extends BoxProps {
   id: string;
@@ -13,6 +14,8 @@ export interface OfferDetailsProps extends BoxProps {
   isDesktop?: boolean;
   tasks: Task[];
   status: string;
+  description: string;
+  gameId?: string; // must deleted, only for test
 }
 
 export const StyledRewardSectionContainer = styled(Box)(() => ({
@@ -74,3 +77,35 @@ export const StyledTypeContainer = styled(Box)(() => ({
   display: 'flex',
   padding: '5px 10px',
 }));
+
+export const StyledTasksContainer = styled(Box)(() => ({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '10px',
+}));
+
+export const AnimatedTasksContainer = styled(Box)<{expanded: boolean}>(({
+  expanded = false,
+}) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '10px',
+  overflow: 'hidden',
+  transition: 'max-height 0.3s ease',
+  maxHeight:'1000px',
+  '@media (width <= 1024px)': {
+    maxHeight: expanded ? '1000px' : 0,
+  },
+}));
+
+export const StyledHypeButton = styled(HypeButton)({
+  display: 'none',
+  fontWeight: 500,
+  fontSize: '16px',
+  '@media (width <= 1024px)': {
+    display: 'block',
+  },
+  '&:hover': {
+    backgroundColor: 'transparent',
+  },
+});

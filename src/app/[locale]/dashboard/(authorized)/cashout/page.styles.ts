@@ -1,4 +1,5 @@
 import { styled, Box, Typography } from '@mui/material';
+import HypeButton from '@/components/Common/HypeButton/HypeButton';
 
 export const StyledContainer = styled(Box)(() => ({
   display: 'flex',
@@ -8,6 +9,7 @@ export const StyledContainer = styled(Box)(() => ({
   borderRadius: '20px 20px 0 0',
   padding: '40px',
   gap: '40px',
+  flex: 1,
   '@media (max-width: 1024px)': {
     padding: '20px 16px',
     borderRadius: 'unset',
@@ -22,6 +24,11 @@ export const StyledTitle = styled(Typography)(() => ({
     fontSize: '20px',
   },
 }));
+
+export const StyledButton = styled(HypeButton)({
+  justifyContent: 'left',
+  alignSelf: 'flex-start',
+});
 
 export const StyledDescription = styled(Typography)(({ theme }) => ({
   fontWeight: 500,

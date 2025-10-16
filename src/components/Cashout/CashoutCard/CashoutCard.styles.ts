@@ -22,6 +22,7 @@ export const StyledCardContainer = styled(Box)(() => ({
   width: '100%',
   border: '1px solid transparent',
   transition: 'border 0.2s ease-in-out',
+  cursor: 'pointer',
   '&:hover': {
     border: '1px solid #91FF4D',
   },

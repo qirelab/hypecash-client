@@ -13,7 +13,6 @@ import ValidationItem from '@/components/Common/HypeValidationItem/HypeValidatio
 import HypeCheckbox from '@/components/Common/HypeCheckbox/HypeCheckbox';
 import useStatistics from '@/hooks/use-statistics';
 import { RootState } from '@/store/store';
-import { Link } from '@/i18n/routing';
 import { useAuthLogic } from '@/components/Auth/useAuthLogic';
 import { closeModal, openModal } from '@/store/slice/modal';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
@@ -28,7 +27,9 @@ import {
   StyledMoneyContainer,
 } from './SignUpPopup.styles';
 
-const SignUpPopup: React.FC = () => {
+const SignUpPopup: React.FC<{ disableClose?: boolean }> = ({
+  disableClose = false,
+}) => {
   const steamRedirectUrl = process.env.NEXT_PUBLIC_SERVER + '/auth/steam/redirect';
   const searchParams = useSearchParams();
   const referral = searchParams.get('r');
@@ -52,7 +53,7 @@ const SignUpPopup: React.FC = () => {
   }, [error]);
 
   const handleSign = async () => {
-    try{
+    try {
       await handleSignUp(referral);
       dispatch(closeModal('signup-popup'));
     } catch {
@@ -62,7 +63,10 @@ const SignUpPopup: React.FC = () => {
 
   const handleSignIn = async () => {
     dispatch(closeModal('signup-popup'));
-    dispatch(openModal({ content: <SignInPopup />, id: 'signin-popup', withoutBackButton: true, fullScreenOnMobile: true }));
+    dispatch(openModal({
+      content: <SignInPopup disableClose={disableClose} />, id: 'signin-popup',
+      withoutBackButton: true, fullScreenOnMobile: true, disableClose,
+    }));
   };
 
   const { fetchEarning } = useStatistics();
@@ -83,10 +87,8 @@ const SignUpPopup: React.FC = () => {
       }}
     >
       <StyledLeftContainer width="50%" display="flex" flexDirection="column" gap="20px" padding="30px 10px">
-        <StyledMainTitle variant="h5" fontWeight={900} textTransform="uppercase">
-          {t('auth_block.sign')}{' '}
-          <span>{t('auth_block.up')}</span>
-        </StyledMainTitle>
+        <StyledMainTitle variant="h5" fontWeight={900} textTransform="uppercase"
+          dangerouslySetInnerHTML={{ __html: t.raw('auth_block.sign_up_with_span') }} />
         <Box display="flex" flexDirection="column" gap="10px">
           <StyledOAuthButton
             backgroundcolor="white"
@@ -189,16 +191,7 @@ const SignUpPopup: React.FC = () => {
                   variant="body2"
                   textAlign="left"
                   lineHeight="1.5"
-                >
-                  {t('auth_block.checkbox_agreement_policy_and_terms_part')}{' '}
-                  <Link color="success" href="/terms-of-service" target="_blank" rel="noopener noreferrer">
-                    {t('auth_block.terms_of_service')}
-                  </Link>{' '}
-                  {t('auth_block.and')}{' '}
-                  <Link color="success" href="/privacy-policy" target="_blank" rel="noopener noreferrer">
-                    {t('auth_block.privacy_policy')}
-                  </Link>
-                </Typography>
+                  dangerouslySetInnerHTML={{ __html: t.raw('auth_block.checkbox_agreement_policy_and_terms_part') }} />
               }
             />
             {showCheckBoxError && (
@@ -226,7 +219,7 @@ const SignUpPopup: React.FC = () => {
               color="success"
               fontWeight="500"
               fontSize="14px"
-              width="50px"
+              width="auto"
               onClick={handleSignIn}
             >
               {t('auth_block.sign_in')}
@@ -241,7 +234,10 @@ const SignUpPopup: React.FC = () => {
         <Typography variant="h6" fontWeight={700}>{t('yesterday_users_cashed_out')}</Typography>
         <StyledMoneyContainer>
           <Typography fontSize="56px" fontWeight={800} color="black">
-            {earning ? '$' + earning.cashoutsYesterday.toLocaleString('en-US') : <CircularProgress />}
+            {earning ?
+              '$' + earning.cashoutsYesterday.toLocaleString('en-US') :
+              <CircularProgress />
+            }
           </Typography>
         </StyledMoneyContainer>
       </StyledImageContainer>

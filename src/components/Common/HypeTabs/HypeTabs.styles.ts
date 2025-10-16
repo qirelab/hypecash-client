@@ -5,6 +5,8 @@ import { BoxProps, styled } from '@mui/material';
 export interface HypeTabsProps extends BoxProps {
   tabs: { label: string; value: string }[];
   children: React.ReactNode;
+  value?: string;
+  onTabChange?: (value: string) => void;
 }
 
 export const StyledTabList = styled(TabList)(() => ({

@@ -11,6 +11,7 @@ export const StyledOfferContainer = styled(Grid2)(() => ({
   height: '100%',
   padding: '40px',
   borderRadius: '20px 20px 0 0',
+  flex: 1,
   alignContent: 'flex-start',
   '@media (max-width: 1024px)': {
     borderRadius: 'unset',
@@ -26,5 +27,6 @@ export const StyledLoadingBox = styled(Box, {
   justifyContent: 'center',
   width: '100%',
   padding: '40px 0',
+  flex: 1,
   display: displayloading ? 'flex' : 'none', 
 }));

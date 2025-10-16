@@ -35,6 +35,7 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
   }) => {
   const t = useTranslations('');
   const dispatch = useDispatch();
+  const { user } = useAuthStore();
   const [isNonRefundable, setIsNonRefundable] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [amountCashout, setAmountCashout] = useState(0);
@@ -42,11 +43,11 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
   const [selectedIndexCard, setSelectedIndexCard] = useState<number | null>(null);
   const [isWithdrawEnabled, setIsWithdrawEnabled] = useState(false);
   const [canReceivePayments, setCanReceivePayments] = useState(false);
-  const [emailCashoutEdit, setEmailCashoutEdit] = useState(true);
-  const [emailCashout, setEmailCashout] = useState('');
+  const [emailCashoutEdit, setEmailCashoutEdit] = useState(false);
+  const [emailCashout, setEmailCashout] = useState(user?.email || '');
   const [attemptCount, setAttemptCount] = useState(0);
   const [emailCashoutError, setEmailCashoutError] = useState<string | null>(null);
-  const { user } = useAuthStore();
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const handleSaveOrEditClick = () => {
     if (emailCashoutEdit) {
@@ -71,13 +72,18 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
   useEffect(() => {
     if (!user) return setIsWithdrawEnabled(false);
 
-    const withdrawEnabled = isNonRefundable && netAmountCashout > 0 && user.balance / 1000 >= amountCashout &&
+    const withdrawEnabled = isNonRefundable && netAmountCashout > 0 &&
       (isGiftCardPopup || (canReceivePayments && !emailCashoutEdit));
 
     setIsWithdrawEnabled(withdrawEnabled);
   }, [isNonRefundable, netAmountCashout, isGiftCardPopup, canReceivePayments, emailCashoutEdit]);
 
   const handleWithdraw = async () => {
+    setErrorMessage(null);
+    if (user!.balance / 1000 < amountCashout) {
+      setErrorMessage(t('cashout_popup.insufficient_balance_to_withdraw'));
+      return;
+    }
     try {
       setIsLoading(true);
       await handleWithdrawPayPal(emailCashout, amountCashout * 1000);
@@ -152,7 +158,7 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
             righticon={
               <StyledHypeButtonInput disableRipple color="success"
                 onClick={handleSaveOrEditClick}>
-                {emailCashoutEdit ? 'Save' : 'Edit'}
+                {emailCashoutEdit ? t('save') : t('edit')}
               </StyledHypeButtonInput>}
             backgroundcolor="#1C2147"
             onChange={handleEmailCashoutChange}
@@ -180,7 +186,7 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
         <Box display="flex" justifyContent="space-between">
           <StyledTypographyTable color="#A7B1F4">{t('cashout_popup.withdrawal_fee')}</StyledTypographyTable>
           <StyledTypographyTable color="#91FF4D">
-            {withdrawalFee === 0 ? 'Free' : `${withdrawalFee * 100}%`}
+            {withdrawalFee === 0 ? t('free') : `${withdrawalFee * 100}%`}
           </StyledTypographyTable>
         </Box>
         <Box display="flex" justifyContent="space-between">
@@ -216,16 +222,23 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
           }
         />
       </Box>
-      <StyledHypeButton
-        texttransform="uppercase"
-        variant="contained"
-        color="success"
-        disabled={!isWithdrawEnabled}
-        onClick={handleWithdraw}
-        isLoading={isLoading}
-      >
-        {t('cashout_popup.withdrawal')}
-      </StyledHypeButton>
+      <Box display="flex" flexDirection="column" gap="5px" marginTop="20px">
+        {errorMessage && (
+          <Typography fontSize="16px" fontWeight={500} color="error">
+            {t(errorMessage)}
+          </Typography>
+        )}
+        <StyledHypeButton
+          texttransform="uppercase"
+          variant="contained"
+          color="success"
+          disabled={!isWithdrawEnabled || isLoading}
+          onClick={handleWithdraw}
+          isLoading={isLoading}
+        >
+          {t('cashout_popup.withdrawal')}
+        </StyledHypeButton>
+      </Box>
       <StyledTypographyPolicy>
         {t('cashout_popup.the_merchants_represented_are_not_sponsors')}
         <span>

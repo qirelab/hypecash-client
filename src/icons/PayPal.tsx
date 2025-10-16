@@ -14,10 +14,6 @@ const SvgPayPal = ({ fill = '#070C16', size = 32, width, height, ...props }: Cus
     <g clipPath="url(#PayPal_svg__a)">
       <mask
         id="PayPal_svg__c"
-        width={54}
-        height={40}
-        x={-7}
-        y={0}
         maskUnits="userSpaceOnUse"
         style={{
           maskType: 'alpha',

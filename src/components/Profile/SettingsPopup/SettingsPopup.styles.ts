@@ -1,6 +1,7 @@
 import { Box, Typography } from '@mui/material';
 import { styled } from '@mui/system';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
+import { SealCheck, Warning } from '@/icons';
 
 export const StyledContainer = styled(Box)(() => ({
   display: 'flex',
@@ -28,6 +29,18 @@ export const StyledIconContainer = styled(Box)(() => ({
   display: 'flex',
   gap: '10px',
   alignItems: 'center',
+}));
+
+export const StyledSealCheck = styled(SealCheck)(() => ({
+  minWidth: '20px',
+  height: '20px',
+  width: '20px',
+}));
+
+export const StyledWarning = styled(Warning)(() => ({
+  minWidth: '20px',
+  height: '20px',
+  width: '20px',
 }));
 
 export const StyledFlagContainer = styled(Box)<{ countryCode: string }>(({
@@ -73,6 +86,10 @@ export const StyledTypography = styled(Typography)(() => ({
   whiteSpace: 'nowrap',
   overflow: 'hidden',
   textOverflow: 'ellipsis',
+  maxWidth: '400px',
+  '@media (width < 1024px)': {
+    maxWidth: '200px',
+  },
 }));
 
 export const StyledIdTypography = styled(Typography)(() => ({

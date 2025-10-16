@@ -24,6 +24,7 @@ const FeaturedOffersSection: React.FC<OfferListProps> = ({ offers, ...props }) =
         icon={icon}
         title={title}
         href={href}
+        hideNavButtonsOnTablet={true}
         nothingTitle={nothingTitle}
         nothingSubtitile={nothingSubtitile}
         tooltip={tooltip}

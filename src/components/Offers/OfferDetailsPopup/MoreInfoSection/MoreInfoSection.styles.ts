@@ -21,7 +21,7 @@ export const StyledContainer = styled(Box)<{ open: boolean }>(({
   borderRadius: '8px',
   width: '100%',
   flexDirection: 'column',
-  maxHeight: open ? '115px' : '45px',
+  maxHeight: open ? '145px' : '45px',
   overflow: 'hidden',
   transition: 'max-height 0.5s ease-in-out',
 }));

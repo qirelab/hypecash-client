@@ -1,7 +1,6 @@
 'use client';
-import { Box, CircularProgress } from '@mui/material';
+import { Box } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import MyOffersSection from '@/components/MyOffersSection/MyOffersSection';
 import RewardSection from '@/components/MyOffersSection/RewardSection/RewardSection';
@@ -10,12 +9,12 @@ import { OfferShortInfo } from '@/components/MyOffersSection/MyOffersSection.sty
 import { handleGetUserOffers } from '@/api/user';
 import { handleOfferFetch } from '@/api/offer';
 import { OfferDetailsProps } from '@/components/MyOffersSection/RewardSection/RewardSection.style';
+import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
 import { socketEvents } from '@/utils/socketEvents';
-import { StyledDesktopHeading, StyledHypeButton, StyledMobileHeading, StyledMyOffersContainer } from './page.styles';
+import { StyledDesktopHeading, StyledMyOffersContainer } from './page.styles';
 
 export default function MyOffersPage() {
   const t = useTranslations();
-  const router = useRouter();
   const [selectedOffer, setSelectedOffer] = useState<string | null>(null);
   const [offers, setOffers] = useState<OfferShortInfo[]>([]);
   const [offerDetails, setOfferDetails] = useState<OfferDetailsProps>();
@@ -83,31 +82,18 @@ export default function MyOffersPage() {
     };
   }, [selectedOffer]);
 
-  const handleTabChange = (tab: string) => {
-    if (tab === 'my_offers') return;
-
-    if (tab === 'all') {
-      router.push('/dashboard/offers');
-    } else {
-      router.push(`/dashboard/offers?tab=${tab}`);
-    }
-  };
-
   return (
-    <Box component="main">
+    <Box component="main" display="flex" flex={1} flexDirection="column">
       <StyledDesktopHeading variant="h5" paddingY="40px">
         {t('my_offers')}
       </StyledDesktopHeading>
-      <OffersTabs onTabChange={handleTabChange} currentTab="my_offers" />
+      <OffersTabs currentTab="my_offers" />
       {isLoading ? (
         <Box display="flex" justifyContent="center" padding="40px">
-          <CircularProgress />
+          <HypeCircularProgress width="50px" height="50px" />
         </Box>
       ) : (
         <StyledMyOffersContainer>
-          <StyledMobileHeading variant="h5">
-            {t('my_offers')}
-          </StyledMobileHeading>
           <MyOffersSection
             width="100%"
             offers={offers}
@@ -120,7 +106,7 @@ export default function MyOffersPage() {
           {selectedOffer && (
             isLoadingDetails || !offerDetails ? (
               <Box display="flex" justifyContent="center" padding="40px">
-                <CircularProgress />
+                <HypeCircularProgress width="50px" height="50px" />
               </Box>
             ) : (
               <RewardSection
@@ -133,17 +119,10 @@ export default function MyOffersPage() {
                 isDesktop={offerDetails.isDesktop}
                 isIos={offerDetails.isIos}
                 tasks={offerDetails.tasks}
+                description={offerDetails.description}
+                gameId={offerDetails.gameId} //must deleted, only for test
               />
             )
-          )}
-          {offers.length > 0 && (
-            <StyledHypeButton
-              variant="text"
-              color="success"
-              fullWidth
-            >
-              More details
-            </StyledHypeButton>
           )}
         </StyledMyOffersContainer>
       )}

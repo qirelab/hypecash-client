@@ -1,20 +1,19 @@
 
 'use client';
 import React, { useCallback, useEffect, useState } from 'react';
-import { useTranslations } from 'next-intl';
 import { AxiosError, AxiosResponse } from 'axios';
 import FeaturedOffersSection from '@/components/FeaturedSections/FeaturedOffersSection';
 import FeaturedSurveysSection from '@/components/FeaturedSections/FeaturedSurveysSection';
 import OfferPartnersSection from '@/components/FeaturedSections/OfferPartnersSection';
 import SurveysPartnerSection from '@/components/FeaturedSections/SurveysPartnerSection';
 import { OfferCardProps } from '@/components/Offers/OfferCard/OfferCard.styles';
+import { Platforms } from '@/components/Offers/FilterSection/useFilterLogic';
 import { handleOffersFetch } from '@/api/offer';
 import { showSnackbar } from '../../../HypeSnackbarProvider';
-import { OffersResponse, Platforms } from '../offers/page';
+import { OffersResponse } from '../offers/page';
 import { FiltersOffers, StyledBackgroundContainer, StyledFilterSection } from './page.styles';
 
 export default function AuthenticatedEarnPage() {
-  const t = useTranslations('');
   const [listOffers, setListOffers] = useState<OfferCardProps[]>([]);
   const [fetching, setFetching] = useState(false);
   const [filterAttributes, setFilterAttributes] = useState({
@@ -73,7 +72,8 @@ export default function AuthenticatedEarnPage() {
       <StyledFilterSection updateFilters={updateFilters}
         includeSearch={false}
         includeSort={false}
-        titleText={t('filter_offer.earn')}
+        showTabletView={false}
+        titleText="filter_offer.earn"
       />
       <StyledBackgroundContainer>
         <FeaturedOffersSection

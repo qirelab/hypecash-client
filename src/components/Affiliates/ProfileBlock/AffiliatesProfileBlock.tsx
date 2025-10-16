@@ -1,10 +1,10 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { Box, CircularProgress } from '@mui/material';
 import { handleUserAffiliatesStats } from '@/api/affiliates';
+import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
 import AffiliateUserInfoBlock from './AffiliateUserInfoBlock/AffiliateUserInfoBlock';
 import AffiliateStatsBlock from './AffiliateStatsBlock/AffiliateStatsBlock';
-import { StyleddAffiliatesProfile, UserAffiliatesStats } from './AffiliatesProfileBlock.styles';
+import { StyleddAffiliatesProfile, StyledLoadingBlock, UserAffiliatesStats } from './AffiliatesProfileBlock.styles';
 
 export default function AffiliatesProfileBlock() {
   const [stats, setStats] = useState<UserAffiliatesStats | null>(null);
@@ -34,14 +34,11 @@ export default function AffiliatesProfileBlock() {
 
   if (!stats || loading)
     return (
-      <Box
-        display="flex" width="100%"
-        height="232px" justifyContent="center"
-        alignItems="center">
-        <CircularProgress size={30} />
-      </Box>
+      <StyledLoadingBlock>
+        <HypeCircularProgress width="30px" height="30px" />
+      </StyledLoadingBlock>
     );
-  return (
+  return ( 
     <StyleddAffiliatesProfile>
       <AffiliateUserInfoBlock setRefresh={setRefresh} commission={stats.earnings.commission} />
       <AffiliateStatsBlock

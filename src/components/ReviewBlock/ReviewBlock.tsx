@@ -1,12 +1,13 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import { useLocale } from 'next-intl';
-import { Box, CardActions, CardContent, ListItem, ListItemText, Typography, CircularProgress } from '@mui/material';
+import { Box, CardActions, CardContent, ListItem, ListItemText, Typography } from '@mui/material';
 import { Scrollbar } from 'swiper/modules';
 import HypeCarousel from '@/components/Common/HypeCarousel/HypeCarousel';
 import HypeCard from '@/components/Common/HypeCard/HypeCard';
 import { formatDateToMonthDay } from '@/utils/serverUtils';
 import { FeedBack } from '../FeedbacksBlock/FeedbacksBlock.styles';
+import HypeCircularProgress from '../Common/HypeCircularProgress/HypeCircularProgress';
 import { ReviewBlockProps, StyledGridBox } from './ReviewBlock.styles';
 
 const ReviewBlock: React.FC<ReviewBlockProps> = ({ width = '100%', reviews, ...props }) => {
@@ -51,7 +52,10 @@ const ReviewBlock: React.FC<ReviewBlockProps> = ({ width = '100%', reviews, ...p
           {groupedReviews.map((group, index) => (
             <StyledGridBox key={index}>
               {group.map(({ id, title, text, author, date }) => (
-                <HypeCard key={id} type="feedback" height="-webkit-fill-available">
+                <HypeCard
+                  key={id}
+                  type="feedback"
+                  height={isMobile ? 'auto' : '-webkit-fill-available'}>
                   <CardContent>
                     <Box>
                       <img src="/images/feedback.png" alt="feedback" />
@@ -71,7 +75,7 @@ const ReviewBlock: React.FC<ReviewBlockProps> = ({ width = '100%', reviews, ...p
         </HypeCarousel>
       ) : (
         <Box display="flex" alignItems="center" justifyContent="center" width="100%" height="100%">
-          <CircularProgress />
+          <HypeCircularProgress width="50px" height="50px" />
         </Box>
       )}
     </Box>

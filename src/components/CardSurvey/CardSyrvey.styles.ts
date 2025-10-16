@@ -36,7 +36,7 @@ export const StyledImageContainer = styled(Box)<{backgroundimage: string}>(({bac
 
 export const StyledPlayIconContainer = styled(Box)(() => ({
   background: 'rgba(145, 255, 77, 0.2)',
-  width: '48%',
+  width: '45%',
   aspectRatio: '1 / 1',
   borderRadius: '50%',
   border: '1px solid #91FF4D',
@@ -44,8 +44,8 @@ export const StyledPlayIconContainer = styled(Box)(() => ({
   alignItems: 'center',
   justifyContent: 'center',
   '& svg': {
-    width: '44%',
-    height: 'auto',
+    width: '24px',
+    height: '24px',
   },
 }));
 

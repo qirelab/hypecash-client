@@ -1,16 +1,15 @@
 {
   "get_paid": "Get paid for testing apps, games & surveys",
   "auth_block": {
-    "sign": "sign",
-    "in": "in",
-    "up": "up",
     "sign_in_with_google": "Sign in with Google",
     "sign_in_with_facebook": "Sign in with Facebook",
     "sign_in_with_steam": "Sign in with Steam",
+    "sign_up_for_free": "<span>Sign up</span> for free",
     "sign_up": "Sign up",
+    "sign_up_with_span": "sign <span>up</span>",
     "sign_up_now": "sign up now",
     "sign_in": "Sign in",
-    "for_free": "for free",
+    "sign_in_with_span": "Sign <span>in</span>",
     "subtitle": "and win up to $250 in the free case",
     "start_button": "start earning now",
     "email": "Email",
@@ -33,11 +32,10 @@
     "terms_of_service": "Terms of Service",
     "privacy_policy": "Privacy Policy",
     "error_agreement_privacy_and_terms_checkbox": "You must agree to the privacy policy and terms of service",
-    "personal_data_info": "Further information on the processing of your personal data can be found in the",
-    "checkbox_agreement_policy_and_terms_part": "I agree to the",
-    "and": "and",
-    "by_signing_in": "By signing in, you are agreeing to our",
-    "general_prohibited": ". General prohibited users using multiple accounts, completing offers on another user's account, or using any type of VPN, VPS or Emulator software.",
+    "personal_data_info": "Further information on the processing of your personal data can be found in the <a href='/privacy-policy'>Privacy Policy</a>",
+    "checkbox_agreement_policy_and_terms_part": "I agree to the <a href='/terms-of-service'>Terms of Service</a> and <a href='/privacy-policy'>Privacy Policy</a>",
+    "by_signing_in": "By signing in, you are agreeing to our <a href='/terms-of-service'>Terms of Service</a> and <a href='/privacy-policy'>Privacy Policy</a>.",
+    "general_prohibited": "General prohibited users using multiple accounts, completing offers on another user's account, or using any type of VPN, VPS or Emulator software.",
     "users_are_prohibited": "Users are prohibited from using multiple accounts, completing offers on another user's account, or using any type of VPN, VPS, or Emulator software.",
     "email_validation": {
       "required": "Email is required",
@@ -56,7 +54,6 @@
     "input_amount_button": "Max amount",
     "input_amount_placeholder": "Enter email",
     "list_button_games": "games",
-    "checkbox_agreement": "I agree",
     "vision_button_off": "Show less",
     "vision_button_on": "Show more",
     "tooltip": {
@@ -65,8 +62,8 @@
     }
   },
   "filter_offer": {
-    "earn": "EARN",
-    "all_offers": "All offers",
+    "earn": "EARN <span>on</span>",
+    "all_offers": "All offers <span>on</span>",
     "on": "on",
     "sort_by": "Sort by",
     "search": "Search",
@@ -76,12 +73,6 @@
     "filter": "Filter",
     "device": "Device",
     "what_are_you_looking_for": "What are you looking for?"
-  },
-  "app_bar": {
-    "brand": {
-      "hype": "Hype",
-      "cash": "Cash"
-    }
   },
   "offer_list": {
     "no_offers_found": "No offers found"
@@ -102,16 +93,13 @@
   },
   "get_paid_for_testing_apps_block": {
     "title": {
-      "get_paid": "Get paid",
-      "for_testing": "for testing apps, games & surveys",
-      "earn_up_to": "Earn up to",
-      "per_offer": "per offer",
+      "get_paid": "<span>Get paid</span> for testing apps, games & surveys",
+      "earn_up_to": "Earn up to <bold>{amount}</bold> per offer",
       "available_offers_now": "available offers now"
     }
   },
   "want_to_earn_free_cash": {
-    "want_to_earn": "Want to earn free cash within minutes?",
-    "here_how": "Here’s how"
+    "want_to_earn_here_how": "Want to earn free cash within minutes?<br/><span>Here’s how</span>"
   },
   "start_earning_block": {
     "choose_an_offer": "Choose an offer",
@@ -135,8 +123,7 @@
     "once_you_reach": "Once you reach the withdrawal threshold, choose your reward on the Cashout page."
   },
   "faq": {
-    "frequently": "Frequently",
-    "asked_questions": "Asked Questions",
+    "frequently_asked_questions": "Frequently <span>Asked Questions</span>",
     "how_to_make": "How to make money on HypeCash?",
     "how_much_money": "How much money can you really earn on HypeCash?",
     "how_long": "How long does it take to cash out your money?",
@@ -186,19 +173,16 @@
     "how_many_plastation": "How many Plastation gift cards can I get?"
   },
   "ReviewBlock": {
-    "everyones_talking_about": "Everyone’s talking about"
+    "everyones_talking_about": "Everyone’s talking about <span>HypeCash</span>"
   },
   "intro_block": {
-    "see_our": "See our",
-    "reviews_on": "reviews on"
+    "see_our": "See our {amount} reviews on"
   },
   "ways_to_earn": {
-    "best": "best",
-    "ways_to_earn": "ways to earn"
+    "best_ways_to_earn": "best <span>ways to earn</span>"
   },
   "site_to_make_money": {
-    "we_are_the_1_site_to_make_money": "We’re the #1 site to make money",
-    "here_is_why": "Here’s why",
+    "we_are_the_1_site_to_make_money": "We’re the #1 site to make money<br/><span>Here’s why</span>",
     "where_profitable_opportunity": "Where profitable opportunity meets ease of use. Join our leading money-making platform today!"
   },
   "start_earning": "start earning now",
@@ -253,14 +237,12 @@
     }
   },
   "earn_money": {
-    "earn_money": "Earn money with HypeCash",
-    "in_the_next": "in the next",
+    "earn_money": "Earn money with HypeCash<br/>in the next <span>15 minutes</span>",
     "we_have_got": "We've got an incredible range of money-making opportunities in the form of tasks waiting for you."
   },
   "categories": {
     "categories": "Categories",
-    "discover_offer": "Discover the perfect offer tailored just for you.",
-    "explore_categories": "Explore our categories below to find offers that match your interests.",
+    "discover_offer": "Discover the perfect offer tailored just for you.<br/>Explore our categories below to find offers that match your interests.",
     "complete_simple_tasks": "Complete simple tasks in apps and earn money.",
     "play_sought_after": "Play sought-after games and earn while you do it.",
     "fill_out_different": "Fill out different surveys online to earn cash.",
@@ -340,6 +322,7 @@
   "delete_account": "Delete account",
   "information": "Information",
   "earnings_progress": {
+    "earnings_in_progress_tooltip": "Displays your current earnings",
     "only_featured_offers": "Only featured offers are shown here. Your other offers can be found directly in the offer wall popups.",
     "earnings_in_progress": "Earnings in progress",
     "earnings": "Earnings",
@@ -352,7 +335,11 @@
     "support": "Support",
     "view_offer": "View offer",
     "in_progress": "In Progress",
-    "pending": "Pending"
+    "pending": "Pending",
+    "no_earnings_in_progress": "No earnings in progress",
+    "complete_offers_to_see_earnings": "Complete offers to see earnings",
+    "blocked_offers": "Blocked offers",
+    "blocked_offers_subtitle": "You can't see blocked offers here. You can find them in the offer wall popups."
   },
   "back": "Back",
   "email_updated": "Email updated",
@@ -360,8 +347,8 @@
   "live_cashouts": "Live cashouts",
   "yesterday_users_cashed_out": "Yesterday users cashed out",
   "acount_actions": {
-    "to_delete_account": "To delete your account, please confirm by typing",
-    "below_please_note": "below. Please note that this action is irreversible, and all your data will be permanently removed.",
+    "to_delete_account": "To delete your account, please confirm by typing <span>'DELETE'</span> below.",
+    "below_please_note": "Please note that this action is irreversible, and all your data will be permanently removed.",
     "you_are_about": "You are about log out of your account, are sure you sure about this?",
     "delete_account": "Delete account",
     "delete_your_account": "Delete your account",
@@ -410,15 +397,15 @@
   "your_referral_link": "Your referral link",
   "share_your_referral_link": "Share your referral link",
   "referral": {
-    "i_earning_money": "I’m earning money by completing tasks such as testing apps and playing games on",
+    "i_earning_money": "I’m earning money by completing tasks such as testing apps and playing games on {referralLink}.",
     "if_you_sign": "If you sign up through my link you can open a free case and win up to $250."
   },
+  "free": "Free",
   "success": "Success",
   "incorrect_value": "Incorrect value",
   "copied": "Copied",
   "cashout_earnings": {
-    "sign_up_and_cashout": "Sign up and cashout",
-    "your_earnings": "your earnings",
+    "sign_up_and_cashout": "Sign up and cashout<br/><span>your earnings</span>",
     "use_your_earned_coins": "Use your earned coins on HypeCash.com to withdraw PayPal, Bitcoin, VISA, Amazon & much more! Crypto withdrawals start from $0.50"
   },
   "ways_to_earn_block": {
@@ -606,6 +593,7 @@
     "litecoin_address": "Litecoin Address",
     "dogecoin_address": "Dogecoin Address"
   },
+  "edit": "Edit",
   "many_more": "Many More",
   "year": "year",
   "month": "month",
@@ -635,6 +623,7 @@
   "you_not_started": "You haven't started any offers yet",
   "reward_details": "Reward Details",
   "cashout_popup": {
+    "insufficient_balance_to_withdraw": "Insufficient balance to withdraw",
     "select_an_amount": "Select an amount",
     "currency": "Currency",
     "note": "Note",
@@ -713,5 +702,13 @@
   "on": "on",
   "close": "close",
   "change_name": "Change name",
-  "save": "Save"
+  "save": "Save",
+  "clear_all": "Clear all",
+  "more_details": "More details",
+  "open_on_your_device": "Open on your device",
+  "hide_details": "Hide details",
+  "time": {
+    "years_ago": "{count} year{count, plural, one {} other {s}} ago",
+    "days_ago": "{count} day{count, plural, one {} other {s}} ago"
+  }
 }

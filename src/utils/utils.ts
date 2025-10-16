@@ -1,10 +1,14 @@
 'use client';
 import { useEffect, useState, RefObject } from 'react';
 import { useTranslations } from 'next-intl';
+import { useSearchParams } from 'next/navigation';
+import { useRouter } from '@/i18n/routing';
 import tiers from '@/store/static/Affiliates/TiersList.json';
 
 export function useUtils() {
   const t = useTranslations();
+  const searchParams = useSearchParams();
+  const router = useRouter();
   const intervals = [
     { label: [t('year')], seconds: 31536000 },
     { label: [t('month')], seconds: 2592000 },
@@ -65,6 +69,7 @@ export function useUtils() {
   };
 
   type StatusKey = 'in-progress' | 'completed' | 'reconciled' | 'expired' | 'not-started';
+  type OfferStatusKey = 'in-progress' | 'completed' | 'expired';
 
   const statusMap: Record<StatusKey,
     {
@@ -96,6 +101,28 @@ export function useUtils() {
     },
   };
 
+  const offerStatusMap: Record<OfferStatusKey,
+    {
+      icon: string | null,
+      name: string | null,
+      text: string | null,
+      colorText: string | null
+    }> =
+  {
+    'in-progress': {
+      icon: 'Pending', text: null,
+      name: 'pending', colorText: '#EFC045',
+    },
+    'completed': {
+      icon: 'Completed', text: null,
+      name: 'completed', colorText: '#91FF4D',
+    },
+    'expired': {
+      icon: null, text: null,
+      name: 'expired', colorText: null,
+    },
+  };
+
   type WithdrawlsStatusKey =
     | 'success' | 'unclaimed' | 'onhold'
     | 'failed' | 'returned' | 'blocked'
@@ -109,7 +136,7 @@ export function useUtils() {
   {
     'success': { icon: 'Completed', name: 'paid', colorText: '#91FF4D' },
     'unclaimed': { icon: 'Reconciled', name: 'unclaimed', colorText: '#FF8D8D' },
-    'onhold': { icon: 'Pending', name: 'onhold', colorText: '#EFC045' },
+    'onhold': { icon: 'Pending', name: 'on hold', colorText: '#EFC045' },
     'failed': { icon: 'Reconciled', name: 'failed', colorText: '#FF8D8D' },
     'returned': { icon: 'Reconciled', name: 'returned', colorText: '#FF8D8D' },
     'blocked': { icon: 'Reconciled', name: 'blocked', colorText: '#FF8D8D' },
@@ -149,9 +176,42 @@ export function useUtils() {
     return statusMap[key] || { icon: 'Pending', name: 'Pending', colorText: '#EFC045' };
   };
 
+  const mapOfferStatusToStatusTable = (status: string): {
+    icon: string | null, colorText: string | null, name: string | null, text: string | null,
+  } => {
+    const key = status.toLowerCase() as OfferStatusKey;
+    return offerStatusMap[key] || { icon: 'Pending', name: 'pending', colorText: '#EFC045' };
+  };
+
   const getInfoByTier = (tierNumber: number): { tierNumber: number; commissionPercent: number; earningsRequirement: number; } => {
     const tier = tiers.find(t => t.tierNumber === tierNumber);
     return tier || tiers[0];
+  };
+
+  const calculateLevelProgress = (earning: number, threshold: number) => {
+    const level = Math.floor(earning / threshold);
+    const progress = earning % threshold;
+    const percentage = Math.floor((progress / threshold) * 100);
+    const coinsToLevelUp = threshold - progress;
+
+    return { level, progress: percentage, coinsToLevelUp };
+  };
+
+  const getParamsFromURL = (...keys: string[]) =>
+    Object.fromEntries(keys.map((key) => [key, searchParams.get(key)]));
+
+  const setParamsToURL = (params: Record<string, string | null>) => {
+    const newParams = new URLSearchParams(searchParams.toString());
+
+    Object.entries(params).forEach(([key, value]) => {
+      if (value === null || value === '') {
+        newParams.delete(key);
+      } else {
+        newParams.set(key, value);
+      }
+    });
+
+    router.replace(`?${newParams.toString()}`, { scroll: false });
   };
 
   return {
@@ -166,5 +226,9 @@ export function useUtils() {
     capitalize,
     capitalizeEachWord,
     getInfoByTier,
+    calculateLevelProgress,
+    mapOfferStatusToStatusTable,
+    getParamsFromURL,
+    setParamsToURL,
   };
 }

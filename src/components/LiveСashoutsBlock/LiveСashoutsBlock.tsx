@@ -1,8 +1,9 @@
 import React from 'react';
 import { useTranslations } from 'next-intl';
-import { Box, CircularProgress, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { Circle } from '@/icons';
 import HypeLiveAccounts from '../Common/HypeLiveAccounts/HypeLiveAccounts';
+import HypeCircularProgress from '../Common/HypeCircularProgress/HypeCircularProgress';
 import {
   LiveCashoutsBlockProps,
   StyledBackgroundContainer, StyledContainer,
@@ -29,7 +30,10 @@ const LiveCashoutsBlock: React.FC<LiveCashoutsBlockProps> = ({ earning, disableF
           </Typography>
           <StyledMoneyContainer>
             <Typography fontSize="64px" fontWeight={800} color="success">
-              {earning ? '$' + earning.cashoutsYesterday.toLocaleString('en-US') : <CircularProgress />}
+              {earning ?
+                '$' + earning.cashoutsYesterday.toLocaleString('en-US') :
+                <HypeCircularProgress width="50px" height="50px" />
+              }
             </Typography>
           </StyledMoneyContainer>
         </StyledImageContainer>

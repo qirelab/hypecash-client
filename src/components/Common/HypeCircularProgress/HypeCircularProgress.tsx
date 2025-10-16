@@ -1,3 +1,4 @@
+'use client';
 import React from 'react';
 import { BoxProps } from '@mui/material';
 import { StyledCircularProgress, StyledCircularContainer } from './HypeCircularProgress.styles';

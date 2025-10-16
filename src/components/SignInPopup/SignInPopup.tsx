@@ -17,14 +17,15 @@ import ForgetPasswordPopup from '../ForgetPasswordPopup/ForgetPasswordPopup';
 import {
   StyledImageContainer,
   StyledLeftContainer,
-  StyledLink,
   StyledMainContainer,
   StyledMainTitle,
   StyledMoneyContainer,
   StyledOAuthButton,
 } from './SignInPopup.styles';
 
-const SignInPopup: React.FC = () => {
+const SignInPopup: React.FC<{ disableClose?: boolean }> = ({
+  disableClose = false,
+}) => {
   const steamRedirectUrl = process.env.NEXT_PUBLIC_SERVER + '/auth/steam/redirect';
   const { earning } = useSelector((state: RootState) => state.statisticSliceMode);
   const t = useTranslations();
@@ -46,14 +47,17 @@ const SignInPopup: React.FC = () => {
     try {
       await handleSignIn();
       dispatch(closeModal('signin-popup'));
-    } catch { 
+    } catch {
       return;
     }
   };
 
   const handleSignUp = async () => {
     dispatch(closeModal('signin-popup'));
-    dispatch(openModal({ content: <SignUpPopup />, id: 'signup-popup', withoutBackButton: true, fullScreenOnMobile: true }));
+    dispatch(openModal({
+      content: <SignUpPopup disableClose={disableClose} />, id: 'signup-popup',
+      withoutBackButton: true, fullScreenOnMobile: true, disableClose,
+    }));
   };
 
   const { fetchEarning } = useStatistics();
@@ -74,10 +78,8 @@ const SignInPopup: React.FC = () => {
       }}
     >
       <StyledLeftContainer width="50%" display="flex" flexDirection="column" gap="20px" padding="20px 10px">
-        <StyledMainTitle variant="h5" fontWeight={900} textTransform="uppercase">
-          {t('auth_block.sign')}{' '}
-          <span>{t('auth_block.in')}</span>
-        </StyledMainTitle>
+        <StyledMainTitle variant="h5" fontWeight={900} textTransform="uppercase"
+          dangerouslySetInnerHTML={{ __html: t.raw('auth_block.sign_in_with_span') }} />
         <Box display="flex" flexDirection="column" gap="10px">
           <StyledOAuthButton
             backgroundcolor="white"
@@ -154,7 +156,7 @@ const SignInPopup: React.FC = () => {
               color="success"
               fontWeight="600"
               fontSize="14px"
-              width="150px"
+              width="auto"
               onClick={() => {
                 dispatch(openModal({ content: <ForgetPasswordPopup />, id: 'forget-password-popup', fullScreenOnMobile: true }));
               }}
@@ -181,31 +183,24 @@ const SignInPopup: React.FC = () => {
               color="success"
               fontWeight="500"
               fontSize="14px"
-              width="50px"
+              width="auto"
               onClick={handleSignUp}
             >
               {t('auth_block.sign_up')}
             </HypeButton>
           </Typography>
-          <Typography variant="subtitle2" fontWeight={500} color="primary.light">
-            {t('auth_block.by_signing_in')}{' '}
-            <StyledLink href="/terms-of-service" onClick={() => dispatch(closeModal('signin-popup'))}>
-              {t('auth_block.terms_of_service')}
-            </StyledLink>
-            {' '}
-            {t('auth_block.and')}{' '}
-            <StyledLink href="/privacy-policy" onClick={() => dispatch(closeModal('signin-popup'))}>
-              {t('auth_block.privacy_policy')}
-            </StyledLink>
-            {t('auth_block.general_prohibited')}
-          </Typography>
+          <Typography variant="subtitle2" fontWeight={500} color="primary.light"
+            dangerouslySetInnerHTML={{ __html: `${t.raw('auth_block.by_signing_in')} ${t('auth_block.general_prohibited')}` }} />
         </Box>
       </StyledLeftContainer>
       <StyledImageContainer>
         <Typography variant="h6" fontWeight={700}>{t('yesterday_users_cashed_out')}</Typography>
         <StyledMoneyContainer>
           <Typography fontSize="56px" fontWeight={800} color="black">
-            {earning ? '$' + earning.cashoutsYesterday.toLocaleString('en-US') : <CircularProgress />}
+            {earning ?
+              '$' + earning.cashoutsYesterday.toLocaleString('en-US') :
+              <CircularProgress />
+            }
           </Typography>
         </StyledMoneyContainer>
       </StyledImageContainer>
