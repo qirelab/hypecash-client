@@ -108,7 +108,7 @@ export default function OffersPage() {
         titleText="filter_offer.all_offers"
         includeSearch={true}
         includeSort={true}
-        atLeastOnePlatform={true}
+        atLeastOnePlatform={false}
       />
       <Box component="section" display="flex" flexDirection="column" flex={1}>
         {(!isFetching || listOffers.length > 0) &&
