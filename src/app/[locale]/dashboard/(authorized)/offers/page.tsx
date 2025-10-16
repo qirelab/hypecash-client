@@ -45,9 +45,7 @@ export default function OffersPage() {
       const res: AxiosResponse<OffersResponse> = await handleOffersFetch(params);
       const { meta, offers } = res.data;
       if (meta && offers) {
-        const currentOffers: OfferCardProps[] = listOffers;
-        currentOffers.push(...offers);
-        setListOffers(currentOffers);
+        setListOffers(prev => [...prev, ...offers]);
         setHasMore(offers.length === PAGE_SIZE && offers.length + offset < meta.total);
         nextPage();
         setDisplayLoading(false);
@@ -55,14 +53,20 @@ export default function OffersPage() {
     } finally {
       setIsFetching(false);
     }
-  }, [filterAttributes, listOffers, page, tab]);
+  }, [filterAttributes, page, tab]);
 
   useEffect(() => {
     if (isFetching) {
       setDisplayLoading(true);
       fetchData();
     }
-  }, [isFetching, tab]);
+  }, [isFetching]);
+
+  useEffect(() => {
+    setListOffers([]);
+    reset();
+    setIsFetching(true);
+  }, [tab]);
 
   const updateFilters = useCallback(
     (filters: FiltersOffers) => {
