@@ -1,0 +1,26 @@
+# Changelog
+
+All notable changes to HypeCash Client will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [1.0.1] - 2025-10-06
+
+### Added
+- Claude Code commands for development workflow
+
+## [1.0.0] - 2025-10-06
+
+### Added
+- Initial release of HypeCash Client
+- User authentication system
+- Offers and surveys functionality
+- Cashout system with multiple payment options
+- Affiliate program
+- Multi-language support (13 languages)
+- Profile management
+- Statistics and leaderboards
+
