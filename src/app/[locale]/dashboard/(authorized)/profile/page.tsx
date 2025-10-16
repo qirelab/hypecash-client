@@ -52,7 +52,15 @@ export default function ProfilePage() {
               {t('my_profile')}
             </StyledTypography>
             <StyledSettingsButton
-              onClick={() => dispatch(openModal({ content: <SettingsPopup />, id: 'settings_popup' }))}
+              onClick={() =>
+                dispatch(
+                  openModal({
+                    content: <SettingsPopup />,
+                    paddingOnMobile: '65px 0 0 0',
+                    id: 'settings_popup',
+                  }),
+                )
+              }
               color="success"
               variant="contained"
               startIcon={<Gear />}

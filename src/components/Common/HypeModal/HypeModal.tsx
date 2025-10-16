@@ -34,17 +34,18 @@ const HypeModal: React.FC = () => {
       {modals.map(({
         id, content, onClose, fullScreenOnMobile = false,
         withoutBackButton = false, disableClose = false,
-        position = 'center',
+        position = 'center', paddingOnMobile,
       }) => (
         <StyledModal
           key={id}
           open
           position={position}
+          paddingOnMobile={paddingOnMobile}
           onClose={() => {
             closeModalHandler(id, onClose, disableClose);
           }}
         >
-          <StyledModalWrapper fullScreenOnMobile={fullScreenOnMobile}>
+          <StyledModalWrapper fullScreenOnMobile={fullScreenOnMobile} paddingOnMobile={paddingOnMobile}>
             {!disableClose &&
               <StyledButtonContainer fullScreenOnMobile={fullScreenOnMobile} withoutBackButton={withoutBackButton}>
                 <StyledModalCloseButtonMobile

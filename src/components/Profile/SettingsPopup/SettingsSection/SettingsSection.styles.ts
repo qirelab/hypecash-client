@@ -21,6 +21,7 @@ export const StyledIconContainer = styled(Box)(() => ({
   flexWrap: 'wrap',
   gap: '10px',
   alignItems: 'center',
+  overflow: 'hidden',
 }));
 
 export const StyledInfoContainer = styled(Box)(({ theme }) => ({
@@ -37,6 +38,7 @@ export const StyledInfoContainer = styled(Box)(({ theme }) => ({
 export const StyledRow = styled(Box)(() => ({
   display: 'flex',
   justifyContent: 'space-between',
+  gap: '10px',
 }));
 
 export const StyledRowWithBorder = styled(Box)(({ theme }) => ({

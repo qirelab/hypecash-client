@@ -6,15 +6,19 @@ export interface HypeModalProps extends Omit<ModalProps, 'children' | 'open'> {
   fullScreenOnMobile?: boolean;
 }
 
-export const StyledModal = styled(Modal)<{position: 'center' | 'end'}>(({position}) => ({
+export const StyledModal = styled(Modal)<{
+  position: 'center' | 'end'; paddingOnMobile?: string;
+}>(({ position, paddingOnMobile }) => ({
   padding: '20px',
   '@media (width <= 480px)': {
     alignItems: position,
-    padding: '0',
+    padding: paddingOnMobile ? paddingOnMobile : 'unset',
   },
 }));
 
-export const StyledModalWrapper = styled(Box)<{ fullScreenOnMobile?: boolean }>(({ fullScreenOnMobile }) => ({
+export const StyledModalWrapper = styled(Box)<{
+  fullScreenOnMobile?: boolean; paddingOnMobile?: string;
+}>(({ fullScreenOnMobile, paddingOnMobile }) => ({
   backgroundColor: '#252A55',
   borderRadius: '16px',
   maxHeight: '95%',
@@ -27,6 +31,9 @@ export const StyledModalWrapper = styled(Box)<{ fullScreenOnMobile?: boolean }>(
     height: fullScreenOnMobile ? '100vh' : 'auto',
     maxHeight: fullScreenOnMobile ? '100%' : '95%',
     display: fullScreenOnMobile ? 'flex' : 'block',
+    ...(paddingOnMobile && {
+      maxHeight: '100%',
+    }),
   },
 }));
 

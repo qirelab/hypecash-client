@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl';
 import { useDispatch, useSelector } from 'react-redux';
 import React, { useCallback, useEffect, useMemo } from 'react';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
-import { ArrowRight, Check, Close, Copy, PencilSimpleLine, SealCheck, Warning } from '@/icons';
+import { ArrowRight, Check, Close, Copy, PencilSimpleLine } from '@/icons';
 import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
 import HypeSwitch from '@/components/Common/HypeSwitch/HypeSwitch';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
@@ -19,8 +19,10 @@ import {
   StyledBackgroundContainer, StyledButton, StyledContainer,
   StyledFlagContainer,
   StyledIconContainer, StyledIdTypography, StyledInfoContainer,
+  StyledSealCheck,
   StyledSettingsContainer,
   StyledTypography,
+  StyledWarning,
 } from './SettingsPopup.styles';
 import SettingsSection from './SettingsSection/SettingsSection';
 import { SettingsItem, StyledHypeButton } from './SettingsSection/SettingsSection.styles';
@@ -111,19 +113,19 @@ const SettingsPopup: React.FC = () => {
       label: 'Email',
       type: 'email',
       content: (
-        <>
-          <Typography fontWeight={700}>{email}</Typography>
+        <Box display="flex" flexWrap="nowrap" overflow="hidden" alignItems="center" gap="10px">
+          <Typography whiteSpace="nowrap" overflow="hidden" textOverflow="ellipsis" fontWeight={700}>{email}</Typography>
           {emailVerified ? (
-            <SealCheck size="20px" fill="#91FF4D" />
+            <StyledSealCheck fill="#91FF4D" />
           ) : (
             <>
               <>
-                <Warning fill="#EFC045" />
+                <StyledWarning fill="#EFC045" />
                 <HypeButton startIcon={<PencilSimpleLine size="20px" fill="#91FF4D" />} onClick={() => setOpenEmailEdit(true)} />
               </>
             </>
           )}
-        </>
+        </Box>
       ),
     },
     {
