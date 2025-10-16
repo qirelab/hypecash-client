@@ -4,11 +4,13 @@ import { Box } from '@mui/material';
 import { useRouter } from '@/i18n/routing';
 import cashouts from '@/store/static/Cashout.json';
 import CashoutBlock from '@/components/Cashout/CashoutBlock/CashoutBlock';
+import { useBreakpoint } from '@/hooks/use-breakpoint';
 import { StyledButton, StyledContainer, StyledDescription, StyledTitle } from './page.styles';
 
 export default function CashoutPage() {
   const t = useTranslations();
   const router = useRouter();
+  const { isTablet } = useBreakpoint();
   return (
     <StyledContainer>
       <Box display="flex" flexDirection="column" gap="20px">
@@ -21,7 +23,7 @@ export default function CashoutPage() {
             color="success"
             fontWeight="700"
             width="auto"
-            onClick={() => router.push('/dashboard/profile#withdrawals')}
+            onClick={() => router.push(`/dashboard/profile${isTablet ? '/withdrawals' : '#withdrawals'}`)}
           >
             {t('my_withdrawals')}
           </StyledButton>
