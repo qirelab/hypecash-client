@@ -40,7 +40,7 @@ export default function AffiliatesPage() {
           <AffiliatesProfileBlock />
         </StyledWrapper>
       </HeaderSection>
-      <StyledReferralSection component="section"> 
+      <StyledReferralSection component="section" id="referral-section"> 
         <StyledWrapper>
           <ReferralLinkBlock />
         </StyledWrapper>

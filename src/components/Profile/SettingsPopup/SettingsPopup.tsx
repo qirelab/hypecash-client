@@ -1,7 +1,8 @@
+import React, { useCallback, useEffect, useMemo } from 'react';
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useDispatch, useSelector } from 'react-redux';
-import React, { useCallback, useEffect, useMemo } from 'react';
+import { useRouter } from '@/i18n/routing';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import { ArrowRight, Check, Close, Copy, PencilSimpleLine } from '@/icons';
 import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
@@ -9,7 +10,7 @@ import HypeSwitch from '@/components/Common/HypeSwitch/HypeSwitch';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import countries from '@/store/static/countries.json';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
-import { closeModal, openModal } from '@/store/slice/modal';
+import { closeAllModals, closeModal, openModal } from '@/store/slice/modal';
 import { useSettingsLogic } from '@/components/Profile/SettingsPopup/useSettingsLogic';
 import { RootState } from '@/store/store';
 import { setNameEdit as setNameEditAction } from '@/store/slice/settings';
@@ -29,6 +30,7 @@ import { SettingsItem, StyledHypeButton } from './SettingsSection/SettingsSectio
 
 const SettingsPopup: React.FC = () => {
   const t = useTranslations();
+  const router = useRouter();
   const dispatch = useDispatch();
   const tSettings = useTranslations('profile_settings');
   const nameEdit = useSelector((state: RootState) => state.settings.nameEdit);
@@ -239,6 +241,10 @@ const SettingsPopup: React.FC = () => {
             height="48px"
             variant="contained"
             startIcon={<ArrowRight size="24px" />}
+            onClick={() => {
+              dispatch(closeAllModals());
+              router.push('affiliates#referral-section');
+            }}
           />
         </StyledInfoContainer>
       </StyledBackgroundContainer>

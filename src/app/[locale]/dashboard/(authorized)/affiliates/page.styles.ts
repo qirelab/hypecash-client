@@ -26,9 +26,11 @@ export const StyledReferralSection = styled(Box)<BoxProps>(() => ({
   justifyContent: 'center',
   padding: '0 40px',
   marginTop: '40px',
+  scrollMarginTop: '170px',
   '@media (width <= 1024px)': {
     marginTop: '20px',
     padding: '0 16px',
+    scrollMarginTop: '70px',
   },
 }));
 

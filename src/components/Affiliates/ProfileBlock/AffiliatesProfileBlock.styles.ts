@@ -11,6 +11,17 @@ export const StyleddAffiliatesProfile = styled(Box)<BoxProps>(() => ({
   },
 }));
 
+export const StyledLoadingBlock = styled(Box)<BoxProps>(() => ({
+  display: 'flex',
+  width: '100%',
+  height: '232px',
+  justifyContent: 'center',
+  alignItems: 'center',
+  '@media (width <= 700px)': {
+    height: '475px',
+  },
+}));
+
 export interface UserAffiliatesStats {
   earnings: {
     total: number;
