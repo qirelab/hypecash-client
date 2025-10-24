@@ -1,16 +1,28 @@
 'use client';
-import { Box, Typography } from '@mui/material';
-import { useRouter } from '@/i18n/routing';
+import { Box } from '@mui/material';
+import { useAuthStore } from '@/hooks/use-auth-store';
+import RewardsTabs from '@/components/Rewards/RewardsTabs/RewardsTabs';
+import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
+import {
+  StyledRewardsContainer,
+  StyledTabsContainer,
+} from './page.styles';
 
-export default function UiPage() {
-  const router = useRouter();
-  if (process.env.NEXT_PUBLIC_FEATURE_X_ENABLED !== 'true') {
-    router.replace('/');
-    return null;
+export default function RewardsPage() {
+  const { user } = useAuthStore();
+
+  if (!user) {
+    return (
+      <Box display="flex" alignItems="center" justifyContent="center" height="50vh">
+        <HypeCircularProgress width="50px" height="50px" />
+      </Box>
+    );
   }
   return (
-    <Box className="bg-darkblue-700">
-      <Typography fontSize={32} fontWeight={900}>Rewards</Typography>
-    </Box>
+    <StyledRewardsContainer component="main">
+      <StyledTabsContainer component="section">
+        <RewardsTabs />
+      </StyledTabsContainer>
+    </StyledRewardsContainer>
   );
 }

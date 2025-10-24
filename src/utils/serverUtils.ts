@@ -34,3 +34,16 @@ export const getFormatedEarnings = (earnings: Earning) => {
     };
   });
 };
+
+export const getTimeUntilMidnight = () => {
+  const now = new Date();
+  const midnight = new Date();
+  midnight.setHours(24, 0, 0, 0);
+
+  const diffMs = midnight.getTime() - now.getTime();
+  const hours = Math.floor(diffMs / 3_600_000);
+  const minutes = Math.floor((diffMs % 3_600_000) / 60_000);
+  const seconds = Math.floor((diffMs % 60_000) / 1000);
+
+  return { hours, minutes, seconds, diffMs };
+};

@@ -1,0 +1,37 @@
+[
+  {
+    "day": 1,
+    "rewardCoins": 30,
+    "randomReward": false
+  },
+  {
+    "day": 2,
+    "rewardCoins": 50,
+    "randomReward": false
+  },
+  {
+    "day": 3,
+    "rewardCoins": 100,
+    "randomReward": false
+  },
+  {
+    "day": 4,
+    "rewardCoins": 200,
+    "randomReward": false
+  },
+  {
+    "day": 5,
+    "rewardCoins": 400,
+    "randomReward": false
+  },
+  {
+    "day": 6,
+    "rewardCoins": 800,
+    "randomReward": false
+  },
+  {
+    "day": 7,
+    "rewardCoins": 150000,
+    "randomReward": true
+  }
+]

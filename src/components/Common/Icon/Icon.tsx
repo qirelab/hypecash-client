@@ -106,6 +106,8 @@ import {
   Menu,
   User,
   Chats,
+  Point,
+  PointGift,
 } from '@/icons';
 
 import CustomSVGProps from '@/types/CustomSVGProps';
@@ -218,6 +220,8 @@ const icons = {
   Menu,
   User,
   Chats,
+  Point,
+  PointGift,
 };
 
 interface IconProps extends CustomSVGProps {
