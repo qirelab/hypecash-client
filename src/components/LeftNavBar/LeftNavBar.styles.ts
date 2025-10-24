@@ -1,7 +1,7 @@
 import { Drawer, ListItemText, styled } from '@mui/material';
 import HypeListButton from '../Common/HypeList/HypeList';
 
-export const StyledDrawer = styled(Drawer)<{isOpenMenu: boolean}>(({isOpenMenu}) => ({
+export const StyledDrawer = styled(Drawer)<{ withRightPadding: boolean }>(({ withRightPadding }) => ({
   '& .MuiDrawer-paper': {
     background: 'none',
     color: '#fff',
@@ -11,7 +11,7 @@ export const StyledDrawer = styled(Drawer)<{isOpenMenu: boolean}>(({isOpenMenu})
   },
   '@media (width <= 1024px)': {
     '& .MuiDrawer-paper': {
-      paddingRight: isOpenMenu ? '14px' : '0px',
+      paddingRight: withRightPadding ? '14px' : '0px',
       background: '#3E4479',
       borderTop: 'solid 1px #4E548A',
       height: 'auto',

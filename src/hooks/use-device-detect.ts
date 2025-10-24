@@ -5,6 +5,7 @@ export function useDeviceDetect() {
   const [isAndroid, setIsAndroid] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
+  const [desktopOS, setDesktopOS] = useState<'macos' | 'windows' | 'linux' | 'unknown'>('unknown');
 
   useEffect(() => {
     if (typeof navigator === 'undefined') return;
@@ -15,12 +16,14 @@ export function useDeviceDetect() {
     const ios = /iPhone|iPad|iPod/i.test(ua);
     const mobile = android || ios || /Mobi/i.test(ua);
     const desktop = !mobile;
+    const deskOS = /Mac/i.test(ua) ? 'macos' : /Win/i.test(ua) ? 'windows' : /Linux/i.test(ua) ? 'linux' : 'unknown';
 
     setIsAndroid(android);
     setIsIOS(ios);
     setIsMobile(mobile);
     setIsDesktop(desktop);
+    setDesktopOS(deskOS);
   }, []);
 
-  return { isMobile, isAndroid, isIOS, isDesktop };
+  return { isMobile, isAndroid, isIOS, isDesktop, desktopOS };
 }

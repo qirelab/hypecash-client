@@ -6,15 +6,18 @@ import HypeListButton from '@/components/Common/HypeList/HypeList';
 import { HypeDropdownCollapse } from '@/components/Common/HypeList/HypeList.styles';
 import Icon from '@/components/Common/Icon/Icon';
 import { setOpenTabletMenu } from '@/store/slice/LeftTabletMenu';
+import { useDeviceDetect } from '@/hooks/use-device-detect';
 import { StyledDrawer, StyledHypeListButton, StyledListItemText } from './LeftNavBar.styles';
 import { useNavBarLogic } from './useNavBarLogic';
 
 const LeftNavBar: React.FC<DrawerProps> = ({ ...props }) => {
-  const { 
-    handleMenuItemClick, toggleMenu, 
-    buttonColors, status, 
+  const { desktopOS } = useDeviceDetect();
+
+  const {
+    handleMenuItemClick, toggleMenu,
+    buttonColors, status,
     t, openMenus, isOpenMenu,
-    isTablet, dispatch, 
+    isTablet, dispatch,
     getFilteredNavBarData, isColorMenuButton,
   } = useNavBarLogic();
 
@@ -22,8 +25,10 @@ const LeftNavBar: React.FC<DrawerProps> = ({ ...props }) => {
     return getFilteredNavBarData();
   }, [status, isTablet]);
 
+  const withRightPadding = ['windows', 'linux'].includes(desktopOS) && isOpenMenu;
+
   return (
-    <StyledDrawer variant="persistent" isOpenMenu={isOpenMenu} open {...props}>
+    <StyledDrawer variant="persistent" withRightPadding={withRightPadding} open {...props}>
       {isTablet && status === 'authenticated' &&
         <StyledHypeListButton
           isLoggedIn={status === 'authenticated'}

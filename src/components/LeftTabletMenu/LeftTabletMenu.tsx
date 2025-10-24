@@ -1,9 +1,10 @@
 'use client';
-import React, { useMemo } from 'react';
+import React, { useMemo, useEffect } from 'react';
 import { Box, DrawerProps, ListItemIcon, ListItemText, Typography } from '@mui/material';
 import Icon from '@/components/Common/Icon/Icon';
 import { setOpenTabletMenu } from '@/store/slice/LeftTabletMenu';
 import languagesData from '@/store/static/Languages.json';
+import { useDeviceDetect } from '@/hooks/use-device-detect';
 import { useNavBarLogic } from '../LeftNavBar/useNavBarLogic';
 import HypeLanguageDropdown from '../Common/HypeLanguageDropdown/HypeLanguageDropdown';
 import {
@@ -13,6 +14,7 @@ import {
 } from './LeftTabletMenu.styles';
 
 const LeftTabletMenu: React.FC<DrawerProps> = ({ ...props }) => {
+  const { desktopOS } = useDeviceDetect();
   const {
     handleMenuItemClick,
     buttonColors, status, t,
@@ -23,6 +25,23 @@ const LeftTabletMenu: React.FC<DrawerProps> = ({ ...props }) => {
   const filteredData = useMemo(() => {
     return getFilteredNavBarData(true);
   }, [status, isTablet]);
+
+  useEffect(() => {
+    if (!isOpenMenu) return;
+
+    if (['windows', 'linux'].includes(desktopOS)) {
+
+      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+
+      if (scrollbarWidth === 0) {
+        document.body.style.paddingRight = '14px';
+      }
+    };
+
+    return () => {
+      document.body.style.paddingRight = '0px';
+    };
+  }, [isOpenMenu]);
 
   return (
     <>

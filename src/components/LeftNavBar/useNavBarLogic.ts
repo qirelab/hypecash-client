@@ -139,16 +139,6 @@ export function useNavBarLogic() {
   }, [pathname, isTablet]);
 
   useEffect(() => {
-    document.body.style.overflow = isOpenMenu ? 'hidden' : '';
-    document.body.style.paddingRight = isOpenMenu ? '14px' : '';
-
-    return () => {
-      document.body.style.overflow = '';
-      document.body.style.paddingRight = '';
-    };
-  }, [isOpenMenu]);
-
-  useEffect(() => {
     const handleResize = () => {
       setIsTablet(window.innerWidth <= 1024);
       if (window.innerWidth > 1024) dispatch(setOpenTabletMenu(false));
