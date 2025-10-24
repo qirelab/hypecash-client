@@ -66,6 +66,14 @@ export const StyledSelect = styled(Select)<HypeSelectProps>(({
       height: '24px',
     },
   },
+  '& .MuiSelect-icon': {
+    top: '50%',
+    transform: 'translateY(-50%)',
+    transition: 'transform 150ms ease',
+  },
+  '& .MuiSelect-iconOpen': {
+    transform: 'translateY(-50%) rotate(180deg)',
+  },
   ...(size === 'small' && {
     '@media (max-width: 1024px)': {
       height: '44px',
