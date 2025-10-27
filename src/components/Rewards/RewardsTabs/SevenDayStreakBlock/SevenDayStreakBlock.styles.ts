@@ -51,3 +51,31 @@ export const StyledClaimButton = styled(HypeButton)(() => ({
     maxWidth: '536px',
   },
 }));
+
+export const StyledLoadingContainer = styled(Box)(() => ({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  backgroundColor: '#3E4479',
+  borderRadius: '16px',
+  width: '100%',
+  height: '329px',
+  '@media (width <= 1024px)': {
+    height: '303px',
+  },
+  '@media (width <= 640px)': {
+    height: '400px',
+  },
+}));
+
+export interface SevenDaysStreakProgress {
+  day: number;
+  balance: number;
+  lastCompletedAt: Date | null;
+  earnedToday: number;
+  serverTime: string;
+}
+
+export interface ClaimSevenDaysStreak {
+  claimedAmount: number;
+}

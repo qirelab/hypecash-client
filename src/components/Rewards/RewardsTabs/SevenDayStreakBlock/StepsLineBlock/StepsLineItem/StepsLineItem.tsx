@@ -17,7 +17,7 @@ const StepsLineItem: React.FC<StepsLineItemProps> = ({ day, rewardCoins, randomR
         {capitalize(t('day'))} {day}
       </Typography>
       <Typography fontWeight={700} fontSize="16px" whiteSpace="nowrap" color={randomReward ? '#EFC045' : '#FFF'}>
-        {randomReward ? t('up_to', { amount: formatted }) : `${formatted}`}
+        {randomReward ? t('up_to', { amount: formatted }) : `$${formatted}`}
       </Typography>
       {randomReward && <PointGift />}
       {!randomReward && <Point active={active} />}
