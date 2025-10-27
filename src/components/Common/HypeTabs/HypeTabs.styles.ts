@@ -14,7 +14,6 @@ export const StyledTabList = styled(TabList)(() => ({
   '& .MuiTabs-flexContainer': {
     display: 'flex',
     gap: '10px',
-    overflow: 'auto',
   },
   '& .Mui-selected': {
     backgroundColor: '#91FF4D',
@@ -33,6 +32,7 @@ export const StyledHeaderContainer = styled(Box)(() => ({
   display: 'flex',
   alignItems: 'center',
   gap: '20px',
+  overflow: 'auto',
   '@media (width <= 1024px)': {
     flexDirection: 'column',
     alignItems: 'start',
