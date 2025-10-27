@@ -47,6 +47,7 @@ export const StyledTypographyTable = styled(Typography)(() => ({
 }));
 
 export const StyledImageMethodCashout = styled(Box)<{ background: string }>(({ background }) => ({
+  position: 'relative',
   borderRadius: '10px',
   display: 'flex',
   justifyContent: 'center',
@@ -116,4 +117,5 @@ export interface CashoutPopupProps extends BoxProps {
   cards: WithdrawCardWithAmount[];
   currency?: string;
   isGiftCardPopup?: boolean;
+  method: string,
 }

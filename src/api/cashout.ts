@@ -8,9 +8,7 @@ export const handleCashoutsFetch = (limit: number, offset: number = 0): Promise<
   });
 };
 
-export const handleWithdrawPayPal = (email: string, amount: number): Promise<AxiosResponse<{ success: true }>> => {
-  return protectedFetch.post('/cashouts/paypal', {
-    email,
-    amount,
-  });
+type HandleWithdwawPayload = Record<string, unknown> & { amount: number };
+export const handleWithdraw = (method: string, payload: HandleWithdwawPayload): Promise<AxiosResponse<{ success: true }>> => {
+  return protectedFetch.post(`/cashouts/${method}`, { ...payload, amount: payload.amount * 1000 });
 };

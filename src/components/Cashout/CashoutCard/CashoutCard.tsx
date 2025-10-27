@@ -2,6 +2,7 @@
 import React, { useMemo } from 'react';
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import Image from 'next/image';
 import HypeLinearProgress from '@/components/Common/HypeLinearProgress/HypeLinearProgress';
 import { CashoutCardProps, StyledCardContainer, StyledImageContainer } from './CashoutCard.styles';
 
@@ -17,7 +18,9 @@ const CashoutCard: React.FC<CashoutCardProps> = ({
   return (
     <StyledCardContainer {...props}>
       <Typography fontWeight={700} textAlign="center">{name}</Typography>
-      <StyledImageContainer imagesrc={image} />
+      <StyledImageContainer>
+        <Image src={image} alt={name} fill sizes="130px" style={{ objectFit: 'cover' }} />
+      </StyledImageContainer>
       <HypeLinearProgress variant="determinate" value={progress} />
       {progress === 100 ? (
         <Typography fontSize="14px" fontWeight={500} textAlign="center" color="success">{t('withdrawal_now')}</Typography>

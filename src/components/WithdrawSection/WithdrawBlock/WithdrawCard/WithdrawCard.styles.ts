@@ -49,6 +49,7 @@ export const StyledBackgroundCashout = styled(Box)(() => ({
 }));
 
 export const StyledWithdrawCardBoxImage = styled(Box)<{ background: string }>(({ background }) => ({
+  position: 'relative',
   borderRadius: '15px',
   width: '100%',
   height: '135px',
@@ -57,9 +58,6 @@ export const StyledWithdrawCardBoxImage = styled(Box)<{ background: string }>(({
   alignItems: 'center',
   justifyContent: 'center',
   overflow: 'hidden',
-  '& img': {
-    maxWidth: '100%',
-  },
 }));
 
 export interface WithdrawCardProps extends BoxProps {

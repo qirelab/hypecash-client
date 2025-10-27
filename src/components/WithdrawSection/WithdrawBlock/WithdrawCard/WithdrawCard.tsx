@@ -1,5 +1,6 @@
 import React from 'react';
 import { Typography } from '@mui/material';
+import Image from 'next/image';
 import { StyledWithdrawCardBoxImage, StyledWithdrawCardContainer, WithdrawCardProps } from './WithdrawCard.styles';
 
 const WithdrawCard: React.FC<WithdrawCardProps> = ({
@@ -17,7 +18,7 @@ const WithdrawCard: React.FC<WithdrawCardProps> = ({
       selected={selected} hashover={!!onClick}
       width={width} maxWidth={maxWidth} onClick={onClick} {...props}>
       <StyledWithdrawCardBoxImage background={background}>
-        <img src={imagesrc} alt="brand icon" title="brand icon" />
+        <Image src={imagesrc} alt="brand icon" title="brand icon" fill sizes="130px" style={{ objectFit: 'cover' }} />
       </StyledWithdrawCardBoxImage>
       <Typography
         textAlign="center"

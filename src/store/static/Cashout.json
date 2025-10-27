@@ -9,6 +9,7 @@
         "withdrawalFee": 0.1,
         "backgroundImageMethod": "#5fcdff",
         "note": "cashout_popup.this_item_is_only_available",
+        "method": "paypal",
         "cards": [
           {
             "title": "5$",
@@ -45,6 +46,355 @@
             "amount": 100,
             "background": "#5fcdff",
             "imagesrc": "/images/withdraw/paypal.png"
+          }
+        ]
+      },
+      {
+        "name": "Apple",
+        "image": "/images/cashouts/apple.png",
+        "minAmount": 5,
+        "withdrawalFee": 0,
+        "backgroundImageMethod": "#e2345a",
+        "note": "cashout_popup.this_item_is_only_available",
+        "method": "apple",
+        "isGiftCard": true,
+        "cards": [
+          {
+            "title": "5$",
+            "amount": 5,
+            "background": "#e2345a",
+            "imagesrc": "/images/withdraw/apple-red.png"
+          },
+          {
+            "title": "10$",
+            "amount": 10,
+            "background": "#e2345a",
+            "imagesrc": "/images/withdraw/apple-red.png"
+          },
+          {
+            "title": "20$",
+            "amount": 20,
+            "background": "#e2345a",
+            "imagesrc": "/images/withdraw/apple-red.png"
+          },
+          {
+            "title": "40$",
+            "amount": 40,
+            "background": "#e2345a",
+            "imagesrc": "/images/withdraw/apple-red.png"
+          }
+        ]
+      },
+      {
+        "name": "Visa",
+        "image": "/images/cashouts/visa.png",
+        "minAmount": 5,
+        "withdrawalFee": 0,
+        "backgroundImageMethod": "#1534cc",
+        "note": "cashout_popup.this_item_is_only_available",
+        "method": "visa",
+        "isGiftCard": true,
+        "cards": [
+          {
+            "title": "5$",
+            "amount": 5,
+            "background": "#1534cc",
+            "imagesrc": "/images/withdraw/visa.png"
+          },
+          {
+            "title": "10$",
+            "amount": 10,
+            "background": "#1534cc",
+            "imagesrc": "/images/withdraw/visa.png"
+          },
+          {
+            "title": "20$",
+            "amount": 20,
+            "background": "#1534cc",
+            "imagesrc": "/images/withdraw/visa.png"
+          },
+          {
+            "title": "40$",
+            "amount": 40,
+            "background": "#1534cc",
+            "imagesrc": "/images/withdraw/visa.png"
+          },
+          {
+            "title": "80$",
+            "amount": 80,
+            "background": "#1534cc",
+            "imagesrc": "/images/withdraw/visa.png"
+          },
+          {
+            "title": "100$",
+            "amount": 100,
+            "background": "#1534cc",
+            "imagesrc": "/images/withdraw/visa.png"
+          },
+          {
+            "title": "150$",
+            "amount": 150,
+            "background": "#1534cc",
+            "imagesrc": "/images/withdraw/visa.png"
+          },
+          {
+            "title": "200$",
+            "amount": 200,
+            "background": "#1534cc",
+            "imagesrc": "/images/withdraw/visa.png"
+          }
+        ]
+      },
+      {
+        "name": "Amazon",
+        "image": "/images/cashouts/amazon.png",
+        "minAmount": 5,
+        "withdrawalFee": 0,
+        "backgroundImageMethod": "#ffffff",
+        "note": "cashout_popup.this_item_is_only_available",
+        "method": "amazon",
+        "isGiftCard": true,
+        "cards": [
+          {
+            "title": "5$",
+            "amount": 5,
+            "background": "#ffffff",
+            "imagesrc": "/images/withdraw/amazon.png"
+          },
+          {
+            "title": "10$",
+            "amount": 10,
+            "background": "#ffffff",
+            "imagesrc": "/images/withdraw/amazon.png"
+          },
+          {
+            "title": "20$",
+            "amount": 20,
+            "background": "#ffffff",
+            "imagesrc": "/images/withdraw/amazon.png"
+          },
+          {
+            "title": "40$",
+            "amount": 40,
+            "background": "#ffffff",
+            "imagesrc": "/images/withdraw/amazon.png"
+          }
+        ]
+      },
+      {
+        "name": "Google Play",
+        "image": "/images/cashouts/google-play.png",
+        "minAmount": 5,
+        "withdrawalFee": 0,
+        "backgroundImageMethod": "#ffffff",
+        "note": "cashout_popup.this_item_is_only_available",
+        "method": "google",
+        "isGiftCard": true,
+        "cards": [
+          {
+            "title": "5$",
+            "amount": 5,
+            "background": "#ffffff",
+            "imagesrc": "/images/withdraw/google-play.png"
+          },
+          {
+            "title": "10$",
+            "amount": 10,
+            "background": "#ffffff",
+            "imagesrc": "/images/withdraw/google-play.png"
+          },
+          {
+            "title": "20$",
+            "amount": 20,
+            "background": "#ffffff",
+            "imagesrc": "/images/withdraw/google-play.png"
+          },
+          {
+            "title": "40$",
+            "amount": 40,
+            "background": "#ffffff",
+            "imagesrc": "/images/withdraw/google-play.png"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "crypto",
+    "cashouts": [
+      {
+        "name": "Bitcoin",
+        "image": "/images/cashouts/bitcoin.png",
+        "minAmount": 5,
+        "withdrawalFee": 0.1,
+        "backgroundImageMethod": "#5fcdff",
+        "note": "cashout_popup.this_item_is_only_available",
+        "method": "btc",
+        "cards": [
+          {
+            "title": "5$",
+            "amount": 5,
+            "background": "#5fcdff",
+            "imagesrc": "/images/withdraw/paypal.png"
+          },
+          {
+            "title": "10$",
+            "amount": 10,
+            "background": "#5fcdff",
+            "imagesrc": "/images/withdraw/paypal.png"
+          },
+          {
+            "title": "20$",
+            "amount": 20,
+            "background": "#5fcdff",
+            "imagesrc": "/images/withdraw/paypal.png"
+          },
+          {
+            "title": "50$",
+            "amount": 50,
+            "background": "#5fcdff",
+            "imagesrc": "/images/withdraw/paypal.png"
+          },
+          {
+            "title": "80$",
+            "amount": 80,
+            "background": "#5fcdff",
+            "imagesrc": "/images/withdraw/paypal.png"
+          },
+          {
+            "title": "100$",
+            "amount": 100,
+            "background": "#5fcdff",
+            "imagesrc": "/images/withdraw/paypal.png"
+          }
+        ]
+      },
+      {
+        "name": "Litecoin",
+        "image": "/images/cashouts/litecoin.png",
+        "minAmount": 5,
+        "withdrawalFee": 0.1,
+        "backgroundImageMethod": "#e2345a",
+        "note": "cashout_popup.this_item_is_only_available",
+        "method": "ltc",
+        "cards": [
+          {
+            "title": "5$",
+            "amount": 5,
+            "background": "#e2345a",
+            "imagesrc": "/images/withdraw/apple-red.png"
+          },
+          {
+            "title": "10$",
+            "amount": 10,
+            "background": "#e2345a",
+            "imagesrc": "/images/withdraw/apple-red.png"
+          },
+          {
+            "title": "20$",
+            "amount": 20,
+            "background": "#e2345a",
+            "imagesrc": "/images/withdraw/apple-red.png"
+          },
+          {
+            "title": "40$",
+            "amount": 40,
+            "background": "#e2345a",
+            "imagesrc": "/images/withdraw/apple-red.png"
+          }
+        ]
+      },
+      {
+        "name": "Etherium",
+        "image": "/images/cashouts/etherium.png",
+        "minAmount": 5,
+        "withdrawalFee": 0.1,
+        "backgroundImageMethod": "#1534cc",
+        "note": "cashout_popup.this_item_is_only_available",
+        "method": "eth",
+        "cards": [
+          {
+            "title": "5$",
+            "amount": 5,
+            "background": "#1534cc",
+            "imagesrc": "/images/withdraw/visa.png"
+          },
+          {
+            "title": "10$",
+            "amount": 10,
+            "background": "#1534cc",
+            "imagesrc": "/images/withdraw/visa.png"
+          },
+          {
+            "title": "20$",
+            "amount": 20,
+            "background": "#1534cc",
+            "imagesrc": "/images/withdraw/visa.png"
+          },
+          {
+            "title": "40$",
+            "amount": 40,
+            "background": "#1534cc",
+            "imagesrc": "/images/withdraw/visa.png"
+          },
+          {
+            "title": "80$",
+            "amount": 80,
+            "background": "#1534cc",
+            "imagesrc": "/images/withdraw/visa.png"
+          },
+          {
+            "title": "100$",
+            "amount": 100,
+            "background": "#1534cc",
+            "imagesrc": "/images/withdraw/visa.png"
+          },
+          {
+            "title": "150$",
+            "amount": 150,
+            "background": "#1534cc",
+            "imagesrc": "/images/withdraw/visa.png"
+          },
+          {
+            "title": "200$",
+            "amount": 200,
+            "background": "#1534cc",
+            "imagesrc": "/images/withdraw/visa.png"
+          }
+        ]
+      },
+      {
+        "name": "Dogecoin",
+        "image": "/images/cashouts/dogecoin.png",
+        "minAmount": 5,
+        "withdrawalFee": 0.1,
+        "backgroundImageMethod": "#ffffff",
+        "note": "cashout_popup.this_item_is_only_available",
+        "method": "dgc",
+        "cards": [
+          {
+            "title": "5$",
+            "amount": 5,
+            "background": "#ffffff",
+            "imagesrc": "/images/withdraw/amazon.png"
+          },
+          {
+            "title": "10$",
+            "amount": 10,
+            "background": "#ffffff",
+            "imagesrc": "/images/withdraw/amazon.png"
+          },
+          {
+            "title": "20$",
+            "amount": 20,
+            "background": "#ffffff",
+            "imagesrc": "/images/withdraw/amazon.png"
+          },
+          {
+            "title": "40$",
+            "amount": 40,
+            "background": "#ffffff",
+            "imagesrc": "/images/withdraw/amazon.png"
           }
         ]
       }

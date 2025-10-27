@@ -29,7 +29,7 @@ export default function CashoutPage() {
           </StyledButton>
         </Box>
       </Box>
-      {cashouts.map(({ title, cashouts }) => (
+      {cashouts.filter(({ title }) => title !== 'crypto').map(({ title, cashouts }) => (
         <CashoutBlock
           key={title}
           title={title}

@@ -4,10 +4,12 @@ import { CashoutCardProps } from '@/components/Cashout/CashoutCard/CashoutCard.s
 import { WithdrawCardWithAmount } from '@/components/CashoutPopup/CashoutPopup.styles';
 
 export interface CashoutCardsWithDetailInfo extends Omit<CashoutCardProps, 'currentAmount'> {
-  withdrawalFee : number;
+  withdrawalFee: number;
   backgroundImageMethod: string;
   note: string;
-  cards: WithdrawCardWithAmount[]; 
+  isGiftCard?: boolean,
+  method: string,
+  cards: WithdrawCardWithAmount[];
 }
 
 export interface CashoutBlockProps {
@@ -31,7 +33,7 @@ export const CashoutCardsContainer = styled(Box)(() => ({
   },
   '@media (max-width: 375px)': {
     gridTemplateColumns: 'repeat(auto-fit, minmax(125px, 1fr))',
-  }, 
+  },
 }));
 
 export const StyledTitle = styled(Typography)(() => ({
