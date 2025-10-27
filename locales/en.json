@@ -720,5 +720,14 @@
   "up_to": "up to ${amount}",
   "upgrade_your_experience": "Upgrade your experience!",
   "stay_connected_and_never_miss": "Stay connected and never miss out - download the Freecash app on Google Play.",
-  "download_on_the_google_play": "Download on the<br /><span>Google Play</span>"
+  "download_on_the_google_play": "Download on the<br /><span>Google Play</span>",
+  "bonus_code_invalid": "*Please enter a valid bonus code!",
+  "have_bonus_code": "Have a Bonus Code?",
+  "follow_socials": "Follow our socials to get notified when we drop new bonus codes.",
+  "apply": "Apply",
+  "top_wins": "Top wins last 24h",
+  "claim_daily_reward": "Claim your free daily reward",
+  "watch_tutorial": "Watch tutorial",
+  "double_or_zero": "Double OR 0",
+  "level_up_coins": "Level up to increase your starting coins"
 }

@@ -6,6 +6,8 @@ import HypeTabs from '@/components/Common/HypeTabs/HypeTabs';
 import { useUtils } from '@/utils/utils';
 import DownloadAppBlock from './DownloadAppBlock/DownloadAppBlock';
 import SevenDayStreakBlock from './SevenDayStreakBlock/SevenDayStreakBlock';
+import BonusCodesBlock from './BonusCodesBlock/BonusCodesBlock';
+import DailyBonusLadderBlock from './DailyBonusLadderBlock/DailyBonusLadderBlock';
 import {
   StyledBaclgroundContainer, StyledHeaderTabs,
   StyledTabPanelWithFlex, StyledTabsContainer,
@@ -37,6 +39,13 @@ const RewardsTabs: React.FC = () => {
           </StyledBaclgroundContainer>
         </StyledTabPanelWithFlex>
         <StyledTabPanelWithFlex value="2">
+          <StyledBaclgroundContainer>
+            <Box component="section" display="flex" flex={1} justifyContent="center" width="100%">
+              <StyledWrapper tabletWidth="736px">
+                <DailyBonusLadderBlock />
+              </StyledWrapper>
+            </Box>
+          </StyledBaclgroundContainer>
         </StyledTabPanelWithFlex>
         <StyledTabPanelWithFlex value="3">
           <StyledBaclgroundContainer>
@@ -48,6 +57,13 @@ const RewardsTabs: React.FC = () => {
           </StyledBaclgroundContainer>
         </StyledTabPanelWithFlex>
         <StyledTabPanelWithFlex value="4">
+          <StyledBaclgroundContainer>
+            <Box component="section" display="flex" flex={1} justifyContent="center" width="100%">
+              <StyledWrapper tabletWidth="736px">
+                <BonusCodesBlock />
+              </StyledWrapper>
+            </Box>
+          </StyledBaclgroundContainer>
         </StyledTabPanelWithFlex>
       </HypeTabs>
     </StyledTabsContainer>
