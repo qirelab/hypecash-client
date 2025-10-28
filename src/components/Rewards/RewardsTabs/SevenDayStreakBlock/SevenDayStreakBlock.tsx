@@ -7,6 +7,8 @@ import { useCountdownToMidnight } from '@/hooks/use-countdown-to-midnight';
 import { handleSevenDaysStreakClaimMoney, handleUserSevenDaysStreak } from '@/api/rewards';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
+import { protectedFetch } from '@/api/base';
+import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import StepsLineBlock from './StepsLineBlock/StepsLineBlock';
 import {
   SevenDaysStreakProgress,
@@ -20,6 +22,11 @@ import {
 
 const DAILY_MINIMUM_EARN = 1000;
 
+// only for test, must be deleted
+const handleTestSevenDaysStreakClaim = (action: string) => {
+  return protectedFetch.get('rewards/seven-days-streak/test?action=' + action);
+};
+////////////////////////////////
 const SevenDayStreakBlock: React.FC = () => {
   const t = useTranslations();
   const [progressData, setProgressData] = useState<SevenDaysStreakProgress | null>(null);
@@ -83,6 +90,20 @@ const SevenDayStreakBlock: React.FC = () => {
     );
   }
 
+  // only for test, must be deleted
+  const handleTest = async (action: string) => {
+    try {
+      setLoading(true);
+      await handleTestSevenDaysStreakClaim(action);
+      await fetchSevenDaysStreakProgress();
+      setLoading(false);
+    } catch (error) {
+      if (error instanceof AxiosError) {
+        showSnackbar(error.response?.data?.message || error.message, 'error');
+      }
+    }
+  };
+  ///////////////////////////////////
   return (
     <StyledBlockContainer>
       <StyledHeaderText>
@@ -107,6 +128,13 @@ const SevenDayStreakBlock: React.FC = () => {
       >
         {t('claim')} ${progressData.balance / 1000}
       </StyledClaimButton>
+      {/* // only for test, must be deleted */}
+      <Box width="100%" display="flex" gap="10px">
+        <HypeButton onClick={() => handleTest('reset')}>Сбросить прогресс</HypeButton>
+        <HypeButton onClick={() => handleTest('next')}>Перейти на новый день</HypeButton>
+        <HypeButton onClick={() => handleTest('complete')}>Выполнить день</HypeButton>
+      </Box>
+      {/* /////////////////////////////////////// */}
     </StyledBlockContainer>
   );
 };
