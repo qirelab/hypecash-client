@@ -38,7 +38,7 @@ export const getFormatedEarnings = (earnings: Earning) => {
 export function getTimeUntilMidnight(baseDate?: string) {
   const now = baseDate ? new Date(baseDate) : new Date();
   const midnight = new Date(now);
-  midnight.setHours(24, 0, 0, 0);
+  midnight.setUTCHours(24, 0, 0, 0);
   const diff = midnight.getTime() - now.getTime();
 
   const hours = Math.floor(diff / (1000 * 60 * 60));

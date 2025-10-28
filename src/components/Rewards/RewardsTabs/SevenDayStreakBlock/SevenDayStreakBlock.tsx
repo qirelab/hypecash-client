@@ -30,7 +30,7 @@ const SevenDayStreakBlock: React.FC = () => {
     if (!progressData || !progressData.lastCompletedAt) return false;
     const last = new Date(progressData.lastCompletedAt);
     const startOfToday = new Date();
-    startOfToday.setHours(0, 0, 0, 0);
+    startOfToday.setUTCHours(0, 0, 0, 0);
     return last >= startOfToday;
   }, [progressData]);
 
