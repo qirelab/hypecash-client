@@ -11,8 +11,8 @@ export const StyledBlockContainer = styled(Box)<BoxProps>(() => ({
 }));
 
 export interface StepsLineItemProps extends BoxProps {
-  day: number,
-  rewardCoins: number,
-  randomReward: boolean,
-  active: boolean,
-};
+  day: number;
+  rewardCoins: number;
+  randomReward: boolean;
+  active: boolean;
+}

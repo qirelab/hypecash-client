@@ -10,7 +10,7 @@ export interface Platforms {
   android: boolean;
   ios: boolean;
   desktop: boolean;
-};
+}
 
 export interface FiltersOffers {
   search: string;
@@ -56,7 +56,12 @@ export function useFilterDesktopLogic(
   const [countFilters, setCountFilters] = useState(0);
   const [platformSelection, setPlatformSelection] = useState(platforms);
   const handleCheckboxChange = (platform: string, checked: boolean) => {
-    if (atLeastOnePlatform && !checked && Object.values(platformSelection).filter(Boolean).length <= 1) return;
+    if (
+      atLeastOnePlatform &&
+      !checked &&
+      Object.values(platformSelection).filter(Boolean).length <= 1
+    )
+      return;
 
     setPlatformSelection((prevState) => ({
       ...prevState,
@@ -84,7 +89,8 @@ export function useFilterDesktopLogic(
       count += 1;
     }
     const samePlatforms =
-      JSON.stringify(platformSelection) === JSON.stringify(defaultFilters.platforms);
+      JSON.stringify(platformSelection) ===
+      JSON.stringify(defaultFilters.platforms);
     if (!samePlatforms) {
       count += 1;
     }

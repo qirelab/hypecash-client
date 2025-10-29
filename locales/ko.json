@@ -710,5 +710,6 @@
     "time": {
         "years_ago": "{count}년 전",
         "days_ago": "{count}일 전"
-    }
+    },
+    "prize": "상"
 }

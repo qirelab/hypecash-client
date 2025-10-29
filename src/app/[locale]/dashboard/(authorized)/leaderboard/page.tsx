@@ -1,6 +1,9 @@
 'use client';
-import { Box, Typography } from '@mui/material';
+import React from 'react';
 import { useRouter } from '@/i18n/routing';
+import { StyledTabPanel } from '@/components/Leaderboard/LeaderboardTabs/LeaderboardTabs.styles';
+import LeaderboardTabs from '@/components/Leaderboard/LeaderboardTabs/LeaderboardTabs';
+import LeaderboardBlock from '@/components/Leaderboard/LeaderboardBlock/LeaderboardBlock';
 
 export default function UiPage() {
   const router = useRouter();
@@ -9,8 +12,18 @@ export default function UiPage() {
     return null;
   }
   return (
-    <Box className="bg-darkblue-700">
-      <Typography fontSize={32} fontWeight={900}>Leaderboard</Typography>
-    </Box>
+    <LeaderboardTabs
+      tabs={[
+        { label: '$500 daily', value: '500' },
+        { label: '$5000 daily', value: '5000' },
+      ]}
+    >
+      <StyledTabPanel value="500">
+        <LeaderboardBlock />
+      </StyledTabPanel>
+      <StyledTabPanel value="5000">
+        <LeaderboardBlock />
+      </StyledTabPanel>
+    </LeaderboardTabs>
   );
 }

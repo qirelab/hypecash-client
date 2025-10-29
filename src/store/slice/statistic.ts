@@ -26,8 +26,24 @@ export interface Reviews {
   data: FeedBack[];
 }
 
+export interface User {
+  uid: string;
+  name: string;
+  avatarUrl: string;
+}
+
+export interface LeaderboardUser {
+  user: User;
+  totalEarnings: number;
+}
+
+export interface Leaderboard {
+  meta: { total: number; offset: number; limit: number };
+  data: LeaderboardUser[];
+}
+
 export interface Offers {
-  meta: { total: number; offset: number; limit: number }; 
+  meta: { total: number; offset: number; limit: number };
   offers: Offer[];
 }
 
@@ -35,12 +51,14 @@ export interface StatisticState {
   earning: Earning | null;
   reviews: Reviews | null;
   offers: Offers | null;
+  leaderboard: Leaderboard | null;
 }
 
 const initialState: StatisticState = {
   earning: null,
   reviews: null,
   offers: null,
+  leaderboard: null,
 };
 
 const StatisticSlice = createSlice({
@@ -61,8 +79,17 @@ const StatisticSlice = createSlice({
     setOffers(state, action: PayloadAction<Offers | null>) {
       state.offers = action.payload;
     },
+    setLeaderboard(state, action: PayloadAction<Leaderboard>) {
+      state.leaderboard = action.payload;
+    },
   },
 });
 
-export const { setStatisticState, setEarning, setReviews, setOffers } = StatisticSlice.actions;
+export const {
+  setStatisticState,
+  setEarning,
+  setReviews,
+  setOffers,
+  setLeaderboard,
+} = StatisticSlice.actions;
 export default StatisticSlice.reducer;

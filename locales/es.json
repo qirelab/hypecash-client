@@ -710,5 +710,6 @@
     "time": {
         "years_ago": "hace {count} año{count, plural, one {} other {s}}",
         "days_ago": "hace {count} día{count, plural, one {} other {s}}"
-    }
+    },
+    "prize": "Premio"
 }

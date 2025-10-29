@@ -25,8 +25,10 @@ interface Props {
   cards: WithdrawCardWithAmount[];
   isLoading: boolean;
   errorMessage: string | null;
-  onWithdraw: (payload: Record<string, unknown> & { amount: number }) => Promise<void>
-};
+  onWithdraw: (
+    payload: Record<string, unknown> & { amount: number }
+  ) => Promise<void>;
+}
 
 const GiftCardCashout: React.FC<Props> = ({
   title,
@@ -44,7 +46,9 @@ const GiftCardCashout: React.FC<Props> = ({
   const [isNonRefundable, setIsNonRefundable] = useState(false);
   const [amountCashout, setAmountCashout] = useState(0);
   const [netAmountCashout, setNetAmountCashout] = useState(0);
-  const [selectedIndexCard, setSelectedIndexCard] = useState<number | null>(null);
+  const [selectedIndexCard, setSelectedIndexCard] = useState<number | null>(
+    null
+  );
   const [isWithdrawEnabled, setIsWithdrawEnabled] = useState(false);
 
   const handleWithdraw = () => {
@@ -64,7 +68,14 @@ const GiftCardCashout: React.FC<Props> = ({
         </Typography>
         <Box display="flex" width="100%" alignItems="center" gap="20px">
           <StyledImageMethodCashout background={backgroundImageMethod}>
-            <Image src={imageMethod} alt={title} title={title} fill sizes="130px" style={{ objectFit: 'cover' }} />
+            <Image
+              src={imageMethod}
+              alt={title}
+              title={title}
+              fill
+              sizes="130px"
+              style={{ objectFit: 'cover' }}
+            />
           </StyledImageMethodCashout>
           <Box>
             <StyledTypographyHead>
@@ -82,45 +93,60 @@ const GiftCardCashout: React.FC<Props> = ({
           {t('cashout_popup.select_an_amount')}:
         </Typography>
         <StyledWithdrawCardContainer>
-          {(cards.map(({ title, background, imagesrc, amount }, index) => (
-            <WithdrawCard key={index}
+          {cards.map(({ title, background, imagesrc, amount }, index) => (
+            <WithdrawCard
+              key={index}
               selected={selectedIndexCard === index}
               title={title}
               background={background}
               imagesrc={imagesrc}
               onClick={() => {
                 setAmountCashout(amount);
-                setNetAmountCashout(Math.max(0, amount - amount * withdrawalFee));
+                setNetAmountCashout(
+                  Math.max(0, amount - amount * withdrawalFee)
+                );
                 setSelectedIndexCard(index);
               }}
             />
-          )))}
+          ))}
         </StyledWithdrawCardContainer>
       </Box>
 
       <Box display="flex" flexDirection="column" marginTop="20px" gap="10px">
         <StyledSeparator />
         <Box display="flex" justifyContent="space-between">
-          <StyledTypographyTable color="#A7B1F4">{t('cashout_popup.withdrawal_fee')}</StyledTypographyTable>
+          <StyledTypographyTable color="#A7B1F4">
+            {t('cashout_popup.withdrawal_fee')}
+          </StyledTypographyTable>
           <StyledTypographyTable color="#91FF4D">
             {withdrawalFee === 0 ? t('free') : `${withdrawalFee * 100}%`}
           </StyledTypographyTable>
         </Box>
         <Box display="flex" justifyContent="space-between">
-          <StyledTypographyTable>{t('cashout_popup.amount')}</StyledTypographyTable>
+          <StyledTypographyTable>
+            {t('cashout_popup.amount')}
+          </StyledTypographyTable>
           <StyledTypographyTable>${amountCashout}</StyledTypographyTable>
         </Box>
         <StyledSeparator />
         <Box display="flex" justifyContent="space-between">
-          <StyledTypographyTable>{t('cashout_popup.you_will_receive')}</StyledTypographyTable>
+          <StyledTypographyTable>
+            {t('cashout_popup.you_will_receive')}
+          </StyledTypographyTable>
           <StyledTypographyTable>${netAmountCashout}</StyledTypographyTable>
         </Box>
       </Box>
 
-      <Box display="flex" flexDirection="column" marginTop="20px" gap="10px" paddingLeft="11px">
+      <Box
+        display="flex"
+        flexDirection="column"
+        marginTop="20px"
+        gap="10px"
+        paddingLeft="11px"
+      >
         <HypeCheckbox
           checked={isNonRefundable}
-          onChange={() => setIsNonRefundable(prev => !prev)}
+          onChange={() => setIsNonRefundable((prev) => !prev)}
           label={
             <StyledTypographyCheckBox>
               {t('cashout_popup.i_understand_my_order')}

@@ -3,7 +3,12 @@ import { Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import Link from 'next/link';
-import { StyledBlockContainer, StyledSocialsContainer, StyledInput, StyledHypeButtonInput } from './BonusCodesBlock.styles';
+import {
+  StyledBlockContainer,
+  StyledSocialsContainer,
+  StyledInput,
+  StyledHypeButtonInput,
+} from './BonusCodesBlock.styles';
 
 const SOCIALS = [
   {
@@ -44,32 +49,49 @@ const BonusCodesBlock: React.FC = () => {
       setError(true);
     } finally {
       setIsLoading(false);
-    };
+    }
   };
 
   return (
     <StyledBlockContainer>
-      <Typography fontWeight={700} fontSize="24px" textAlign="center" color="#FFF">
+      <Typography
+        fontWeight={700}
+        fontSize="24px"
+        textAlign="center"
+        color="#FFF"
+      >
         {t('have_bonus_code')}
       </Typography>
-      <Typography fontWeight={700} fontSize="16px" color="#A7B1F4" textAlign="center" marginTop="10px">
+      <Typography
+        fontWeight={700}
+        fontSize="16px"
+        color="#A7B1F4"
+        textAlign="center"
+        marginTop="10px"
+      >
         {t('follow_socials')}
       </Typography>
       <StyledSocialsContainer>
-        {SOCIALS.map(({ href, alt, src }) =>
+        {SOCIALS.map(({ href, alt, src }) => (
           <Link key={alt} href={href} target="_blank" prefetch={false}>
             <Image src={src} alt={alt} width={48} height={48} />
           </Link>
-        )}
+        ))}
       </StyledSocialsContainer>
       <StyledInput
         value={bonusCode}
         inputType="text"
         placeholder="Bonus code"
         righticon={
-          <StyledHypeButtonInput disableRipple color="success" onClick={handleApply} disabled={isLoading}>
+          <StyledHypeButtonInput
+            disableRipple
+            color="success"
+            onClick={handleApply}
+            disabled={isLoading}
+          >
             {t('apply')}
-          </StyledHypeButtonInput>}
+          </StyledHypeButtonInput>
+        }
         backgroundcolor="#1C2147"
         onChange={handleChange}
         disabled={isLoading}

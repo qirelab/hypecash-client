@@ -39,8 +39,8 @@ export const StyledHeaderContainer = styled(Box)(() => ({
   },
 }));
 
-export const StyledTabPanel = styled(TabPanel)<{ padding?: string }>(({
-  padding,
-}) => ({
-  padding: padding ? padding : '40px 0 0 0',
-}));
+export const StyledTabPanel = styled(TabPanel)<{ padding?: string }>(
+  ({ padding }) => ({
+    padding: padding ? padding : '40px 0 0 0',
+  })
+);

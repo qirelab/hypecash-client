@@ -710,5 +710,6 @@
     "time": {
         "years_ago": "{count} jaar geleden",
         "days_ago": "{count} dag{count, plural, one {} other {en}} geleden"
-    }
+    },
+    "prize": "Prijs"
 }

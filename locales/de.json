@@ -710,5 +710,6 @@
     "time": {
         "years_ago": "vor {count} jahr{count, plural, one {} other {en}}",
         "days_ago": "vor {count} Tag{count, plural, one {} other {en}}"
-    }
+    },
+    "prize": "Preis"
 }

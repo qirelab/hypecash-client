@@ -9,17 +9,16 @@ export interface OfferListProps extends BoxProps {
   offers: OfferCardProps[];
 }
 
-const FeaturedOffersSection: React.FC<OfferListProps> = ({ offers, ...props }) => {
-  const {
-    icon, tooltip, title,
-    href, nothingTitle, nothingSubtitile,
-  } = featuedSection.find(item => item.section === 'offers') || featuedSection[0];
+const FeaturedOffersSection: React.FC<OfferListProps> = ({
+  offers,
+  ...props
+}) => {
+  const { icon, tooltip, title, href, nothingTitle, nothingSubtitile } =
+    featuedSection.find((item) => item.section === 'offers') ||
+    featuedSection[0];
 
   return (
-    <Box
-      component="section"
-      {...props}
-    >
+    <Box component="section" {...props}>
       <ListOffersBlock
         icon={icon}
         title={title}
@@ -29,17 +28,11 @@ const FeaturedOffersSection: React.FC<OfferListProps> = ({ offers, ...props }) =
         nothingSubtitile={nothingSubtitile}
         tooltip={tooltip}
       >
-        {
-          (offers.map(({
-            id,
-            name,
-            price,
-            image,
-            isAndroid,
-            isIos,
-            isDesktop,
-            type,
-          }, index) => (
+        {offers.map(
+          (
+            { id, name, price, image, isAndroid, isIos, isDesktop, type },
+            index
+          ) => (
             <StyledOfferCard
               key={index}
               id={id}
@@ -51,8 +44,8 @@ const FeaturedOffersSection: React.FC<OfferListProps> = ({ offers, ...props }) =
               isDesktop={isDesktop}
               type={type}
             />
-          )))
-        }
+          )
+        )}
       </ListOffersBlock>
     </Box>
   );

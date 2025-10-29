@@ -710,5 +710,6 @@
     "time": {
         "years_ago": "för {count} år sedan",
         "days_ago": "för {count} dag{count, plural, one {} other {ar}} sedan"
-    }
+    },
+    "prize": "Pris"
 }

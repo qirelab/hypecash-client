@@ -710,5 +710,6 @@
     "time": {
         "years_ago": "il y a {count} an{count, plural, one {} other {s}}",
         "days_ago": "Il y a {count} jour{count, plural, one {} other {s}}"
-    }
+    },
+    "prize": "Prix"
 }

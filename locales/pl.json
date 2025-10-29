@@ -710,5 +710,6 @@
     "time": {
         "years_ago": "{count} rok{count, plural, one {} few {i} many {ów} other {ów}} temu",
         "days_ago": "{count} dzień{count, plural, one {} few {e} many {i} other {i}} temu"
-    }
+    },
+    "prize": "Nagroda"
 }

@@ -710,5 +710,6 @@
     "time": {
         "years_ago": "{count}年前",
         "days_ago": "{count}日前"
-    }
+    },
+    "prize": "賞"
 }

@@ -153,6 +153,19 @@ export function useUtils() {
     return WithdrawlsStatusMap[key] || { icon: 'Pending', name: 'onhold', colorText: '#EFC045' };
   };
 
+  const parseNumberParts = (value: number | string) => {
+    const num = Number(value);
+    if (isNaN(num)) return { integer: undefined, fraction: undefined };
+
+    if (num % 1 === 0) {
+      return { integer: num.toString(), fraction: undefined };
+    }
+
+    const [integer, fraction] = num.toFixed(2).split('.');
+
+    return { integer, fraction };
+  };
+
   const isTaskExpired = (offerStatus: string, taskStatus: string): boolean => {
     const normalizedTaskStatus = taskStatus.toLowerCase();
     return (
@@ -230,5 +243,6 @@ export function useUtils() {
     mapOfferStatusToStatusTable,
     getParamsFromURL,
     setParamsToURL,
+    parseNumberParts,
   };
 }

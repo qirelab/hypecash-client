@@ -1,3 +1,5 @@
+import { AxiosResponse } from 'axios';
+import { LeaderboardUser } from '@/store/slice/statistic';
 import { basicFetch } from './base';
 
 export const handleStatistic = () => {
@@ -10,4 +12,18 @@ export const handleReview = (params: string) => {
 
 export const handleOffersBasicFetch = (params: string) => {
   return basicFetch.get(`/offers?${params}`);
+};
+
+export const handleGetLeaderboard = (
+  offset = 0,
+  limit = 10
+): Promise<
+  AxiosResponse<{
+    meta: { total: number; offset: number; limit: number };
+    data: LeaderboardUser[];
+  }>
+> => {
+  return basicFetch.get(
+    `/earnings/leaderboard?offset=${offset}&limit=${limit}`
+  );
 };

@@ -24,7 +24,7 @@ const getColor = (lvl: number) => {
       return { text: '#91FF4D', bg: '#91FF4D33', border: '#91FF4D' };
     default:
       return { text: '#FFFFFF', bg: '#1F2350CC', border: '#4E548A' };
-  };
+  }
 };
 
 const LEVELS = [
@@ -63,7 +63,11 @@ const Levels: React.FC = () => {
         <Link href="#">{t('watch_tutorial')}</Link>
       </StyledTitle>
       <StyledLevelsList>
-        {LEVELS.map(({ lvl, value }, idx) => <React.Fragment key={value}>{LvlBlockEl(lvl, value, idx)}</React.Fragment>)}
+        {LEVELS.map(({ lvl, value }, idx) => (
+          <React.Fragment key={value}>
+            {LvlBlockEl(lvl, value, idx)}
+          </React.Fragment>
+        ))}
       </StyledLevelsList>
       <StyledDoubleButton
         texttransform="uppercase"
@@ -83,20 +87,46 @@ const Levels: React.FC = () => {
 
       <StyledLine />
 
-      <Box display="flex" flexDirection="column" width="100%" gap="10px" mt="20px">
-        <Box display="flex" alignItems="center" justifyContent="space-between" width="100%">
-          <Typography fontWeight={500} fontSize="14px" color="#A7B1F4">Level 0</Typography>
-          <Typography fontWeight={500} fontSize="14px" color="#A7B1F4">Level 1</Typography>
+      <Box
+        display="flex"
+        flexDirection="column"
+        width="100%"
+        gap="10px"
+        mt="20px"
+      >
+        <Box
+          display="flex"
+          alignItems="center"
+          justifyContent="space-between"
+          width="100%"
+        >
+          <Typography fontWeight={500} fontSize="14px" color="#A7B1F4">
+            Level 0
+          </Typography>
+          <Typography fontWeight={500} fontSize="14px" color="#A7B1F4">
+            Level 1
+          </Typography>
         </Box>
         <StyledLinearProgress variant="determinate" value={progress} />
-        <Box display="flex" alignItems="center" justifyContent="space-between" width="100%">
-          <Typography fontWeight={700} fontSize="16px" color="#91FF4D">$0.01</Typography>
-          <Typography fontWeight={700} fontSize="16px">$0.01</Typography>
+        <Box
+          display="flex"
+          alignItems="center"
+          justifyContent="space-between"
+          width="100%"
+        >
+          <Typography fontWeight={700} fontSize="16px" color="#91FF4D">
+            $0.01
+          </Typography>
+          <Typography fontWeight={700} fontSize="16px">
+            $0.01
+          </Typography>
         </Box>
       </Box>
 
       <Box mt="20px">
-        <Typography fontWeight={500} fontSize="14px" color="#A7B1F4">{t('level_up_coins')}</Typography>
+        <Typography fontWeight={500} fontSize="14px" color="#A7B1F4">
+          {t('level_up_coins')}
+        </Typography>
       </Box>
     </>
   );

@@ -6,18 +6,20 @@ import { closeModal, openModal } from '@/store/slice/modal';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import CashoutErrorPopup from '../Cashout/CashoutErrorPopup/CashoutErrorPopup';
-import { CashoutPopupProps, StyledCashoutPopupContainer } from './CashoutPopup.styles';
+import {
+  CashoutPopupProps,
+  StyledCashoutPopupContainer,
+} from './CashoutPopup.styles';
 import { CryptoCashout } from './Crypto/CryptoCashout';
 import { GiftCardCashout } from './GiftCard/GiftCardCashout';
 import { DefaultCashout } from './Default/DefaultCashout';
 
-const CashoutPopup: React.FC<CashoutPopupProps> = (
-  {
-    currency = 'USD',
-    isGiftCardPopup = false,
-    method,
-    ...props
-  }) => {
+const CashoutPopup: React.FC<CashoutPopupProps> = ({
+  currency = 'USD',
+  isGiftCardPopup = false,
+  method,
+  ...props
+}) => {
   const t = useTranslations('');
   const dispatch = useDispatch();
   const [isLoading, setIsLoading] = useState(false);
@@ -27,7 +29,9 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
   const isCryptoCashout = ['btc', 'ltc', 'eth', 'dgc'].includes(method);
   const defaultCashout = !isCryptoCashout && !isGiftCardPopup;
 
-  const handleSubmit = async (payload: Record<string, unknown> & { amount: number }) => {
+  const handleSubmit = async (
+    payload: Record<string, unknown> & { amount: number }
+  ) => {
     setErrorMessage(null);
 
     if (user!.balance / 1000 < payload.amount) {
@@ -45,9 +49,7 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
       dispatch(
         openModal({
           id: 'cashout-error-popup',
-          content: (
-            <CashoutErrorPopup />
-          ),
+          content: <CashoutErrorPopup />,
         })
       );
     } finally {
@@ -57,7 +59,7 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
 
   return (
     <StyledCashoutPopupContainer>
-      {defaultCashout &&
+      {defaultCashout && (
         <DefaultCashout
           onWithdraw={handleSubmit}
           userEmail={user?.email || ''}
@@ -65,8 +67,8 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
           errorMessage={errorMessage}
           {...props}
         />
-      }
-      {isCryptoCashout &&
+      )}
+      {isCryptoCashout && (
         <CryptoCashout
           onWithdraw={handleSubmit}
           isLoading={isLoading}
@@ -76,15 +78,15 @@ const CashoutPopup: React.FC<CashoutPopupProps> = (
           balance={user?.balance || 0}
           {...props}
         />
-      }
-      {isGiftCardPopup &&
+      )}
+      {isGiftCardPopup && (
         <GiftCardCashout
           onWithdraw={handleSubmit}
           isLoading={isLoading}
           errorMessage={errorMessage}
           {...props}
         />
-      }
+      )}
     </StyledCashoutPopupContainer>
   );
 };

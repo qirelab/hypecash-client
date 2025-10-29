@@ -710,5 +710,6 @@
     "time": {
         "years_ago": "{count} yıl önce",
         "days_ago": "{count} gün önce"
-    }
+    },
+    "prize": "Ödül"
 }

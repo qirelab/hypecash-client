@@ -1,6 +1,12 @@
 'use client';
 import React, { useMemo, useEffect } from 'react';
-import { Box, DrawerProps, ListItemIcon, ListItemText, Typography } from '@mui/material';
+import {
+  Box,
+  DrawerProps,
+  ListItemIcon,
+  ListItemText,
+  Typography,
+} from '@mui/material';
 import Icon from '@/components/Common/Icon/Icon';
 import { setOpenTabletMenu } from '@/store/slice/LeftTabletMenu';
 import languagesData from '@/store/static/Languages.json';
@@ -8,8 +14,10 @@ import { useDeviceDetect } from '@/hooks/use-device-detect';
 import { useNavBarLogic } from '../LeftNavBar/useNavBarLogic';
 import HypeLanguageDropdown from '../Common/HypeLanguageDropdown/HypeLanguageDropdown';
 import {
-  StyledBackground, StyledDrawer,
-  StyledHypeListButton, StyledLanguageDropdownContainer,
+  StyledBackground,
+  StyledDrawer,
+  StyledHypeListButton,
+  StyledLanguageDropdownContainer,
   StyledLink,
 } from './LeftTabletMenu.styles';
 
@@ -17,8 +25,12 @@ const LeftTabletMenu: React.FC<DrawerProps> = ({ ...props }) => {
   const { desktopOS } = useDeviceDetect();
   const {
     handleMenuItemClick,
-    buttonColors, status, t,
-    isOpenMenu, isTablet, dispatch,
+    buttonColors,
+    status,
+    t,
+    isOpenMenu,
+    isTablet,
+    dispatch,
     getFilteredNavBarData,
   } = useNavBarLogic();
 
@@ -30,13 +42,13 @@ const LeftTabletMenu: React.FC<DrawerProps> = ({ ...props }) => {
     if (!isOpenMenu) return;
 
     if (['windows', 'linux'].includes(desktopOS)) {
-
-      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+      const scrollbarWidth =
+        window.innerWidth - document.documentElement.clientWidth;
 
       if (scrollbarWidth === 0) {
         document.body.style.paddingRight = '14px';
       }
-    };
+    }
 
     return () => {
       document.body.style.paddingRight = '0px';
@@ -49,9 +61,7 @@ const LeftTabletMenu: React.FC<DrawerProps> = ({ ...props }) => {
         <Box width="100%" height="100%" display="flex" flexDirection="column">
           <StyledLink href="/" passHref>
             <img src="/images/logo-new.svg" alt="logo" />
-            <Typography
-              fontWeight={900}
-              fontSize="24px" color="#FFF">
+            <Typography fontWeight={900} fontSize="24px" color="#FFF">
               Hype<span>Cash</span>
             </Typography>
           </StyledLink>
@@ -62,21 +72,29 @@ const LeftTabletMenu: React.FC<DrawerProps> = ({ ...props }) => {
               onClick={() => {
                 if (url === '') return;
                 handleMenuItemClick(url);
-              }}>
+              }}
+            >
               <ListItemIcon>
                 <Icon name={icon} />
               </ListItemIcon>
               <ListItemText primary={t(title)} />
             </StyledHypeListButton>
           ))}
-          {isOpenMenu &&
+          {isOpenMenu && (
             <StyledLanguageDropdownContainer>
-              <HypeLanguageDropdown size="small" isTabletMenu={true} langs={languagesData} />
+              <HypeLanguageDropdown
+                size="small"
+                isTabletMenu={true}
+                langs={languagesData}
+              />
             </StyledLanguageDropdownContainer>
-          }
+          )}
         </Box>
       </StyledDrawer>
-      <StyledBackground isOpenMenu={isOpenMenu} onClick={() => dispatch(setOpenTabletMenu(false))} />
+      <StyledBackground
+        isOpenMenu={isOpenMenu}
+        onClick={() => dispatch(setOpenTabletMenu(false))}
+      />
     </>
   );
 };
