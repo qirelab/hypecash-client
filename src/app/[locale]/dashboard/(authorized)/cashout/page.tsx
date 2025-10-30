@@ -29,13 +29,14 @@ export default function CashoutPage() {
           </StyledButton>
         </Box>
       </Box>
-      {process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true' && cashouts.filter(({ title }) => title !== 'crypto').map(({ title, cashouts }) => (
-        <CashoutBlock
-          key={title}
-          title={title}
-          cashouts={cashouts}
-        />
-      ))}
+      {process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true'
+        && cashouts.filter(({ title }) => title !== 'crypto').map(({ title, cashouts }) => (
+          <CashoutBlock
+            key={title}
+            title={title}
+            cashouts={cashouts}
+          />
+        ))}
     </StyledContainer>
   );
 }
