@@ -1,6 +1,6 @@
 import { AxiosResponse } from 'axios';
 import { LeaderboardUser } from '@/store/slice/statistic';
-import { basicFetch } from './base';
+import { basicFetch, protectedFetch } from './base';
 
 export const handleStatistic = () => {
   return basicFetch.get(`/earnings`);
@@ -26,4 +26,8 @@ export const handleGetLeaderboard = (
   return basicFetch.get(
     `/earnings/leaderboard?offset=${offset}&limit=${limit}`
   );
+};
+
+export const handleGetLeaderboardUserData = (uid: string) => {
+  return protectedFetch.get(`/earnings/leaderboard/${uid}`);
 };
