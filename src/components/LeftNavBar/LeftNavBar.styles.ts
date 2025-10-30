@@ -7,7 +7,16 @@ export const StyledDrawer = styled(Drawer)<{ withRightPadding: boolean }>(({ wit
     color: '#fff',
     width: '256px',
     border: 'none',
-    top: 'auto',
+    top: '167px',
+    bottom: 'auto',
+    height: 'calc(100vh - 167px)',
+    overflowY: 'auto',
+    overflowX: 'hidden',
+    msOverflowStyle: 'none',
+    scrollbarWidth: 'none',
+    '&::-webkit-scrollbar': {
+      display: 'none',
+    },
   },
   '@media (width <= 1024px)': {
     '& .MuiDrawer-paper': {
@@ -16,10 +25,12 @@ export const StyledDrawer = styled(Drawer)<{ withRightPadding: boolean }>(({ wit
       borderTop: 'solid 1px #4E548A',
       height: 'auto',
       width: '100%',
+      top: 'auto',
       bottom: 0,
       left: 0,
       right: 0,
       flexDirection: 'row',
+      overflowY: 'hidden',
       '& > div': {
         flex: 1,
         position: 'relative',
