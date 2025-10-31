@@ -70,16 +70,16 @@ const TaskSection: React.FC<Task> = ({
         {(gameId && process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true') &&
           <Box display="flex" justifyContent="right" gap="10px" flex={1} paddingRight="10px">
             <HypeButton variant="contained" color="warning" onClick={() => handleStatusChange('pending')}>
-              pending
+              p
             </HypeButton>
             <HypeButton variant="contained" color="success" onClick={() => handleStatusChange('completed')}>
-              completed
+              c
             </HypeButton>
             <HypeButton variant="contained" color="info" onClick={() => handleStatusChange('reconciled')}>
-              reconciled
+              r
             </HypeButton>
             <HypeButton variant="contained" color="secondary" onClick={handleNotikCallback}>
-              Notik
+              N
             </HypeButton>
           </Box>
         }
