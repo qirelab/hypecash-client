@@ -11,7 +11,7 @@ import { StyledDrawer, StyledHypeListButton, StyledListItemText } from './LeftNa
 import { useNavBarLogic } from './useNavBarLogic';
 
 const LeftNavBar: React.FC<DrawerProps> = ({ ...props }) => {
-  const { desktopOS } = useDeviceDetect();
+  const { desktopOS, isDesktop } = useDeviceDetect();
 
   const {
     handleMenuItemClick, toggleMenu,
@@ -25,7 +25,7 @@ const LeftNavBar: React.FC<DrawerProps> = ({ ...props }) => {
     return getFilteredNavBarData();
   }, [status, isTablet]);
 
-  const withRightPadding = ['windows', 'linux'].includes(desktopOS) && isOpenMenu;
+  const withRightPadding = isDesktop && ['windows', 'linux'].includes(desktopOS) && isOpenMenu;
 
   return (
     <StyledDrawer variant="persistent" withRightPadding={withRightPadding} open {...props}>

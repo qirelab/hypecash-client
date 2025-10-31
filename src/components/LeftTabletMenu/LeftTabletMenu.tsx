@@ -22,7 +22,7 @@ import {
 } from './LeftTabletMenu.styles';
 
 const LeftTabletMenu: React.FC<DrawerProps> = ({ ...props }) => {
-  const { desktopOS } = useDeviceDetect();
+  const { desktopOS, isDesktop } = useDeviceDetect();
   const {
     handleMenuItemClick,
     buttonColors,
@@ -41,7 +41,7 @@ const LeftTabletMenu: React.FC<DrawerProps> = ({ ...props }) => {
   useEffect(() => {
     if (!isOpenMenu) return;
 
-    if (['windows', 'linux'].includes(desktopOS)) {
+    if (isDesktop && ['windows', 'linux'].includes(desktopOS)) {
       const scrollbarWidth =
         window.innerWidth - document.documentElement.clientWidth;
 
