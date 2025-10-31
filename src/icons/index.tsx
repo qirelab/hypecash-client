@@ -4,6 +4,7 @@ export { default as Alien } from './Alien';
 export { default as AndroidLogo } from './AndroidLogo';
 export { default as AppleLogo } from './AppleLogo';
 export { default as ArrowRight } from './ArrowRight';
+export { default as ArrowRightSecond } from './ArrowRightSecond';
 export { default as BellSimple } from './BellSimple';
 export { default as CaretDown } from './CaretDown';
 export { default as CaretLeft } from './CaretLeft';

@@ -3,7 +3,6 @@ import { Box, Typography } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { BellSimple, BellSimpleUnread, Chat } from '@/icons';
-import { setNotificationState } from '@/store/slice/notification';
 import { Link } from '@/i18n/routing';
 import SignInPopup from '@/components/SignInPopup/SignInPopup';
 import { openModal } from '@/store/slice/modal';
@@ -20,14 +19,9 @@ import {
   StyledHypeButtonWithPadding,
   StyledToolbar,
 } from './HypeAppBar.styles';
-import { useAppBarLogic } from './useAppBarLogic';
+import { useAppBarLogic, type Notification } from './useAppBarLogic';
 import HypeBalanceButton from './HypeBalanceButton/HypeBalanceButton';
 import HypeIconToogleButton from './HypeIconToogleButton/HypeIconToogleButton';
-
-interface Notification {
-  message: string;
-  read: boolean;
-}
 
 const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification, ...props }) => {
   const authT = useTranslations('auth_block');
@@ -42,13 +36,13 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
     unreadNotification,
     activeButton,
     hasUnreadNotifications,
-    markAllAsRead,
     handleNotificationClick,
     handleChatClick,
     handleProfileClick,
     handleCashoutClick,
     setNotificationIcon,
     notificationIcon,
+    isNotificationModalOpen,
     user,
   } = useAppBarLogic();
 
@@ -63,9 +57,6 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
   useEffect(() => {
     switch (activeButton) {
       case 'notification':
-        if (hasUnreadNotifications(notifications)) {
-          dispatch(setNotificationState(markAllAsRead(notifications)));
-        }
         handleNotification?.();
         break;
       case 'chat':
@@ -169,7 +160,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
               </Link>
             </Box>
             <HypeIconToogleButton
-              isActive={activeButton === 'notification'}
+              isActive={isNotificationModalOpen}
               icon={notificationIcon}
               onClick={handleNotificationClick}
             />
@@ -184,7 +175,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
           <>
             <HypeBalanceButton onClick={handleCashoutClick} balance={user.balance} />
             <HypeIconToogleButton
-              isActive={activeButton === 'notification'}
+              isActive={isNotificationModalOpen}
               icon={notificationIcon}
               onClick={handleNotificationClick}
             />
