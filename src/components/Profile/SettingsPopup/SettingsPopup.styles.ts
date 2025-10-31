@@ -7,7 +7,7 @@ export const StyledContainer = styled(Box)(() => ({
   display: 'flex',
   gap: '20px',
   flexDirection: 'column',
-  width: '944px',
+  width: '958px',
   marginTop: '70px',
   padding: '20px',
   maxWidth: '100%',
