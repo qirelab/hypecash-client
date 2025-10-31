@@ -7,7 +7,7 @@ export const StyledBlockContainer = styled(Box)<BoxProps>(() => ({
   width: '100%',
   gap: 10,
   padding: '20px',
-  '@media (width <= 1024px)': {
+  '@media (width <= 1094px)': {
     padding: 0,
   },
   '@media (width < 690px)': {

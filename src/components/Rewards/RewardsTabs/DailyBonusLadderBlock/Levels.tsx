@@ -2,6 +2,8 @@ import React from 'react';
 import { useTranslations } from 'next-intl';
 import { Box, Typography } from '@mui/material';
 import { Link } from '@/i18n/routing';
+import { useBreakpoint } from '@/hooks/use-breakpoint';
+import { CubeTwo, MoneyWavy } from '@/icons';
 import {
   StyledClaimButton,
   StyledDoubleButton,
@@ -53,13 +55,14 @@ const LvlBlockEl = (lvl: number, value: string, idx: number) => {
 };
 
 const Levels: React.FC = () => {
+  const { isDesktop } = useBreakpoint();
   const t = useTranslations();
   const progress = 50;
 
   return (
     <>
       <StyledTitle>
-        <Typography fontWeight={700}>{t('claim_daily_reward')}</Typography>
+        <Typography fontWeight={700} color="#A7B1F4">{t('claim_daily_reward')}</Typography>
         <Link href="#">{t('watch_tutorial')}</Link>
       </StyledTitle>
       <StyledLevelsList>
@@ -72,17 +75,17 @@ const Levels: React.FC = () => {
       <StyledDoubleButton
         texttransform="uppercase"
         variant="contained"
-        color="success"
         borderradius="8px"
       >
-        {t('double_or_zero')}
+        {isDesktop && <CubeTwo />} {t('double_or_zero')}
       </StyledDoubleButton>
       <StyledClaimButton
         texttransform="uppercase"
         variant="contained"
+        color="success"
         borderradius="8px"
       >
-        {t('claim')} $0.03
+        {isDesktop && <MoneyWavy size={20} />} {t('claim')} $0.03
       </StyledClaimButton>
 
       <StyledLine />

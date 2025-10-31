@@ -20,8 +20,9 @@ export const StyledTitle = styled(Box)(() => ({
     fontWeight: 700,
   },
 
-  '@media (width <= 440px)': {
+  '@media (width <= 1094px)': {
     flexDirection: 'column',
+    gap: '10px',
     alignItems: 'center',
   },
 }));
@@ -58,6 +59,8 @@ export const StyledDoubleButton = styled(HypeButton)(() => ({
   width: '100%',
   height: '68px',
   marginTop: '20px',
+  backgroundColor: '#A7B1F4',
+  color: '#070C16',
   '@media (width <= 1024px)': {
     height: '48px',
   },
@@ -67,8 +70,6 @@ export const StyledClaimButton = styled(HypeButton)(() => ({
   width: '100%',
   height: '68px',
   marginTop: '10px',
-  backgroundColor: '#A7B1F4',
-  color: '#070C16',
   '@media (width <= 1024px)': {
     height: '48px',
   },
