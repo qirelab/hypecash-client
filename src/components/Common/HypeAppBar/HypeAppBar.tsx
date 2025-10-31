@@ -44,6 +44,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
     notificationIcon,
     isNotificationModalOpen,
     user,
+    chatOpen,
   } = useAppBarLogic();
 
   useEffect(() => {
@@ -165,7 +166,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
               onClick={handleNotificationClick}
             />
             <HypeIconToogleButton
-              isActive={activeButton === 'chat'}
+              isActive={chatOpen}
               icon={Chat}
               onClick={handleChatClick}
             />

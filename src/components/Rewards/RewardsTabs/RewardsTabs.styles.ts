@@ -15,7 +15,9 @@ export const StyledTabsContainer = styled(Box)<BoxProps>(() => ({
   },
 }));
 
-export const StyledWrapper = styled(Box)<{ tabletWidth?: string } & BoxProps>(({ tabletWidth }) => ({
+export const StyledWrapper = styled(Box, {
+  shouldForwardProp: (prop: string) => !['tabletWidth'].includes(prop),
+})<{ tabletWidth?: string } & BoxProps>(({ tabletWidth }) => ({
   maxWidth: '1104px',
   display: 'flex',
   flexDirection: 'column',

@@ -31,8 +31,9 @@ const FeaturedSurveysSection: React.FC<BoxProps> = ({ ...props }) => {
         countBlocked={30}
       >
         {
-          ([1, 2, 3, 4, 5, 6, 7, 8, 8, 9].map((index) => (
-            <CardSurvey key={index}
+          ([1, 2, 3, 4, 5, 6, 7, 8, 8, 9].map((index, idx) => (
+            <CardSurvey
+              key={index + idx}
               minWidth="124px"
               price={1000}
               rating={5}

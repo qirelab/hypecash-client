@@ -1,6 +1,8 @@
 import { Box, BoxProps, styled } from '@mui/material';
 
-export const StyledSeparator = styled(Box)<{ active: boolean } & BoxProps>(
+export const StyledSeparator = styled(Box, {
+  shouldForwardProp: (prop: string) => !['active'].includes(prop),
+})<{ active: boolean } & BoxProps>(
   ({ active }) => ({
     height: '1px',
     backgroundColor: active ? '#91FF4D' : '#A7B1F4',

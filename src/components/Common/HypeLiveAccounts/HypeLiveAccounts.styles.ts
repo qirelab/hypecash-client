@@ -30,7 +30,9 @@ export const StyledLiveCardBox = styled(Box)<Omit<HypeLiveAccountsProps, 'cards'
   })
 );
 
-export const StyledHypeChip = styled(HypeChip)<{ layoutVariant: string }>(
+export const StyledHypeChip = styled(HypeChip, {
+  shouldForwardProp: (prop: string) => !['layoutVariant'].includes(prop),
+})<{ layoutVariant: string }>(
   ({ layoutVariant }) => ({
     ...(layoutVariant === 'row' && {
       '@media (max-width: 1024px)': {
@@ -68,7 +70,9 @@ export const StyledLiveAccountList = styled(Box)<Omit<HypeLiveAccountsProps, 'ca
   })
 );
 
-export const StyledNameTypography = styled(Typography)<{ alignVariant: 'row' | 'column' }>(
+export const StyledNameTypography = styled(Typography, {
+  shouldForwardProp: (prop: string) => !['alignVariant'].includes(prop),
+})<{ alignVariant: 'row' | 'column' }>(
   ({ alignVariant }) => ({
     fontSize: 14,
     fontWeight: 700,

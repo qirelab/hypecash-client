@@ -10,7 +10,9 @@ export interface Task {
   gameId?: string; //must deleted, only for test
 }
 
-export const StyledTaskName = styled(Typography)<{ isStrikethrough?: boolean }>(({ isStrikethrough }) => ({
+export const StyledTaskName = styled(Typography, {
+  shouldForwardProp: (prop: string) => !['isStrikethrough'].includes(prop),
+})<{ isStrikethrough?: boolean }>(({ isStrikethrough }) => ({
   fontWeight: 500,
   whiteSpace: 'nowrap',
   overflow: 'hidden',
@@ -24,7 +26,9 @@ export const StyledTaskName = styled(Typography)<{ isStrikethrough?: boolean }>(
   },
 }));
 
-export const StyledContainer = styled(Box)<{ isOpacityBlock?: boolean }>(({ isOpacityBlock }) => ({
+export const StyledContainer = styled(Box, {
+  shouldForwardProp: (prop: string) => !['isOpacityBlock'].includes(prop),
+})<{ isOpacityBlock?: boolean }>(({ isOpacityBlock }) => ({
   display: 'flex',
   gap: '10px',
   backgroundColor: '#4E548A',

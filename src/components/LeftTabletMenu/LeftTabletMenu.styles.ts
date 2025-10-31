@@ -14,7 +14,9 @@ export const StyledDrawer = styled(Drawer)(() => ({
   },
 }));
 
-export const StyledBackground = styled(Box)<{ isOpenMenu: boolean }>(({ isOpenMenu }) => ({
+export const StyledBackground = styled(Box, {
+  shouldForwardProp: (prop: string) => !['isOpenMenu'].includes(prop),
+})<{ isOpenMenu: boolean }>(({ isOpenMenu }) => ({
   display: 'none',
   '@media (width <= 1024px)': {
     display: 'block',

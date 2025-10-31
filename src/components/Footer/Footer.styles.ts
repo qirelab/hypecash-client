@@ -3,7 +3,6 @@ import { Box, styled, Typography, TypographyProps } from '@mui/material';
 export const StyledBoxContainerFooter = styled(Box)(() => ({
   background: 'rgba(77, 84, 146, 0.3)',
   borderTop: '1px solid #313665',
-  marginLeft: '256px',
   height: '211px',
   display: 'flex',
   justifyContent: 'space-between',

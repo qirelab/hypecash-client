@@ -65,7 +65,9 @@ export const StyledBackgroundContainer = styled(Box)(() => ({
   borderRadius: '8px',
 }));
 
-export const StyledImageContainer = styled(Box)<{ iconURL: string }>(({ iconURL }) => ({
+export const StyledImageContainer = styled(Box, {
+  shouldForwardProp: (prop: string) => !['iconURL'].includes(prop),
+})<{ iconURL: string }>(({ iconURL }) => ({
   backgroundImage: `url(${iconURL})`,
   backgroundSize: 'cover',
   backgroundPosition: 'center',

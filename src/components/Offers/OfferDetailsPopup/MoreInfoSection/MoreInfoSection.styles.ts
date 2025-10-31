@@ -11,7 +11,9 @@ export interface MoreInfoSectionProps {
   items: InfoBlock[];
 }
 
-export const StyledContainer = styled(Box)<{ open: boolean }>(({
+export const StyledContainer = styled(Box, {
+  shouldForwardProp: (prop: string) => !['open'].includes(prop),
+})<{ open: boolean }>(({
   open,
 }) => ({
   display: 'flex',

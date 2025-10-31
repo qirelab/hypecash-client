@@ -10,7 +10,9 @@ export const StyledFilterTabletBlock = styled(FilterTabletBlock)(() => ({
   },
 }));
 
-export const StyledFilterDesktopBlock = styled(FilterDesktopBlock)<{ showTabletView: boolean }>(({
+export const StyledFilterDesktopBlock = styled(FilterDesktopBlock, {
+  shouldForwardProp: (prop: string) => !['showTabletView'].includes(prop),
+})<{ showTabletView: boolean }>(({
   showTabletView,
 }) => ({
   display: 'flex',

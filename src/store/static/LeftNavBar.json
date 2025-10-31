@@ -178,7 +178,7 @@
     "id": "9",
     "icon": "Chats",
     "title": "chat",
-    "url": "",
+    "url": "/dashboard/chat",
     "mode": "authenticated",
     "onDesktop": false,
     "onTablet": false,

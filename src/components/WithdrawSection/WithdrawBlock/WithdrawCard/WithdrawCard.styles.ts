@@ -1,7 +1,9 @@
 'use client';
 import { Box, BoxProps, styled } from '@mui/material';
 
-export const StyledWithdrawCardContainer = styled(Box)<{ hashover?: boolean, selected: boolean }>(({
+export const StyledWithdrawCardContainer = styled(Box, {
+  shouldForwardProp: (prop: string) => !['hashover', 'selected'].includes(prop),
+})<{ hashover?: boolean, selected: boolean }>(({
   hashover = false,
   selected,
 }) => ({

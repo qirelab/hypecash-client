@@ -15,7 +15,9 @@ export interface DropdownProps {
   langs: LanguageOption[];
 }
 
-export const StyledSelect = styled(Select)<HypeSelectProps>(({
+export const StyledSelect = styled(Select, {
+  shouldForwardProp: (prop: string) => !['isTabletMenu'].includes(prop),
+})<HypeSelectProps>(({
   size, isTabletMenu,
 }) => ({
   '&': {
@@ -135,7 +137,9 @@ export const StyledBackgroundContainer = styled(Box)<BoxProps>(() => ({
   },
 }));
 
-export const StyledCode = styled(Typography)<{isTabletMenu: boolean}>(({isTabletMenu}) => ({
+export const StyledCode = styled(Typography, {
+  shouldForwardProp: (prop: string) => !['isTabletMenu'].includes(prop),
+})<{ isTabletMenu: boolean }>(({ isTabletMenu }) => ({
   fontWeight: 500,
   ...(isTabletMenu && {
     fontSize: '16px',

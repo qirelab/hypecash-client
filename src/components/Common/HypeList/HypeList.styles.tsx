@@ -7,7 +7,9 @@ export interface HypeListButtonProps {
   height?: string;
 }
 
-export const StyledListButton = styled(ListItemButton)<HypeListButtonProps>(({
+export const StyledListButton = styled(ListItemButton, {
+  shouldForwardProp: (prop: string) => !['isLoggedIn'].includes(prop),
+})<HypeListButtonProps>(({
   width, height,
 }) => ({
   width,

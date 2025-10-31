@@ -23,7 +23,9 @@ export const StyledCardContainer = styled(Box)(() => ({
   },
 }));
 
-export const StyledCardMedia = styled(Box)<{ imagesrc: string, imagesrctablet?: string, mobilebackground?: boolean }>(({
+export const StyledCardMedia = styled(Box, {
+  shouldForwardProp: (prop: string) => !['imagesrc', 'imagesrctablet', 'mobilebackground'].includes(prop),
+})<{ imagesrc: string, imagesrctablet?: string, mobilebackground?: boolean }>(({
   imagesrc,
   imagesrctablet,
   mobilebackground,

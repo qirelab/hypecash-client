@@ -1,7 +1,9 @@
 import { Drawer, ListItemText, styled } from '@mui/material';
 import HypeListButton from '../Common/HypeList/HypeList';
 
-export const StyledDrawer = styled(Drawer)<{ withRightPadding: boolean }>(({ withRightPadding }) => ({
+export const StyledDrawer = styled(Drawer, {
+  shouldForwardProp: (prop: string) => !['withRightPadding'].includes(prop),
+})<{ withRightPadding: boolean }>(({ withRightPadding }) => ({
   '& .MuiDrawer-paper': {
     background: 'none',
     color: '#fff',

@@ -6,7 +6,9 @@ import { Link } from '@/i18n/routing';
 import HypeButton from '../Common/HypeButton/HypeButton';
 import Icon from '../Common/Icon/Icon';
 
-export const StyledListOffersBlockContainer = styled(Box)<{ isEmpty?: boolean }>(({ isEmpty }) => ({
+export const StyledListOffersBlockContainer = styled(Box, {
+  shouldForwardProp: (prop: string) => !['isEmpty'].includes(prop),
+})<{ isEmpty?: boolean }>(({ isEmpty }) => ({
   minHeight: '250px',
   width: '100%',
   display: 'flex',
@@ -32,7 +34,9 @@ export const StyledIcon = styled(Icon)(() => ({
   },
 }));
 
-export const StyledNavContainer = styled(Box)<{ isEmpty?: boolean }>(({ isEmpty }) => ({
+export const StyledNavContainer = styled(Box, {
+  shouldForwardProp: (prop: string) => !['isEmpty'].includes(prop),
+})<{ isEmpty?: boolean }>(({ isEmpty }) => ({
   display: 'flex',
   alignItems: 'center',
   gap: '17px',
@@ -42,7 +46,9 @@ export const StyledNavContainer = styled(Box)<{ isEmpty?: boolean }>(({ isEmpty 
   },
 }));
 
-export const StyledTitle = styled(Typography)<{ capitalizeBoldMobileHeading?: boolean }>(({ capitalizeBoldMobileHeading }) => ({
+export const StyledTitle = styled(Typography, {
+  shouldForwardProp: (prop: string) => !['capitalizeBoldMobileHeading'].includes(prop),
+})<{ capitalizeBoldMobileHeading?: boolean }>(({ capitalizeBoldMobileHeading }) => ({
   fontWeight: '700',
   fontSize: '29px',
   '@media (width < 1024px)': {
@@ -60,7 +66,9 @@ export const StyledTitle = styled(Typography)<{ capitalizeBoldMobileHeading?: bo
   }),
 }));
 
-export const StyledLink = styled(Link)<{ variant?: 'primary' | 'secondary', hideViewAllOnTablet?: boolean }>(
+export const StyledLink = styled(Link, {
+  shouldForwardProp: (prop: string) => !['hideViewAllOnTablet'].includes(prop),
+})<{ variant?: 'primary' | 'secondary', hideViewAllOnTablet?: boolean }>(
   ({ variant, hideViewAllOnTablet }) => ({
     fontWeight: variant === 'primary' ? '700' : '500',
     fontSize: '16px',
@@ -96,7 +104,9 @@ export const StyledIconContainer = styled(Box)(() => ({
   marginBottom: '8px',
 }));
 
-export const StyledBlockedItemsContainer = styled(Box)<{ blocked: boolean }>(({ blocked }) => ({
+export const StyledBlockedItemsContainer = styled(Box, {
+  shouldForwardProp: (prop: string) => !['blocked'].includes(prop),
+})<{ blocked: boolean }>(({ blocked }) => ({
   display: 'flex',
   gap: '10px',
   flex: 1,
@@ -104,7 +114,9 @@ export const StyledBlockedItemsContainer = styled(Box)<{ blocked: boolean }>(({ 
   overflow: blocked ? 'hidden' : 'unset',
 }));
 
-export const StyledNavButtonsContainer = styled(Box)<{ hideNavButtonsOnTablet?: boolean }>(({ hideNavButtonsOnTablet }) => ({
+export const StyledNavButtonsContainer = styled(Box, {
+  shouldForwardProp: (prop: string) => !['hideNavButtonsOnTablet'].includes(prop),
+})<{ hideNavButtonsOnTablet?: boolean }>(({ hideNavButtonsOnTablet }) => ({
   display: 'flex',
   alignItems: 'center',
   gap: '7px',

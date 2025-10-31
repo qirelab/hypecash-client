@@ -129,3 +129,6 @@ export { default as User } from './User';
 export { default as Chats } from './Chats';
 export { default as Point } from './Point';
 export { default as PointGift } from './PointGift';
+export { default as Online } from './Online';
+export { default as Headset } from './Headset';
+export { default as SendMessage } from './SendMessage';

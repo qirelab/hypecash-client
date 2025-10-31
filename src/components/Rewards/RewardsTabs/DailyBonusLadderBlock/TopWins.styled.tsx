@@ -1,6 +1,8 @@
 import { Box, styled } from '@mui/material';
 
-export const StyledRating = styled(Box)<{ bgColor: string, color: string }>(({ bgColor, color }) => ({
+export const StyledRating = styled(Box, {
+  shouldForwardProp: (prop: string) => !['bgColor'].includes(prop),
+})<{ bgColor: string, color: string }>(({ bgColor, color }) => ({
   padding: '5px',
   textAlign: 'center',
   borderRadius: '8px',

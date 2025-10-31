@@ -43,7 +43,9 @@ export const StyledWarning = styled(Warning)(() => ({
   width: '20px',
 }));
 
-export const StyledFlagContainer = styled(Box)<{ countryCode: string }>(({
+export const StyledFlagContainer = styled(Box, {
+  shouldForwardProp: (prop: string) => !['countryCode'].includes(prop),
+})<{ countryCode: string }>(({
   countryCode,
 }) => ({
   position: 'relative',

@@ -48,7 +48,9 @@ export const StyledThirdSpotsContainer = styled(Box)<BoxProps>(() => ({
   gap: '7px',
 }));
 
-export const StyledSpotsBox = styled(Box)<{ textColor: string, background: string }>(({
+export const StyledSpotsBox = styled(Box, {
+  shouldForwardProp: (prop: string) => !['textColor'].includes(prop),
+})<{ textColor: string, background: string }>(({
   textColor, background,
 }) => ({
   width: '32px',

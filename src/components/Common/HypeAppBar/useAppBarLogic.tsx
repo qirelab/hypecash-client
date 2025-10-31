@@ -6,6 +6,7 @@ import { openModal } from '@/store/slice/modal';
 import { markAllRead } from '@/store/slice/notification';
 import { BellSimple } from '@/icons';
 import { useAuthStore } from '@/hooks/use-auth-store';
+import { openChat, closeChat } from '@/store/slice/chat';
 import NotificationPopup from '@/components/NotificationPopup/NotificationPopup';
 
 export interface Notification {
@@ -22,6 +23,7 @@ export function useAppBarLogic() {
   const [isBlurred, setIsBlurred] = useState<boolean>(false);
   const router = useRouter();
   const notifications = useSelector((state: RootState) => state.notificationSliceMode.notifications);
+  const chatOpen = useSelector((state: RootState) => state.chat.open);
   const dispatch = useDispatch();
   const modals = useSelector((state: RootState) => state.modalSliceMode.modals);
   const isNotificationModalOpen = Boolean(modals.find((modal) => modal.id === 'notifications'));
@@ -41,8 +43,9 @@ export function useAppBarLogic() {
     ));
   };
 
-  const handleChatClick = () =>
-    setActiveButton(activeButton === 'chat' ? null : 'chat');
+  const handleChatClick = () => {
+    dispatch(chatOpen ? closeChat() : openChat());
+  };
 
   const handleProfileClick = () => router.push('/dashboard/profile');
 
@@ -76,5 +79,6 @@ export function useAppBarLogic() {
     isNotificationModalOpen,
     user,
     status,
+    chatOpen,
   };
 }
