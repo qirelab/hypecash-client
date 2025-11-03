@@ -25,6 +25,8 @@ interface Props {
   cards: WithdrawCardWithAmount[];
   isLoading: boolean;
   errorMessage: string | null;
+  country: string;
+  brandName: string;
   onWithdraw: (
     payload: Record<string, unknown> & { amount: number }
   ) => Promise<void>;
@@ -41,6 +43,8 @@ const GiftCardCashout: React.FC<Props> = ({
   isLoading,
   errorMessage,
   onWithdraw,
+  country,
+  brandName,
 }) => {
   const t = useTranslations('');
   const [isNonRefundable, setIsNonRefundable] = useState(false);
@@ -52,7 +56,7 @@ const GiftCardCashout: React.FC<Props> = ({
   const [isWithdrawEnabled, setIsWithdrawEnabled] = useState(false);
 
   const handleWithdraw = () => {
-    onWithdraw({ amount: amountCashout });
+    onWithdraw({ amount: amountCashout, brandName });
   };
 
   useEffect(() => {
@@ -82,7 +86,7 @@ const GiftCardCashout: React.FC<Props> = ({
               {t('cashout_popup.currency')}: <span>{currency}</span>
             </StyledTypographyHead>
             <StyledTypographyHead>
-              <span>{t('cashout_popup.note')}:</span> {t(note)}
+              <span>{t('cashout_popup.note')}:</span> {t(note, { country })}
             </StyledTypographyHead>
           </Box>
         </Box>

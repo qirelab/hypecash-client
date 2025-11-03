@@ -633,7 +633,7 @@
         "i_understand_my_order": "Ik begrijp dat mijn bestelling niet kan worden terugbetaald",
         "withdrawal": "Terugtrekking",
         "paypal_account": "PayPal-rekening",
-        "this_item_is_only_available": "Dit item is alleen beschikbaar voor RU-bewoners",
+        "this_item_is_only_available": "Dit item is alleen beschikbaar voor {country}-bewoners",
         "i_confirm_this_paypal": "Ik bevestig dat deze PayPal-rekening betalingen kan ontvangen",
         "your_reward_will_be_sent": "Je beloning wordt naar dit adres gestuurd. Zorg ervoor dat dit e-mailadres gekoppeld is aan je PayPal-rekening.",
         "the_merchants_represented_are_not_sponsors": "De weergegeven handelaren zijn geen sponsors van de beloningen of anderszins verbonden met Tango Card, Inc. De logo's en andere identificerende merken zijn handelsmerken van en eigendom van elk vertegenwoordigd bedrijf en / of haar filialen. Bezoek de website van elk bedrijf voor aanvullende voorwaarden.",

@@ -633,7 +633,7 @@
         "i_understand_my_order": "Jag förstår att min order inte är återbetalningsbar",
         "withdrawal": "Återkallande",
         "paypal_account": "PayPal-konto",
-        "this_item_is_only_available": "Denna artikel är endast tillgänglig för RU-boende",
+        "this_item_is_only_available": "Denna artikel är endast tillgänglig för {country}-boende",
         "i_confirm_this_paypal": "Jag bekräftar att detta PayPal-konto kan ta emot betalningar",
         "your_reward_will_be_sent": "Din belöning kommer att skickas till denna adress. Kontrollera att den här e-postadressen är kopplad till ditt PayPal-konto.",
         "the_merchants_represented_are_not_sponsors": "De handlare som representeras är inte sponsorer av belöningarna eller på annat sätt anslutna till Tango Card, Inc. Logotyperna och andra identifieringsmärken som bifogas är varumärken som tillhör och ägs av varje representerat företag och/eller dess dotterbolag. Besök varje företags webbplats för ytterligare villkor och bestämmelser.",

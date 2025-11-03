@@ -118,4 +118,6 @@ export interface CashoutPopupProps extends BoxProps {
   currency?: string;
   isGiftCardPopup?: boolean;
   method: string,
+  country: string;
+  brandName?: string;
 }

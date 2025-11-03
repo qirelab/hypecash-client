@@ -633,7 +633,7 @@
         "i_understand_my_order": "Jeg forstår, at min ordre ikke kan refunderes",
         "withdrawal": "Tilbagetrækning",
         "paypal_account": "PayPal-konto",
-        "this_item_is_only_available": "Denne vare er kun tilgængelig for RU-beboere",
+        "this_item_is_only_available": "Denne vare er kun tilgængelig for {country}-beboere",
         "i_confirm_this_paypal": "Jeg bekræfter, at denne PayPal-konto kan modtage betalinger",
         "your_reward_will_be_sent": "Din belønning vil blive sendt til denne adresse. Sørg for, at denne e-mail er knyttet til din PayPal-konto.",
         "the_merchants_represented_are_not_sponsors": "De repræsenterede forhandlere er ikke sponsorer af belønningerne eller på anden måde tilknyttet Tango Card, Inc. De vedhæftede logoer og andre identifikationsmærker er varemærker tilhørende og ejet af hver af de repræsenterede virksomheder og/eller deres datterselskaber. Besøg venligst hver virksomheds hjemmeside for yderligere vilkår og betingelser.",

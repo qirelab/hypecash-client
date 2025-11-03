@@ -30,6 +30,7 @@ interface Props {
   userEmail: string;
   isLoading: boolean;
   errorMessage: string | null;
+  country: string;
   onWithdraw: (payload: Record<string, unknown> & { amount: number }) => Promise<void>;
 }
 
@@ -45,6 +46,7 @@ const DefaultCashout: React.FC<Props> = ({
   isLoading,
   errorMessage,
   onWithdraw,
+  country,
 }) => {
   const t = useTranslations('');
   const [isNonRefundable, setIsNonRefundable] = useState(false);
@@ -106,7 +108,7 @@ const DefaultCashout: React.FC<Props> = ({
               {t('cashout_popup.currency')}: <span>{currency}</span>
             </StyledTypographyHead>
             <StyledTypographyHead>
-              <span>{t('cashout_popup.note')}:</span> {t(note)}
+              <span>{t('cashout_popup.note')}:</span> {t(note, { country })}
             </StyledTypographyHead>
           </Box>
         </Box>

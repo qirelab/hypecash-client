@@ -633,7 +633,7 @@
         "i_understand_my_order": "Rozumiem, że moje zamówienie nie podlega zwrotowi",
         "withdrawal": "Wycofanie",
         "paypal_account": "Konto PayPal",
-        "this_item_is_only_available": "Ten przedmiot jest dostępny tylko dla mieszkańców RU",
+        "this_item_is_only_available": "Ten przedmiot jest dostępny tylko dla mieszkańców {country}",
         "i_confirm_this_paypal": "Potwierdzam, że to konto PayPal może otrzymywać płatności",
         "your_reward_will_be_sent": "Nagroda zostanie wysłana na ten adres. Upewnij się, że ten adres e-mail jest powiązany z Twoim kontem PayPal.",
         "the_merchants_represented_are_not_sponsors": "Reprezentowani sprzedawcy nie są sponsorami nagród ani w żaden inny sposób powiązani z Tango Card, Inc. Załączone logo i inne znaki identyfikacyjne są znakami towarowymi każdej reprezentowanej firmy i/lub jej podmiotów stowarzyszonych. Odwiedź stronę internetową każdej firmy, aby uzyskać dodatkowe warunki.",

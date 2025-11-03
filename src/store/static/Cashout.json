@@ -56,8 +56,9 @@
         "withdrawalFee": 0,
         "backgroundImageMethod": "#e2345a",
         "note": "cashout_popup.this_item_is_only_available",
-        "method": "apple",
+        "method": "gift-card",
         "isGiftCard": true,
+        "brandName": "App Store",
         "cards": [
           {
             "title": "5$",
@@ -92,8 +93,9 @@
         "withdrawalFee": 0,
         "backgroundImageMethod": "#1534cc",
         "note": "cashout_popup.this_item_is_only_available",
-        "method": "visa",
+        "method": "gift-card",
         "isGiftCard": true,
+        "brandName": "Visa",
         "cards": [
           {
             "title": "5$",
@@ -152,8 +154,9 @@
         "withdrawalFee": 0,
         "backgroundImageMethod": "#ffffff",
         "note": "cashout_popup.this_item_is_only_available",
-        "method": "amazon",
+        "method": "gift-card",
         "isGiftCard": true,
+        "brandName": "Amazon",
         "cards": [
           {
             "title": "5$",
@@ -188,8 +191,9 @@
         "withdrawalFee": 0,
         "backgroundImageMethod": "#ffffff",
         "note": "cashout_popup.this_item_is_only_available",
-        "method": "google",
+        "method": "gift-card",
         "isGiftCard": true,
+        "brandName": "Google Play",
         "cards": [
           {
             "title": "5$",

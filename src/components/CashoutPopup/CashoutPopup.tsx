@@ -18,6 +18,7 @@ const CashoutPopup: React.FC<CashoutPopupProps> = ({
   currency = 'USD',
   isGiftCardPopup = false,
   method,
+  brandName = '',
   ...props
 }) => {
   const t = useTranslations('');
@@ -81,6 +82,7 @@ const CashoutPopup: React.FC<CashoutPopupProps> = ({
       )}
       {isGiftCardPopup && (
         <GiftCardCashout
+          brandName={brandName}
           onWithdraw={handleSubmit}
           isLoading={isLoading}
           errorMessage={errorMessage}

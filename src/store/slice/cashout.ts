@@ -9,6 +9,18 @@ export interface CashoutWithUser {
   avatarUrl: string;
 }
 
+export interface GiftCardResponse {
+  country: string;
+  availability: AvailabilityMetod;
+}
+
+export interface AvailabilityMetod {
+  Visa: boolean;
+  'Google Play': boolean;
+  Apple: boolean;
+  Amazon: boolean;
+}
+
 interface CashoutsState {
   cashouts: CashoutWithUser[];
 }
@@ -22,7 +34,7 @@ const cashoutsSlice = createSlice({
   initialState,
   reducers: {
     setCashouts: (state, action: PayloadAction<CashoutWithUser[]>) => {
-      state.cashouts = action.payload; 
+      state.cashouts = action.payload;
     },
     addCashout: (state, action: PayloadAction<CashoutWithUser>) => {
       state.cashouts.unshift(action.payload);

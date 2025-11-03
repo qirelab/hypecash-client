@@ -12,6 +12,7 @@ import { CashoutBlockProps, CashoutCardsContainer, StyledCashoutBlock, StyledTit
 
 const CashoutBlock: React.FC<CashoutBlockProps> = ({
   title, cashouts,
+  country,
 }) => {
   const t = useTranslations();
   const dispatch = useDispatch();
@@ -33,7 +34,10 @@ const CashoutBlock: React.FC<CashoutBlockProps> = ({
               const isFeatureEnabled = process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true';
               return isFeatureEnabled || !hidden.includes(name.toLowerCase());
             })
-            .map(({ name, image, minAmount, withdrawalFee, backgroundImageMethod, note, isGiftCard, method, cards }) => (
+            .map(({ name, image, minAmount,
+              withdrawalFee, backgroundImageMethod,
+              note, isGiftCard, method, cards, brandName,
+            }) => (
               <CashoutCard
                 key={name}
                 name={name}
@@ -56,6 +60,8 @@ const CashoutBlock: React.FC<CashoutBlockProps> = ({
                           cards={cards}
                           title={name}
                           method={method}
+                          country={country}
+                          brandName={brandName}
                         />
                       ),
                     })

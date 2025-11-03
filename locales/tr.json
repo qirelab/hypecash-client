@@ -633,7 +633,7 @@
         "i_understand_my_order": "Siparişimin iade edilemeyeceğini anlıyorum",
         "withdrawal": "Para Çekme",
         "paypal_account": "PayPal hesabı",
-        "this_item_is_only_available": "Bu ürün sadece RU sakinleri için mevcuttur",
+        "this_item_is_only_available": "Bu ürün sadece {country} sakinleri için mevcuttur",
         "i_confirm_this_paypal": "Bu PayPal hesabının ödeme alabileceğini onaylıyorum",
         "your_reward_will_be_sent": "Ödülünüz bu adrese gönderilecektir. Bu e-postanın PayPal hesabınıza bağlı olduğundan emin olun.",
         "the_merchants_represented_are_not_sponsors": "Temsil edilen tüccarlar ödüllerin sponsoru değildir veya Tango Card, Inc. ile başka bir şekilde bağlantılı değildir. Ekteki logolar ve diğer tanımlayıcı işaretler, temsil edilen her şirketin ve/veya bağlı kuruluşlarının ticari markalarıdır ve bunlara aittir. Ek hüküm ve koşullar için lütfen her şirketin web sitesini ziyaret edin.",

@@ -633,7 +633,7 @@
     "i_understand_my_order": "I understand my order is non-refudable",
     "withdrawal": "Withdrawal",
     "paypal_account": "PayPal account",
-    "this_item_is_only_available": "This item is only available for RU residents",
+    "this_item_is_only_available": "This item is only available for {country} residents",
     "i_confirm_this_paypal": "I confirm this PayPal account can receive payments",
     "your_reward_will_be_sent": "Your reward will be sent to this address. Make sure this email is linked to your PayPal account.",
     "the_merchants_represented_are_not_sponsors": "The merchants represented are not sponsors of the rewards or otherwise affiliated with Tango Card, Inc. The logos and other identifying marks attached are trademarks of and owned by each represented company and/or its affiliates. Please visit each company’s website for additional terms and conditions.",

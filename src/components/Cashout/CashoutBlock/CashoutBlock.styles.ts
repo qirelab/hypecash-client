@@ -9,12 +9,14 @@ export interface CashoutCardsWithDetailInfo extends Omit<CashoutCardProps, 'curr
   note: string;
   isGiftCard?: boolean,
   method: string,
+  brandName?: string;
   cards: WithdrawCardWithAmount[];
 }
 
 export interface CashoutBlockProps {
   title: string;
   cashouts: CashoutCardsWithDetailInfo[];
+  country: string;
 }
 
 export const CashoutCardsContainer = styled(Box)(() => ({

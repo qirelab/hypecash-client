@@ -633,7 +633,7 @@
         "i_understand_my_order": "私は、私の注文が払い戻し不可能であることを理解しています。",
         "withdrawal": "退会",
         "paypal_account": "PayPalアカウント",
-        "this_item_is_only_available": "この商品はRU在住の方のみご購入いただけます。",
+        "this_item_is_only_available": "この商品は{country}在住の方のみご購入いただけます。",
         "i_confirm_this_paypal": "私は、このPayPalアカウントが支払いを受け取ることができることを確認します。",
         "your_reward_will_be_sent": "報酬はこのアドレスに送られます。このメールがPayPalアカウントにリンクされていることを確認してください。",
         "the_merchants_represented_are_not_sponsors": "代表される加盟店は、特典のスポンサーでもなければ、Tango Card, Inc.と提携しているわけでもありません。ロゴおよびその他の識別マークは、各代表企業および/またはその関連会社の商標であり、各代表企業および/またはその関連会社が所有しています。その他の条件については、各社のウェブサイトをご覧ください。",

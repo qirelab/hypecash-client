@@ -633,7 +633,7 @@
         "i_understand_my_order": "Entiendo que mi pedido no es reembolsable",
         "withdrawal": "Retirada",
         "paypal_account": "Cuenta PayPal",
-        "this_item_is_only_available": "Este artículo sólo está disponible para residentes en RU",
+        "this_item_is_only_available": "Este artículo sólo está disponible para residentes en {country}",
         "i_confirm_this_paypal": "Confirmo que esta cuenta PayPal puede recibir pagos",
         "your_reward_will_be_sent": "Su recompensa se enviará a esta dirección. Asegúrate de que este correo electrónico está vinculado a tu cuenta PayPal.",
         "the_merchants_represented_are_not_sponsors": "Los comercios representados no son patrocinadores de las recompensas ni están afiliados de ningún otro modo a Tango Card, Inc. Los logotipos y otras marcas identificativas adjuntas son marcas comerciales de y propiedad de cada empresa representada y/o sus filiales. Visite el sitio web de cada empresa para conocer los términos y condiciones adicionales.",
