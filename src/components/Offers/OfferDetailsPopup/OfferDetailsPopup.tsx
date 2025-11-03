@@ -141,7 +141,10 @@ const OfferDetailsPopup: React.FC<OfferDetailsProps> = ({
       <Box display="flex" flexDirection="column" gap="10px" flexGrow={1}>
         <Typography variant="h6" fontWeight={700}>{t('reward')}</Typography>
         {offer.tasks.map(({ id, price, description, status: taskStatus }) => (
-          <TaskSection key={id} offerStatus={offer.status} price={price} description={description} status={taskStatus} />
+          <TaskSection
+            key={id} offerStatus={offer.status}
+            price={price} description={description}
+            status={taskStatus} isOfferDetailsPopup />
         ))}
       </Box>
       {!hiddenDetails && (

@@ -13,6 +13,7 @@ import QROfferPopup from '@/components/Offers/QROfferPopup/QROfferPopup';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import {
   AnimatedTasksContainer,
+  MoreButtonContainer,
   OfferDetailsProps, StyledBackgroundContainer,
   StyledHypeButton, StyledOfferCardBoxImage,
   StyledRewardSectionContainer, StyledRewardSectionInnerContainer,
@@ -156,7 +157,7 @@ const RewardSection: React.FC<OfferDetailsProps> = ({
         </StyledTasksContainer>
       </Box>
       {!hideMoreButton &&
-        <Box width="100%" display="flex" justifyContent="center">
+        <MoreButtonContainer>
           <StyledHypeButton
             variant="text"
             color="success"
@@ -165,7 +166,7 @@ const RewardSection: React.FC<OfferDetailsProps> = ({
           >
             {showAllTasks ? t('hide_details') : t('more_details')}
           </StyledHypeButton>
-        </Box>
+        </MoreButtonContainer>
       }
     </StyledRewardSectionContainer>
   );

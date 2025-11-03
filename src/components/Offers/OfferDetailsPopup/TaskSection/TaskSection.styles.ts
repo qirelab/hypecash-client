@@ -6,6 +6,7 @@ export interface Task {
   description: string;
   status: string;
   offerStatus: string;
+  isOfferDetailsPopup?: boolean;
   taskId?: string; //must deleted, only for test
   gameId?: string; //must deleted, only for test
 }
@@ -14,14 +15,10 @@ export const StyledTaskName = styled(Typography, {
   shouldForwardProp: (prop: string) => !['isStrikethrough'].includes(prop),
 })<{ isStrikethrough?: boolean }>(({ isStrikethrough }) => ({
   fontWeight: 500,
-  whiteSpace: 'nowrap',
-  overflow: 'hidden',
-  textOverflow: 'ellipsis',
-  maxWidth: '70%',
+  wordWrap: 'break-word',
   textDecoration: isStrikethrough ? 'line-through' : 'none',
   '@media (max-width: 1024px)': {
     whiteSpace: 'normal',
-    wordWrap: 'break-word',
     maxWidth: '100%',
   },
 }));
@@ -42,7 +39,9 @@ export const StyledContainer = styled(Box, {
   },
 }));
 
-export const StyledHypeChip = styled(HypeChip)(() => ({
+export const StyledHypeChip = styled(HypeChip)<{ isOfferDetailsPopup?: boolean }>(({
+  isOfferDetailsPopup = false,
+}) => ({
   backgroundColor: '#91FF4D33',
   color: '#91FF4D',
   width: '70px',
@@ -52,11 +51,13 @@ export const StyledHypeChip = styled(HypeChip)(() => ({
     fontWeight: 900,
     overflow: 'visible',
   },
-  '@media (max-width: 1024px)': {
-    minHeight: '40px',
-    height: 'auto',
-  },
-  '@media (max-width: 768px)': {
-    padding: '0 20px',
-  },
+  ...(!isOfferDetailsPopup && {
+    '@media (max-width: 1024px)': {
+      minHeight: '40px',
+      height: 'auto',
+    },
+    '@media (max-width: 768px)': {
+      padding: '0 20px',
+    },
+  }),
 }));

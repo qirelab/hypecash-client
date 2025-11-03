@@ -113,3 +113,12 @@ export const StyledHypeButton = styled(HypeButton)({
     backgroundColor: 'transparent',
   },
 });
+
+export const MoreButtonContainer = styled(Box)(() => ({
+  width: '100%',
+  display: 'none',
+  justifyContent: 'center',
+  '@media (width <= 1024px)': {
+    display: 'flex',
+  },
+}));

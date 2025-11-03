@@ -13,6 +13,7 @@ import { StyledContainer, StyledHypeChip, StyledTaskName, Task } from './TaskSec
 const TaskSection: React.FC<Task> = ({
   taskId, gameId, //must deleted, only for test
   price, description, status, offerStatus,
+  isOfferDetailsPopup = false,
 }) => {
   const t = useTranslations();
   const { mapStatusToStatusToolTip, isTaskExpired } = useUtils();
@@ -63,7 +64,7 @@ const TaskSection: React.FC<Task> = ({
 
   return (
     <StyledContainer isOpacityBlock={isExpiredStatus}>
-      <StyledHypeChip label={`$${price / 1000}`} />
+      <StyledHypeChip label={`$${price / 1000}`} isOfferDetailsPopup={isOfferDetailsPopup} />
       <Box display="flex" width="100%" alignItems="center" justifyContent="space-between">
         <StyledTaskName color="primary.light" isStrikethrough={isExpiredStatus}>{description}</StyledTaskName>
         {/* Box must deleted, only for test  */}
