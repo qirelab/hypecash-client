@@ -53,3 +53,77 @@ export interface LeaderboardEntryResponse {
 export interface LeaderboardStatsPopupProps extends BoxProps {
   uid: string;
 }
+
+export const StyledStatsContainer = styled(Box)<BoxProps>(() => ({
+  width: '50%',
+  flex: '0 0 calc(50% - 10px)',
+  display: 'flex',
+  backgroundColor: '#3E4479',
+  borderRadius: '16px',
+  padding: '20px',
+  flexDirection: 'column',
+  justifyContent: 'space-between',
+}));
+
+export const StyledTypographySubtitle = styled(Typography)(() => ({
+  fontWeight: '500',
+  fontSize: '16px',
+  color: '#A7B1F4',
+  textAlign: 'center',
+  '@media (width <= 1200px)': {
+    fontSize: '14px',
+  },
+}));
+
+export const StyledSeparator = styled(Box)<BoxProps>(() => ({
+  height: '1px',
+  width: '100%',
+  background: '#323867',
+}));
+
+export const StyledFlagContainer = styled(Box)<{ countryCode: string }>(
+  ({ countryCode }) => ({
+    position: 'relative',
+    width: '24px',
+    height: '24px',
+    minWidth: '24px',
+    minHeight: '24px',
+    backgroundImage: `url(/images/flags/${countryCode}.svg)`,
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    backgroundRepeat: 'no-repeat',
+    borderRadius: '50%',
+    boxShadow: '0px 2px 2px 0px #00000017',
+  })
+);
+
+type Offer = {
+  name: string;
+  image: string;
+  price: number;
+};
+
+type UserOfferItem = {
+  offer: Offer;
+};
+
+type UserOffers = {
+  data: UserOfferItem[];
+  meta: {
+    total: number;
+  };
+};
+
+export type LeaderboardUserStats = {
+  user: {
+    name: string;
+    avatarUrl?: string | undefined;
+    private?: boolean;
+    signUpCountryCode: string;
+    createdAt: string | Date;
+  };
+  countReferredUsers: number;
+  totalEarnings: number;
+  totalEarningsThirtyDaysAgo: number;
+  userOffers: UserOffers;
+};
