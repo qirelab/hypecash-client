@@ -74,13 +74,18 @@ const LeaderboardListBlock: React.FC<LeaderboardListBlockProps> = ({
           width="100%"
           padding="10px"
         >
-          <Typography fontWeight="700" fontSize="16px" minWidth={'30%'}>
+          <Typography
+            fontWeight="700"
+            fontSize="14px"
+            minWidth={'30%'}
+            color="#A7B1F4"
+          >
             Rank user
           </Typography>
-          <Typography fontWeight="700" fontSize="16px">
+          <Typography fontWeight="700" fontSize="14px" color="#A7B1F4">
             Earnings
           </Typography>
-          <Typography fontWeight="700" fontSize="16px">
+          <Typography fontWeight="700" fontSize="14px" color="#A7B1F4">
             Prize
           </Typography>
         </Box>
