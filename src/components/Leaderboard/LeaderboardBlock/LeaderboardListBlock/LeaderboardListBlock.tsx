@@ -1,4 +1,5 @@
 'use client';
+import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { Box, Typography } from '@mui/material';
 import { openModal } from '@/store/slice/modal';
@@ -17,12 +18,36 @@ import {
   StyledSeparator,
 } from './LeaderboardListBlock.styles';
 
+const pad = (n: number) => String(n).padStart(2, '0');
+
+const getTimeUntilMidnight = (): string => {
+  const now = new Date();
+  const next = new Date(now);
+  next.setDate(now.getDate() + 1);
+  next.setHours(0, 0, 0, 0);
+  const diff = Math.max(0, next.getTime() - now.getTime());
+  const totalSeconds = Math.floor(diff / 1000);
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  return `${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s`;
+};
+
 const LeaderboardListBlock: React.FC<LeaderboardListBlockProps> = ({
   users,
   ...props
 }) => {
   const dispatch = useDispatch();
   const { user } = useAuthStore();
+
+  const [timeLeft, setTimeLeft] = useState<string>(getTimeUntilMidnight());
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setTimeLeft(getTimeUntilMidnight());
+    }, 1000);
+    return () => clearInterval(id);
+  }, []);
 
   return (
     <StyledListContainer {...props}>
@@ -36,7 +61,7 @@ const LeaderboardListBlock: React.FC<LeaderboardListBlockProps> = ({
         <Box display="flex" gap="10px" alignItems="center">
           <ClockOutline fill="#FFFFFF" size={17} />
           <Typography fontWeight="700" fontSize="16px">
-            Ends in 10h 58m 05s
+            Ends in {timeLeft}
           </Typography>
         </Box>
       </Box>
