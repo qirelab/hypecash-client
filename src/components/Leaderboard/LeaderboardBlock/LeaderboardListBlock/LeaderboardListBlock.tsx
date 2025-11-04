@@ -5,7 +5,7 @@ import { openModal } from '@/store/slice/modal';
 import HypePagination from '@/components/Common/HypePagination/HypePagination';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
-import SvgClock from '@/icons/Clock';
+import ClockOutline from '@/icons/ClockOutline';
 import SvgArrowSquareOut from '@/icons/ArrowSquareOut';
 
 import LeaderboardStatsPopup from '../LeaderboardStatsPopup/LeaderboardStatsPopup';
@@ -34,7 +34,7 @@ const LeaderboardListBlock: React.FC<LeaderboardListBlockProps> = ({
           </Typography>
         </Box>
         <Box display="flex" gap="10px" alignItems="center">
-          <SvgClock fill="#FFFFFF" size={17} />
+          <ClockOutline fill="#FFFFFF" size={17} />
           <Typography fontWeight="700" fontSize="16px">
             Ends in 10h 58m 05s
           </Typography>
