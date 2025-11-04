@@ -15,7 +15,7 @@ export default function UiPage() {
     <LeaderboardTabs
       tabs={[
         { label: '$500 daily', value: '500' },
-        { label: '$5000 daily', value: '5000' },
+        { label: '$5000 monthly', value: '5000' },
       ]}
     >
       <StyledTabPanel value="500">
