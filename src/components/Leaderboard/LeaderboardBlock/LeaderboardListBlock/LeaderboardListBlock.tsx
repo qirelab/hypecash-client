@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { Box, Typography } from '@mui/material';
 import { openModal } from '@/store/slice/modal';
-import HypePagination from '@/components/Common/HypePagination/HypePagination';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import ClockOutline from '@/icons/ClockOutline';
@@ -152,9 +151,6 @@ const LeaderboardListBlock: React.FC<LeaderboardListBlockProps> = ({
           <StyledSeparator />
         </Box>
       ))}
-      <Box display="flex" justifyContent="center" marginTop="20px">
-        <HypePagination count={10} shape="rounded" />
-      </Box>
     </StyledListContainer>
   );
 };

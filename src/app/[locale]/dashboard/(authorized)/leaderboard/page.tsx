@@ -19,10 +19,10 @@ export default function UiPage() {
       ]}
     >
       <StyledTabPanel value="500">
-        <LeaderboardBlock />
+        <LeaderboardBlock isDaily={true} />
       </StyledTabPanel>
       <StyledTabPanel value="5000">
-        <LeaderboardBlock />
+        <LeaderboardBlock isDaily={false} />
       </StyledTabPanel>
     </LeaderboardTabs>
   );

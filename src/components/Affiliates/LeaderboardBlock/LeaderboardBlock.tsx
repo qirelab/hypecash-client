@@ -12,14 +12,18 @@ import { LeaderboardUser } from './LeaderboardSpotsBlock/LeaderboardSpotsBlock.s
 
 const LeaderboardBlock: React.FC<BoxProps> = ({ ...props }) => {
   const t = useTranslations('');
-  const [leaderboardUsers, setLeaderboardUsers] = useState<LeaderboardUser[] | null>(null);
+  const [leaderboardUsers, setLeaderboardUsers] = useState<
+    LeaderboardUser[] | null
+  >(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchLeaderboard = async () => {
       try {
         const response = await handleAffiliatesLeaderboardData();
-        const sortedData = response.data.sort((a, b) => a.position - b.position);
+        const sortedData = response.data.sort(
+          (a, b) => a.position - b.position
+        );
         setLeaderboardUsers(sortedData);
       } catch (error) {
         if (error instanceof AxiosError) {
@@ -35,7 +39,12 @@ const LeaderboardBlock: React.FC<BoxProps> = ({ ...props }) => {
 
   if (loading) {
     return (
-      <Box display="flex" justifyContent="center" alignItems="center" minHeight="300px">
+      <Box
+        display="flex"
+        justifyContent="center"
+        alignItems="center"
+        minHeight="300px"
+      >
         <HypeCircularProgress width="50px" height="50px" />
       </Box>
     );
@@ -46,12 +55,15 @@ const LeaderboardBlock: React.FC<BoxProps> = ({ ...props }) => {
       <Typography fontSize="16px" fontWeight="500" color="#A7B1F4">
         {t('these_are_our_top_affiliate_earners')}
       </Typography>
-      {leaderboardUsers && leaderboardUsers.length > 0 &&
+      {leaderboardUsers && leaderboardUsers.length > 0 && (
         <LeaderboardSpotsBlock marginTop="40px" topUsers={leaderboardUsers} />
-      }
-      {leaderboardUsers && leaderboardUsers.length > 3 &&
-        <LeaderboardListBlock marginTop="40px" users={leaderboardUsers.slice(3)} />
-      }
+      )}
+      {leaderboardUsers && leaderboardUsers.length > 3 && (
+        <LeaderboardListBlock
+          marginTop="40px"
+          users={leaderboardUsers.slice(3)}
+        />
+      )}
     </Box>
   );
 };

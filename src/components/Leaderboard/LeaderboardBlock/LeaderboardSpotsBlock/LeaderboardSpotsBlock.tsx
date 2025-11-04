@@ -24,9 +24,9 @@ const LeaderboardSpotsBlock: React.FC<LeaderboardSpotsBlockProps> = ({
 
   const users = [];
   const tempUsers = [...topUsers];
-  users[0] = tempUsers[1];
-  users[1] = tempUsers[0];
-  users[2] = tempUsers[2];
+  users[0] = tempUsers[1] || {};
+  users[1] = tempUsers[0] || {};
+  users[2] = tempUsers[2] || {};
 
   return (
     <Box
@@ -50,28 +50,33 @@ const LeaderboardSpotsBlock: React.FC<LeaderboardSpotsBlockProps> = ({
         );
 
         return (
-          <StyledSpotsContainer key={user.uid} spot={spot}>
-            {' '}
-            <StyledHypeAvatar src={user.avatarUrl} bordercolor={avatarColor} />
-            <StyledMedal
-              src={medalUrl}
-              size={medalSize}
-              alt={`${spot}-medal`}
-            />
-            <Box
-              display="flex"
-              flexDirection="column"
-              overflow="hidden"
-              width="90%"
-            >
-              <StyledName color={avatarColor}>{user.name}</StyledName>
-              <StyledPrizeAmount>
-                ${integer}
-                {fraction && <span>.{fraction}</span>}
-              </StyledPrizeAmount>
-              <StyledPrize>{t('prize')}</StyledPrize>
-            </Box>
-          </StyledSpotsContainer>
+          user && (
+            <StyledSpotsContainer key={user.uid} spot={spot}>
+              {' '}
+              <StyledHypeAvatar
+                src={user.avatarUrl}
+                bordercolor={avatarColor}
+              />
+              <StyledMedal
+                src={medalUrl}
+                size={medalSize}
+                alt={`${spot}-medal`}
+              />
+              <Box
+                display="flex"
+                flexDirection="column"
+                overflow="hidden"
+                width="90%"
+              >
+                <StyledName color={avatarColor}>{user.name}</StyledName>
+                <StyledPrizeAmount>
+                  ${integer}
+                  {fraction && <span>.{fraction}</span>}
+                </StyledPrizeAmount>
+                <StyledPrize>{t('prize')}</StyledPrize>
+              </Box>
+            </StyledSpotsContainer>
+          )
         );
       })}
     </Box>

@@ -16,7 +16,8 @@ export const handleOffersBasicFetch = (params: string) => {
 
 export const handleGetLeaderboard = (
   offset = 0,
-  limit = 10
+  limit = 10,
+  isDaily = false
 ): Promise<
   AxiosResponse<{
     meta: { total: number; offset: number; limit: number };
@@ -24,7 +25,7 @@ export const handleGetLeaderboard = (
   }>
 > => {
   return basicFetch.get(
-    `/earnings/leaderboard?offset=${offset}&limit=${limit}`
+    `/earnings/leaderboard?offset=${offset}&limit=${limit}&isDaily=${isDaily}`
   );
 };
 
