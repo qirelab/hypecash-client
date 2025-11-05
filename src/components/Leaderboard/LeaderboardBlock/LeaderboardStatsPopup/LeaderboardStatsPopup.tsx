@@ -229,7 +229,7 @@ const LeaderboardStatsPopup: React.FC<LeaderboardStatsPopupProps> = ({
             </Typography>
           )}
 
-          {userOffersData.map(({ offer }, index) => (
+          {userOffersData.map(({ offer, tasks }, index) => (
             <Box key={index} display="flex" width="100%" flexDirection="column">
               <Box
                 display="flex"
@@ -268,7 +268,17 @@ const LeaderboardStatsPopup: React.FC<LeaderboardStatsPopupProps> = ({
                   0
                 </Typography>
                 <Typography fontWeight="700" fontSize="16px">
-                  ${(offer.price / 1000).toFixed(2)}
+                  $
+                  {tasks
+                    .reduce((acc, task) => {
+                      if (task.rewardReceived) {
+                        console.log(acc + task.price / 1000);
+
+                        return acc + task.price / 1000;
+                      }
+                      return acc;
+                    }, 0)
+                    .toFixed(2)}
                 </Typography>
               </Box>
               <StyledSeparator />

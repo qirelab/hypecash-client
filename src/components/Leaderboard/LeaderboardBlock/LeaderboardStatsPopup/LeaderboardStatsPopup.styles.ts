@@ -103,8 +103,17 @@ type Offer = {
   price: number;
 };
 
+type Task = {
+  id: string;
+  title: string;
+  completed: boolean;
+  rewardReceived: number;
+  price: number;
+};
+
 type UserOfferItem = {
   offer: Offer;
+  tasks: Task[];
 };
 
 type UserOffers = {
