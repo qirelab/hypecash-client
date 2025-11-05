@@ -9,6 +9,11 @@ export const StyledTabsContainer = styled(Box)<BoxProps>(() => ({
   paddingTop: '35px',
   '@media (width <= 1024px)': {
     paddingTop: '20px',
+
+    '& > .MuiBox-root': {
+      padding: '0px 16px',
+    },
+
     '& .MuiTabPanel-root': {
       padding: '20px 0 0 0',
     },
