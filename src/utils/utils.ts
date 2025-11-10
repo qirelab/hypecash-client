@@ -230,11 +230,11 @@ export function useUtils() {
   };
 
   const convertCurrency = (amount: number, exchangeRate: number) => {
-    return Number((amount / exchangeRate).toFixed(2));
+    return Number((amount * exchangeRate).toFixed(2));
   };
 
   const convertCurrencyToBase = (amount: number, exchangeRate: number) => {
-    return Number((amount * exchangeRate).toFixed(2));
+    return Number((amount / exchangeRate).toFixed(2));
   };
   const getCurrencySymbol = (currency: string) => {
     return getSymbolFromCurrency(currency);
