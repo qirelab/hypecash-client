@@ -17,6 +17,8 @@ export interface CashoutBlockProps {
   title: string;
   cashouts: CashoutCardsWithDetailInfo[];
   country: string;
+  exchangeRate: number;
+  currency: string;
 }
 
 export const CashoutCardsContainer = styled(Box)(() => ({

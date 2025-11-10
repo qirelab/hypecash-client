@@ -2,6 +2,7 @@
 import { useEffect, useState, RefObject } from 'react';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
+import getSymbolFromCurrency from 'currency-symbol-map';
 import { useRouter } from '@/i18n/routing';
 import tiers from '@/store/static/Affiliates/TiersList.json';
 
@@ -127,7 +128,7 @@ export function useUtils() {
     | 'success' | 'unclaimed' | 'onhold'
     | 'failed' | 'returned' | 'blocked'
     | 'refunded' | 'denied' | 'canceled'
-    | 'pending';
+    | 'pending' | 'completed';
 
   const WithdrawlsStatusMap: Record<WithdrawlsStatusKey,
     {
@@ -135,6 +136,7 @@ export function useUtils() {
     }> =
   {
     'success': { icon: 'Completed', name: 'paid', colorText: '#91FF4D' },
+    'completed': { icon: 'Completed', name: 'paid', colorText: '#91FF4D' },
     'unclaimed': { icon: 'Reconciled', name: 'unclaimed', colorText: '#FF8D8D' },
     'onhold': { icon: 'Pending', name: 'on hold', colorText: '#EFC045' },
     'failed': { icon: 'Reconciled', name: 'failed', colorText: '#FF8D8D' },
@@ -227,6 +229,17 @@ export function useUtils() {
     router.replace(`?${newParams.toString()}`, { scroll: false });
   };
 
+  const convertCurrency = (amount: number, exchangeRate: number) => {
+    return Number((amount / exchangeRate).toFixed(2));
+  };
+
+  const convertCurrencyToBase = (amount: number, exchangeRate: number) => {
+    return Number((amount * exchangeRate).toFixed(2));
+  };
+  const getCurrencySymbol = (currency: string) => {
+    return getSymbolFromCurrency(currency);
+  };
+
   return {
     getTimeAgo,
     calculatePrice,
@@ -244,5 +257,8 @@ export function useUtils() {
     getParamsFromURL,
     setParamsToURL,
     parseNumberParts,
+    convertCurrency,
+    convertCurrencyToBase,
+    getCurrencySymbol,
   };
 }

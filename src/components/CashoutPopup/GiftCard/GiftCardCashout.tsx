@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import WithdrawCard from '@/components/WithdrawSection/WithdrawBlock/WithdrawCard/WithdrawCard';
 import HypeCheckbox from '@/components/Common/HypeCheckbox/HypeCheckbox';
+import { useUtils } from '@/utils/utils';
 import {
   StyledHypeButton,
   StyledImageMethodCashout,
@@ -27,6 +28,7 @@ interface Props {
   errorMessage: string | null;
   country: string;
   brandName: string;
+  exchangeRate: number;
   onWithdraw: (
     payload: Record<string, unknown> & { amount: number }
   ) => Promise<void>;
@@ -45,8 +47,10 @@ const GiftCardCashout: React.FC<Props> = ({
   onWithdraw,
   country,
   brandName,
+  exchangeRate,
 }) => {
   const t = useTranslations('');
+  const { convertCurrency, getCurrencySymbol } = useUtils();
   const [isNonRefundable, setIsNonRefundable] = useState(false);
   const [amountCashout, setAmountCashout] = useState(0);
   const [netAmountCashout, setNetAmountCashout] = useState(0);
@@ -56,7 +60,7 @@ const GiftCardCashout: React.FC<Props> = ({
   const [isWithdrawEnabled, setIsWithdrawEnabled] = useState(false);
 
   const handleWithdraw = () => {
-    onWithdraw({ amount: amountCashout, brandName });
+    onWithdraw({ amount: amountCashout, brandName, exchangeRate, currencyCode: currency });
   };
 
   useEffect(() => {
@@ -97,11 +101,11 @@ const GiftCardCashout: React.FC<Props> = ({
           {t('cashout_popup.select_an_amount')}:
         </Typography>
         <StyledWithdrawCardContainer>
-          {cards.map(({ title, background, imagesrc, amount }, index) => (
+          {cards.map(({ background, imagesrc, amount }, index) => (
             <WithdrawCard
               key={index}
               selected={selectedIndexCard === index}
-              title={title}
+              title={`${amount}${getCurrencySymbol(currency || '')}`}
               background={background}
               imagesrc={imagesrc}
               onClick={() => {
@@ -130,14 +134,14 @@ const GiftCardCashout: React.FC<Props> = ({
           <StyledTypographyTable>
             {t('cashout_popup.amount')}
           </StyledTypographyTable>
-          <StyledTypographyTable>${amountCashout}</StyledTypographyTable>
+          <StyledTypographyTable>${convertCurrency(amountCashout, exchangeRate)}</StyledTypographyTable>
         </Box>
         <StyledSeparator />
         <Box display="flex" justifyContent="space-between">
           <StyledTypographyTable>
             {t('cashout_popup.you_will_receive')}
           </StyledTypographyTable>
-          <StyledTypographyTable>${netAmountCashout}</StyledTypographyTable>
+          <StyledTypographyTable>${convertCurrency(netAmountCashout, exchangeRate)}</StyledTypographyTable>
         </Box>
       </Box>
 

@@ -120,4 +120,5 @@ export interface CashoutPopupProps extends BoxProps {
   method: string,
   country: string;
   brandName?: string;
+  exchangeRate: number;
 }

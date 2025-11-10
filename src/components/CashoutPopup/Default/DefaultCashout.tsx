@@ -38,7 +38,7 @@ const DefaultCashout: React.FC<Props> = ({
   title,
   imageMethod,
   backgroundImageMethod,
-  currency,
+  currency = 'USD',
   note,
   withdrawalFee,
   cards,

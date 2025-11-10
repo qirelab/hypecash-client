@@ -16,11 +16,15 @@ export default function CashoutPage() {
   const { isTablet } = useBreakpoint();
   const [availableGiftCards, setAvailableGiftCards] = useState<AvailabilityMetod>();
   const [country, setCountry] = useState<string>('');
+  const [exchangeRate, setExchangeRate] = useState<number>(0);
+  const [currency, setCurrency] = useState<string>('');
   useEffect(() => {
     const fetchAvailableGiftCards = async () => {
       const res = await handleAvailableGiftCards();
       setAvailableGiftCards(res.data.availability);
       setCountry(res.data.country);
+      setExchangeRate(res.data.usdExchangeRate);
+      setCurrency(res.data.currencyCode);
     };
     fetchAvailableGiftCards();
   }, []);
@@ -66,6 +70,8 @@ export default function CashoutPage() {
             title={title}
             cashouts={cashouts}
             country={country}
+            exchangeRate={exchangeRate}
+            currency={currency}
           />
         ))}
     </StyledContainer>

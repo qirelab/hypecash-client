@@ -13,6 +13,8 @@ import { CashoutBlockProps, CashoutCardsContainer, StyledCashoutBlock, StyledTit
 const CashoutBlock: React.FC<CashoutBlockProps> = ({
   title, cashouts,
   country,
+  exchangeRate,
+  currency,
 }) => {
   const t = useTranslations();
   const dispatch = useDispatch();
@@ -44,6 +46,9 @@ const CashoutBlock: React.FC<CashoutBlockProps> = ({
                 image={image}
                 currentAmount={user.balance / 1000}
                 minAmount={minAmount}
+                currency={currency}
+                exchangeRate={exchangeRate}
+                method={method}
                 onClick={() =>
                   dispatch(
                     openModal({
@@ -62,6 +67,8 @@ const CashoutBlock: React.FC<CashoutBlockProps> = ({
                           method={method}
                           country={country}
                           brandName={brandName}
+                          exchangeRate={exchangeRate}
+                          currency={currency}
                         />
                       ),
                     })

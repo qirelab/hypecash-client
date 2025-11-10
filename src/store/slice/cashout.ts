@@ -11,6 +11,8 @@ export interface CashoutWithUser {
 
 export interface GiftCardResponse {
   country: string;
+  currencyCode: string;
+  usdExchangeRate: number;
   availability: AvailabilityMetod;
 }
 

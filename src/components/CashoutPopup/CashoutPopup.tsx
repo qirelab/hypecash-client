@@ -5,7 +5,8 @@ import { handleWithdraw } from '@/api/cashout';
 import { closeModal, openModal } from '@/store/slice/modal';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
-import CashoutErrorPopup from '../Cashout/CashoutErrorPopup/CashoutErrorPopup';
+import { useUtils } from '@/utils/utils';
+import CashoutResultPopup from '../Cashout/CashoutResultPopup/CashoutResultPopup';
 import {
   CashoutPopupProps,
   StyledCashoutPopupContainer,
@@ -19,10 +20,12 @@ const CashoutPopup: React.FC<CashoutPopupProps> = ({
   isGiftCardPopup = false,
   method,
   brandName = '',
+  exchangeRate,
   ...props
 }) => {
   const t = useTranslations('');
   const dispatch = useDispatch();
+  const { convertCurrency } = useUtils();
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const { user } = useAuthStore();
@@ -35,7 +38,7 @@ const CashoutPopup: React.FC<CashoutPopupProps> = ({
   ) => {
     setErrorMessage(null);
 
-    if (user!.balance / 1000 < payload.amount) {
+    if (user!.balance / 1000 < (payload.currency === 'USD' ? payload.amount : convertCurrency(payload.amount, exchangeRate))) {
       setErrorMessage(t('cashout_popup.insufficient_balance_to_withdraw'));
       return;
     }
@@ -43,14 +46,23 @@ const CashoutPopup: React.FC<CashoutPopupProps> = ({
     try {
       setIsLoading(true);
       await handleWithdraw(method, payload);
-      showSnackbar(t('successfully'), 'success');
+      if (method === 'gift-card') {
+        dispatch(
+          openModal({
+            id: 'cashout-result-popup',
+            content: <CashoutResultPopup title="success" description="your_gift_card_is_on_its_way" />,
+          })
+        );
+      } else {
+        showSnackbar(t('successfully'), 'success');
+      }
       dispatch(closeModal('cashout-popup'));
     } catch {
       dispatch(closeModal('cashout-popup'));
       dispatch(
         openModal({
-          id: 'cashout-error-popup',
-          content: <CashoutErrorPopup />,
+          id: 'cashout-result-popup',
+          content: <CashoutResultPopup title="something_went_wrong" description="you_not_have_enough" />,
         })
       );
     } finally {
@@ -86,6 +98,8 @@ const CashoutPopup: React.FC<CashoutPopupProps> = ({
           onWithdraw={handleSubmit}
           isLoading={isLoading}
           errorMessage={errorMessage}
+          exchangeRate={exchangeRate}
+          currency={currency}
           {...props}
         />
       )}

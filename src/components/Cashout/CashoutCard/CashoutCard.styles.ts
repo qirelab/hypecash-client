@@ -6,6 +6,9 @@ export interface CashoutCardProps extends BoxProps {
   image: string;
   minAmount: number;
   currentAmount: number;
+  currency?: string;
+  exchangeRate?: number;
+  method?: string;
 }
 
 export const StyledCardContainer = styled(Box)(() => ({
