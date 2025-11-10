@@ -25,7 +25,7 @@ export const StyledHeaderMenu = styled(HypeButton)(() => ({
 export const StyledHelpCenterButton = styled(HypeButton)(() => ({
   display: 'flex',
   alignItems: 'center',
-  padding: '18px',
+  padding: '6px',
   backgroundColor: '#4E548A',
 
   '@media (width <= 1024px)': {

@@ -15,22 +15,39 @@ interface Props {
 const ChatDrawer: React.FC<Props> = ({ open }) => {
   const router = useRouter();
   const dispatch = useDispatch();
-  const { isTablet } = useBreakpoint();
+  const { isTablet, width } = useBreakpoint();
+  const temporaryDrawer = open && width <= 1458;
 
   useEffect(() => {
     if (open && isTablet) {
       router.push('/dashboard/chat');
       dispatch(closeChat());
     };
+
   }, [open, isTablet, router, dispatch]);
 
   return (
     <StyledChatDrawer
-      variant="persistent"
+      variant={temporaryDrawer ? 'temporary' : 'persistent'}
       anchor="right"
+      ModalProps={temporaryDrawer ? {
+        hideBackdrop: true,
+        disableScrollLock: true,
+        sx: {
+          pointerEvents: 'none',
+        },
+
+      } : {}}
+      slotProps={{
+        paper: {
+          sx: {
+            pointerEvents: 'auto',
+          },
+        },
+      }}
       open={open}
     >
-      {open && <Chat />}
+      <Chat />
     </StyledChatDrawer>
   );
 };

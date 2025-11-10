@@ -7,6 +7,7 @@ import { Link } from '@/i18n/routing';
 import SignInPopup from '@/components/SignInPopup/SignInPopup';
 import { openModal } from '@/store/slice/modal';
 import SignUpPopup from '@/components/SignUpPopup/SignUpPopup';
+import { useBreakpoint } from '@/hooks/use-breakpoint';
 import HypeAvatar from '../HypeAvatar/HypeAvatar';
 import HypeButton from '../HypeButton/HypeButton';
 import {
@@ -25,6 +26,7 @@ import HypeIconToogleButton from './HypeIconToogleButton/HypeIconToogleButton';
 
 const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification, ...props }) => {
   const authT = useTranslations('auth_block');
+  const { width } = useBreakpoint();
   const [isTablet, setIsTablet] = useState(false);
 
   const {
@@ -46,6 +48,8 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
     user,
     chatOpen,
   } = useAppBarLogic();
+
+  const temporaryDrawer = chatOpen && width <= 1458;
 
   useEffect(() => {
     setUnreadNotification(hasUnreadNotifications(notifications as Notification[]));
@@ -142,7 +146,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
           </Box>
         }
         {user && !isTablet &&
-          <Box display="flex" alignItems="center" gap="10px">
+          <Box display="flex" alignItems="center" gap="10px" mr={temporaryDrawer ? '398px' : ''}>
             <Box display="flex" alignItems="center" gap="18px">
               <HypeBalanceButton onClick={handleCashoutClick} balance={user.balance} />
               <StyledBoxSeparator width="1px" height="32px" borderRadius="10px" />
@@ -165,11 +169,11 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
               icon={notificationIcon}
               onClick={handleNotificationClick}
             />
-            <HypeIconToogleButton
+            {!temporaryDrawer && <HypeIconToogleButton
               isActive={chatOpen}
               icon={Chat}
               onClick={handleChatClick}
-            />
+            />}
           </Box>
         }
         {user && isTablet &&

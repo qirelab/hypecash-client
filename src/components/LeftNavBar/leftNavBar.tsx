@@ -28,7 +28,7 @@ const LeftNavBar: React.FC<DrawerProps> = ({ ...props }) => {
   const withRightPadding = isDesktop && ['windows', 'linux'].includes(desktopOS) && isOpenMenu;
 
   return (
-    <StyledDrawer variant="persistent" withRightPadding={withRightPadding} open {...props}>
+    <StyledDrawer variant="persistent" ModalProps={{}} withRightPadding={withRightPadding} open {...props}>
       {isTablet && status === 'authenticated' &&
         <StyledHypeListButton
           isLoggedIn={status === 'authenticated'}
