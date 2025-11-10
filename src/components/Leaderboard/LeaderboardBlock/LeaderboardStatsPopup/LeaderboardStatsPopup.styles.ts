@@ -1,3 +1,4 @@
+import { JSX } from 'react';
 import { Box, BoxProps, styled, Typography } from '@mui/material';
 
 export const StyledName = styled(Typography)(() => ({
@@ -98,6 +99,7 @@ export const StyledFlagContainer = styled(Box)<{ countryCode: string }>(
 );
 
 type Offer = {
+  id: string;
   name: string;
   image: string;
   price: number;
@@ -111,7 +113,7 @@ type Task = {
   price: number;
 };
 
-type UserOfferItem = {
+export type UserOfferItem = {
   offer: Offer;
   tasks: Task[];
 };
@@ -136,3 +138,9 @@ export type LeaderboardUserStats = {
   totalEarningsThirtyDaysAgo: number;
   userOffers: UserOffers;
 };
+
+export interface Row {
+  offer: JSX.Element;
+  time: JSX.Element;
+  reward: JSX.Element;
+}
