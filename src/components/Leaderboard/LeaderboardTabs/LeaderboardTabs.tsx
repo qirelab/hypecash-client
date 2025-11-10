@@ -1,6 +1,7 @@
 import * as React from 'react';
 import TabContext from '@mui/lab/TabContext';
 import { Box, Typography } from '@mui/material';
+import { useBreakpoint } from '@/hooks/use-breakpoint';
 import {
   StyledBoxContainer,
   HypeTabsProps,
@@ -14,6 +15,7 @@ export default function LeaderboardTabs({
   children,
   ...props
 }: HypeTabsProps) {
+  const { isTablet } = useBreakpoint();
   const [value, setValue] = React.useState('500');
 
   const handleChange = (newValue: string) => {
@@ -45,7 +47,7 @@ export default function LeaderboardTabs({
           <StyledBox>
             <StyledTabList onChange={(_, newValue) => handleChange(newValue)}>
               {tabs.map(({ value, label }) => (
-                <StyledTab key={value} label={label} value={value} />
+                <StyledTab key={value} label={isTablet ? label.split(' ')[1] : label} value={value} />
               ))}
             </StyledTabList>
           </StyledBox>

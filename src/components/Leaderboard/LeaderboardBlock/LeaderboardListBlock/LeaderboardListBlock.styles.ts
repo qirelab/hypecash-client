@@ -22,12 +22,6 @@ export const StyledNumberContainer = styled(Box)<StyledNumberContainerProps>(
   })
 );
 
-export const StyledSeparator = styled(Box)<BoxProps>(() => ({
-  height: '1px',
-  width: '100%',
-  background: '#323867',
-}));
-
 export const StyledListContainer = styled(Box)<BoxProps>(() => ({
   display: 'flex',
   width: '100%',
