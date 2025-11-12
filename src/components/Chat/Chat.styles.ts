@@ -8,7 +8,7 @@ export const StyledChatContainer = styled(Box)(() => ({
 
 export const StyledChatHeaderContainer = styled(Box)(() => ({
   height: '167px',
-  padding: '50px 40px',
+  padding: '10px 16px',
   backgroundColor: '#3E447980',
 
   '@media (width <= 1024px)': {
@@ -19,11 +19,12 @@ export const StyledChatHeaderContainer = styled(Box)(() => ({
 
 export const StyledChatMessagesContainer = styled(Box)(() => ({
   overflowY: 'auto',
+  scrollbarWidth: 'none',
   flex: 1,
-  padding: '20px 40px',
+  padding: '16px',
 
   '@media (width <= 1024px)': {
-    padding: '16px',
+    scrollbarWidth: 'unset',
   },
 }));
 
@@ -34,10 +35,9 @@ export const StyledMessagesList = styled(Box)(() => ({
 }));
 
 export const StyledChatInputContainer = styled(Box)(() => ({
-  padding: '10px 40px',
+  padding: '10px 16px',
   backgroundColor: '#3E4479',
 
   '@media (width <= 1024px)': {
-    padding: '10px 16px',
   },
 }));

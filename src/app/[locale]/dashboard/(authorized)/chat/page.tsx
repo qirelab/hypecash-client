@@ -16,13 +16,13 @@ export default function ChatPage() {
 
   useEffect(() => {
     if (isDesktop) {
-      router.push('/dashboard/earn');
+      router.back();
       dispatch(openChat());
     };
   }, [isDesktop, router, dispatch]);
 
   return (
-    <Box width="100vw" height="calc(100vh - 116px)">
+    <Box width="100vw" height="calc(100dvh - 116px)">
       <Chat />
     </Box>
   );

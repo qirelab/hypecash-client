@@ -28,3 +28,8 @@ export const StyledHypeButtonInput = styled(HypeButton)(() => ({
   fontWeight: 700,
   fontSize: '16px',
 }));
+
+export interface BonusCodeApply {
+  success: boolean,
+  bonusAmount: number
+}

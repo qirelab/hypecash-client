@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { AxiosError } from 'axios';
 import { useTranslations } from 'next-intl';
+import { useDispatch } from 'react-redux';
 import { Box, CircularProgress, Typography } from '@mui/material';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
@@ -9,16 +10,22 @@ import { handleGetLeaderboardUserData } from '@/api/statistic';
 import { ChartBar, Rocket } from '@/icons';
 import HypePagination from '@/components/Common/HypePagination/HypePagination';
 import SvgArrowSquareOut from '@/icons/ArrowSquareOut';
+import { openModal } from '@/store/slice/modal';
 import countries from '@/store/static/countries.json';
+import OfferDetailsPopup from '@/components/Offers/OfferDetailsPopup/OfferDetailsPopup';
+import HypeTable from '@/components/Common/HypeTable/HypeTable';
+import { ColumnDefinition } from '@/components/Common/HypeTable/HypeTable.styles';
 import {
   LeaderboardStatsPopupProps,
   StyledName,
   StyledStatsContainer,
   StyledTypographySubtitle,
-  StyledSeparator,
   LeaderboardUserStats,
   StyledFlagContainer,
+  Row,
+  UserOfferItem,
 } from './LeaderboardStatsPopup.styles';
+
 
 function getDaysAgo(dateInput: string | Date): number {
   const d = new Date(dateInput);
@@ -33,8 +40,9 @@ const LeaderboardStatsPopup: React.FC<LeaderboardStatsPopupProps> = ({
   ...props
 }) => {
   const [isLoading, setIsLoading] = useState(true);
-  const [leaderboardUserStats, setLeaderboardUserStats] = useState(null);
+  const [leaderboardUserStats, setLeaderboardUserStats] = useState<LeaderboardUserStats[] | null>(null);
   const t = useTranslations('');
+  const dispatch = useDispatch();
 
   useEffect(() => {
     const fetchLeaderboard = async () => {
@@ -51,7 +59,7 @@ const LeaderboardStatsPopup: React.FC<LeaderboardStatsPopupProps> = ({
     };
 
     fetchLeaderboard();
-  }, []);
+  }, [uid]);
 
   if (!leaderboardUserStats || isLoading) {
     return (
@@ -73,9 +81,86 @@ const LeaderboardStatsPopup: React.FC<LeaderboardStatsPopupProps> = ({
     totalEarnings,
     totalEarningsThirtyDaysAgo,
     userOffers,
-  } = leaderboardUserStats as LeaderboardUserStats;
+  } = leaderboardUserStats as unknown as LeaderboardUserStats;
   const { name, avatarUrl, private: isPrivate } = user;
   const { data: userOffersData, meta } = userOffers;
+
+
+  const columns: ColumnDefinition<Row>[] = [
+    { key: 'offer', label: t('offer'), align: 'left', width: 'auto' },
+    { key: 'time', label: t('time.title'), align: 'right', width: '80px' },
+    { key: 'reward', label: t('reward'), align: 'right', width: '98px' },
+  ];
+
+  const handleOpenOffer = (offerId: string) => () => {
+    dispatch(openModal({
+      content: <OfferDetailsPopup
+        id={offerId}
+        hiddenDetails={false}
+      />,
+      id: 'offer-details-popup',
+      fullScreenOnMobile: true,
+      withoutBackButton: true,
+    }));
+  };
+
+  const rows = (userOffersData: UserOfferItem[]) => userOffersData.map(({ offer, tasks }) => ({
+    offer: (
+      <Box
+        display="flex"
+        gap="10px"
+        alignItems="center"
+        minWidth={'30%'}
+      >
+        <Box
+          sx={{
+            backgroundImage: `url(${offer.image})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
+            flexShrink: 0,
+            width: '32px',
+            height: '32px',
+            borderRadius: '8px',
+          }}
+        />
+        <Typography
+          fontSize={16}
+          noWrap
+          textOverflow="ellipsis"
+          overflow="hidden"
+        >
+          {offer.name}
+        </Typography>
+        <SvgArrowSquareOut
+          style={{ cursor: 'pointer', flexShrink: 0 }}
+          fill="#91FF4D"
+          size={16}
+          onClick={handleOpenOffer(offer.id)}
+        />
+      </Box>
+    ),
+    time: (
+      <Typography fontWeight="700" fontSize="16px">
+        0 days
+      </Typography>
+    ),
+    reward: (
+      <Typography fontWeight="700" fontSize="16px">
+        $
+        {tasks
+          .reduce((acc, task) => {
+            if (task.rewardReceived) {
+              console.log(acc + task.price / 1000);
+
+              return acc + task.price / 1000;
+            }
+            return acc;
+          }, 0)
+          .toFixed(2)}
+      </Typography>
+    ),
+  }));
 
   return (
     <Box {...props} width="720px" maxWidth="100%" padding="70px 16px 20px 16px">
@@ -196,94 +281,11 @@ const LeaderboardStatsPopup: React.FC<LeaderboardStatsPopupProps> = ({
           <Box display="flex" gap="10px" width="100%">
             <Rocket size="24px" fill="#91FF4D" />
             <Typography fontWeight="700" fontSize="20px" marginBottom={'10px'}>
-              {t('statistics')}
+              {t('activity')}
             </Typography>
           </Box>
 
-          {userOffersData.length ? (
-            <Box display="flex" width="100%" flexDirection="column">
-              <Box
-                display="flex"
-                justifyContent="space-between"
-                gap="10px"
-                alignItems="center"
-                width="100%"
-                padding="10px"
-                color="#A7B1F4"
-              >
-                <Typography fontWeight="700" fontSize="14px" minWidth={'30%'}>
-                  {t('offer')}
-                </Typography>
-                <Typography fontWeight="700" fontSize="14px">
-                  {t('time.title')}
-                </Typography>
-                <Typography fontWeight="700" fontSize="14px">
-                  {t('reward')}
-                </Typography>
-              </Box>
-              <StyledSeparator />
-            </Box>
-          ) : (
-            <Typography fontWeight="700" fontSize="14px">
-              {t('featured_section.not_offers_available')}
-            </Typography>
-          )}
-
-          {userOffersData.map(({ offer, tasks }, index) => (
-            <Box key={index} display="flex" width="100%" flexDirection="column">
-              <Box
-                display="flex"
-                justifyContent="space-between"
-                gap="10px"
-                alignItems="center"
-                width="100%"
-                padding="10px"
-              >
-                <Box
-                  display="flex"
-                  gap="10px"
-                  alignItems="center"
-                  minWidth={'30%'}
-                >
-                  <Box
-                    sx={{
-                      backgroundImage: `url(${offer.image})`,
-                      backgroundSize: 'cover',
-                      backgroundPosition: 'center',
-                      backgroundRepeat: 'no-repeat',
-                      width: '32px',
-                      height: '32px',
-                      borderRadius: '8px',
-                    }}
-                  />
-                  <Typography fontSize={16}>{offer.name}</Typography>
-                  <SvgArrowSquareOut
-                    style={{ cursor: 'pointer' }}
-                    fill="#91FF4D"
-                    size={16}
-                    onClick={() => {}}
-                  />
-                </Box>
-                <Typography fontWeight="700" fontSize="16px">
-                  0
-                </Typography>
-                <Typography fontWeight="700" fontSize="16px">
-                  $
-                  {tasks
-                    .reduce((acc, task) => {
-                      if (task.rewardReceived) {
-                        console.log(acc + task.price / 1000);
-
-                        return acc + task.price / 1000;
-                      }
-                      return acc;
-                    }, 0)
-                    .toFixed(2)}
-                </Typography>
-              </Box>
-              <StyledSeparator />
-            </Box>
-          ))}
+          <HypeTable name={t('offer')} columns={columns} rows={rows(userOffersData)} />
 
           {meta.total / 10 > 1 && (
             <Box display="flex" justifyContent="center" marginTop="20px">

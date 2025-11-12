@@ -3,11 +3,13 @@ import { useEffect, useState } from 'react';
 export function useBreakpoint() {
   const [isTablet, setIsTablet] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
+  const [width, setWidth] = useState(() => window.innerWidth);
 
   useEffect(() => {
     const handleResize = () => {
       setIsTablet(window.innerWidth <= 1024);
       setIsDesktop(window.innerWidth > 1024);
+      setWidth(window.innerWidth);
     };
     handleResize();
 
@@ -16,5 +18,5 @@ export function useBreakpoint() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  return { isTablet, isDesktop };
+  return { isTablet, isDesktop, width };
 }

@@ -24,28 +24,46 @@ export const StyledSpotsContainer = styled(Box)<
   ...(spot === 'first' && {
     height: '180px',
     width: '180px',
-    backgroundImage: 'url(/images/spots/leaderboard-1-st.svg)',
+    backgroundImage: `
+      url(/images/spots/leaderboard-1-st-gradient.svg),
+      url(/images/spots/leaderboard-1-st.svg)
+    `,
     '@media (width <= 1024px)': {
       width: '114px',
-      backgroundImage: 'url(/images/spots/leaderboard-1-st-mobile.svg)',
+      backgroundImage: `
+        url(/images/spots/leaderboard-1-st-gradient-mobile.svg),
+        url(/images/spots/leaderboard-1-st-mobile.svg)
+      `,
     },
   }),
   ...(spot === 'second' && {
     height: '160px',
     width: '180px',
-    backgroundImage: 'url(/images/spots/leaderboard-2-st.svg)',
+    backgroundImage: `
+      url(/images/spots/leaderboard-2-st-gradient.svg),
+      url(/images/spots/leaderboard-2-st.svg)
+    `,
     '@media (width <= 1024px)': {
       width: '114px',
-      backgroundImage: 'url(/images/spots/leaderboard-2-st-mobile.svg)',
+      backgroundImage: `
+        url(/images/spots/leaderboard-2-st-gradient-mobile.svg),
+        url(/images/spots/leaderboard-2-st-mobile.svg)
+      `,
     },
   }),
   ...(spot === 'third' && {
     height: '160px',
     width: '180px',
-    backgroundImage: 'url(/images/spots/leaderboard-3-st.svg)',
+    backgroundImage: `
+      url(/images/spots/leaderboard-3-st-gradient.svg),
+      url(/images/spots/leaderboard-3-st.svg)
+    `,
     '@media (width <= 1024px)': {
       width: '114px',
-      backgroundImage: 'url(/images/spots/leaderboard-3-st-mobile.svg)',
+      backgroundImage: `
+        url(/images/spots/leaderboard-3-st-gradient-mobile.svg),
+        url(/images/spots/leaderboard-3-st-mobile.svg)
+      `,
     },
   }),
 }));

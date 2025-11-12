@@ -1,8 +1,10 @@
 import { ChangeEvent, useState } from 'react';
 import { Typography } from '@mui/material';
+import { AxiosError } from 'axios';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import Link from 'next/link';
+import { handleBonusCode } from '@/api/rewards';
 import {
   StyledBlockContainer,
   StyledSocialsContainer,
@@ -32,8 +34,7 @@ const BonusCodesBlock: React.FC = () => {
   const t = useTranslations();
   const [bonusCode, setBonusCode] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState(false);
-  const errorText = error ? t('bonus_code_invalid') : '';
+  const [errorText, setErrorText] = useState('');
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const code = e.target.value;
@@ -41,15 +42,18 @@ const BonusCodesBlock: React.FC = () => {
   };
 
   const handleApply = async () => {
-    // update when BE api will be implemented
     setIsLoading(true);
     try {
-      await new Promise((res) => setTimeout(res, 1500));
-    } catch {
-      setError(true);
+      await handleBonusCode(bonusCode);
+      setErrorText('');
+    } catch (error) {
+      if (error instanceof AxiosError) {
+        if (error.status === 400 || error.status === 404) setErrorText(`*${t('bonus_code_invalid')}`);
+        if (error.status === 409) setErrorText(`*${t('bonus_code_used')}`);
+      };
     } finally {
       setIsLoading(false);
-    }
+    };
   };
 
   return (
@@ -87,7 +91,6 @@ const BonusCodesBlock: React.FC = () => {
             disableRipple
             color="success"
             onClick={handleApply}
-            disabled={isLoading}
           >
             {t('apply')}
           </StyledHypeButtonInput>
@@ -95,7 +98,7 @@ const BonusCodesBlock: React.FC = () => {
         backgroundcolor="#1C2147"
         onChange={handleChange}
         disabled={isLoading}
-        error={error}
+        error={Boolean(errorText)}
         helperText={errorText}
       />
     </StyledBlockContainer>
