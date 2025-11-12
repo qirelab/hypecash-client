@@ -24,7 +24,7 @@ export const handleGetLeaderboard = (
     data: LeaderboardUser[];
   }>
 > => {
-  return basicFetch.get(
+  return protectedFetch.get(
     `/earnings/leaderboard?offset=${offset}&limit=${limit}&isDaily=${isDaily}`
   );
 };
