@@ -739,5 +739,12 @@
   "offer": "Offer",
   "online": "Online",
   "your_gift_card_is_on_its_way": "Your gift card is on its way — check your email for the details.",
-  "prize": "Prize"
+  "prize": "Prize",
+  "daily": "Daily",
+  "monthly": "Monthly",
+  "days": "{count} day{count, plural, one {} other {s}}",
+  "joined": "Joined",
+  "rank_user": "Rank user",
+  "ends_in": "Ends in",
+  "you_earned_today": "You earned today - and are ranked - out of"
 }

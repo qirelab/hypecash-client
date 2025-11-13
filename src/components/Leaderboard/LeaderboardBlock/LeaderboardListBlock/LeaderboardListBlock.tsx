@@ -2,12 +2,14 @@
 import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { Box, Typography } from '@mui/material';
+import { useTranslations } from 'next-intl';
 import { openModal } from '@/store/slice/modal';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import ClockOutline from '@/icons/ClockOutline';
 import SvgArrowSquareOut from '@/icons/ArrowSquareOut';
 import { useBreakpoint } from '@/hooks/use-breakpoint';
+import { useUtils } from '@/utils/utils';
 import LeaderboardStatsPopup from '../LeaderboardStatsPopup/LeaderboardStatsPopup';
 import {
   LeaderboardListBlockProps,
@@ -18,32 +20,59 @@ import {
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
-const getTimeUntilMidnight = (): string => {
+export const getTimeUntilMidnightUTC = (): string => {
   const now = new Date();
-  const next = new Date(now);
-  next.setDate(now.getDate() + 1);
-  next.setHours(0, 0, 0, 0);
+
+  const next = new Date(Date.UTC(
+    now.getUTCFullYear(),
+    now.getUTCMonth(),
+    now.getUTCDate() + 1,
+    0, 0, 0, 0
+  ));
+
   const diff = Math.max(0, next.getTime() - now.getTime());
   const totalSeconds = Math.floor(diff / 1000);
   const hours = Math.floor(totalSeconds / 3600);
   const minutes = Math.floor((totalSeconds % 3600) / 60);
   const seconds = totalSeconds % 60;
+
   return `${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s`;
 };
 
+export const getTimeUntilEndOfMonthUTC = (): string => {
+  const now = new Date();
+
+  const nextMonthUTC = Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1);
+
+  const endOfMonthUTC = new Date(nextMonthUTC - 1);
+
+  const diff = Math.max(0, endOfMonthUTC.getTime() - now.getTime());
+  const totalSeconds = Math.floor(diff / 1000);
+  const days = Math.floor(totalSeconds / (3600 * 24));
+  const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  return `${pad(days)}d ${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s`;
+};
+
+
 const LeaderboardListBlock: React.FC<LeaderboardListBlockProps> = ({
   users,
+  isDaily,
   ...props
 }) => {
+  const t = useTranslations();
   const dispatch = useDispatch();
   const { user } = useAuthStore();
   const { isTablet } = useBreakpoint();
+  const { capitalize } = useUtils();
 
-  const [timeLeft, setTimeLeft] = useState<string>(getTimeUntilMidnight());
+  const [timeLeft, setTimeLeft] = useState<string>(() => isDaily ? getTimeUntilMidnightUTC() : getTimeUntilEndOfMonthUTC());
 
   useEffect(() => {
     const id = setInterval(() => {
-      setTimeLeft(getTimeUntilMidnight());
+      setTimeLeft(isDaily ? getTimeUntilMidnightUTC() : getTimeUntilEndOfMonthUTC());
     }, 1000);
     return () => clearInterval(id);
   }, []);
@@ -55,24 +84,23 @@ const LeaderboardListBlock: React.FC<LeaderboardListBlockProps> = ({
           <Box display="flex" gap="10px" alignItems="center">
             <ClockOutline fill="#FFFFFF" size={17} />
             <Typography fontWeight="700" fontSize="16px">
-              Ends in {timeLeft}
+              {t('ends_in')} {timeLeft}
             </Typography>
           </Box>
         </Box>
       )}
-
       <Box display="flex" justifyContent="space-between" marginBottom="20px">
         <Box display="flex" gap="10px" alignItems="center">
           <HypeAvatar showborder={false} src={user?.avatarUrl} size="28px" />
           <Typography fontWeight="700" fontSize="16px" maxWidth={isTablet ? '280px' : 'unset'}>
-            You earned today - and are ranked - out of 131,034.
+            {t('you_earned_today')} 131,034.
           </Typography>
         </Box>
         {!isTablet && (
           <Box display="flex" gap="10px" alignItems="center">
             <ClockOutline fill="#FFFFFF" size={17} />
             <Typography fontWeight="700" fontSize="16px">
-              Ends in {timeLeft}
+              {t('ends_in')} {timeLeft}
             </Typography>
           </Box>
         )}
@@ -90,7 +118,7 @@ const LeaderboardListBlock: React.FC<LeaderboardListBlockProps> = ({
           color="#A7B1F4"
           textAlign="left"
         >
-          Rank user
+          {t('rank_user')}
         </Typography>
         <Typography
           fontWeight="700"
@@ -98,7 +126,7 @@ const LeaderboardListBlock: React.FC<LeaderboardListBlockProps> = ({
           color="#A7B1F4"
           textAlign="right"
         >
-          Earnings
+          {capitalize(t('earnings'))}
         </Typography>
         <Typography
           fontWeight="700"
@@ -106,7 +134,7 @@ const LeaderboardListBlock: React.FC<LeaderboardListBlockProps> = ({
           color="#A7B1F4"
           textAlign="right"
         >
-          Prize
+          {t('prize')}
         </Typography>
       </Box>
 

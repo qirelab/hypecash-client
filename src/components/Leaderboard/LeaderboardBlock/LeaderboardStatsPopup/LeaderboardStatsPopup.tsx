@@ -27,7 +27,8 @@ import {
 } from './LeaderboardStatsPopup.styles';
 
 
-function getDaysAgo(dateInput: string | Date): number {
+function getDaysAgo(dateInput: string | Date | null): number {
+  if (!dateInput) return 0;
   const d = new Date(dateInput);
   if (isNaN(d.getTime())) return NaN;
   const now = new Date();
@@ -104,63 +105,56 @@ const LeaderboardStatsPopup: React.FC<LeaderboardStatsPopupProps> = ({
     }));
   };
 
-  const rows = (userOffersData: UserOfferItem[]) => userOffersData.map(({ offer, tasks }) => ({
-    offer: (
-      <Box
-        display="flex"
-        gap="10px"
-        alignItems="center"
-        minWidth={'30%'}
-      >
-        <Box
-          sx={{
-            backgroundImage: `url(${offer.image})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat',
-            flexShrink: 0,
-            width: '32px',
-            height: '32px',
-            borderRadius: '8px',
-          }}
-        />
-        <Typography
-          fontSize={16}
-          noWrap
-          textOverflow="ellipsis"
-          overflow="hidden"
-        >
-          {offer.name}
-        </Typography>
-        <SvgArrowSquareOut
-          style={{ cursor: 'pointer', flexShrink: 0 }}
-          fill="#91FF4D"
-          size={16}
-          onClick={handleOpenOffer(offer.id)}
-        />
-      </Box>
-    ),
-    time: (
-      <Typography fontWeight="700" fontSize="16px">
-        0 days
-      </Typography>
-    ),
-    reward: (
-      <Typography fontWeight="700" fontSize="16px">
-        $
-        {tasks
-          .reduce((acc, task) => {
-            if (task.rewardReceived) {
-              console.log(acc + task.price / 1000);
-
-              return acc + task.price / 1000;
-            }
-            return acc;
-          }, 0)
-          .toFixed(2)}
-      </Typography>
-    ),
-  }));
+  const rows = (userOffersData: UserOfferItem[]) =>
+    userOffersData.flatMap(({ offer, tasks }) =>
+      tasks.filter((task) => task.status === 'completed').map((task) => ({
+        offer: (
+          <Box
+            display="flex"
+            gap="10px"
+            alignItems="center"
+            minWidth={'30%'}
+          >
+            <Box
+              sx={{
+                backgroundImage: `url(${offer.image})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                backgroundRepeat: 'no-repeat',
+                flexShrink: 0,
+                width: '32px',
+                height: '32px',
+                borderRadius: '8px',
+              }}
+            />
+            <Typography
+              fontSize={16}
+              noWrap
+              textOverflow="ellipsis"
+              overflow="hidden"
+              title={`${offer.name} - ${task.description}`}
+            >
+              {offer.name} - {task.description}
+            </Typography>
+            <SvgArrowSquareOut
+              style={{ cursor: 'pointer', flexShrink: 0 }}
+              fill="#91FF4D"
+              size={16}
+              onClick={handleOpenOffer(offer.id)}
+            />
+          </Box>
+        ),
+        time: (
+          <Typography fontWeight="700" fontSize="16px">
+            {t('days', { count: getDaysAgo(task.completionDate) })}
+          </Typography>
+        ),
+        reward: (
+          <Typography fontWeight="700" fontSize="16px">
+            ${(task.price / 1000).toFixed(2)}
+          </Typography>
+        ),
+      })));
 
   return (
     <Box {...props} width="720px" maxWidth="100%" padding="70px 16px 20px 16px">
@@ -210,7 +204,7 @@ const LeaderboardStatsPopup: React.FC<LeaderboardStatsPopupProps> = ({
 
           <Box display={'flex'} gap="10px" alignItems="center">
             <Typography fontWeight={500} fontSize="14px" color="#A7B1F4">
-              Joined {getDaysAgo(user.createdAt)} days ago
+              {t('joined')} {t('time.days_ago', { count: getDaysAgo(user.createdAt) })}
             </Typography>
           </Box>
 

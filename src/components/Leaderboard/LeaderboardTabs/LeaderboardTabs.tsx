@@ -1,6 +1,7 @@
 import * as React from 'react';
 import TabContext from '@mui/lab/TabContext';
 import { Box, Typography } from '@mui/material';
+import { useTranslations } from 'next-intl';
 import { useBreakpoint } from '@/hooks/use-breakpoint';
 import {
   StyledBoxContainer,
@@ -15,6 +16,7 @@ export default function LeaderboardTabs({
   children,
   ...props
 }: HypeTabsProps) {
+  const t = useTranslations('');
   const { isTablet } = useBreakpoint();
   const [value, setValue] = React.useState('500');
 
@@ -38,7 +40,7 @@ export default function LeaderboardTabs({
             textTransform="uppercase"
             textAlign="center"
           >
-            ${value} Leaderboard
+            ${value} {t('leaderboard')}
           </Typography>
         </StyledBoxContainer>
       </Box>
@@ -47,7 +49,7 @@ export default function LeaderboardTabs({
           <StyledBox>
             <StyledTabList onChange={(_, newValue) => handleChange(newValue)}>
               {tabs.map(({ value, label }) => (
-                <StyledTab key={value} label={isTablet ? label.split(' ')[1] : label} value={value} />
+                <StyledTab key={value} label={isTablet ? label.split(' ')[1] : label.toLowerCase()} value={value} />
               ))}
             </StyledTabList>
           </StyledBox>

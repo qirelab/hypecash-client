@@ -49,7 +49,7 @@ const ProfileOverviewBlock: React.FC<ProfileOverviewBlockProps> = ({
           <Box display="flex" justifyContent="space-between" alignItems="center">
             <Typography color="success" fontWeight={700}>{`Level ${level}`}</Typography>
             <Typography variant="subtitle2" fontWeight={500} color="primary.light">
-              {`${coinsToLevelUp} coins to level up`}
+              {`${coinsToLevelUp.toFixed(0)} coins to level up`}
             </Typography>
           </Box>
           <StyledHypeLinearProgress variant="determinate" value={progress} />

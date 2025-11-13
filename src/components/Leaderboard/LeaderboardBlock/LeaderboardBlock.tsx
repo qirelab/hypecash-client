@@ -66,7 +66,7 @@ const LeaderboardBlock: React.FC<BoxProps & { isDaily?: boolean }> = ({
           type="Daily"
         />
       )}
-      {leaderboardUsers && <LeaderboardListBlock users={leaderboardUsers} />}
+      {leaderboardUsers && <LeaderboardListBlock users={leaderboardUsers} isDaily={isDaily} />}
       {meta && (
         <Box
           component="div"

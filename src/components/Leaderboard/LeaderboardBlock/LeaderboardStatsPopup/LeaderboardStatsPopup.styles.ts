@@ -111,6 +111,9 @@ type Task = {
   completed: boolean;
   rewardReceived: number;
   price: number;
+  completionDate: string | null;
+  status: string;
+  description: string;
 };
 
 export type UserOfferItem = {

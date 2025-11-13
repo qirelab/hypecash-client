@@ -45,4 +45,5 @@ export const StyledName = styled(Typography)(() => ({
 
 export interface LeaderboardListBlockProps extends BoxProps {
   users: LeaderboardUser[];
-}
+  isDaily: boolean;
+};

@@ -23,7 +23,7 @@ export interface CashoutBlockProps {
 
 export const CashoutCardsContainer = styled(Box)(() => ({
   display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+  gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 260px))',
   gap: '20px',
   width: '100%',
   '@media (max-width: 1024px)': {
