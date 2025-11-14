@@ -82,7 +82,9 @@ export const StyledSeparator = styled(Box)<BoxProps>(() => ({
   background: '#323867',
 }));
 
-export const StyledFlagContainer = styled(Box)<{ countryCode: string }>(
+export const StyledFlagContainer = styled(Box, {
+  shouldForwardProp: (prop: string) => !['countryCode'].includes(prop),
+})<{ countryCode: string }>(
   ({ countryCode }) => ({
     position: 'relative',
     width: '24px',

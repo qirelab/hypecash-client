@@ -135,3 +135,4 @@ export { default as Headset } from './Headset';
 export { default as SendMessage } from './SendMessage';
 export { default as CubeTwo } from './CubeTwo';
 export { default as ClockOutline } from './ClockOutline';
+export { default as LockReward } from './LockReward';

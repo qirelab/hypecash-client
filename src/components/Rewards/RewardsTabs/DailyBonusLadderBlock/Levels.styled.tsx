@@ -27,6 +27,29 @@ export const StyledTitle = styled(Box)(() => ({
   },
 }));
 
+export const BackdropFilter = styled(Box, {
+  shouldForwardProp: (prop: string) => !['blur'].includes(prop),
+})<{ blur: boolean }>(({ blur }) => (blur ? {
+  position: 'relative',
+  overflow: 'hidden',
+  width: '100%',
+  borderRadius: '12px',
+  pointerEvents: 'none',
+  '&::before': {
+    content: '""',
+    position: 'absolute',
+    pointerEvents: 'none',
+    inset: 0,
+    top: 16,
+    borderRadius: '12px',
+    backdropFilter: 'blur(12px)',
+    backgroundColor: '#1F2350CC',
+    zIndex: 1,
+  },
+} : {
+  width: '100%',
+}));
+
 export const StyledLevel = styled(Box)<{
   index: number;
   bg: string;

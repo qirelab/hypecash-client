@@ -39,7 +39,9 @@ export const StyledContainer = styled(Box, {
   },
 }));
 
-export const StyledHypeChip = styled(HypeChip)<{ isOfferDetailsPopup?: boolean }>(({
+export const StyledHypeChip = styled(HypeChip, {
+  shouldForwardProp: (prop: string) => !['isOfferDetailsPopup'].includes(prop),
+})<{ isOfferDetailsPopup?: boolean }>(({
   isOfferDetailsPopup = false,
 }) => ({
   backgroundColor: '#91FF4D33',

@@ -1,13 +1,16 @@
 import { JSX, useMemo } from 'react';
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/routing';
+import { useDispatch } from 'react-redux';
+import { openModal } from '@/store/slice/modal';
 import HypeTable from '@/components/Common/HypeTable/HypeTable';
 import { ColumnDefinition } from '@/components/Common/HypeTable/HypeTable.styles';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import SvgArrowSquareOut from '@/icons/ArrowSquareOut';
 import Trophy from '@/icons/Trophy';
+import LeaderboardStatsPopup from '@/components/Leaderboard/LeaderboardBlock/LeaderboardStatsPopup/LeaderboardStatsPopup';
 import { StyledRating, StyledUser } from './TopWins.styled';
+import { type TopWins } from './DailyBonusLadderBlock.styles';
 
 interface Row {
   rating: JSX.Element;
@@ -28,68 +31,59 @@ const getRatingColor = (rating: number) => {
   }
 };
 
-const getRows = (
-  users: {
-    rating: number;
-    username: string;
-    prize: number;
-  }[]
-) =>
-  users.map(({ rating, username, prize }) => ({
-    rating: RatingEl(rating),
-    username: UserEl(username),
-    prize: PrizeEl(prize),
-  }));
-
 const columns: ColumnDefinition<Row>[] = [
   { key: 'rating', label: '#', align: 'left', width: 37 },
   { key: 'username', label: 'User name', align: 'left' },
   { key: 'prize', label: 'Prize', align: 'right', width: 60 },
 ];
 
-const RatingEl = (rating: number) => (
-  <StyledRating
-    bgColor={getRatingColor(rating).bg}
-    color={getRatingColor(rating).text}
-  >
-    {rating}
-  </StyledRating>
-);
-const UserEl = (user: string) => (
-  <StyledUser>
-    <HypeAvatar size="28px" showborder={false} /> {user}{' '}
-    <Link href="#">
-      <SvgArrowSquareOut fill="#91FF4D" />
-    </Link>
-  </StyledUser>
-);
-const PrizeEl = (prize: number) => <Box>${prize}</Box>;
-
-const FAKE_USERS = [
-  {
-    rating: 1,
-    username: 'Name',
-    prize: 50,
-  },
-  {
-    rating: 2,
-    username: 'Name',
-    prize: 50,
-  },
-  {
-    rating: 3,
-    username: 'Name',
-    prize: 50,
-  },
-];
-
 interface Props {
-  users: unknown[] | undefined;
+  users: TopWins;
 }
 
-const TopWins: React.FC<Props> = ({ users = FAKE_USERS }) => {
+const TopWins: React.FC<Props> = ({ users = [] }) => {
+  const dispatch = useDispatch();
   const t = useTranslations();
-  const rows = useMemo(() => getRows(FAKE_USERS), [users]);
+
+  const RatingEl = (rating: number) => (
+    <StyledRating
+      bgColor={getRatingColor(rating).bg}
+      color={getRatingColor(rating).text}
+    >
+      {rating}
+    </StyledRating>
+  );
+
+  const UserEl = (user: string, avatar: string, url: string) => (
+    <StyledUser>
+      <HypeAvatar src={avatar} size="28px" showborder={false} /> {user}{' '}
+      <SvgArrowSquareOut
+        style={{ cursor: 'pointer' }}
+        fill="#91FF4D"
+        onClick={() =>
+          dispatch(
+            openModal({
+              content: <LeaderboardStatsPopup uid={url} />,
+              id: 'affiliates-leaderboard-popup',
+            })
+          )
+        }
+      />
+    </StyledUser>
+  );
+
+  const PrizeEl = (prize: string) => <Box>${prize}</Box>;
+
+  const getRows = (
+    users: TopWins
+  ) =>
+    users.toSorted((a, b) => b.winsLast24h - a.winsLast24h).map(({ name, winsLast24h, avatarUrl, userUid }, idx) => ({
+      rating: RatingEl(idx + 1),
+      username: UserEl(name, avatarUrl, userUid),
+      prize: PrizeEl((winsLast24h / 1000).toFixed(2)),
+    }));
+
+  const rows = useMemo(() => getRows(users), [users]);
 
   return (
     <>
