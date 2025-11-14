@@ -35,6 +35,7 @@ export interface User {
 export interface LeaderboardUser {
   user: User;
   totalEarnings: number;
+  prize: number;
 }
 
 export interface Leaderboard {

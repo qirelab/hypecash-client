@@ -137,6 +137,7 @@ export interface Leaderboard {
   data: {
     user: User;
     totalEarnings: number;
+    prize: number;
   }[],
   userStats: {
     totalEarnings: number;

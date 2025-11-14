@@ -141,7 +141,7 @@ const LeaderboardListBlock: React.FC<LeaderboardListBlockProps> = ({
         </Typography>
       </Box>
 
-      {users.map(({ user, totalEarnings }, index) => (
+      {users.map(({ user, totalEarnings, prize }, index) => (
         <Box
           key={index}
           display="grid"
@@ -194,7 +194,7 @@ const LeaderboardListBlock: React.FC<LeaderboardListBlockProps> = ({
             ${(totalEarnings / 1000).toFixed(2)}
           </Typography>
           <Typography fontWeight="700" fontSize="16px" textAlign="right">
-            ${(totalEarnings / 1000).toFixed(2)}
+            ${(prize / 1000).toFixed(2)}
           </Typography>
 
         </Box>

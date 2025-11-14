@@ -61,8 +61,8 @@ const LeaderboardBlock: React.FC<BoxProps & { isDaily?: boolean }> = ({
       {users && users.length > 0 && (
         <LeaderboardSpotsBlock
           marginTop="40px"
+          type={isDaily ? 'Daily' : 'Monthly'}
           topUsers={users}
-          type="Daily"
         />
       )}
       {leaderboardUsers && <LeaderboardListBlock
