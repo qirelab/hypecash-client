@@ -749,5 +749,6 @@
   "joined": "Joined",
   "rank_user": "Rank user",
   "ends_in": "Ends in",
-  "you_earned_today": "You earned today - and are ranked - out of"
+  "you_earned_today": "You earned today ${totalEarnings} and are ranked {position} out of {total}.",
+  "you_earned_monthly": "You earned this month ${totalEarnings} and are ranked {position} out of {total}."
 }

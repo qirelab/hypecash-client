@@ -56,10 +56,11 @@ export const getTimeUntilEndOfMonthUTC = (): string => {
   return `${pad(days)}d ${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s`;
 };
 
-
 const LeaderboardListBlock: React.FC<LeaderboardListBlockProps> = ({
   users,
+  total,
   isDaily,
+  userStats,
   ...props
 }) => {
   const t = useTranslations();
@@ -67,8 +68,9 @@ const LeaderboardListBlock: React.FC<LeaderboardListBlockProps> = ({
   const { user } = useAuthStore();
   const { isTablet } = useBreakpoint();
   const { capitalize } = useUtils();
-
   const [timeLeft, setTimeLeft] = useState<string>(() => isDaily ? getTimeUntilMidnightUTC() : getTimeUntilEndOfMonthUTC());
+
+  const { totalEarnings, position } = userStats;
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -93,7 +95,8 @@ const LeaderboardListBlock: React.FC<LeaderboardListBlockProps> = ({
         <Box display="flex" gap="10px" alignItems="center">
           <HypeAvatar showborder={false} src={user?.avatarUrl} size="28px" />
           <Typography fontWeight="700" fontSize="16px" maxWidth={isTablet ? '280px' : 'unset'}>
-            {t('you_earned_today')} 131,034.
+            {isDaily && t('you_earned_today', { totalEarnings, position: position === 0 ? '-' : position, total })}
+            {!isDaily && t('you_earned_monthly', { totalEarnings, position: position === 0 ? '-' : position, total })}
           </Typography>
         </Box>
         {!isTablet && (

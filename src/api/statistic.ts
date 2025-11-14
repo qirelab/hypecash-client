@@ -1,5 +1,5 @@
 import { AxiosResponse } from 'axios';
-import { LeaderboardUser } from '@/store/slice/statistic';
+import { Leaderboard } from '@/store/slice/statistic';
 import { basicFetch, protectedFetch } from './base';
 
 export const handleStatistic = () => {
@@ -18,12 +18,7 @@ export const handleGetLeaderboard = (
   offset = 0,
   limit = 10,
   isDaily = false
-): Promise<
-  AxiosResponse<{
-    meta: { total: number; offset: number; limit: number };
-    data: LeaderboardUser[];
-  }>
-> => {
+): Promise<AxiosResponse<Leaderboard>> => {
   return protectedFetch.get(
     `/earnings/leaderboard?offset=${offset}&limit=${limit}&isDaily=${isDaily}`
   );

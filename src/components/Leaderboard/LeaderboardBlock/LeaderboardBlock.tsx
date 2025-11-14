@@ -7,15 +7,13 @@ import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import HypePagination from '@/components/Common/HypePagination/HypePagination';
 import LeaderboardSpotsBlock from './LeaderboardSpotsBlock/LeaderboardSpotsBlock';
 import LeaderboardListBlock from './LeaderboardListBlock/LeaderboardListBlock';
-import { LeaderboardUser } from './LeaderboardSpotsBlock/LeaderboardSpotsBlock.styles';
+import { Leaderboard } from './LeaderboardSpotsBlock/LeaderboardSpotsBlock.styles';
 
 const LeaderboardBlock: React.FC<BoxProps & { isDaily?: boolean }> = ({
   isDaily = false,
   ...props
 }) => {
-  const [leaderboardUsers, setLeaderboardUsers] = useState<
-    LeaderboardUser[] | null
-  >(null);
+  const [leaderboardUsers, setLeaderboardUsers] = useState<Leaderboard | null>(null);
   const [loading, setLoading] = useState(true);
   const [meta, setMeta] = useState<{
     total: number;
@@ -29,8 +27,7 @@ const LeaderboardBlock: React.FC<BoxProps & { isDaily?: boolean }> = ({
         const offset = 0;
         const limit = 10;
         const response = await handleGetLeaderboard(offset, limit, isDaily);
-
-        setLeaderboardUsers(response.data.data);
+        setLeaderboardUsers(response.data);
         setMeta(response.data.meta);
       } catch (error) {
         if (error instanceof AxiosError) {
@@ -44,7 +41,7 @@ const LeaderboardBlock: React.FC<BoxProps & { isDaily?: boolean }> = ({
     fetchLeaderboard();
   }, [isDaily]);
 
-  if (loading) {
+  if (loading || !leaderboardUsers) {
     return (
       <Box
         display="flex"
@@ -57,16 +54,23 @@ const LeaderboardBlock: React.FC<BoxProps & { isDaily?: boolean }> = ({
     );
   }
 
+  const { data: users, userStats } = leaderboardUsers || {};
+
   return (
     <Box display="flex" flexDirection="column" width="100%" {...props}>
-      {leaderboardUsers && leaderboardUsers.length > 0 && (
+      {users && users.length > 0 && (
         <LeaderboardSpotsBlock
           marginTop="40px"
-          topUsers={leaderboardUsers}
+          topUsers={users}
           type="Daily"
         />
       )}
-      {leaderboardUsers && <LeaderboardListBlock users={leaderboardUsers} isDaily={isDaily} />}
+      {leaderboardUsers && <LeaderboardListBlock
+        users={users}
+        isDaily={isDaily}
+        userStats={userStats}
+        total={meta?.total || 0}
+      />}
       {meta && (
         <Box
           component="div"

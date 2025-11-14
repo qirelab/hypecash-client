@@ -133,12 +133,18 @@ interface User {
   avatarUrl: string;
 }
 
-export interface LeaderboardUser {
-  user: User;
-  totalEarnings: number;
-}
+export interface Leaderboard {
+  data: {
+    user: User;
+    totalEarnings: number;
+  }[],
+  userStats: {
+    totalEarnings: number;
+    position: number;
+  };
+};
 
 export interface LeaderboardSpotsBlockProps extends BoxProps {
   type: 'Daily' | 'Monthly';
-  topUsers: LeaderboardUser[];
+  topUsers: Leaderboard['data'];
 }

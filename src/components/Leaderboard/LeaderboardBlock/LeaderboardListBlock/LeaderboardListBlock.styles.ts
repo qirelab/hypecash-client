@@ -1,5 +1,5 @@
 import { Box, BoxProps, styled, Typography } from '@mui/material';
-import { LeaderboardUser } from '../LeaderboardSpotsBlock/LeaderboardSpotsBlock.styles';
+import { Leaderboard } from '../LeaderboardSpotsBlock/LeaderboardSpotsBlock.styles';
 
 interface StyledNumberContainerProps extends BoxProps {
   color?: string;
@@ -44,6 +44,11 @@ export const StyledName = styled(Typography)(() => ({
 }));
 
 export interface LeaderboardListBlockProps extends BoxProps {
-  users: LeaderboardUser[];
+  users: Leaderboard['data'];
   isDaily: boolean;
+  total: number;
+  userStats: {
+    totalEarnings: number;
+    position: number;
+  };
 };

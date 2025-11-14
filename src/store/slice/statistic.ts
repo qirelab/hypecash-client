@@ -40,6 +40,10 @@ export interface LeaderboardUser {
 export interface Leaderboard {
   meta: { total: number; offset: number; limit: number };
   data: LeaderboardUser[];
+  userStats: {
+    totalEarnings: number;
+    position: number;
+  };
 }
 
 export interface Offers {
