@@ -6,6 +6,7 @@ import { EarningsData } from '@/components/Affiliates/AffiliatesTabs/EarningsСh
 import {
   LeaderboardEntryResponse,
 } from '@/components/Affiliates/LeaderboardBlock/LeaderboardStatsPopup/LeaderboardStatsPopup.styles';
+import { PaginatedResponse } from '@/configs/api-contracts';
 import { basicFetch, protectedFetch } from './base';
 
 export const handleUserAffiliatesStats = (): Promise<AxiosResponse<UserAffiliatesStats>> => {
@@ -20,8 +21,9 @@ export const handleAffiliatesLeaderboardData = (): Promise<AxiosResponse<Leaderb
   return basicFetch.get('/affiliates/leaderboard');
 };
 
-export const handleUserAffiliates = (): Promise<AxiosResponse<UserAffiliate[]>> => {
-  return protectedFetch.get('/affiliates');
+export const handleUserAffiliates = (offset: number = 0, limit: number = 10):
+  Promise<AxiosResponse<PaginatedResponse<UserAffiliate>>> => {
+  return protectedFetch.get(`/affiliates?offset=${offset}&limit=${limit}`);
 };
 
 export const handleAffiliatesChart = (lastdays: number = 30): Promise<AxiosResponse<EarningsData[]>> => {

@@ -28,7 +28,7 @@ export const StyledContainer = styled(Box)(() => ({
   flexDirection: 'column',
   gap: '40px',
   '& .MuiButtonBase-root': {
-    maxWidth: '70px',
+    maxWidth: 'auto',
     minWidth: 'auto',
     height: '42px',
     minHeight: 'auto',

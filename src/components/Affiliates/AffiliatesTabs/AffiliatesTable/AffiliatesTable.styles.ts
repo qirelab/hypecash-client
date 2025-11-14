@@ -13,9 +13,11 @@ export interface UserAffiliate {
   referredUserUid: string;
   user: {
     email: string;
+    name: string;
     avatarUrl: string;
     totalEarned: number;
     countCompletedOffers: number;
+    joinedAt: Date;
   };
 }
 
