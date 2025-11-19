@@ -1,4 +1,5 @@
 import { Box, BoxProps, styled, Typography } from '@mui/material';
+import { AvailabilityFee } from '@/store/slice/cashout';
 import HypeInput from '../Common/HypeTextField/HypeTextField';
 import HypeButton from '../Common/HypeButton/HypeButton';
 import { WithdrawCardProps } from '../WithdrawSection/WithdrawBlock/WithdrawCard/WithdrawCard.styles';
@@ -120,5 +121,6 @@ export interface CashoutPopupProps extends BoxProps {
   method: string,
   country: string;
   brandName?: string;
+  availabilityFee?: AvailabilityFee | null;
   exchangeRate: number;
 }

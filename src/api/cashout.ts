@@ -9,7 +9,9 @@ export const handleCashoutsFetch = (limit: number, offset: number = 0): Promise<
 };
 
 type HandleWithdwawPayload = Record<string, unknown> & {
-  amount: number, brandName?:
+  amount: number,
+  amountInCurrency?: number,
+  brandName?:
   string, exchangeRate?: number,
   currency?: string
 };

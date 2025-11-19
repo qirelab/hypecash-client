@@ -33,15 +33,32 @@ export default function CashoutPage() {
     const hideGiftCardsUntilReady = true;
     return cashouts.map(group => ({
       ...group,
-      cashouts: group.cashouts.filter(item => {
-        if (item.method === 'paypal') return true;
+      cashouts: group.cashouts
+        .map(item => {
+          if (item.isGiftCard && item.brandName && availableGiftCards) {
+            const availabilityFee = availableGiftCards[item.brandName];
+            return {
+              ...item,
+              availabilityFee,
+            };
+          }
+          return item;
+        })
+        .filter(item => {
+          if (item.method === 'paypal') return true;
 
-        if (hideGiftCardsUntilReady && (!availableGiftCards)) {
-          if (item.isGiftCard) return false;
+          if (hideGiftCardsUntilReady && (!availableGiftCards)) {
+            if (item.isGiftCard) return false;
+            return true;
+          }
+
+          if (item.isGiftCard && item.brandName) {
+            const availability = availableGiftCards?.[item.brandName];
+            return availability !== null && availability !== undefined;
+          }
+
           return true;
-        }
-        return Boolean(availableGiftCards?.[item.brandName as keyof AvailabilityMetod]);
-      }),
+        }),
     }));
   }, [availableGiftCards]);
 

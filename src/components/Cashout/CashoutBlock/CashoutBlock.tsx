@@ -38,7 +38,7 @@ const CashoutBlock: React.FC<CashoutBlockProps> = ({
             })
             .map(({ name, image, minAmount,
               withdrawalFee, backgroundImageMethod,
-              note, isGiftCard, method, cards, brandName,
+              note, isGiftCard, method, cards, brandName, availabilityFee,
             }) => (
               <CashoutCard
                 key={name}
@@ -67,6 +67,7 @@ const CashoutBlock: React.FC<CashoutBlockProps> = ({
                           method={method}
                           country={country}
                           brandName={brandName}
+                          availabilityFee={availabilityFee}
                           exchangeRate={exchangeRate}
                           currency={currency}
                         />

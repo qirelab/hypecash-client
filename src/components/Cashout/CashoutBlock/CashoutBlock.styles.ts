@@ -2,6 +2,7 @@
 import { styled, Box, Typography } from '@mui/material';
 import { CashoutCardProps } from '@/components/Cashout/CashoutCard/CashoutCard.styles';
 import { WithdrawCardWithAmount } from '@/components/CashoutPopup/CashoutPopup.styles';
+import { AvailabilityFee } from '@/store/slice/cashout';
 
 export interface CashoutCardsWithDetailInfo extends Omit<CashoutCardProps, 'currentAmount'> {
   withdrawalFee: number;
@@ -10,6 +11,7 @@ export interface CashoutCardsWithDetailInfo extends Omit<CashoutCardProps, 'curr
   isGiftCard?: boolean,
   method: string,
   brandName?: string;
+  availabilityFee?: AvailabilityFee | null;
   cards: WithdrawCardWithAmount[];
 }
 

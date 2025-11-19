@@ -16,11 +16,17 @@ export interface GiftCardResponse {
   availability: AvailabilityMetod;
 }
 
+export interface AvailabilityFee {
+  senderFee: number;
+  senderFeePercentage: number;
+}
+
 export interface AvailabilityMetod {
-  Visa: boolean;
-  'Google Play': boolean;
-  Apple: boolean;
-  Amazon: boolean;
+  Visa?: AvailabilityFee | null;
+  'Google Play'?: AvailabilityFee | null;
+  'App Store'?: AvailabilityFee | null;
+  Amazon?: AvailabilityFee | null;
+  [key: string]: AvailabilityFee | null | undefined;
 }
 
 interface CashoutsState {

@@ -20,6 +20,7 @@ const CashoutPopup: React.FC<CashoutPopupProps> = ({
   isGiftCardPopup = false,
   method,
   brandName = '',
+  availabilityFee,
   exchangeRate,
   ...props
 }) => {
@@ -95,6 +96,7 @@ const CashoutPopup: React.FC<CashoutPopupProps> = ({
       {isGiftCardPopup && (
         <GiftCardCashout
           brandName={brandName}
+          availabilityFee={availabilityFee}
           onWithdraw={handleSubmit}
           isLoading={isLoading}
           errorMessage={errorMessage}
