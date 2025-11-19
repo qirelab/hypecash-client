@@ -95,8 +95,16 @@ const LeaderboardListBlock: React.FC<LeaderboardListBlockProps> = ({
         <Box display="flex" gap="10px" alignItems="center">
           <HypeAvatar showborder={false} src={user?.avatarUrl} size="28px" />
           <Typography fontWeight="700" fontSize="16px" maxWidth={isTablet ? '280px' : 'unset'}>
-            {isDaily && t('you_earned_today', { totalEarnings, position: position === 0 ? '-' : position, total })}
-            {!isDaily && t('you_earned_monthly', { totalEarnings, position: position === 0 ? '-' : position, total })}
+            {isDaily && t('you_earned_today', {
+              totalEarnings: (totalEarnings / 1000).toFixed(2),
+              position: position === 0 ? '-' : position,
+              total,
+            })}
+            {!isDaily && t('you_earned_monthly', {
+              totalEarnings: (totalEarnings / 1000).toFixed(2),
+              position: position === 0 ? '-' : position,
+              total,
+            })}
           </Typography>
         </Box>
         {!isTablet && (
