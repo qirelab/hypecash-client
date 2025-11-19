@@ -36,6 +36,17 @@ export interface Task {
   description: string;
 }
 
+export interface UserReward {
+  id: string;
+  userUid: string;
+  amount: string;
+  type: string;
+  reason: string;
+  reasonCustom: string;
+  relatedEntityId: string | null;
+  createdAt: string;
+}
+
 export interface Row {
   name: JSX.Element;
   reward: string;

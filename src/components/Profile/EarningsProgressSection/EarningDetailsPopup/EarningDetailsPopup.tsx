@@ -20,11 +20,13 @@ const EarningDetailsPopup: React.FC<EarningDetailsProps> = ({
   id,
   name,
   reward,
+  rewardRaw,
   rewardStatus,
   rewardStatusColor = '#91FF4D',
   withdrawalStatusColor = '#91FF4D',
   withdrawalStatus,
   partner,
+  from,
   date,
   isAndroid,
   isDesktop,
@@ -62,7 +64,7 @@ const EarningDetailsPopup: React.FC<EarningDetailsProps> = ({
           </StyledLine>
           <StyledLine>
             <Typography variant="subtitle1" fontWeight={700}>{t('reward')}</Typography>
-            <Typography fontWeight={700} fontSize={14}>${(reward / 1000).toFixed(2)}</Typography>
+            <Typography fontWeight={700} fontSize={14}>${reward ? (reward / 1000).toFixed(2) : rewardRaw}</Typography>
           </StyledLine>
           {emailAddress && (
             <StyledLine>
@@ -98,6 +100,14 @@ const EarningDetailsPopup: React.FC<EarningDetailsProps> = ({
               <Box display="flex" alignItems="center" gap="10px">
                 <OfferIcon />
                 <Typography fontWeight={700}>{partner}</Typography>
+              </Box>
+            </StyledLine>
+          )}
+          {from && (
+            <StyledLine>
+              <Typography variant="subtitle1" fontWeight={700}>{t('reward_from')}</Typography>
+              <Box display="flex" alignItems="center" gap="10px">
+                <Typography fontWeight={700}>{from}</Typography>
               </Box>
             </StyledLine>
           )}
@@ -137,4 +147,3 @@ const EarningDetailsPopup: React.FC<EarningDetailsProps> = ({
 };
 
 export default EarningDetailsPopup;
-

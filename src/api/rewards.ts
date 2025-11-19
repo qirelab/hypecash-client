@@ -8,7 +8,13 @@ import {
   ClaimDailyLadder,
   DailyBonusLadder,
 } from '@/components/Rewards/RewardsTabs/DailyBonusLadderBlock/DailyBonusLadderBlock.styles';
+import { UserReward } from '@/components/Profile/EarningsProgressSection/EarningsProgressSection.styles';
+import { PaginatedResponse } from '@/configs/api-contracts';
 import { protectedFetch } from './base';
+
+export const handleProfileRewards = (offset = 0, limit = 10): Promise<AxiosResponse<PaginatedResponse<UserReward>>> => {
+  return protectedFetch.get(`/rewards?offset=${offset}&limit=${limit}`);
+};
 
 export const handleUserSevenDaysStreak = (): Promise<AxiosResponse<SevenDaysStreakProgress>> => {
   return protectedFetch.get('/rewards/seven-days-streak');

@@ -86,6 +86,7 @@ export { default as Ethereum } from './cashouts/Ethereum';
 export { default as Litecoin } from './cashouts/Litecoin';
 export { default as Netflix } from './cashouts/Netflix';
 export { default as Paypal } from './cashouts/Paypal';
+export { default as Prize } from './Prize';
 export { default as Playmarket } from './cashouts/Playmarket';
 export { default as Playstation } from './cashouts/Playstation';
 export { default as Spotify } from './cashouts/Spotify';

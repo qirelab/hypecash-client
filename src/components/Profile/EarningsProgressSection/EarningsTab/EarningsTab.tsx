@@ -6,6 +6,7 @@ import { useUtils } from '@/utils/utils';
 import { StyledContainer } from './EarningsTab.styles';
 import { OfferEarningsTab } from './OfferEarningsTab/OfferEarningsTab';
 import { ReferralsEarningsTab } from './ReferralsEarningsTab/ReferralsEarningsTab';
+import { RewardsEarningsTab } from './RewardsEearningsTab/RewardsEarningsTab';
 
 const EarningsTab: React.FC = () => {
   const t = useTranslations();
@@ -16,13 +17,17 @@ const EarningsTab: React.FC = () => {
       <HypeTabs
         tabs={[
           { label: t('offers'), value: '1' },
-          { label: capitalize(t('referrals')), value: '2' },
+          { label: t('rewards'), value: '2' },
+          { label: capitalize(t('referrals')), value: '3' },
         ]}
       >
         <StyledTabPanel value="1" padding="0">
           <OfferEarningsTab />
         </StyledTabPanel>
         <StyledTabPanel value="2" padding="0">
+          <RewardsEarningsTab />
+        </StyledTabPanel>
+        <StyledTabPanel value="3" padding="0">
           <ReferralsEarningsTab />
         </StyledTabPanel>
       </HypeTabs>

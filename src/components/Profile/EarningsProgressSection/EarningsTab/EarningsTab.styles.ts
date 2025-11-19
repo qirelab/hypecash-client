@@ -9,9 +9,11 @@ export interface Row {
   name: JSX.Element;
   reward: string;
   status: JSX.Element;
-  partner: JSX.Element;
+  partner?: JSX.Element;
   date: string;
   details?: JSX.Element;
+  reason?: string;
+  from?: string;
 }
 
 export interface DataItem {
