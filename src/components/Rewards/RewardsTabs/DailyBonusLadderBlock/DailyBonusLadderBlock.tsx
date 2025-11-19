@@ -50,10 +50,16 @@ const DailyBonusLadderBlock: React.FC = () => {
   const handleClaim = async ({ action, amount }: { action: 'claim' | 'double', amount: number }) => {
     if (isLoading) return;
     try {
-      await handleDailyBonusLadderClaim({ action, amount });
+      const { data: { rewardAmount, isDoubled } } = await handleDailyBonusLadderClaim({ action, amount });
       const dailyBonusLadderResponse = await handleDailyBonusLadder();
       setDailyBonusLadder(dailyBonusLadderResponse.data);
-      showSnackbar(t('success'), 'success');
+      if (isDoubled) {
+        showSnackbar(t('congrats_you_doubled_it'), 'success');
+      } else if (rewardAmount > 0 && !isDoubled) {
+        showSnackbar(t('sucess'), 'success');
+      } else {
+        showSnackbar(t('zero_this_time_try_again_tomorrow'), 'success');
+      }
     } catch (error) {
       if (error instanceof AxiosError) {
         showSnackbar(error.response?.data?.message || error.message, 'error');

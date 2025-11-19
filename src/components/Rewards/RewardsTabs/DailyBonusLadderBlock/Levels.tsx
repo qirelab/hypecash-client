@@ -71,9 +71,9 @@ const Levels: React.FC<Props> = ({ isAvailable, hasCashedOutToday, userStats, on
   const t = useTranslations();
   const [doubleLoading, setDoubleLoading] = useState(false);
   const [claimLoading, setClaimLoading] = useState(false);
-  const progress = 50;
   const currentLvl = LEVELS.findIndex(({ profileLvl }) => userStats.level >= profileLvl);
-
+  const progress = (userStats.level / LEVELS[currentLvl - 1].profileLvl) * 100;
+  
   const handleSubmit = (action: 'claim' | 'double') => async () => {
     if (!isAvailable) return;
 
