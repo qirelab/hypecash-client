@@ -18,7 +18,7 @@ export const ReferralsEarningsTab: React.FC = () => {
     <>
       <StyledHypeTable
         ref={tabletAreaRef}
-        name={t('offers_have_been_completed')}
+        name={t('referral_earnings')}
         columns={offerEarningsColumns}
         rows={offerEarningsRows}
         isLoading={isFetching}

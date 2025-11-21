@@ -754,5 +754,6 @@
   "you_earned_monthly": "You earned this month ${totalEarnings} and are ranked {position} out of {total}.",
   "congrats_you_doubled_it": "Congrats! You doubled it!",
   "zero_this_time_try_again_tomorrow": "Zero this time. Try again tomorrow!",
-  "redeem_your_earnings": "Redeem your Hypecash earnings instantly to PayPal or Visa, Amazon, Apple and Google Play gift cards! Withdrawals start from just $5, depending on the method. Crypto payouts are coming soon — stay tuned!"
+  "redeem_your_earnings": "Redeem your Hypecash earnings instantly to PayPal or Visa, Amazon, Apple and Google Play gift cards! Withdrawals start from just $5, depending on the method. Crypto payouts are coming soon — stay tuned!",
+  "referral_earnings": "referral earnings"
 }
