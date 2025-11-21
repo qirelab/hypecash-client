@@ -90,6 +90,7 @@ const Levels: React.FC<Props> = ({ isAvailable, hasCashedOutToday, userStats, on
       setDoubleLoading(false);
     }
   };
+  console.log(LEVELS[currentLvl].lvl);
 
   const blurTextEl = <Box display="flex" flexDirection="column" alignItems="center" gap="10px">
     <LockReward />
@@ -117,7 +118,7 @@ const Levels: React.FC<Props> = ({ isAvailable, hasCashedOutToday, userStats, on
           texttransform="uppercase"
           variant="contained"
           borderradius="8px"
-          disabled={hasCashedOutToday || doubleLoading}
+          disabled={hasCashedOutToday || doubleLoading || LEVELS[currentLvl].lvl === 0}
           onClick={handleSubmit('double')}
         >
           {isDesktop && <CubeTwo />} {t('double_or_zero')}
@@ -127,7 +128,7 @@ const Levels: React.FC<Props> = ({ isAvailable, hasCashedOutToday, userStats, on
           variant="contained"
           color="success"
           borderradius="8px"
-          disabled={hasCashedOutToday || claimLoading}
+          disabled={hasCashedOutToday || claimLoading || LEVELS[currentLvl].lvl === 0}
           onClick={handleSubmit('claim')}
         >
           {isDesktop && <MoneyWavy size={20} />} {t('claim')} {LEVELS[currentLvl].value}
