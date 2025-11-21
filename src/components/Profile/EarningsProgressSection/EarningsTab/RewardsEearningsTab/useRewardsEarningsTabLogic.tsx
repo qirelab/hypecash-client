@@ -33,12 +33,13 @@ export function useReardsEarningsTabLogic() {
       key: 'reward',
       label: t('reward'),
       align: isTablet ? 'center' : 'left',
+      width: '128px',
     },
   ];
   const extraColumnsDesktop: ColumnDefinition<Row>[] = [
-    { key: 'status', label: t('reward_status'), align: 'left' },
-    { key: 'from', label: t('reward_from'), align: 'left' },
-    { key: 'date', label: t('date'), align: 'right' },
+    { key: 'status', label: t('reward_status'), align: 'left', width: '128px' },
+    { key: 'from', label: t('reward_from'), align: 'left', width: '128px' },
+    { key: 'date', label: t('date'), align: 'right', width: '98px' },
   ];
   const extraColumnsTablet: ColumnDefinition<Row>[] = [
     { key: 'details', label: '', align: 'right' },
@@ -69,14 +70,14 @@ export function useReardsEarningsTabLogic() {
     }
   }, [page]);
 
-  const handleOpenDetails = (reward: Pick<UserReward, 'amount' | 'createdAt' | 'reason' | 'id'>) => {
-    const { id, amount, createdAt, reason } = reward;
+  const handleOpenDetails = (reward: Pick<UserReward, 'amount' | 'createdAt' | 'reasonCustom' | 'id'>) => {
+    const { id, amount, createdAt, reasonCustom } = reward;
     dispatch(openModal({
       content: (
         <EarningDetailsPopup
           id={id}
-          name={<Typography display="flex" gap="10px" fontWeight={700} alignItems="center"><Prize />{t(reason)}</Typography>}
-          rewardRaw={amount}
+          name={<Typography display="flex" gap="10px" fontWeight={700} alignItems="center"><Prize />{reasonCustom}</Typography>}
+          rewardRaw={(Number(amount) / 1000).toFixed(2)}
           from="Hypecash"
           rewardStatus={t('paid')}
           rewardStatusColor="#91FF4D"
@@ -97,18 +98,27 @@ export function useReardsEarningsTabLogic() {
   };
 
   const transformDataToRows = (data: UserReward[]): Row[] =>
-    data.flatMap(({ createdAt, amount, reason, id }) =>
+    data.flatMap(({ createdAt, amount, reasonCustom, id }) =>
       ({
         name: (
-          <Box display="flex" alignItems="center" gap={1}>
-            <Typography fontWeight={700}>{t(reason)}</Typography>
-          </Box>
+          <Typography
+            display="flex"
+            gap="10px"
+            fontWeight={700}
+            alignItems="center"
+            whiteSpace="nowrap"
+            overflow="hidden"
+            textOverflow="ellipsis"
+          >
+            <Prize />
+            {reasonCustom}
+          </Typography>
         ),
-        reward: `$${amount}`,
+        reward: `$${(Number(amount) / 1000).toFixed(2)}`,
         details: (
           <Box display="flex" justifyContent="flex-end">
             <DetailsButton size="small"
-              onClick={() => handleOpenDetails({ createdAt, amount, reason, id })}
+              onClick={() => handleOpenDetails({ createdAt, amount, reasonCustom, id })}
             />
           </Box>
         ),
