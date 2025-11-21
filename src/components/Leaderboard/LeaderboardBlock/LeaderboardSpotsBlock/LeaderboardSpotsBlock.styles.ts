@@ -146,6 +146,5 @@ export interface Leaderboard {
 };
 
 export interface LeaderboardSpotsBlockProps extends BoxProps {
-  type: 'Daily' | 'Monthly';
-  topUsers: Leaderboard['data'];
+  isDaily: boolean;
 }

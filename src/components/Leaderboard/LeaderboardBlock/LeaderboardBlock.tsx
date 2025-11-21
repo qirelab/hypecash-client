@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { AxiosError } from 'axios';
 import { Box, BoxProps, CircularProgress } from '@mui/material';
 import { handleGetLeaderboard } from '@/api/statistic';
@@ -20,12 +20,13 @@ const LeaderboardBlock: React.FC<BoxProps & { isDaily?: boolean }> = ({
     limit: number;
     offset: number;
   } | null>(null);
+  const [page, setPage] = useState(1);
+  const DEFAULT_LIMIT = 10;
 
-  useEffect(() => {
-    const fetchLeaderboard = async () => {
+  const fetchLeaderboard = useCallback(
+    async (offset = 0, limit = DEFAULT_LIMIT) => {
+      setLoading(true);
       try {
-        const offset = 0;
-        const limit = 10;
         const response = await handleGetLeaderboard(offset, limit, isDaily);
         setLeaderboardUsers(response.data);
         setMeta(response.data.meta);
@@ -36,42 +37,47 @@ const LeaderboardBlock: React.FC<BoxProps & { isDaily?: boolean }> = ({
       } finally {
         setLoading(false);
       }
-    };
+    },
+    [isDaily]
+  );
 
-    fetchLeaderboard();
-  }, [isDaily]);
+  const handlePageChange = (_e: unknown, newPage: number) => {
+    const limit = meta?.limit ?? DEFAULT_LIMIT;
+    const newOffset = (newPage - 1) * limit;
+    setPage(newPage);
+    fetchLeaderboard(newOffset, limit);
+  };
 
-  if (loading || !leaderboardUsers) {
-    return (
-      <Box
-        display="flex"
-        justifyContent="center"
-        alignItems="center"
-        minHeight="300px"
-      >
-        <CircularProgress />
-      </Box>
-    );
-  }
+  useEffect(() => {
+    setPage(1);
+    fetchLeaderboard(0, DEFAULT_LIMIT);
+  }, [fetchLeaderboard]);
 
   const { data: users, userStats } = leaderboardUsers || {};
 
   return (
     <Box display="flex" flexDirection="column" width="100%" {...props}>
-      {users && users.length > 0 && (
-        <LeaderboardSpotsBlock
-          marginTop="40px"
-          type={isDaily ? 'Daily' : 'Monthly'}
-          topUsers={users}
-        />
-      )}
-      {leaderboardUsers && <LeaderboardListBlock
-        users={users}
+      <LeaderboardSpotsBlock
+        marginTop="40px"
         isDaily={isDaily}
-        userStats={userStats}
-        total={meta?.total || 0}
+      />
+      {loading && (
+        <Box
+          display="flex"
+          justifyContent="center"
+          alignItems="center"
+          minHeight="300px"
+        >
+          <CircularProgress />
+        </Box>
+      )}
+      {!loading && leaderboardUsers && <LeaderboardListBlock
+        users={users!}
+        isDaily={isDaily}
+        userStats={userStats!}
+        meta={meta}
       />}
-      {meta && (
+      {meta && meta.total > 0 && (
         <Box
           component="div"
           display="flex"
@@ -80,6 +86,8 @@ const LeaderboardBlock: React.FC<BoxProps & { isDaily?: boolean }> = ({
         >
           <HypePagination
             count={Math.ceil(meta.total / meta.limit)}
+            page={page}
+            onChange={handlePageChange}
             shape="rounded"
           />
         </Box>

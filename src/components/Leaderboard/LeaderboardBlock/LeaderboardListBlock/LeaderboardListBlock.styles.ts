@@ -46,7 +46,11 @@ export const StyledName = styled(Typography)(() => ({
 export interface LeaderboardListBlockProps extends BoxProps {
   users: Leaderboard['data'];
   isDaily: boolean;
-  total: number;
+  meta: {
+    total: number;
+    limit: number;
+    offset: number;
+  } | null;
   userStats: {
     totalEarnings: number;
     position: number;

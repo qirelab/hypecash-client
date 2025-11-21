@@ -1,7 +1,12 @@
 'use client';
-import { Box } from '@mui/material';
+import { useEffect, useState, memo } from 'react';
+import { Box, CircularProgress } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import { AxiosError } from 'axios';
 import LeaderboardSpotsData from '@/store/static/Leaderboard/LeaderboardSpots.json';
+import { handleGetLeaderboard } from '@/api/statistic';
+import { LeaderboardUser } from '@/store/slice/statistic';
+import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import { useUtils } from '@/utils/utils';
 import {
   LeaderboardSpotsBlockProps,
@@ -15,18 +20,51 @@ import {
 } from './LeaderboardSpotsBlock.styles';
 
 const LeaderboardSpotsBlock: React.FC<LeaderboardSpotsBlockProps> = ({
-  topUsers,
-  type,
+  isDaily,
   ...props
 }) => {
   const t = useTranslations('');
   const { parseNumberParts } = useUtils();
+  const [topUsers, setTopUsers] = useState<LeaderboardUser[]>([]);
+  const [loading, setLoading] = useState(true);
 
   const users = [];
   const tempUsers = [...topUsers];
   users[0] = tempUsers[1] || {};
   users[1] = tempUsers[0] || {};
   users[2] = tempUsers[2] || {};
+
+  useEffect(() => {
+    const fetchTopUsers = async () => {
+      try {
+        const offset = 0;
+        const limit = 3;
+        const response = await handleGetLeaderboard(offset, limit, isDaily);
+        setTopUsers(response.data.data);
+      } catch (error) {
+        if (error instanceof AxiosError) {
+          showSnackbar(error.response?.data?.message || error.message, 'error');
+        }
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchTopUsers();
+  }, [isDaily]);
+
+  if (loading || !topUsers) {
+    return (
+      <Box
+        display="flex"
+        justifyContent="center"
+        alignItems="center"
+        minHeight="300px"
+      >
+        <CircularProgress />
+      </Box>
+    );
+  }
 
   return (
     <Box
@@ -46,7 +84,7 @@ const LeaderboardSpotsBlock: React.FC<LeaderboardSpotsBlockProps> = ({
           monthlyPrize,
         } = LeaderboardSpotsData[index] as LeaderboardSpot;
         const { integer, fraction } = parseNumberParts(
-          type === 'Daily' ? dailyPrize : monthlyPrize
+          isDaily ? dailyPrize : monthlyPrize
         );
 
         return (
@@ -83,4 +121,4 @@ const LeaderboardSpotsBlock: React.FC<LeaderboardSpotsBlockProps> = ({
   );
 };
 
-export default LeaderboardSpotsBlock;
+export default memo(LeaderboardSpotsBlock);
