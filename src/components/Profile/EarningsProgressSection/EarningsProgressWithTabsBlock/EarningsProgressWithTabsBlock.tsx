@@ -16,7 +16,7 @@ const EarningsProgressWithTabsBlock: React.FC<BoxProps> = ({ ...props }) => {
     { label: t('earnings_in_progress'), value: '1' },
     { label: t('earnings'), value: '2' },
     { label: t('withdrawals'), value: '3' },
-    { label: t('surveys_in_progress'), value: '4' },
+    // { label: t('surveys_in_progress'), value: '4' }, // ! hidden-functionality - surveys
   ];
 
   useEffect(() => {

@@ -28,6 +28,8 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
   const authT = useTranslations('auth_block');
   const { width } = useBreakpoint();
   const [isTablet, setIsTablet] = useState(false);
+  const hideNotifications = false; // ! hidden-functionality - notifications
+  const hideChat = false; // ! hidden-functionality - chat
 
   const {
     dispatch,
@@ -164,12 +166,12 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
                 </StyledHypeButtonWithPadding>
               </Link>
             </Box>
-            <HypeIconToogleButton
+            {hideNotifications && <HypeIconToogleButton
               isActive={isNotificationModalOpen}
               icon={notificationIcon}
               onClick={handleNotificationClick}
-            />
-            {!temporaryDrawer && <HypeIconToogleButton
+            />}
+            {hideChat && !temporaryDrawer && <HypeIconToogleButton
               isActive={chatOpen}
               icon={Chat}
               onClick={handleChatClick}
@@ -179,11 +181,11 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
         {user && isTablet &&
           <>
             <HypeBalanceButton onClick={handleCashoutClick} balance={user.balance} />
-            <HypeIconToogleButton
+            {hideNotifications &&<HypeIconToogleButton
               isActive={isNotificationModalOpen}
               icon={notificationIcon}
               onClick={handleNotificationClick}
-            />
+            />}
           </>
         }
       </StyledToolbar>

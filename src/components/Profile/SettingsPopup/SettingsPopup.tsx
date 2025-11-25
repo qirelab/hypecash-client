@@ -74,8 +74,7 @@ const SettingsPopup: React.FC = () => {
     loading, isTablet,
     isPrivate, isPromoEmailsOn, referral, settingsData,
     handleUpdate, handleClose, handleCopy,
-    handleToggle, handlePromoOffersChange,
-    handleShowUSDChange, handleLiveStatsChange, user,
+    handleToggle, handlePromoOffersChange, user,
     isEditNameInputOpen, setIsEditNameInputOpen,
     isEditNamePopupOpen, setIsEditNamePopupOpen,
   } = useSettingsLogic();
@@ -133,14 +132,14 @@ const SettingsPopup: React.FC = () => {
         </Box>
       ),
     },
-    {
-      label: tSettings('show_USD'),
-      content: <HypeSwitch checked={settingsData.showUSD} onChange={handleShowUSDChange} />,
-    },
-    {
-      label: tSettings('live_stats'),
-      content: <HypeSwitch checked={settingsData.liveStats} onChange={handleLiveStatsChange} />,
-    },
+    // {
+    //   label: tSettings('show_USD'),
+    //   content: <HypeSwitch checked={settingsData.showUSD} onChange={handleShowUSDChange} />,
+    // },
+    // {
+    //   label: tSettings('live_stats'),
+    //   content: <HypeSwitch checked={settingsData.liveStats} onChange={handleLiveStatsChange} />,
+    // },
     {
       label: 'Email',
       type: 'email',

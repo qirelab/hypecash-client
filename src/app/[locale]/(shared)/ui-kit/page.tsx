@@ -1,8 +1,9 @@
 /* eslint-disable max-lines */
 'use client';
 import { useTranslations } from 'next-intl';
-import { JSX, useState } from 'react';
+import { JSX, useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
+import { useRouter } from 'next/navigation';
 import {
   Box, CardActions, CardContent, Grid2, List,
   ListItem, ListItemAvatar, ListItemIcon, ListItemText,
@@ -58,9 +59,16 @@ const StyledTypography = styled(Typography)(() => ({
 
 export default function UiPage() {
   const t = useTranslations('ui');
+  const router = useRouter();
   const [openMenu, setOpenMenu] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const dispatch = useDispatch();
+  
+  useEffect(() => {
+    if (process.env.NODE_ENV === 'production') {
+      router.back();
+    }
+  }, []);
 
   const handleClick = () => {
     setOpenMenu(!openMenu);

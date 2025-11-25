@@ -4,6 +4,12 @@ import { useRouter } from '@/i18n/routing';
 
 export default function UiPage() {
   const router = useRouter();
+  const hideSurvey = true; // ! hidden-functionality - surveys
+
+  if (hideSurvey) {
+    router.back();
+  }
+
   if (process.env.NEXT_PUBLIC_FEATURE_X_ENABLED !== 'true') {
     router.replace('/');
     return null;

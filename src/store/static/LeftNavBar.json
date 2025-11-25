@@ -63,20 +63,6 @@
     ]
   },
   {
-    "id": "2",
-    "icon": "Notepad",
-    "title": "surveys",
-    "url": "/dashboard/surveys",
-    "mode": "authenticated",
-    "onDesktop": true,
-    "onTablet": false,
-    "onTabletLeft": true,
-    "orderDesktop": 3,
-    "orderTablet": null,
-    "orderTabletLeft": 4,
-    "links": []
-  },
-  {
     "id": "3",
     "icon": "MoneyWavy",
     "title": "cashout",
@@ -172,20 +158,6 @@
     "orderDesktop": null,
     "orderTablet": null,
     "orderTabletLeft": 2,
-    "links": []
-  },
-  {
-    "id": "9",
-    "icon": "Chats",
-    "title": "chat",
-    "url": "/dashboard/chat",
-    "mode": "authenticated",
-    "onDesktop": false,
-    "onTablet": false,
-    "onTabletLeft": true,
-    "orderDesktop": null,
-    "orderTablet": null,
-    "orderTabletLeft": 5,
     "links": []
   }
 ]
