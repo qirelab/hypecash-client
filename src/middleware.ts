@@ -95,11 +95,20 @@ const detectLocale = async () => {
 };
 
 export default async function middleware(req: NextRequest) {
+  const proto = req.headers.get('x-forwarded-proto');
+
+  if (proto === 'http') {
+    const url = req.nextUrl.clone();
+    url.protocol = 'https:';
+    return NextResponse.redirect(url);
+  }
+
   const authResponse = await checkAuth(req);
   if (authResponse) return authResponse;
 
   const locale = await detectLocale();
   const pathname = req.nextUrl.pathname;
+
   if (!routing.locales.some(loc => pathname.startsWith(`/${loc}`))) {
     const url = req.nextUrl.clone();
     url.pathname = `/${locale}${pathname}`;
