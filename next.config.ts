@@ -11,6 +11,24 @@ const nextConfig = {
   experimental: {
     optimizePackageImports: ['@mui/material'],
   },
+
+  // 🔥 ДОБАВЛЯЕМ HTTPS РЕДИРЕКТЫ
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'header',
+            key: 'x-forwarded-proto',
+            value: 'http',
+          },
+        ],
+        destination: '/:path*',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default withNextIntl(nextConfig);
