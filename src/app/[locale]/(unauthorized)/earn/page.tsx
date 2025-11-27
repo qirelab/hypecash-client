@@ -87,7 +87,8 @@ export default async function UnauthenticatedEarnPage() {
               {t('categories.categories')}
             </span>
           </HeaderTitle>
-          <CategoriesStatisticsBlock cards={categories} />
+          {/* ! hidden-functionality - surveys */}
+          <CategoriesStatisticsBlock cards={categories.filter((card) => card.title !== 'surveys')} />
         </StyledWrapper>
       </StyledCategoriesSection>
       <StyledHowItWorksSection component="section">
@@ -125,7 +126,8 @@ export default async function UnauthenticatedEarnPage() {
               {tSiteToMakeMoney('where_profitable_opportunity')}
             </StyledSubTitle>
           </Box>
-          <MakeMoneyBlock cards={MakeMoneyCards} />
+          {/* ! hidden-functionality - surveys */}
+          <MakeMoneyBlock cards={MakeMoneyCards.filter((card) => card.title !== 'Surveys')} />
         </StyledWrapper>
       </StyledMakeMoneySection>
       <StyledReviewsSection component="section">
