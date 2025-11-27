@@ -95,12 +95,11 @@ const detectLocale = async () => {
 };
 
 export default async function middleware(req: NextRequest) {
-  // Redirect HTTP to HTTPS
   const protocol = req.headers.get('x-forwarded-proto') || req.nextUrl.protocol.replace(':', '');
   if (protocol === 'http' && process.env.NODE_ENV === 'production') {
-    const httpsUrl = new URL(req.url);
-    httpsUrl.protocol = 'https:';
-    return NextResponse.redirect(httpsUrl, 301);
+    const httpsUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const fullUrl = httpsUrl + req.nextUrl.pathname + req.nextUrl.search;
+    return NextResponse.redirect(fullUrl, 301);
   }
 
   const authResponse = await checkAuth(req);
