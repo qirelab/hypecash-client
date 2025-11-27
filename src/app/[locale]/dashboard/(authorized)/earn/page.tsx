@@ -3,9 +3,9 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { AxiosError, AxiosResponse } from 'axios';
 import FeaturedOffersSection from '@/components/FeaturedSections/FeaturedOffersSection';
-import FeaturedSurveysSection from '@/components/FeaturedSections/FeaturedSurveysSection';
+// import FeaturedSurveysSection from '@/components/FeaturedSections/FeaturedSurveysSection';
 import OfferPartnersSection from '@/components/FeaturedSections/OfferPartnersSection';
-import SurveysPartnerSection from '@/components/FeaturedSections/SurveysPartnerSection';
+// import SurveysPartnerSection from '@/components/FeaturedSections/SurveysPartnerSection';
 import { OfferCardProps } from '@/components/Offers/OfferCard/OfferCard.styles';
 import { Platforms } from '@/components/Offers/FilterSection/useFilterLogic';
 import { handleOffersFetch } from '@/api/offer';
@@ -81,24 +81,26 @@ export default function AuthenticatedEarnPage() {
           width="100%"
           display="flex"
           alignItems="center" />
-        {
+        {/* ! hidden-functionality - surveys */}
+        {/* {
           process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true' &&
           <FeaturedSurveysSection
             width="100%"
             display="flex"
             alignItems="center" />
-        }
+        } */}
         <OfferPartnersSection
           width="100%"
           display="flex"
           alignItems="center" />
-        {
+        {/* ! hidden-functionality - surveys */}
+        {/* {
           process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true' &&
           <SurveysPartnerSection
             width="100%"
             display="flex"
             alignItems="center" />
-        }
+        } */}
       </StyledBackgroundContainer>
     </>
   );

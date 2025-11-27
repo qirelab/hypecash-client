@@ -151,7 +151,8 @@ export default async function HomePage() {
         <StyledWrapper gap="38px">
           <HeaderTitle variant="h1"
             dangerouslySetInnerHTML={{ __html: tWaysToEarn.raw('best_ways_to_earn') }} />
-          <StatisticsBlock typographyWidth="300px" cards={WaysToEarn} />
+          {/* ! hidden-functionality - surveys */}
+          <StatisticsBlock typographyWidth="300px" cards={WaysToEarn.filter((card) => !card.title.includes('third'))} />
         </StyledWrapper>
       </BestWaysEarnSection>
       <MakeMoneySection component="section">
