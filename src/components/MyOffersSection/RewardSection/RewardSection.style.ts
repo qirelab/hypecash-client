@@ -91,14 +91,16 @@ export const AnimatedTasksContainer = styled(Box, {
 })<{ expanded: boolean }>(({
   expanded = false,
 }) => ({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '10px',
+  display: 'grid',
+  gridTemplateRows: '1fr',
+  transition: 'grid-template-rows 0.3s ease',
   overflow: 'hidden',
-  transition: 'max-height 0.3s ease',
-  maxHeight: '1000px',
   '@media (width <= 1024px)': {
-    maxHeight: expanded ? '1000px' : 0,
+    gridTemplateRows: expanded ? '1fr' : '0fr',
+  },
+  '& > *': {
+    minHeight: 0,
+    overflow: 'hidden',
   },
 }));
 
