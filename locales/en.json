@@ -35,6 +35,7 @@
     "personal_data_info": "Further information on the processing of your personal data can be found in the <a href='/privacy-policy'>Privacy Policy</a>",
     "checkbox_agreement_policy_and_terms_part": "I agree to the <a href='/terms-of-service'>Terms of Service</a> and <a href='/privacy-policy'>Privacy Policy</a>",
     "by_signing_in": "By signing in, you are agreeing to our <a href='/terms-of-service'>Terms of Service</a> and <a href='/privacy-policy'>Privacy Policy</a>.",
+    "by_signing_up": "By signing up, you are agreeing to our <a href='/terms-of-service'>Terms of Service</a> and <a href='/privacy-policy'>Privacy Policy</a>.",
     "general_prohibited": "General prohibited users using multiple accounts, completing offers on another user's account, or using any type of VPN, VPS or Emulator software.",
     "users_are_prohibited": "Users are prohibited from using multiple accounts, completing offers on another user's account, or using any type of VPN, VPS, or Emulator software.",
     "email_validation": {
