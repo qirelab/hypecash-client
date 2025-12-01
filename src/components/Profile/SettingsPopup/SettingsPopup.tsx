@@ -6,7 +6,6 @@ import { useRouter } from '@/i18n/routing';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import { ArrowRight, Check, Close, Copy, PencilSimpleLine } from '@/icons';
 import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
-import HypeSwitch from '@/components/Common/HypeSwitch/HypeSwitch';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import countries from '@/store/static/countries.json';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
@@ -72,9 +71,9 @@ const SettingsPopup: React.FC = () => {
     openEmailEdit, setOpenEmailEdit,
     openNameEdit, setOpenNameEdit,
     loading, isTablet,
-    isPrivate, isPromoEmailsOn, referral, settingsData,
+    isPrivate, referral, settingsData,
     handleUpdate, handleClose, handleCopy,
-    handleToggle, handlePromoOffersChange, user,
+    handleToggle, user,
     isEditNameInputOpen, setIsEditNameInputOpen,
     isEditNamePopupOpen, setIsEditNamePopupOpen,
   } = useSettingsLogic();
@@ -159,10 +158,10 @@ const SettingsPopup: React.FC = () => {
         </Box>
       ),
     },
-    {
-      label: tSettings('receive_promotional_offers'),
-      content: <HypeSwitch checked={isPromoEmailsOn} onChange={(event) => handlePromoOffersChange(event.target.checked)} />,
-    },
+    // {
+    //   label: tSettings('receive_promotional_offers'),
+    //   content: <HypeSwitch checked={isPromoEmailsOn} onChange={(event) => handlePromoOffersChange(event.target.checked)} />,
+    // },
   ], [isPrivate, email, emailVerified, settingsData, openEmailEdit, handleToggle]);
 
   const informationItems: SettingsItem[] = useMemo(() => [

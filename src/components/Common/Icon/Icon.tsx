@@ -109,6 +109,8 @@ import {
   Point,
   PointGift,
 } from '@/icons';
+import Apple from '@/icons/cashouts/Apple';
+
 
 import CustomSVGProps from '@/types/CustomSVGProps';
 
@@ -117,6 +119,7 @@ const icons = {
   Alien,
   AndroidLogo,
   AppleLogo,
+  Apple,
   ArrowDown,
   ArrowRight,
   ArrowUp,

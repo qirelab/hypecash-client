@@ -23,6 +23,8 @@ const fetchReviews = async () => {
   return res.json();
 };
 
+const allowed = ['PayPal', 'Amazon', 'Visa', 'Google Play', 'Apple'];
+
 export default async function CashoutPage() {
   const reviews = await fetchReviews();
   const tHowItWorks = await getTranslations('how_it_works_block');
@@ -60,7 +62,7 @@ export default async function CashoutPage() {
             key={index}
             title={title}
             icon={icon}
-            cards={cards}
+            cards={cards.filter(({title}) => allowed.includes(title))}
           />
         ))}
         <HowItWorksSection component="section">

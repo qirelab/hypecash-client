@@ -1,7 +1,7 @@
 import * as React from 'react';
 import CustomSVGProps from '@/types/CustomSVGProps';
 
-const SvgAppleLogo = ({ fill = '#070C16', size = 32, width, height, ...props }: CustomSVGProps) => (
+const SvgAppleLogo = ({ fill = '#FFFFFF', size = 32, width, height, ...props }: CustomSVGProps) => (
   <svg
     viewBox="0 0 20 20"
     preserveAspectRatio="none"
@@ -19,7 +19,7 @@ const SvgAppleLogo = ({ fill = '#070C16', size = 32, width, height, ...props }: 
     </g>
     <defs>
       <clipPath id="AppleLogo_svg__a">
-        <path fill="#fff" d="M0 0h20v20H0z" />
+        <path fill="#000" d="M0 0h20v20H0z" />
       </clipPath>
     </defs>
   </svg>
