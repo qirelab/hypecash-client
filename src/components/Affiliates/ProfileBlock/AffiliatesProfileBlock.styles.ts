@@ -27,6 +27,7 @@ export interface UserAffiliatesStats {
     total: number;
     commission: number;
     last30days: number;
+    commissionLast30days: number;
   };
   countUserReffer: number;
 }

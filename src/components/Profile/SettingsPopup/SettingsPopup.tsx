@@ -181,7 +181,7 @@ const SettingsPopup: React.FC = () => {
     },
     {
       label: tSettings('referral_earnings'),
-      content: <Typography fontWeight={700}>{referral} coins</Typography>,
+      content: <Typography fontWeight={700}>{referral.toFixed(0)} coins</Typography>,
     },
     {
       label: tSettings('date_joined'),

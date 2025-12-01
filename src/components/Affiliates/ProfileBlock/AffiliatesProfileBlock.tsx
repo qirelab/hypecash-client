@@ -38,12 +38,14 @@ export default function AffiliatesProfileBlock() {
         <HypeCircularProgress width="30px" height="30px" />
       </StyledLoadingBlock>
     );
-  return ( 
+  return (
     <StyleddAffiliatesProfile>
       <AffiliateUserInfoBlock setRefresh={setRefresh} commission={stats.earnings.commission} />
       <AffiliateStatsBlock
         total={stats.earnings.total}
+        commission={stats.earnings.commission}
         last30days={stats.earnings.last30days}
+        commissionLast30days={stats.earnings.commissionLast30days}
         countUserReffer={stats.countUserReffer} />
     </StyleddAffiliatesProfile>
   );
