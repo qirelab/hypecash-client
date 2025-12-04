@@ -30,7 +30,9 @@ export const getFormatedEarnings = (earnings: Earning) => {
 
     return {
       ...card,
-      title: index != 0 ? '$' + title.toLocaleString('en-US') : title,
+      title: index != 0 ?
+        '$' + (Number(title) / 1000).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        : title,
     };
   });
 };

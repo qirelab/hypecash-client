@@ -13,11 +13,12 @@ import {
   Legend,
 } from 'chart.js';
 import { Line } from 'react-chartjs-2';
-import { handleAffiliatesChart } from '@/api/affiliates';
+import { handleAffiliatesChart, handleUserAffiliatesStats } from '@/api/affiliates';
 import { useUtils } from '@/utils/utils';
 import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
 import tiers from '@/store/static/Affiliates/TiersList.json';
 import { useAuthStore } from '@/hooks/use-auth-store';
+import { UserAffiliatesStats } from '@/components/Affiliates/ProfileBlock/AffiliatesProfileBlock.styles';
 import {
   EarningsData,
   options,
@@ -40,19 +41,23 @@ ChartJS.register(
 const EarningsChart: React.FC = () => {
   const t = useTranslations();
   const chartRef = useRef(null);
-  const { capitalizeEachWord } = useUtils();
+  const { capitalizeEachWord, getInfoByTier } = useUtils();
   const { user } = useAuthStore();
   const tier = tiers.find(tier => tier.tierNumber === user!.tier);
 
-
   const [earningsData, setEarningsData] = useState<EarningsData[]>([]);
+  const [stats, setStats] = useState<UserAffiliatesStats | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   const fetchEarningsData = async () => {
     try {
       setIsLoading(true);
-      const result = await handleAffiliatesChart(30);
-      setEarningsData(result.data);
+      const [chartResult, statsResult] = await Promise.all([
+        handleAffiliatesChart(30),
+        handleUserAffiliatesStats(),
+      ]);
+      setEarningsData(chartResult.data);
+      setStats(statsResult.data);
     } finally {
       setIsLoading(false);
     }
@@ -97,9 +102,12 @@ const EarningsChart: React.FC = () => {
     };
   }, [earningsData]);
 
-  const totalEarnings = useMemo(() => {
-    return earningsData.reduce((sum, item) => sum + item.amount, 0);
-  }, [earningsData]);
+
+  const last30daysEarnings = useMemo(() => {
+    if (!stats || !user) return 0;
+    const { commissionPercent } = getInfoByTier(user.tier);
+    return (stats.earnings.last30days + (stats.earnings.commissionLast30days * commissionPercent) / 100) / 1000;
+  }, [stats, user, getInfoByTier]);
 
   if (isLoading) {
     return (
@@ -122,7 +130,7 @@ const EarningsChart: React.FC = () => {
               {capitalizeEachWord(t('affiliate_earnings'))}
             </Typography>
             <Typography fontSize="24px" fontWeight={900}>
-              ${((totalEarnings / 1000) * (tier!.commissionPercent / 100)).toFixed(2)}
+              ${last30daysEarnings.toFixed(2)}
             </Typography>
           </Box>
           <StyledPeriodContainer>
