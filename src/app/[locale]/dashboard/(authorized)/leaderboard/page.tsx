@@ -16,14 +16,14 @@ export default function UiPage() {
   return (
     <LeaderboardTabs
       tabs={[
-        { label: `$500 ${t('daily')}`, value: '500' },
-        { label: `$5000 ${t('monthly')}`, value: '5000' },
+        { label: `$250 ${t('daily')}`, value: '250' },
+        { label: `$2500 ${t('monthly')}`, value: '2500' },
       ]}
     >
-      <StyledTabPanel value="500">
+      <StyledTabPanel value="250">
         <LeaderboardBlock isDaily={true} />
       </StyledTabPanel>
-      <StyledTabPanel value="5000">
+      <StyledTabPanel value="2500">
         <LeaderboardBlock isDaily={false} />
       </StyledTabPanel>
     </LeaderboardTabs>
