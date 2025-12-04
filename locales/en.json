@@ -372,7 +372,7 @@
     "password_is_required": "Password is required",
     "confirm_new_password": "Confirm new password",
     "reset_url_expired": "The reset url is expired or invalid, code should not be empty, code must be a string",
-    "invalid_code": "Invalid or expired code"
+    "invalid_code": "Invalid or expired link"
   },
   "popularity_score": "Popularity Score",
   "reward": "Reward",
