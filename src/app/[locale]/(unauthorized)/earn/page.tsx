@@ -11,14 +11,14 @@ import CategoriesStatisticsBlock from '@/components/CategoriesStatisticsBlock/Ca
 import categories from '@/store/static/categories.json';
 import FeaturedPartnersSection from '@/components/FeaturedPartnersSection/FeaturedPartnersSection';
 import images from '@/store/static/FeaturedPartners.json';
-import MakeMoneyCards from '@/store/mocks/MakeMoneyData.json';
-import MakeMoneyBlock from '@/components/MakeMoneyBlock/MakeMoneyBlock';
 import { StyledSubTitle } from '@/components/HeaderTitle/HeaderTitle.styles';
 import FAQSection from '@/components/FAQSection/FAQSection';
 import FAQ from '@/store/static/FAQ.json';
 import HowItWorksData from '@/store/static/HowItWorksEarn.json';
+import ReasonsToMakeMoney from '@/store/static/ReasonsToMakeMoney.json';
 import StartEarningBlock from '@/components/StartEarningBlock/StartEarningBlock';
 import { FeedBack } from '@/components/FeedbacksBlock/FeedbacksBlock.styles';
+import StatisticsBlock from '@/components/StatisticsBlock/StatisticsBlock';
 import { SignUpButton } from './EarnComponents/ClientComponents';
 import {
   StyledCategoriesSection,
@@ -126,8 +126,9 @@ export default async function UnauthenticatedEarnPage() {
               {tSiteToMakeMoney('where_profitable_opportunity')}
             </StyledSubTitle>
           </Box>
+          <StatisticsBlock typographyWidth="300px" cards={ReasonsToMakeMoney} />
           {/* ! hidden-functionality - surveys */}
-          <MakeMoneyBlock cards={MakeMoneyCards.filter((card) => card.title !== 'Surveys')} />
+          {/*<MakeMoneyBlock cards={MakeMoneyCards.filter((card) => card.title !== 'Surveys')} />*/}
         </StyledWrapper>
       </StyledMakeMoneySection>
       <StyledReviewsSection component="section">
