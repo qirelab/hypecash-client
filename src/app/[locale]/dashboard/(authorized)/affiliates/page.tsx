@@ -8,7 +8,7 @@ import AffiliatesTabs from '@/components/Affiliates/AffiliatesTabs/AffiliatesTab
 import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
 import {
   HeaderSection, StyledAffiliatesContainer,
-  StyledHeaderTitle, StyledHowItWorksButton,
+  StyledHeaderTitle, 
   StyledReferralSection,
   StyledTabsContainer,
   StyledWrapper,
@@ -33,9 +33,10 @@ export default function AffiliatesPage() {
             <StyledHeaderTitle>
               {t('affiliates_title')}
             </StyledHeaderTitle>
-            <StyledHowItWorksButton variant="contained">
+            {/* ! hidden-functionality - how it works button */}
+            {/* <StyledHowItWorksButton variant="contained">
               {t('how_it_works_block.how_it_works')}?
-            </StyledHowItWorksButton>
+            </StyledHowItWorksButton> */}
           </Box>
           <AffiliatesProfileBlock />
         </StyledWrapper>

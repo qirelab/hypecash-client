@@ -85,7 +85,7 @@ const BonusCodesBlock: React.FC = () => {
       <StyledInput
         value={bonusCode}
         inputType="text"
-        placeholder="Bonus code"
+        placeholder={t('bonus_code_placeholder')}
         righticon={
           <StyledHypeButtonInput
             disableRipple

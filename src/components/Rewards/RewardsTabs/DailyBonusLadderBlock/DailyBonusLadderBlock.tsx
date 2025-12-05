@@ -56,7 +56,7 @@ const DailyBonusLadderBlock: React.FC = () => {
       if (isDoubled) {
         showSnackbar(t('congrats_you_doubled_it'), 'success');
       } else if (rewardAmount > 0 && !isDoubled) {
-        showSnackbar(t('sucess'), 'success');
+        showSnackbar(t('success'), 'success');
       } else {
         showSnackbar(t('zero_this_time_try_again_tomorrow'), 'success');
       }

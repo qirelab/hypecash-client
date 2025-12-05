@@ -93,9 +93,13 @@ const Levels: React.FC<Props> = ({ isAvailable, hasCashedOutToday, userStats, on
 
   const blurTextEl = <Box display="flex" flexDirection="column" alignItems="center" gap="10px">
     <LockReward />
-    <Typography fontSize="20px" fontWeight={700} textAlign="center" p="4px">
-      You need to have earned <span style={{ color: '#91FF4D' }}>$1.00</span> in the past 7 days to unlock the bonus ladder
-    </Typography>
+    <Typography 
+      fontSize="20px" 
+      fontWeight={700} 
+      textAlign="center" 
+      p="4px" 
+      dangerouslySetInnerHTML={{ __html: t.raw('daily_bonus_ladder_locked') }} 
+    />
   </Box>;
 
   return (
@@ -151,10 +155,10 @@ const Levels: React.FC<Props> = ({ isAvailable, hasCashedOutToday, userStats, on
           width="100%"
         >
           <Typography fontWeight={500} fontSize="14px" color="#A7B1F4">
-            Level {LEVELS[currentLvl].lvl}
+            {t('level')} {LEVELS[currentLvl].lvl}
           </Typography>
           <Typography fontWeight={500} fontSize="14px" color="#A7B1F4">
-            Level {LEVELS[currentLvl - 1].lvl}
+            {t('level')} {LEVELS[currentLvl - 1].lvl}
           </Typography>
         </Box>
         <StyledLinearProgress variant="determinate" value={progress} />

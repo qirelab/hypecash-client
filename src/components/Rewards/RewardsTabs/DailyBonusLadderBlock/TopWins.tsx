@@ -31,12 +31,6 @@ const getRatingColor = (rating: number) => {
   }
 };
 
-const columns: ColumnDefinition<Row>[] = [
-  { key: 'rating', label: '#', align: 'left', width: 37 },
-  { key: 'username', label: 'User name', align: 'left' },
-  { key: 'prize', label: 'Prize', align: 'right', width: 60 },
-];
-
 interface Props {
   users: TopWins;
 }
@@ -44,6 +38,12 @@ interface Props {
 const TopWins: React.FC<Props> = ({ users = [] }) => {
   const dispatch = useDispatch();
   const t = useTranslations();
+
+  const columns: ColumnDefinition<Row>[] = useMemo(() => [
+    { key: 'rating', label: '#', align: 'left', width: 37 },
+    { key: 'username', label: t('user_name'), align: 'left' },
+    { key: 'prize', label: t('prize'), align: 'right', width: 60 },
+  ], []);
 
   const RatingEl = (rating: number) => (
     <StyledRating
