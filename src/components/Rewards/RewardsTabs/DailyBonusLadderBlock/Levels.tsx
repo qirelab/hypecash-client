@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Box, Typography } from '@mui/material';
-import { Link } from '@/i18n/routing';
 import { useBreakpoint } from '@/hooks/use-breakpoint';
 import { CubeTwo, LockReward, MoneyWavy } from '@/icons';
 import { ProfileStatistic } from '@/components/Profile/ProfileBlock/ProfileBlock.styles';
@@ -73,7 +72,7 @@ const Levels: React.FC<Props> = ({ isAvailable, hasCashedOutToday, userStats, on
   const [claimLoading, setClaimLoading] = useState(false);
   const currentLvl = LEVELS.findIndex(({ profileLvl }) => userStats.level >= profileLvl);
   const progress = (userStats.level / LEVELS[currentLvl - 1].profileLvl) * 100;
-  
+
   const handleSubmit = (action: 'claim' | 'double') => async () => {
     if (!isAvailable) return;
 
@@ -103,7 +102,8 @@ const Levels: React.FC<Props> = ({ isAvailable, hasCashedOutToday, userStats, on
     <>
       <StyledTitle>
         <Typography fontWeight={700} color="#A7B1F4">{t('claim_daily_reward')}</Typography>
-        <Link href="#">{t('watch_tutorial')}</Link>
+        {/* ! hide functionality - watch-tutorial */}
+        {/*<Link href="#">{t('watch_tutorial')}</Link>*/}
       </StyledTitle>
       <BackdropFilter blur={!isAvailable}>
         {!isAvailable && <Box position="absolute" zIndex={2} top="50%">{blurTextEl}</Box>}
