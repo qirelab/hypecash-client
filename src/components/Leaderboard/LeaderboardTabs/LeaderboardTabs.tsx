@@ -18,7 +18,7 @@ export default function LeaderboardTabs({
 }: HypeTabsProps) {
   const t = useTranslations('');
   const { isTablet } = useBreakpoint();
-  const [value, setValue] = React.useState('500');
+  const [value, setValue] = React.useState('250');
 
   const handleChange = (newValue: string) => {
     setValue(newValue);
