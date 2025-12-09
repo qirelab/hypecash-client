@@ -752,6 +752,7 @@
   "daily": "Daily",
   "monthly": "Monthly",
   "days": "{count} day{count, plural, one {} other {s}}",
+  "coins": "{count} coin{count, plural, one {} other {s}}",
   "user_name": "User name",
   "joined": "Joined",
   "rank_user": "Rank user",

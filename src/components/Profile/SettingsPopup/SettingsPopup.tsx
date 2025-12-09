@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Box, Typography } from '@mui/material';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from '@/i18n/routing';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
@@ -34,6 +34,7 @@ import {
 const SettingsPopup: React.FC = () => {
   const t = useTranslations();
   const router = useRouter();
+  const locale = useLocale();
 
   const dispatch = useDispatch();
   const tSettings = useTranslations('profile_settings');
@@ -180,13 +181,13 @@ const SettingsPopup: React.FC = () => {
     },
     {
       label: tSettings('referral_earnings'),
-      content: <Typography fontWeight={700}>{referral.toFixed(0)} coins</Typography>,
+      content: <Typography fontWeight={700}>{t('coins', { count: referral.toFixed(0) })}</Typography>,
     },
     {
       label: tSettings('date_joined'),
       content: (
         <Typography fontWeight={700}>
-          {new Date(createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+          {new Date(createdAt).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' })}
         </Typography>
       ),
     },
