@@ -2,7 +2,7 @@
 'use client';
 import { useState, ChangeEvent } from 'react';
 import { FirebaseError } from 'firebase/app';
-import { useTranslations } from 'next-intl';
+import { useTranslations, useLocale } from 'next-intl';
 import { AxiosError } from 'axios';
 import { useDispatch } from 'react-redux';
 import { createUserWithEmailAndPassword, getAuth, signInWithCustomToken, signInWithEmailAndPassword } from 'firebase/auth';
@@ -26,6 +26,7 @@ interface PasswordValidation {
 
 export function useAuthLogic() {
   const t = useTranslations('auth_block');
+  const locale = useLocale();
   const router = useRouter();
   const authStore = useAuthStore();
   const dispatch = useDispatch();
@@ -341,7 +342,7 @@ export function useAuthLogic() {
         setSecondAttempt(true);
         throw new Error('Validation failed');
       }
-      await fetchResetPassword(email);
+      await fetchResetPassword(email, locale);
     } catch (error: unknown) {
       if (error instanceof AxiosError) {
         if (error.status === 400) {
