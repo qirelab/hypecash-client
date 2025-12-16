@@ -16,13 +16,13 @@ export function useDeviceDetect() {
     const uaIOS = /iPhone|iPad|iPod/i.test(ua);
     const uaMobile = uaAndroid || uaIOS || /Mobi/i.test(ua);
 
-    const platformIsDesktop = /Win|Mac|Linux/i.test(platform);
+    const android = uaAndroid;
+    const ios = uaIOS;
+    const platformIsDesktop = /Win|Mac|Linux/i.test(platform) && !android;
 
-    const android = uaAndroid && !platformIsDesktop;
-    const ios = uaIOS && !platformIsDesktop;
     const mobile = android || ios || (uaMobile && !platformIsDesktop);
     const desktop = !mobile;
-    const deskOS = /Mac/i.test(ua) ? 'macos' : /Win/i.test(ua) ? 'windows' : /Linux/i.test(ua) ? 'linux' : 'unknown';
+    const deskOS = /Mac/i.test(ua) ? 'macos' : /Win/i.test(ua) ? 'windows' : /Linux/i.test(ua) && !android ? 'linux' : 'unknown';
 
     setIsAndroid(android);
     setIsIOS(ios);
