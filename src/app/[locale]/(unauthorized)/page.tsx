@@ -43,9 +43,8 @@ export interface Earning {
 
 export const dynamicParams = true;
 
-const fetchOffers = async () => { //fetch is used because caching on axios does not work
-  const res = await fetch(process.env.NEXT_PUBLIC_SERVER + '/offers?sort=popular&limit=3&offset=0',
-    { next: { revalidate: 3600 } });
+const fetchOffers = async () => {
+  const res = await fetch(process.env.NEXT_PUBLIC_SERVER + '/offers?sort=popular&limit=3&offset=0');
   return res.json();
 };
 
