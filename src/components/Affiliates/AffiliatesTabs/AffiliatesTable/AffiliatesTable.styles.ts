@@ -18,6 +18,7 @@ export interface UserAffiliate {
     totalEarned: number;
     countCompletedOffers: number;
     joinedAt: Date;
+    totalCommission: number;
   };
 }
 

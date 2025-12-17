@@ -26,12 +26,12 @@ const AffiliateStatsBlock: React.FC<AffiliateStatsBlockProps> = ({ ...props }) =
     if (key === 'countUserReffer') return value;
 
     if (key === 'total') {
-      const totalEarnings = value + (props.commission * commissionPercent) / 100;
+      const totalEarnings = props.commission + props.total;
       return `$${(totalEarnings / 1000).toFixed(2)}`;
     }
 
     if (key === 'last30days') {
-      const last30daysEarnings = value + (props.commissionLast30days * commissionPercent) / 100;
+      const last30daysEarnings = (props.last30days * commissionPercent) / 100;
       return `$${(last30daysEarnings / 1000).toFixed(2)}`;
     }
 

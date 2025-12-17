@@ -106,7 +106,7 @@ const EarningsChart: React.FC = () => {
   const last30daysEarnings = useMemo(() => {
     if (!stats || !user) return 0;
     const { commissionPercent } = getInfoByTier(user.tier);
-    return (stats.earnings.last30days + (stats.earnings.commissionLast30days * commissionPercent) / 100) / 1000;
+    return ((stats.earnings.last30days * commissionPercent) / 100) / 1000;
   }, [stats, user, getInfoByTier]);
 
   if (isLoading) {

@@ -3,10 +3,8 @@ import React, { useEffect, useState } from 'react';
 import { AxiosError, AxiosResponse } from 'axios';
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useAuthStore } from '@/hooks/use-auth-store';
 import { ColumnDefinition } from '@/components/Common/HypeTable/HypeTable.styles';
 import HypeTable from '@/components/Common/HypeTable/HypeTable';
-import tiers from '@/store/static/Affiliates/TiersList.json';
 import { useUtils } from '@/utils/utils';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import { handleUserAffiliates } from '@/api/affiliates';
@@ -17,9 +15,7 @@ import { Row, StyledTabContainer, UserAffiliate } from './AffiliatesTable.styles
 const AffiliatesTable: React.FC = () => {
   const t = useTranslations();
   const { capitalize } = useUtils();
-  const { user } = useAuthStore();
   const [referredUsers, setReferredUsers] = useState<UserAffiliate[] | null>(null);
-  const tier = tiers.find(tier => tier.tierNumber === user!.tier);
 
   const affiliatesColumns: ColumnDefinition<Row>[] = [
     { key: 'referrals', label: capitalize(t('referrals')), align: 'left' },
@@ -29,7 +25,7 @@ const AffiliatesTable: React.FC = () => {
   ];
 
   const transformDataToRows = (data: UserAffiliate[]): Row[] =>
-    data.map(({ user: { email, avatarUrl, totalEarned, countCompletedOffers } }) => ({
+    data.map(({ user: { email, avatarUrl, totalEarned, countCompletedOffers, totalCommission } }) => ({
       referrals: (
         <Box display="flex" alignItems="center" gap={1}>
           <HypeAvatar src={avatarUrl} size="24px" />
@@ -40,7 +36,7 @@ const AffiliatesTable: React.FC = () => {
       ),
       completed: countCompletedOffers,
       earned: `$${totalEarned / 1000}`,
-      commission: `$${(totalEarned / 1000) * (tier!.commissionPercent / 100)}`,
+      commission: `$${(totalCommission / 1000).toFixed(2)}`,
     }));
 
   useEffect(() => {

@@ -91,7 +91,7 @@ const AffiliateUserInfoBlock: React.FC<AffiliateUserInfoBlockProps> = ({ commiss
               <CurrencyCircleDollar size="24px" fill="#91FF4D" />
             </StyledBackgroundIcon>
             <Box display="flex" flexDirection="column" justifyContent="center">
-              <Typography fontWeight="900" fontSize="20px">${(claimedAmount / 1000).toFixed(2)}</Typography>
+              <Typography fontWeight="900" fontSize="20px">${(commission / 1000).toFixed(2)}</Typography>
               <StyledTypographyAvailable>{t('available')}</StyledTypographyAvailable>
             </Box>
           </Box>
