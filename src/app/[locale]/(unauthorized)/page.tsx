@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import { headers } from 'next/headers';
 import { Box, Typography } from '@mui/material';
 import languagesData from '@/store/static/Languages.json';
 import HeaderTitle from '@/components/HeaderTitle/HeaderTitle';
@@ -43,8 +44,35 @@ export interface Earning {
 
 export const dynamicParams = true;
 
+const getClientIP = async () => {
+  const headersList = await headers();
+  const forwardedFor = headersList.get('x-forwarded-for');
+  const realIP = headersList.get('x-real-ip');
+  const cfConnectingIP = headersList.get('cf-connecting-ip');
+  if (forwardedFor) {
+    return forwardedFor.split(',')[0].trim();
+  }
+  if (realIP) {
+    return realIP;
+  }
+  if (cfConnectingIP) {
+    return cfConnectingIP;
+  }
+  return null;
+};
+
 const fetchOffers = async () => {
-  const res = await fetch(process.env.NEXT_PUBLIC_SERVER + '/offers?sort=popular&limit=3&offset=0');
+  const clientIP = await getClientIP();
+  const requestHeaders: HeadersInit = {};
+
+  if (clientIP) {
+    requestHeaders['x-forwarded-for'] = clientIP;
+    requestHeaders['x-real-ip'] = clientIP;
+  }
+
+  const res = await fetch(process.env.NEXT_PUBLIC_SERVER + '/offers?sort=popular&limit=3&offset=0', {
+    headers: requestHeaders,
+  });
   return res.json();
 };
 
