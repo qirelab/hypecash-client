@@ -23,7 +23,7 @@ const Footer: React.FC<BoxProps> = ({ ...props }) => {
   const tAuth = useTranslations('auth_block');
   const tFooter = useTranslations('footer');
   const { isTablet } = useBreakpoint();
-  const hiddenLinks = ['/how-it-works', '/faq', '/business-inquiries', '/support', '/blog'];
+  const hiddenLinks = ['/how-it-works', '/faq', '/business-inquiries', '/blog'];
   const hideFooter = isTablet && pathname.includes('/chat');
 
   if (hideFooter) return null;
@@ -60,8 +60,8 @@ const Footer: React.FC<BoxProps> = ({ ...props }) => {
             <ul>
               {linksData.about
                 .filter(({ href }) => {
-                  const isFeatureEnabled = process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true';
-                  return isFeatureEnabled || !hiddenLinks.includes(href);
+                  // const isFeatureEnabled = process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true';
+                  return !hiddenLinks.includes(href);
                 })
                 .map(({ href, tFooterKey, useTAuth }) => (
                   <li key={href}>
@@ -82,8 +82,8 @@ const Footer: React.FC<BoxProps> = ({ ...props }) => {
               <ul>
                 {linksData.support
                   .filter(({ href }) => {
-                    const isFeatureEnabled = process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true';
-                    return isFeatureEnabled || !hiddenLinks.includes(href);
+                    // const isFeatureEnabled = process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true';
+                    return !hiddenLinks.includes(href);
                   })
                   .map(({ href, tFooterKey }) => (
                     <li key={href}>

@@ -3,7 +3,7 @@
     { "href": "/how-it-works", "tFooterKey": "support.how_does_hypecash_work" },
     { "href": "/faq", "tFooterKey": "support.faq" },
     { "href": "/business-inquiries", "tFooterKey": "support.business_inquiries" },
-    { "href": "/support", "tFooterKey": "support.title" }
+    { "href": "mailto:support@hypecash.com", "tFooterKey": "support.title", "type": "email" }
   ],
   "about": [
     { "href": "/blog", "tFooterKey": "about.blog", "useTAuth": false },
