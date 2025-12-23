@@ -41,15 +41,15 @@ const ProfileOverviewBlock: React.FC<ProfileOverviewBlockProps> = ({
           <Box maxWidth="300px" overflow="hidden" flex={1}>
             <StyledNameTypography variant="h6">{`${name}`}</StyledNameTypography>
             <StyledJoinedTypography color="primary.light" fontWeight={500} marginTop="10px">
-              {`Joined ${joinedTime}`}
+              {`${t('joined')} ${joinedTime}`}
             </StyledJoinedTypography>
           </Box>
         </Box>
         <Box>
           <Box display="flex" justifyContent="space-between" alignItems="center">
-            <Typography color="success" fontWeight={700}>{`Level ${level}`}</Typography>
+            <Typography color="success" fontWeight={700}>{`${t('level')} ${level}`}</Typography>
             <Typography variant="subtitle2" fontWeight={500} color="primary.light">
-              {`${coinsToLevelUp.toFixed(0)} coins to level up`}
+              {`${coinsToLevelUp.toFixed(0)} ${t('coins_to_lvl_up')}`}
             </Typography>
           </Box>
           <StyledHypeLinearProgress variant="determinate" value={progress} />
