@@ -1,16 +1,16 @@
 'use client';
-import { Box, Typography } from '@mui/material';
-import { useRouter } from '@/i18n/routing';
+import RewardsTabs from '@/components/Rewards/RewardsTabs/RewardsTabs';
+import {
+  StyledRewardsContainer,
+  StyledTabsContainer,
+} from './page.styles';
 
-export default function UiPage() {
-  const router = useRouter();
-  if (process.env.NEXT_PUBLIC_FEATURE_X_ENABLED !== 'true') {
-    router.replace('/');
-    return null;
-  }
+export default function RewardsPage() {
   return (
-    <Box className="bg-darkblue-700">
-      <Typography fontSize={32} fontWeight={900}>Rewards</Typography>
-    </Box>
+    <StyledRewardsContainer component="main">
+      <StyledTabsContainer component="section">
+        <RewardsTabs />
+      </StyledTabsContainer>
+    </StyledRewardsContainer>
   );
 }

@@ -12,6 +12,9 @@ import { CashoutBlockProps, CashoutCardsContainer, StyledCashoutBlock, StyledTit
 
 const CashoutBlock: React.FC<CashoutBlockProps> = ({
   title, cashouts,
+  country,
+  exchangeRate,
+  currency,
 }) => {
   const t = useTranslations();
   const dispatch = useDispatch();
@@ -33,13 +36,19 @@ const CashoutBlock: React.FC<CashoutBlockProps> = ({
               const isFeatureEnabled = process.env.NEXT_PUBLIC_FEATURE_X_ENABLED === 'true';
               return isFeatureEnabled || !hidden.includes(name.toLowerCase());
             })
-            .map(({ name, image, minAmount, withdrawalFee, backgroundImageMethod, note, cards }) => (
+            .map(({ name, image, minAmount,
+              withdrawalFee, backgroundImageMethod,
+              note, isGiftCard, method, cards, brandName, availabilityFee,
+            }) => (
               <CashoutCard
                 key={name}
                 name={name}
                 image={image}
                 currentAmount={user.balance / 1000}
                 minAmount={minAmount}
+                currency={currency}
+                exchangeRate={exchangeRate}
+                method={method}
                 onClick={() =>
                   dispatch(
                     openModal({
@@ -51,9 +60,16 @@ const CashoutBlock: React.FC<CashoutBlockProps> = ({
                           imageMethod={image}
                           withdrawalFee={withdrawalFee}
                           backgroundImageMethod={backgroundImageMethod}
+                          isGiftCardPopup={isGiftCard}
                           note={note}
                           cards={cards}
                           title={name}
+                          method={method}
+                          country={country}
+                          brandName={brandName}
+                          availabilityFee={availabilityFee}
+                          exchangeRate={exchangeRate}
+                          currency={currency}
                         />
                       ),
                     })

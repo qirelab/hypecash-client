@@ -69,7 +69,7 @@ const EarningsProgressTabletBlock: React.FC<BoxProps> = ({ ...props }) => {
       </ListOffersBlock>
       <StyledLinkContainer>
         {links.map(({ label, href }, index) => (
-          <StyledLink key={index} href={href}>
+          <StyledLink key={index} href={href} scroll={true}>
             <Typography fontSize="20px" fontWeight={700} color="#FFF">
               {t(label)}
             </Typography>

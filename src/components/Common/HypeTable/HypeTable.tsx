@@ -62,7 +62,7 @@ const HypeTable = <T,>({
         <TableHead>
           <TableRow>
             {columns.map((col) => (
-              <TableCell key={col.key.toString()} align={col.align}>
+              <TableCell key={col.key.toString()} align={col.align} width={col.width}>
                 {col.label}
               </TableCell>
             ))}
@@ -76,7 +76,7 @@ const HypeTable = <T,>({
                   {columns.map((col) => {
                     const cellValue = row[col.key];
                     return (
-                      <TableCell key={col.key.toString()} align={col.align}>
+                      <TableCell key={col.key.toString()} align={col.align} width={col.width}>
                         {React.isValidElement(cellValue) ? cellValue : String(cellValue ?? '-')}
                       </TableCell>
                     );

@@ -10,7 +10,9 @@ export const StyledTabsContainer = styled(Box)(() => ({
   },
 }));
 
-export const StyledTab = styled(Box)<{ isActive: boolean }>(({ isActive }) => ({
+export const StyledTab = styled(Box, {
+  shouldForwardProp: (prop: string) => !['isActive'].includes(prop),
+})<{ isActive: boolean }>(({ isActive }) => ({
   padding: '10px',
   borderRadius: '100px',
   cursor: 'pointer',
@@ -25,4 +27,4 @@ export const StyledTab = styled(Box)<{ isActive: boolean }>(({ isActive }) => ({
   '&:hover': {
     backgroundColor: isActive ? '#3E4479' : 'rgba(77, 84, 146, 0.3)',
   },
-})); 
+}));

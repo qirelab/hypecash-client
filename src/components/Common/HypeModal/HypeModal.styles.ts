@@ -6,7 +6,9 @@ export interface HypeModalProps extends Omit<ModalProps, 'children' | 'open'> {
   fullScreenOnMobile?: boolean;
 }
 
-export const StyledModal = styled(Modal)<{
+export const StyledModal = styled(Modal, {
+  shouldForwardProp: (prop: string) => !['paddingOnMobile'].includes(prop),
+})<{
   position: 'center' | 'end'; paddingOnMobile?: string;
 }>(({ position, paddingOnMobile }) => ({
   padding: '20px',
@@ -16,7 +18,9 @@ export const StyledModal = styled(Modal)<{
   },
 }));
 
-export const StyledModalWrapper = styled(Box)<{
+export const StyledModalWrapper = styled(Box, {
+  shouldForwardProp: (prop: string) => !['fullScreenOnMobile', 'paddingOnMobile'].includes(prop),
+})<{
   fullScreenOnMobile?: boolean; paddingOnMobile?: string;
 }>(({ fullScreenOnMobile, paddingOnMobile }) => ({
   backgroundColor: '#252A55',
@@ -55,7 +59,9 @@ export const StyledModalContainer = styled(Box)(() => ({
   margin: 'auto 0',
 }));
 
-export const StyledModalCloseButton = styled(HypeButton)<{ fullScreenOnMobile?: boolean, withoutBackButton?: boolean }>(({
+export const StyledModalCloseButton = styled(HypeButton, {
+  shouldForwardProp: (prop: string) => !['fullScreenOnMobile', 'withoutBackButton'].includes(prop),
+})<{ fullScreenOnMobile?: boolean, withoutBackButton?: boolean }>(({
   fullScreenOnMobile,
   withoutBackButton,
 }) => ({
@@ -69,7 +75,9 @@ export const StyledModalCloseButton = styled(HypeButton)<{ fullScreenOnMobile?: 
   background: 'rgba(77, 84, 146, 0.3)',
 }));
 
-export const StyledModalCloseButtonMobile = styled(HypeButton)<{ fullScreenOnMobile?: boolean, withoutBackButton?: boolean }>(({
+export const StyledModalCloseButtonMobile = styled(HypeButton, {
+  shouldForwardProp: (prop: string) => !['fullScreenOnMobile', 'withoutBackButton'].includes(prop),
+})<{ fullScreenOnMobile?: boolean, withoutBackButton?: boolean }>(({
   fullScreenOnMobile,
   withoutBackButton,
 }) => ({
@@ -88,7 +96,9 @@ export const StyledModalCloseButtonMobile = styled(HypeButton)<{ fullScreenOnMob
   },
 }));
 
-export const StyledButtonContainer = styled(Box)<{ fullScreenOnMobile?: boolean, withoutBackButton?: boolean }>(({
+export const StyledButtonContainer = styled(Box, {
+  shouldForwardProp: (prop: string) => !['fullScreenOnMobile', 'withoutBackButton'].includes(prop),
+})<{ fullScreenOnMobile?: boolean, withoutBackButton?: boolean }>(({
   fullScreenOnMobile,
   withoutBackButton,
 }) => ({
@@ -100,5 +110,3 @@ export const StyledButtonContainer = styled(Box)<{ fullScreenOnMobile?: boolean,
   },
   height: '100%',
 }));
-
-

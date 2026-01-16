@@ -34,18 +34,9 @@
         "allowTemplateLiterals": true
       }
     ],
-    "jsx-quotes": [
-      "error",
-      "prefer-double"
-    ],
-    "semi": [
-      "error",
-      "always"
-    ],
-    "comma-dangle": [
-      "error",
-      "always-multiline"
-    ],
+    "jsx-quotes": ["error", "prefer-double"],
+    "semi": ["error", "always"],
+    "comma-dangle": ["error", "always-multiline"],
     "react/jsx-tag-spacing": [
       "error",
       {
@@ -57,13 +48,7 @@
     "import/order": [
       "error",
       {
-        "groups": [
-          "builtin",
-          "external",
-          "internal",
-          "parent",
-          "sibling"
-        ],
+        "groups": ["builtin", "external", "internal", "parent", "sibling"],
         "pathGroups": [
           {
             "pattern": "@/**",
@@ -71,9 +56,7 @@
             "position": "after"
           }
         ],
-        "pathGroupsExcludedImportTypes": [
-          "builtin"
-        ]
+        "pathGroupsExcludedImportTypes": ["builtin"]
       }
     ],
     "indent": [
@@ -104,9 +87,7 @@
   },
   "overrides": [
     {
-      "files": [
-        "*.ts"
-      ],
+      "files": ["*.ts"],
       "rules": {
         "quotes": [
           "error",
@@ -115,20 +96,12 @@
             "allowTemplateLiterals": true
           }
         ],
-        "semi": [
-          "error",
-          "always"
-        ],
-        "indent": [
-          "error",
-          2
-        ]
+        "semi": ["error", "always"],
+        "indent": ["error", 2]
       }
     },
     {
-      "files": [
-        "*.tsx"
-      ],
+      "files": ["*.tsx"],
       "rules": {
         "quotes": [
           "error",
@@ -137,14 +110,8 @@
             "allowTemplateLiterals": true
           }
         ],
-        "jsx-quotes": [
-          "error",
-          "prefer-double"
-        ],
-        "semi": [
-          "error",
-          "always"
-        ],
+        "jsx-quotes": ["error", "prefer-double"],
+        "semi": ["error", "always"],
         "react/react-in-jsx-scope": "off",
         "react/prop-types": "off",
         "indent": [
@@ -181,18 +148,8 @@
     },
     "import/resolver": {
       "alias": {
-        "map": [
-          [
-            "@",
-            "./src"
-          ]
-        ],
-        "extensions": [
-          ".js",
-          ".jsx",
-          ".ts",
-          ".tsx"
-        ]
+        "map": [["@", "./src"]],
+        "extensions": [".js", ".jsx", ".ts", ".tsx"]
       }
     }
   }

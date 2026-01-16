@@ -15,7 +15,9 @@ export interface DropdownProps {
   langs: LanguageOption[];
 }
 
-export const StyledSelect = styled(Select)<HypeSelectProps>(({
+export const StyledSelect = styled(Select, {
+  shouldForwardProp: (prop: string) => !['isTabletMenu'].includes(prop),
+})<HypeSelectProps>(({
   size, isTabletMenu,
 }) => ({
   '&': {
@@ -65,6 +67,14 @@ export const StyledSelect = styled(Select)<HypeSelectProps>(({
       width: '24px',
       height: '24px',
     },
+  },
+  '& .MuiSelect-icon': {
+    top: '50%',
+    transform: 'translateY(-50%)',
+    transition: 'transform 150ms ease',
+  },
+  '& .MuiSelect-iconOpen': {
+    transform: 'translateY(-50%) rotate(180deg)',
   },
   ...(size === 'small' && {
     '@media (max-width: 1024px)': {
@@ -127,7 +137,9 @@ export const StyledBackgroundContainer = styled(Box)<BoxProps>(() => ({
   },
 }));
 
-export const StyledCode = styled(Typography)<{isTabletMenu: boolean}>(({isTabletMenu}) => ({
+export const StyledCode = styled(Typography, {
+  shouldForwardProp: (prop: string) => !['isTabletMenu'].includes(prop),
+})<{ isTabletMenu: boolean }>(({ isTabletMenu }) => ({
   fontWeight: 500,
   ...(isTabletMenu && {
     fontSize: '16px',

@@ -30,7 +30,22 @@ export const getFormatedEarnings = (earnings: Earning) => {
 
     return {
       ...card,
-      title: index != 0 ? '$' + title.toLocaleString('en-US') : title,
+      title: index != 0 ?
+        '$' + (Number(title) / 1000).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        : title,
     };
   });
 };
+
+export function getTimeUntilMidnight(baseDate?: string) {
+  const now = baseDate ? new Date(baseDate) : new Date();
+  const midnight = new Date(now);
+  midnight.setUTCHours(24, 0, 0, 0);
+  const diff = midnight.getTime() - now.getTime();
+
+  const hours = Math.floor(diff / (1000 * 60 * 60));
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+
+  return { hours, minutes, seconds };
+}

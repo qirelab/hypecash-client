@@ -44,7 +44,7 @@ const ReferralLinkBlock: React.FC = () => {
     if (referralLink !== newReferralLink) {
       try {
         setLoading(true);
-        const { data } = await handleUserUpdate(uid, { referralLink: `${baseUrl}?r=${newReferralLink}` });
+        const { data } = await handleUserUpdate(uid, { referralLink: newReferralLink });
         set({
           user: {
             ...user,

@@ -106,7 +106,11 @@ import {
   Menu,
   User,
   Chats,
+  Point,
+  PointGift,
 } from '@/icons';
+import Apple from '@/icons/cashouts/Apple';
+
 
 import CustomSVGProps from '@/types/CustomSVGProps';
 
@@ -115,6 +119,7 @@ const icons = {
   Alien,
   AndroidLogo,
   AppleLogo,
+  Apple,
   ArrowDown,
   ArrowRight,
   ArrowUp,
@@ -218,6 +223,8 @@ const icons = {
   Menu,
   User,
   Chats,
+  Point,
+  PointGift,
 };
 
 interface IconProps extends CustomSVGProps {

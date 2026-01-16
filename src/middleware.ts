@@ -1,6 +1,7 @@
 import createMiddleware from 'next-intl/middleware';
 import { NextResponse, NextRequest } from 'next/server';
-import { cookies } from 'next/headers';
+import Negotiator from 'negotiator';
+import { cookies, headers } from 'next/headers';
 import { jwtDecode } from 'jwt-decode';
 import { routing } from './i18n/routing';
 
@@ -73,9 +74,44 @@ const checkAuth = async (req: NextRequest) => {
   return null;
 };
 
+const detectLocale = async () => {
+  const cookieLocale = (await cookies()).get('NEXT_LOCALE')?.value;
+
+  if (cookieLocale && routing.locales.includes(cookieLocale)) {
+    return cookieLocale;
+  }
+
+  const acceptLanguage = (await headers()).get('accept-language');
+
+  if (acceptLanguage) {
+    const languages = new Negotiator({
+      headers: { 'accept-language': acceptLanguage },
+    }).languages();
+    const matched = languages.find(lang => routing.locales.includes(lang.slice(0, 2)));
+    if (matched) return matched.slice(0, 2);
+  }
+
+  return routing.defaultLocale;
+};
+
 export default async function middleware(req: NextRequest) {
+  const protocol = req.headers.get('x-forwarded-proto') || req.nextUrl.protocol.replace(':', '');
+  if (protocol === 'http' && process.env.NODE_ENV === 'production') {
+    const httpsUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const fullUrl = httpsUrl + req.nextUrl.pathname + req.nextUrl.search;
+    return NextResponse.redirect(fullUrl, 301);
+  }
+
   const authResponse = await checkAuth(req);
   if (authResponse) return authResponse;
+
+  const locale = await detectLocale();
+  const pathname = req.nextUrl.pathname;
+  if (!routing.locales.some(loc => pathname.startsWith(`/${loc}`))) {
+    const url = req.nextUrl.clone();
+    url.pathname = `/${locale}${pathname}`;
+    return NextResponse.redirect(url);
+  }
 
   return createMiddleware(routing)(req);
 }

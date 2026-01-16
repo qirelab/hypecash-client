@@ -1,14 +1,16 @@
 'use client';
 import React, { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { useLocale } from 'next-intl';
 import { Box, CardActions, CardContent, ListItem, ListItemText, Typography } from '@mui/material';
 import { Scrollbar } from 'swiper/modules';
-import HypeCarousel from '@/components/Common/HypeCarousel/HypeCarousel';
 import HypeCard from '@/components/Common/HypeCard/HypeCard';
 import { formatDateToMonthDay } from '@/utils/serverUtils';
 import { FeedBack } from '../FeedbacksBlock/FeedbacksBlock.styles';
 import HypeCircularProgress from '../Common/HypeCircularProgress/HypeCircularProgress';
 import { ReviewBlockProps, StyledGridBox } from './ReviewBlock.styles';
+
+const HypeCarousel = dynamic(() => import('@/components/Common/HypeCarousel/HypeCarousel'), { ssr: false });
 
 const ReviewBlock: React.FC<ReviewBlockProps> = ({ width = '100%', reviews, ...props }) => {
   const locale = useLocale();

@@ -9,9 +9,11 @@ export interface Row {
   name: JSX.Element;
   reward: string;
   status: JSX.Element;
-  partner: JSX.Element;
+  partner?: JSX.Element;
   date: string;
   details?: JSX.Element;
+  reason?: string;
+  from?: string;
 }
 
 export interface DataItem {
@@ -28,7 +30,7 @@ export const StyledContainer = styled(Box)(() => ({
   flexDirection: 'column',
   gap: '40px',
   '& .MuiButtonBase-root': {
-    maxWidth: '70px',
+    maxWidth: 'auto',
     minWidth: 'auto',
     height: '42px',
     minHeight: 'auto',

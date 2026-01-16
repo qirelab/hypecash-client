@@ -17,10 +17,13 @@ const languages = languagesData.map((lang) => ({
   iconName: lang.label,
 }));
 
+const SelectArrowIcon: React.FC<{ className: string }> = ({ className }) => (
+  <Icon className={className} name="CaretDown" size="20px" fill="white"  />
+);
+
 const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps & DropdownProps> = ({
   size, isTabletMenu = false, ...props
 }) => {
-  const [open, setOpen] = useState(false);
   const searchParams = useSearchParams();
   const locale = useLocale();
   const router = useRouter();
@@ -33,8 +36,6 @@ const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps & DropdownPro
       isTabletMenu={isTabletMenu}
       {...props}
       MenuProps={HypeMenuProps}
-      open={open}
-      onClick={() => setOpen(!open)}
       renderValue={(value) => {
         const selectedLang = languages.find(language => language.code === value);
         return (
@@ -61,7 +62,7 @@ const HypeLanguageDropdown: React.FC<HypeSelectProps & SelectProps & DropdownPro
       }
       }
       IconComponent={!isTabletMenu
-        ? () => <Icon name={open ? 'CaretUp' : 'CaretDown'} size="20px" fill="white" />
+        ? SelectArrowIcon
         : undefined
       }
     >

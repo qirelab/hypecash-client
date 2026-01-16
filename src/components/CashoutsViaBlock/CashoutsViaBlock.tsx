@@ -6,6 +6,8 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import Icon from '../Common/Icon/Icon';
 import { CashoutsViaBlockProps, StyledContainer, StyledIconContainer } from './CashoutsViaBlock.styles';
 
+const allowed = ['Visa', 'Paypal', 'Apple', 'Playmarket', 'Amazon']; // ! temporary hide rest methods while not implemented
+
 const CashoutsViaBlock: React.FC<CashoutsViaBlockProps> = ({ icons }) => {
   const t = useTranslations();
   const containerRef = useRef(null);
@@ -21,7 +23,7 @@ const CashoutsViaBlock: React.FC<CashoutsViaBlockProps> = ({ icons }) => {
       <Typography variant="h6" align="center" fontWeight={900}>{t('cashout_via')}</Typography>
       <motion.div style={{ x }}>
         <StyledIconContainer>
-          {icons.map((name) => (
+          {icons.filter(icon => allowed.includes(icon)).map((name) => (
             <Icon key={name} name={name} />
           ))}
         </StyledIconContainer>

@@ -1,26 +1,21 @@
 'use client';
 import React, { useEffect, useState } from 'react';
-import { AxiosError } from 'axios';
+import { AxiosError, AxiosResponse } from 'axios';
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useAuthStore } from '@/hooks/use-auth-store';
 import { ColumnDefinition } from '@/components/Common/HypeTable/HypeTable.styles';
 import HypeTable from '@/components/Common/HypeTable/HypeTable';
-import tiers from '@/store/static/Affiliates/TiersList.json';
 import { useUtils } from '@/utils/utils';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import { handleUserAffiliates } from '@/api/affiliates';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
-import HypeCircularProgress from '@/components/Common/HypeCircularProgress/HypeCircularProgress';
+import { PaginatedResponse } from '@/configs/api-contracts';
 import { Row, StyledTabContainer, UserAffiliate } from './AffiliatesTable.styles';
 
 const AffiliatesTable: React.FC = () => {
   const t = useTranslations();
   const { capitalize } = useUtils();
-  const { user } = useAuthStore();
   const [referredUsers, setReferredUsers] = useState<UserAffiliate[] | null>(null);
-  const [loading, setLoading] = useState(true);
-  const tier = tiers.find(tier => tier.tierNumber === user!.tier);
 
   const affiliatesColumns: ColumnDefinition<Row>[] = [
     { key: 'referrals', label: capitalize(t('referrals')), align: 'left' },
@@ -30,7 +25,7 @@ const AffiliatesTable: React.FC = () => {
   ];
 
   const transformDataToRows = (data: UserAffiliate[]): Row[] =>
-    data.map(({ user: { email, avatarUrl, totalEarned, countCompletedOffers } }) => ({
+    data.map(({ user: { email, avatarUrl, totalEarned, countCompletedOffers, totalCommission } }) => ({
       referrals: (
         <Box display="flex" alignItems="center" gap={1}>
           <HypeAvatar src={avatarUrl} size="24px" />
@@ -41,33 +36,24 @@ const AffiliatesTable: React.FC = () => {
       ),
       completed: countCompletedOffers,
       earned: `$${totalEarned / 1000}`,
-      commission: `$${(totalEarned / 1000) * (tier!.commissionPercent / 100)}`,
+      commission: `$${(totalCommission / 1000).toFixed(2)}`,
     }));
 
   useEffect(() => {
     const fetchUserAffiliates = async () => {
       try {
-        const response = await handleUserAffiliates();
-        setReferredUsers(response.data);
+        const { data: { data } }: AxiosResponse<PaginatedResponse<UserAffiliate>> = await handleUserAffiliates();
+        setReferredUsers(data);
       } catch (error) {
         if (error instanceof AxiosError) {
           showSnackbar(error.response?.data?.message || error.message, 'error');
         }
-      } finally {
-        setLoading(false);
       }
     };
 
     fetchUserAffiliates();
   }, []);
 
-  if (loading) {
-    return (
-      <Box display="flex" justifyContent="center" alignItems="center" minHeight="300px">
-        <HypeCircularProgress width="50px" height="50px" />
-      </Box>
-    );
-  }
   return (
     <StyledTabContainer>
       <Typography fontWeight={500} color="primary.light">

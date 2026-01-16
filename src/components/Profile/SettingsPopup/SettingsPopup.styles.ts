@@ -7,7 +7,7 @@ export const StyledContainer = styled(Box)(() => ({
   display: 'flex',
   gap: '20px',
   flexDirection: 'column',
-  width: '904px',
+  width: '958px',
   marginTop: '70px',
   padding: '20px',
   maxWidth: '100%',
@@ -43,7 +43,9 @@ export const StyledWarning = styled(Warning)(() => ({
   width: '20px',
 }));
 
-export const StyledFlagContainer = styled(Box)<{ countryCode: string }>(({
+export const StyledFlagContainer = styled(Box, {
+  shouldForwardProp: (prop: string) => !['countryCode'].includes(prop),
+})<{ countryCode: string }>(({
   countryCode,
 }) => ({
   position: 'relative',

@@ -1,4 +1,5 @@
 import { Box, BoxProps, styled, Typography } from '@mui/material';
+import { AvailabilityFee } from '@/store/slice/cashout';
 import HypeInput from '../Common/HypeTextField/HypeTextField';
 import HypeButton from '../Common/HypeButton/HypeButton';
 import { WithdrawCardProps } from '../WithdrawSection/WithdrawBlock/WithdrawCard/WithdrawCard.styles';
@@ -47,6 +48,7 @@ export const StyledTypographyTable = styled(Typography)(() => ({
 }));
 
 export const StyledImageMethodCashout = styled(Box)<{ background: string }>(({ background }) => ({
+  position: 'relative',
   borderRadius: '10px',
   display: 'flex',
   justifyContent: 'center',
@@ -116,4 +118,9 @@ export interface CashoutPopupProps extends BoxProps {
   cards: WithdrawCardWithAmount[];
   currency?: string;
   isGiftCardPopup?: boolean;
+  method: string,
+  country: string;
+  brandName?: string;
+  availabilityFee?: AvailabilityFee | null;
+  exchangeRate: number;
 }

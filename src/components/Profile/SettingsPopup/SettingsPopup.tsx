@@ -1,12 +1,11 @@
-import React, { useCallback, useEffect, useMemo } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Box, Typography } from '@mui/material';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from '@/i18n/routing';
 import HypeAvatar from '@/components/Common/HypeAvatar/HypeAvatar';
 import { ArrowRight, Check, Close, Copy, PencilSimpleLine } from '@/icons';
 import HypeRadio from '@/components/Common/HypeRadioButton/HypeRadio';
-import HypeSwitch from '@/components/Common/HypeSwitch/HypeSwitch';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 import countries from '@/store/static/countries.json';
 import HypeInput from '@/components/Common/HypeTextField/HypeTextField';
@@ -14,8 +13,14 @@ import { closeAllModals, closeModal, openModal } from '@/store/slice/modal';
 import { useSettingsLogic } from '@/components/Profile/SettingsPopup/useSettingsLogic';
 import { RootState } from '@/store/store';
 import { setNameEdit as setNameEditAction } from '@/store/slice/settings';
+import { useSession } from '@/hooks/use-session';
+import { handleGetUserStats } from '@/api/user';
+import { useUtils } from '@/utils/utils';
 import ActionsAccountPopup from '../ActionsAccountPopup/ActionsAccountPopup';
 import EditNamePopup from '../EditNamePopup/EditNamePopup';
+import { ProfileStatistic } from '../ProfileBlock/ProfileBlock.styles';
+import { SettingsItem, StyledHypeButton } from './SettingsSection/SettingsSection.styles';
+import SettingsSection from './SettingsSection/SettingsSection';
 import {
   StyledBackgroundContainer, StyledButton, StyledContainer,
   StyledFlagContainer,
@@ -25,27 +30,51 @@ import {
   StyledTypography,
   StyledWarning,
 } from './SettingsPopup.styles';
-import SettingsSection from './SettingsSection/SettingsSection';
-import { SettingsItem, StyledHypeButton } from './SettingsSection/SettingsSection.styles';
 
 const SettingsPopup: React.FC = () => {
   const t = useTranslations();
   const router = useRouter();
+  const locale = useLocale();
+
   const dispatch = useDispatch();
   const tSettings = useTranslations('profile_settings');
   const nameEdit = useSelector((state: RootState) => state.settings.nameEdit);
   const setNameEdit = useCallback((value: string) => {
     dispatch(setNameEditAction(value));
   }, [dispatch]);
+  const { user: userSession } = useSession();
+  const [userStats, setUserStats] = useState<ProfileStatistic | null>(null);
+  const { calculateLevelProgress } = useUtils();
+
+  useEffect(() => {
+    let isMounted = true;
+    const fetchData = async () => {
+      const responseStats = await handleGetUserStats();
+      if (!isMounted) return;
+
+      const { earnings: { earning, last30days }, countUserReffer, countCompletedOffers } = responseStats.data;
+      const nextLevelThreshold = Number(process.env.NEXT_PUBLIC_LEVEL_THRESHOLD);
+      const { level, progress, coinsToLevelUp } = calculateLevelProgress(earning, nextLevelThreshold);
+
+      setUserStats({
+        level, progress, coinsToLevelUp, earning,
+        last30days, countUserReffer, countCompletedOffers,
+      });
+    };
+
+    fetchData();
+    return () => {
+      isMounted = false;
+    };
+  }, [userSession]);
 
   const {
     openEmailEdit, setOpenEmailEdit,
     openNameEdit, setOpenNameEdit,
     loading, isTablet,
-    isPrivate, isPromoEmailsOn, referral, settingsData,
+    isPrivate, referral, settingsData,
     handleUpdate, handleClose, handleCopy,
-    handleToggle, handlePromoOffersChange,
-    handleShowUSDChange, handleLiveStatsChange, user,
+    handleToggle, user,
     isEditNameInputOpen, setIsEditNameInputOpen,
     isEditNamePopupOpen, setIsEditNamePopupOpen,
   } = useSettingsLogic();
@@ -103,14 +132,14 @@ const SettingsPopup: React.FC = () => {
         </Box>
       ),
     },
-    {
-      label: tSettings('show_USD'),
-      content: <HypeSwitch checked={settingsData.showUSD} onChange={handleShowUSDChange} />,
-    },
-    {
-      label: tSettings('live_stats'),
-      content: <HypeSwitch checked={settingsData.liveStats} onChange={handleLiveStatsChange} />,
-    },
+    // {
+    //   label: tSettings('show_USD'),
+    //   content: <HypeSwitch checked={settingsData.showUSD} onChange={handleShowUSDChange} />,
+    // },
+    // {
+    //   label: tSettings('live_stats'),
+    //   content: <HypeSwitch checked={settingsData.liveStats} onChange={handleLiveStatsChange} />,
+    // },
     {
       label: 'Email',
       type: 'email',
@@ -130,10 +159,10 @@ const SettingsPopup: React.FC = () => {
         </Box>
       ),
     },
-    {
-      label: tSettings('receive_promotional_offers'),
-      content: <HypeSwitch checked={isPromoEmailsOn} onChange={(event) => handlePromoOffersChange(event.target.checked)} />,
-    },
+    // {
+    //   label: tSettings('receive_promotional_offers'),
+    //   content: <HypeSwitch checked={isPromoEmailsOn} onChange={(event) => handlePromoOffersChange(event.target.checked)} />,
+    // },
   ], [isPrivate, email, emailVerified, settingsData, openEmailEdit, handleToggle]);
 
   const informationItems: SettingsItem[] = useMemo(() => [
@@ -148,21 +177,22 @@ const SettingsPopup: React.FC = () => {
     },
     {
       label: tSettings('referrer'),
-      content: <Typography fontWeight={700}>-</Typography>, //TODO: Data should be replaced after the referral system is developed
+      content: <Typography fontWeight={700}>{userStats ? userStats.countUserReffer : '-'}</Typography>,
     },
     {
       label: tSettings('referral_earnings'),
-      content: <Typography fontWeight={700}>{referral} coins</Typography>,
+      content: <Typography fontWeight={700}>{t('coins', { count: referral.toFixed(0) })}</Typography>,
     },
     {
       label: tSettings('date_joined'),
       content: (
         <Typography fontWeight={700}>
-          {new Date(createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+          {new Date(createdAt).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' })}
         </Typography>
       ),
     },
-  ], [settingsData, referral, createdAt]);
+  ], [settingsData, referral, createdAt, userStats]);
+
 
   return (
     <StyledContainer>

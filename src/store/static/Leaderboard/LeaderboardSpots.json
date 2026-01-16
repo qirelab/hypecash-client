@@ -1,0 +1,26 @@
+[
+  {
+    "spot": "second",
+    "avatarColor": "#A7B1F4",
+    "medalUrl": "/images/spots/leaderboard-medal-2-st.svg",
+    "medalSize": "medium",
+    "dailyPrize": 17.50,
+    "monthlyPrize": 175
+  },
+  {
+    "spot": "first",
+    "avatarColor": "#EFC045",
+    "medalUrl": "/images/spots/leaderboard-medal-1-st.svg",
+    "medalSize": "large",
+    "dailyPrize": 25,
+    "monthlyPrize": 250
+  },
+  {
+    "spot": "third",
+    "avatarColor": "#FF9123",
+    "medalUrl": "/images/spots/leaderboard-medal-3-st.svg",
+    "medalSize": "medium",
+    "dailyPrize": 8.75,
+    "monthlyPrize": 87.50
+  }
+]

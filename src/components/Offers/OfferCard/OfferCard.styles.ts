@@ -1,7 +1,9 @@
 'use client';
 import { Box, BoxProps, styled, Typography } from '@mui/material';
 
-export const StyledCardContainer = styled(Box)<{ withbutton?: boolean }>(({
+export const StyledCardContainer = styled(Box, {
+  shouldForwardProp: (prop: string) => !['withbutton'].includes(prop),
+})<{ withbutton?: boolean }>(({
   withbutton,
 }) => ({
   backgroundColor: '#3E4479',

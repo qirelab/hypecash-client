@@ -3,11 +3,11 @@ import { Box, Typography } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { BellSimple, BellSimpleUnread, Chat } from '@/icons';
-import { setNotificationState } from '@/store/slice/notification';
 import { Link } from '@/i18n/routing';
 import SignInPopup from '@/components/SignInPopup/SignInPopup';
 import { openModal } from '@/store/slice/modal';
 import SignUpPopup from '@/components/SignUpPopup/SignUpPopup';
+import { useBreakpoint } from '@/hooks/use-breakpoint';
 import HypeAvatar from '../HypeAvatar/HypeAvatar';
 import HypeButton from '../HypeButton/HypeButton';
 import {
@@ -20,18 +20,16 @@ import {
   StyledHypeButtonWithPadding,
   StyledToolbar,
 } from './HypeAppBar.styles';
-import { useAppBarLogic } from './useAppBarLogic';
+import { useAppBarLogic, type Notification } from './useAppBarLogic';
 import HypeBalanceButton from './HypeBalanceButton/HypeBalanceButton';
 import HypeIconToogleButton from './HypeIconToogleButton/HypeIconToogleButton';
 
-interface Notification {
-  message: string;
-  read: boolean;
-}
-
 const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification, ...props }) => {
   const authT = useTranslations('auth_block');
+  const { width } = useBreakpoint();
   const [isTablet, setIsTablet] = useState(false);
+  const hideNotifications = false; // ! hidden-functionality - notifications
+  const hideChat = false; // ! hidden-functionality - chat
 
   const {
     dispatch,
@@ -42,15 +40,18 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
     unreadNotification,
     activeButton,
     hasUnreadNotifications,
-    markAllAsRead,
     handleNotificationClick,
     handleChatClick,
     handleProfileClick,
     handleCashoutClick,
     setNotificationIcon,
     notificationIcon,
+    isNotificationModalOpen,
     user,
+    chatOpen,
   } = useAppBarLogic();
+
+  const temporaryDrawer = chatOpen && width <= 1458;
 
   useEffect(() => {
     setUnreadNotification(hasUnreadNotifications(notifications as Notification[]));
@@ -63,9 +64,6 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
   useEffect(() => {
     switch (activeButton) {
       case 'notification':
-        if (hasUnreadNotifications(notifications)) {
-          dispatch(setNotificationState(markAllAsRead(notifications)));
-        }
         handleNotification?.();
         break;
       case 'chat':
@@ -150,7 +148,7 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
           </Box>
         }
         {user && !isTablet &&
-          <Box display="flex" alignItems="center" gap="10px">
+          <Box display="flex" alignItems="center" gap="10px" mr={temporaryDrawer ? '398px' : ''}>
             <Box display="flex" alignItems="center" gap="18px">
               <HypeBalanceButton onClick={handleCashoutClick} balance={user.balance} />
               <StyledBoxSeparator width="1px" height="32px" borderRadius="10px" />
@@ -168,26 +166,26 @@ const HypeAppBar: React.FC<HypeAppBarProps> = ({ handleChat, handleNotification,
                 </StyledHypeButtonWithPadding>
               </Link>
             </Box>
-            <HypeIconToogleButton
-              isActive={activeButton === 'notification'}
+            {hideNotifications && <HypeIconToogleButton
+              isActive={isNotificationModalOpen}
               icon={notificationIcon}
               onClick={handleNotificationClick}
-            />
-            <HypeIconToogleButton
-              isActive={activeButton === 'chat'}
+            />}
+            {hideChat && !temporaryDrawer && <HypeIconToogleButton
+              isActive={chatOpen}
               icon={Chat}
               onClick={handleChatClick}
-            />
+            />}
           </Box>
         }
         {user && isTablet &&
           <>
             <HypeBalanceButton onClick={handleCashoutClick} balance={user.balance} />
-            <HypeIconToogleButton
-              isActive={activeButton === 'notification'}
+            {hideNotifications &&<HypeIconToogleButton
+              isActive={isNotificationModalOpen}
               icon={notificationIcon}
               onClick={handleNotificationClick}
-            />
+            />}
           </>
         }
       </StyledToolbar>

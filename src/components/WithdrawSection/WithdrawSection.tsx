@@ -12,6 +12,11 @@ export interface WithdrawSectionProps extends WithdrawBlockProps {
 
 const WithdrawSection: React.FC<WithdrawSectionProps> = ({ title, icon, cards, width = '100%', ...props }) => {
   const t = useTranslations('');
+
+  if (cards.length === 0) {
+    return null;
+  };
+
   return (
     <Box
       {...props}

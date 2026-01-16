@@ -52,4 +52,4 @@ export interface LeaderboardEntryResponse {
 
 export interface LeaderboardStatsPopupProps extends BoxProps {
   uid: string;
-};
+}

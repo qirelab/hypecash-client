@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { Nunito_Sans } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import type { Metadata, Viewport } from 'next';
 import { getMessages } from 'next-intl/server';
@@ -9,6 +10,12 @@ import HypeSnackbarProvider from '@/app/[locale]/HypeSnackbarProvider';
 import { BackgroundProviders } from './BackgroundProvider';
 import WebSocketInitializer from './WebSocketInitializer';
 import { ChangeBackgroundProvider } from './ChangeBackgroundProvider';
+
+const nunitoSansFont = Nunito_Sans({
+  subsets: ['latin', 'cyrillic'],
+  variable: '--font-nunito',
+  display: 'swap',
+});
 
 export const viewport: Viewport = {
   themeColor: '#15193E',
@@ -71,7 +78,7 @@ export default async function LocaleLayout({
 
   const messages = await getMessages();
   return (
-    <html lang={locale}>
+    <html lang={locale} className={nunitoSansFont.variable}>
       <body style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
         <NextIntlClientProvider messages={messages}>
           <ClientProviders>

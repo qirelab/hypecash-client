@@ -1,8 +1,20 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-const initialState = {
+type NotificationType = 'offer' | 'review';
+
+type State = {
+  notifications: {
+    type: NotificationType,
+    data: unknown,
+    read: boolean,
+  }[]
+}
+
+const initialState: State = {
   notifications: [
-    { message: 'hello', read: false },
+    { type: 'offer', data: 'hello', read: false },
+    { type: 'review', data: 'hello', read: false },
+    { type: 'review', data: 'hello', read: false },
   ],
 };
 
@@ -11,13 +23,12 @@ const NotificationSlice = createSlice(
     name: 'Notification',
     initialState,
     reducers: {
-      setNotificationState(state, action) {
-        if (action.payload)
-          state.notifications = action.payload;
+      markAllRead(state) {
+        state.notifications = state.notifications.map(n => ({ ...n, read: true }));
       },
     },
   }
 );
 
-export const { setNotificationState } = NotificationSlice.actions;
+export const { markAllRead } = NotificationSlice.actions;
 export default NotificationSlice.reducer;

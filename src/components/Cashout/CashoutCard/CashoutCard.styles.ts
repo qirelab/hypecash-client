@@ -1,14 +1,18 @@
 'use client';
 import { Box, BoxProps, styled } from '@mui/material';
 
-export interface CashoutCardProps extends BoxProps{
+export interface CashoutCardProps extends BoxProps {
   name: string;
   image: string;
   minAmount: number;
   currentAmount: number;
+  currency?: string;
+  exchangeRate?: number;
+  method?: string;
 }
 
 export const StyledCardContainer = styled(Box)(() => ({
+  position: 'relative',
   backgroundColor: '#3E4479',
   padding: '12px',
   display: 'flex',
@@ -34,14 +38,10 @@ export const StyledCardContainer = styled(Box)(() => ({
   },
 }));
 
-export const StyledImageContainer = styled(Box)<{ imagesrc: string }>(({
-  imagesrc,
-}) => ({
+export const StyledImageContainer = styled(Box)(() => ({
+  position: 'relative',
   width: '100%',
-  backgroundImage: `url(${imagesrc})`,
-  backgroundRepeat: 'no-repeat',
-  backgroundPosition: 'center',
-  backgroundSize: 'cover',
   height: '135px',
   borderRadius: '10px',
+  overflow: 'hidden',
 }));

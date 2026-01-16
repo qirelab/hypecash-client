@@ -7,8 +7,8 @@ export const handleVerifyEmail = async (token: string | null): Promise<AxiosResp
   return protectedFetch.post('/users/send-verification', { token });
 };
 
-export const handleResetPassword = (email: string) => {
-  return protectedFetch.post('/users/reset-password', { email });
+export const handleResetPassword = (email: string, locale?: string) => {
+  return protectedFetch.post('/users/reset-password', { email, locale });
 };
 
 export const handleUserUpdate = async (uid: string, data: Partial<User>): Promise<AxiosResponse<User | string>> => {

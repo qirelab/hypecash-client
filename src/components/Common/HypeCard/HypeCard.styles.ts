@@ -45,7 +45,9 @@ interface LimitedTypographyProps extends TypographyProps {
   isExpanded?: boolean;
 }
 
-export const LimitedTypography = styled(Typography)<LimitedTypographyProps>(
+export const LimitedTypography = styled(Typography, {
+  shouldForwardProp: (prop: string) => !['isExpanded'].includes(prop),
+})<LimitedTypographyProps>(
   ({ maxheight, isExpanded }) => ({
     overflow: 'hidden',
     display: '-webkit-box',

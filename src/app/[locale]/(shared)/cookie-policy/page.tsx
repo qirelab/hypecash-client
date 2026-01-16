@@ -12,7 +12,7 @@ export default function CookiePolicyPage() {
         <TabsComponent />
       </StyledTitleSection>
       <StyledWrapper>
-        <StyledBackgroundContainer dangerouslySetInnerHTML={{ __html: t.raw('privacy_and_terms.policy_text') }} />
+        <StyledBackgroundContainer dangerouslySetInnerHTML={{ __html: t.raw('privacy_and_terms.cookie_text') }} />
       </StyledWrapper>
     </Box>
   );

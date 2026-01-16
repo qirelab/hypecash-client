@@ -5,15 +5,18 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useAuthStore } from '@/hooks/use-auth-store';
 import { User, UserSettings } from '@/configs/api-contracts';
 import LocalStorageSDK from '@/store/storage/storage';
-import { handleGetUserStats, handleUserUpdate } from '@/api/user';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import { RootState } from '@/store/store';
 import { setNameEdit as setNameEditAction, setOpenNameEdit as setOpenNameEditAction } from '@/store/slice/settings';
+import { handleUserAffiliatesStats } from '@/api/affiliates';
+import { useUtils } from '@/utils/utils';
+import { handleUserUpdate } from '@/api/user';
 
 export const useSettingsLogic = () => {
   const tSettings = useTranslations('profile_settings');
   const t = useTranslations('');
   const { user, set } = useAuthStore();
+  const { getInfoByTier } = useUtils();
   const dispatch = useDispatch();
   const [openEmailEdit, setOpenEmailEdit] = useState(false);
   const openNameEdit = useSelector((state: RootState) => state.settings.openNameEdit);
@@ -150,22 +153,27 @@ export const useSettingsLogic = () => {
   useEffect(() => {
     let isMounted = true;
 
-    const fetchData = async () => {
+    const fetchAffiliatesStats = async () => {
       try {
-        const responseStats = await handleGetUserStats();
-        const { referral } = responseStats.data.earnings;
-        if (isMounted) setReferral(referral);
+        const result = await handleUserAffiliatesStats();
+        if (isMounted && user) {
+          const { commissionPercent } = getInfoByTier(user.tier);
+          const totalEarnings = result.data.earnings.total + (result.data.earnings.commission * commissionPercent) / 100;
+          setReferral(totalEarnings);
+        } else if (isMounted) {
+          setReferral(result.data.earnings.total);
+        }
       } catch (error) {
         console.error(error);
       }
     };
 
-    if (user) fetchData();
+    fetchAffiliatesStats();
 
     return () => {
       isMounted = false;
     };
-  }, [user]);
+  }, [user, getInfoByTier]);
 
   return {
     openEmailEdit,

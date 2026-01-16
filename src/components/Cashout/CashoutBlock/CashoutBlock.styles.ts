@@ -2,22 +2,30 @@
 import { styled, Box, Typography } from '@mui/material';
 import { CashoutCardProps } from '@/components/Cashout/CashoutCard/CashoutCard.styles';
 import { WithdrawCardWithAmount } from '@/components/CashoutPopup/CashoutPopup.styles';
+import { AvailabilityFee } from '@/store/slice/cashout';
 
 export interface CashoutCardsWithDetailInfo extends Omit<CashoutCardProps, 'currentAmount'> {
-  withdrawalFee : number;
+  withdrawalFee: number;
   backgroundImageMethod: string;
   note: string;
-  cards: WithdrawCardWithAmount[]; 
+  isGiftCard?: boolean,
+  method: string,
+  brandName?: string;
+  availabilityFee?: AvailabilityFee | null;
+  cards: WithdrawCardWithAmount[];
 }
 
 export interface CashoutBlockProps {
   title: string;
   cashouts: CashoutCardsWithDetailInfo[];
+  country: string;
+  exchangeRate: number;
+  currency: string;
 }
 
 export const CashoutCardsContainer = styled(Box)(() => ({
   display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+  gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 260px))',
   gap: '20px',
   width: '100%',
   '@media (max-width: 1024px)': {
@@ -31,7 +39,7 @@ export const CashoutCardsContainer = styled(Box)(() => ({
   },
   '@media (max-width: 375px)': {
     gridTemplateColumns: 'repeat(auto-fit, minmax(125px, 1fr))',
-  }, 
+  },
 }));
 
 export const StyledTitle = styled(Typography)(() => ({

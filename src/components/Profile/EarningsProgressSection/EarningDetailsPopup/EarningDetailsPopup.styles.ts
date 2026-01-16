@@ -1,14 +1,17 @@
+import { JSX } from 'react';
 import { Box, styled, Typography } from '@mui/material';
 import HypeButton from '@/components/Common/HypeButton/HypeButton';
 
 export interface EarningDetailsProps {
   id: string;
-  name: string;
-  image: string;
-  reward: number;
+  name: string | JSX.Element;
+  image?: string;
+  reward?: number;
+  rewardRaw?: string;
   rewardStatusColor?: string;
   withdrawalStatusColor?: string;
   partner?: string;
+  from?: string;
   rewardStatus?: string;
   withdrawalStatus?: string;
   date?: string;
@@ -88,4 +91,3 @@ export const StyledButton = styled(HypeButton)(() => ({
   fontSize: '14px',
   textTransform: 'uppercase',
 }));
-

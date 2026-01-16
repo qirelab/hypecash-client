@@ -14,7 +14,7 @@ const getPopupByName = (name: string) => {
       return <SignUpPopup />;
     default:
       return null;
-  };
+  }
 };
 
 export default function OpenPopup() {
@@ -36,7 +36,9 @@ export default function OpenPopup() {
     const newParams = new URLSearchParams(searchParams.toString());
     newParams.delete('openPopup');
     const query = newParams.toString();
-    const newUrl = query ? `${window.location.pathname}?${query}` : window.location.pathname;
+    const newUrl = query
+      ? `${window.location.pathname}?${query}`
+      : window.location.pathname;
     router.replace(newUrl, { scroll: false });
 
     hasRun.current = false;

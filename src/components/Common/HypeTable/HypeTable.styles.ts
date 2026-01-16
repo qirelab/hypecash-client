@@ -4,6 +4,7 @@ export interface ColumnDefinition<T> {
   key: keyof T;
   label: string;
   align: 'center' | 'left' | 'right';
+  width?: string | number;
 }
 
 export interface HypeTableProps<T> extends TableProps {

@@ -13,6 +13,7 @@ import QROfferPopup from '@/components/Offers/QROfferPopup/QROfferPopup';
 import { showSnackbar } from '@/app/[locale]/HypeSnackbarProvider';
 import {
   AnimatedTasksContainer,
+  MoreButtonContainer,
   OfferDetailsProps, StyledBackgroundContainer,
   StyledHypeButton, StyledOfferCardBoxImage,
   StyledRewardSectionContainer, StyledRewardSectionInnerContainer,
@@ -141,22 +142,24 @@ const RewardSection: React.FC<OfferDetailsProps> = ({
             />
           ))}
           <AnimatedTasksContainer expanded={showAllTasks || hideMoreButton}>
-            {tasks.slice(3).map(({ id, price, description, status: taskStatus, taskId }) => (
-              <TaskSection
-                taskId={taskId}
-                key={id}
-                price={price}
-                offerStatus={status}
-                description={description}
-                status={taskStatus}
-                gameId={gameId}
-              />
-            ))}
+            <Box display="flex" flexDirection="column" gap="10px">
+              {tasks.slice(3).map(({ id, price, description, status: taskStatus, taskId }) => (
+                <TaskSection
+                  taskId={taskId}
+                  key={id}
+                  price={price}
+                  offerStatus={status}
+                  description={description}
+                  status={taskStatus}
+                  gameId={gameId}
+                />
+              ))}
+            </Box>
           </AnimatedTasksContainer>
         </StyledTasksContainer>
       </Box>
       {!hideMoreButton &&
-        <Box width="100%" display="flex" justifyContent="center">
+        <MoreButtonContainer>
           <StyledHypeButton
             variant="text"
             color="success"
@@ -165,7 +168,7 @@ const RewardSection: React.FC<OfferDetailsProps> = ({
           >
             {showAllTasks ? t('hide_details') : t('more_details')}
           </StyledHypeButton>
-        </Box>
+        </MoreButtonContainer>
       }
     </StyledRewardSectionContainer>
   );

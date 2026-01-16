@@ -1,19 +1,11 @@
 'use client';
 import { createTheme } from '@mui/material/styles';
-import '@fontsource/nunito-sans/200.css';
-import '@fontsource/nunito-sans/300.css';
-import '@fontsource/nunito-sans/400.css';
-import '@fontsource/nunito-sans/500.css';
-import '@fontsource/nunito-sans/600.css';
-import '@fontsource/nunito-sans/700.css';
-import '@fontsource/nunito-sans/800.css';
-import '@fontsource/nunito-sans/900.css';
 import components from './components/index';
 
 const customTheme = (bgImage: string, bgColor: string) =>
   createTheme({
     typography: {
-      fontFamily: 'Nunito Sans',
+      fontFamily: 'var(--font-nunito), Nunito Sans, system-ui, sans-serif',
       h1: {
         fontSize: '40px',
         fontWeight: 900,

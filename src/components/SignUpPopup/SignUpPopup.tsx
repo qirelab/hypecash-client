@@ -225,9 +225,12 @@ const SignUpPopup: React.FC<{ disableClose?: boolean }> = ({
               {t('auth_block.sign_in')}
             </HypeButton>
           </Typography>
-          <Typography variant="subtitle2" fontWeight={500} color="primary.light">
-            {t('auth_block.users_are_prohibited')}
-          </Typography>
+          <Typography 
+            variant="subtitle2" 
+            fontWeight={500} 
+            color="primary.light" 
+            dangerouslySetInnerHTML={{ __html: `${t.raw('auth_block.by_signing_up')} ${t('auth_block.users_are_prohibited')}` }} 
+          />
         </Box>
       </StyledLeftContainer>
       <StyledImageContainer showpasswordvalidation={showPasswordValidation}>
