@@ -1,0 +1,71 @@
+# Сборка на GitHub → архив на VPS → распаковка + pm2 reload
+# Secrets: VPS_HOST, VPS_USER, VPS_SSH_KEY, (опц.) VPS_PORT, VPS_DEPLOY_PATH
+name: Build and deploy to VPS
+
+on:
+  push:
+    branches: [master, main]
+
+concurrency:
+  group: deploy-vps
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+          # добавь сюда все NEXT_PUBLIC_* из GitHub Secrets при необходимости:
+          # NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL }}
+        run: npm run build
+
+      - name: Bundle standalone for deploy
+        run: |
+          mkdir -p .next/standalone/.next
+          cp -r .next/static .next/standalone/.next/static
+          cp -r public .next/standalone/public
+          tar czf deploy.tar.gz -C .next/standalone .
+
+      - name: Upload bundle to VPS
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT || '22' }}
+          source: deploy.tar.gz
+          target: /tmp/
+
+      - name: Extract and restart
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT || '22' }}
+          script: |
+            set -e
+            DEPLOY_PATH="${{ secrets.VPS_DEPLOY_PATH }}"
+            if [ -z "$DEPLOY_PATH" ]; then DEPLOY_PATH="/var/www/hypecash"; fi
+            mkdir -p "$DEPLOY_PATH"
+            tar xzf /tmp/deploy.tar.gz -C "$DEPLOY_PATH"
+            rm -f /tmp/deploy.tar.gz
+            cd "$DEPLOY_PATH"
+            export NODE_ENV=production
+            if command -v pm2 >/dev/null 2>&1; then
+              pm2 reload hypecash --update-env || pm2 start server.js --name hypecash
+            else
+              echo "pm2 не найден: поставь pm2 или замени блок на systemctl restart ..."
+              exit 1
+            fi
