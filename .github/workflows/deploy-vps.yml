@@ -1,4 +1,4 @@
-# Сборка на GitHub → архив на VPS → распаковка + pm2 reload
+# Сборка на GitHub → архив VPS → распаковка + pm2 reload
 # Secrets: VPS_HOST, VPS_USER, VPS_SSH_KEY, (опц.) VPS_PORT, VPS_DEPLOY_PATH
 name: Build and deploy to VPS
 
