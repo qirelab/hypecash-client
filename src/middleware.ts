@@ -95,19 +95,11 @@ const detectLocale = async () => {
 };
 
 export default async function middleware(req: NextRequest) {
-  // Redirect only when the edge says the client used HTTP; never infer from nextUrl (behind nginx that's always http).
-  const forwardedProto = req.headers.get('x-forwarded-proto')?.split(',')[0]?.trim();
-  if (forwardedProto === 'http' && process.env.NODE_ENV === 'production') {
-    const base =
-      process.env.NEXT_PUBLIC_BASE_URL?.replace(/\/$/, '') ||
-      (() => {
-        const host = req.headers.get('x-forwarded-host') || req.headers.get('host');
-        return host ? `https://${host}` : '';
-      })();
-    if (base) {
-      const path = `${req.nextUrl.pathname}${req.nextUrl.search}`;
-      return NextResponse.redirect(new URL(path, `${base}/`).toString(), 301);
-    }
+  const protocol = req.headers.get('x-forwarded-proto') || req.nextUrl.protocol.replace(':', '');
+  if (protocol === 'http' && process.env.NODE_ENV === 'production') {
+    const httpsUrl = process.env.NEXT_PUBLIC_BASE_URL;
+    const fullUrl = httpsUrl + req.nextUrl.pathname + req.nextUrl.search;
+    return NextResponse.redirect(fullUrl, 301);
   }
 
   const authResponse = await checkAuth(req);
