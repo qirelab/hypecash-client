@@ -95,6 +95,7 @@ const detectLocale = async () => {
 };
 
 export default async function middleware(req: NextRequest) {
+  
   const protocol = req.headers.get('x-forwarded-proto') || req.nextUrl.protocol.replace(':', '');
   if (protocol === 'http' && process.env.NODE_ENV === 'production') {
     const httpsUrl = process.env.NEXT_PUBLIC_BASE_URL;
