@@ -95,7 +95,6 @@ const detectLocale = async () => {
 };
 
 export default async function middleware(req: NextRequest) {
-  
   const authResponse = await checkAuth(req);
   if (authResponse) return authResponse;
 
