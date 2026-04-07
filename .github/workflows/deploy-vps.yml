@@ -26,8 +26,17 @@ jobs:
       - name: Build
         env:
           NEXT_TELEMETRY_DISABLED: '1'
-          # добавь сюда все NEXT_PUBLIC_* из GitHub Secrets при необходимости:
-          # NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL }}
+          NEXT_PUBLIC_BASE_URL: ${{ secrets.NEXT_PUBLIC_BASE_URL }}
+          NEXT_PUBLIC_VITE_FIREBASE_API_KEY: ${{ secrets.NEXT_PUBLIC_VITE_FIREBASE_API_KEY }}
+          NEXT_PUBLIC_VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.NEXT_PUBLIC_VITE_FIREBASE_AUTH_DOMAIN }}
+          NEXT_PUBLIC_SERVER: ${{ secrets.NEXT_PUBLIC_SERVER }}
+          NEXT_PUBLIC_LEVEL_THRESHOLD: ${{ secrets.NEXT_PUBLIC_LEVEL_THRESHOLD }}
+          NEXT_PUBLIC_RECAPTCHA_SITE_KEY: ${{ secrets.NEXT_PUBLIC_RECAPTCHA_SITE_KEY }}
+          NEXT_PUBLIC_FEATURE_X_ENABLED: ${{ secrets.NEXT_PUBLIC_FEATURE_X_ENABLED }}
+          NEXT_PUBLIC_BITLABS_API_KEY: ${{ secrets.NEXT_PUBLIC_BITLABS_API_KEY }}
+          NEXT_PUBLIC_NOTIK_API_KEY: ${{ secrets.NEXT_PUBLIC_NOTIK_API_KEY }}
+          NEXT_PUBLIC_NOTIK_PUB_ID: ${{ secrets.NEXT_PUBLIC_NOTIK_PUB_ID }}
+          NEXT_PUBLIC_NOTIK_APP_ID: ${{ secrets.NEXT_PUBLIC_NOTIK_APP_ID }}
         run: npm run build
 
       - name: Bundle standalone for deploy
