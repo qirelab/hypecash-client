@@ -59,6 +59,7 @@ jobs:
             DEPLOY_PATH="${{ secrets.VPS_DEPLOY_PATH }}"
             if [ -z "$DEPLOY_PATH" ]; then DEPLOY_PATH="/var/www/hypecash"; fi
             mkdir -p "$DEPLOY_PATH"
+            rm -rf "$DEPLOY_PATH/.next" "$DEPLOY_PATH/server.js" "$DEPLOY_PATH/public"
             tar xzf /tmp/deploy.tar.gz -C "$DEPLOY_PATH"
             rm -f /tmp/deploy.tar.gz
             cd "$DEPLOY_PATH"
